@@ -181,6 +181,10 @@ foreach ($_FILES as $cle_champ => $champ) {
     if (($errs[$i] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) continue;
     if (!is_uploaded_file($tmps[$i])) continue;
     $type = function_exists('mime_content_type') ? mime_content_type($tmps[$i]) : 'application/octet-stream';
+    if (preg_match('/\.svg$/i', $nom) && in_array($type, ['text/xml', 'text/plain', 'text/html', 'image/svg', 'application/xml'], true)) {
+      $contenu = file_get_contents($tmps[$i]);   // SVG (logo de base) : accepté seulement sans script
+      if (stripos($contenu, '<svg') !== false && !preg_match('/<script|on\w+\s*=|javascript:/i', $contenu)) $type = 'image/svg+xml';
+    }
     if (!in_array($type, $types_ok, true)) continue;
     $total += $tailles[$i];
     if ($total > MAX_FICHIERS) break 2;
