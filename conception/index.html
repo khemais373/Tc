@@ -423,6 +423,11 @@ h1,h2,h3{letter-spacing:-.02em}
 .bat input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ink)}
 .bat b{color:var(--ink)}
 .choix.polices button{font-size:1rem}
+.err-champ{display:block;min-height:0;color:#C2185B;font-size:.76rem;margin-top:3px}
+.err-champ:empty{display:none}
+.champ .aide{display:block;color:var(--ink3);font-size:.74rem;margin-top:3px}
+.invalide{border-color:#C2185B!important;box-shadow:0 0 0 3px rgba(194,24,91,.12)}
+.erreur.attente{color:var(--ink2)}
 </style>
 </head>
 <body>
@@ -590,9 +595,9 @@ const initiales = (f) => (f.societe || f.nom || 'TC').replace(/^(Dr|Cabinet|Salo
 /* Emplacement vide : cadre pointillé « VOTRE LOGO ICI », pour montrer au client où va son logo */
 function emplacementLogo(x, y, w, h, col, rond) {
   const t = Math.min(w, h), r = rond ? t/2 : t*0.16;
-  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${col}" fill-opacity=".06" stroke="${col}" stroke-width="${t*0.035}" stroke-dasharray="${t*0.09} ${t*0.07}"/>`
+  return `<g class="emplacement-logo"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${col}" fill-opacity=".06" stroke="${col}" stroke-width="${t*0.035}" stroke-dasharray="${t*0.09} ${t*0.07}"/>`
     + `<text x="${x+w/2}" y="${y+h/2-t*0.04}" font-family="Arial, sans-serif" font-size="${t*0.17}" font-weight="700" text-anchor="middle" fill="${col}" letter-spacing="${t*0.01}">VOTRE</text>`
-    + `<text x="${x+w/2}" y="${y+h/2+t*0.16}" font-family="Arial, sans-serif" font-size="${t*0.17}" font-weight="700" text-anchor="middle" fill="${col}" letter-spacing="${t*0.01}">LOGO ICI</text>`;
+    + `<text x="${x+w/2}" y="${y+h/2+t*0.16}" font-family="Arial, sans-serif" font-size="${t*0.17}" font-weight="700" text-anchor="middle" fill="${col}" letter-spacing="${t*0.01}">LOGO ICI</text></g>`;
 }
 function logo(f, x, y, s, c, sur) {
   const inv = !!sur;
@@ -2749,21 +2754,264 @@ async function enPng(d, nom){
   return new File([await new Promise(r => cv.toBlob(r, 'image/png'))], nom, {type:'image/png'});
 }
 async function poster(fd){ try { const r = await fetch('/envoi.php', {method:'POST', body:fd, headers:{Accept:'application/json'}}); return r.ok && (await r.json()).ok; } catch(err) { return false; } }
-function merci(ok, texte, avecFichiers){
+async function posterJson(fd){ try { const r = await fetch('/envoi.php', {method:'POST', body:fd, headers:{Accept:'application/json'}}); const j = await r.json().catch(() => ({})); return {ok: r.ok && !!j.ok, numero: j.numero, erreurs: j.erreurs}; } catch(err) { return {ok:false}; } }
+function merci(ok, texte, avecFichiers, numero){
   const lien = 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Demande — page Conception')+'&body='+encodeURIComponent(texte);
   return el('div',{class:'ok'}, el('b',{}, ok ? 'Merci, c’est envoyé.' : 'L’envoi n’a pas abouti.'),
-    el('p',{}, ok ? (texte.includes('BAT VALIDÉ') ? 'Votre BAT et vos fichiers sont chez nous. Notre commercial vous appelle pour le confirmer, puis nous lançons l’impression.' : 'Notre designer vous répond par e-mail avec sa proposition.') : 'Envoyez-nous la demande par e-mail : le message est prêt'+(avecFichiers?' (joignez vos fichiers)':'')+'.'),
+    el('p',{}, ok ? (numero ? `Commande ${numero} reçue. Vous venez de recevoir par e-mail l’aperçu de votre conception et votre devis. Notre service commercial vous appelle pour valider la commande ; rien n’est imprimé avant cet appel.` : 'Notre designer vous répond par e-mail avec sa proposition.') : 'Envoyez-nous la demande par e-mail : le message est prêt'+(avecFichiers?' (joignez vos fichiers)':'')+'.'),
     ok ? null : el('a',{class:'gros', href:lien}, 'Envoyer par e-mail'));
 }
+/* ============ Commande : fichiers de production (PDF), aperçus filigranés et devis ============ */
+const SOCIETE = {nom:'TECHNIC COMPO', activite:'Imprimerie offset · Tunis', adresse:'Coin Sidi Abdeljalil et Bkira, Bab Jedid, Tunis 1008',
+  tel:'24 678 721 / 21 730 367', mf:'1968566V/A/M/000', rib:'BIAT 08064 0210810004015'};
+const LIVRAISON = 20;
+const FONDPERDU = 3;   // mm
+
+/* Dessin -> canvas à la résolution voulue, polices intégrées */
+async function enCanvas(d, dpi){
+  const st = await policesIntegrees(d.svg);
+  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(enSvg({...d, svg: st + d.svg}, 1)); await im.decode();
+  const ech = dpi / 25.4, cv = document.createElement('canvas'); cv.width = Math.round(d.W*ech); cv.height = Math.round(d.H*ech);
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
+  return cv;
+}
+/* Fond perdu : on prolonge les bords du dessin sur b pixels (ou on laisse blanc, pour les enveloppes déjà fabriquées) */
+function avecFondPerdu(cv, b, prolonger){
+  const W = cv.width, H = cv.height, o = document.createElement('canvas'); o.width = W + 2*b; o.height = H + 2*b;
+  const x = o.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, o.width, o.height); x.drawImage(cv, b, b);
+  if (prolonger && b > 0) { x.imageSmoothingEnabled = false;
+    x.drawImage(cv, 0,0,1,H, 0,b,b,H); x.drawImage(cv, W-1,0,1,H, W+b,b,b,H);
+    x.drawImage(cv, 0,0,W,1, b,0,W,b); x.drawImage(cv, 0,H-1,W,1, b,H+b,W,b);
+    x.drawImage(cv, 0,0,1,1, 0,0,b,b); x.drawImage(cv, W-1,0,1,1, W+b,0,b,b);
+    x.drawImage(cv, 0,H-1,1,1, 0,H+b,b,b); x.drawImage(cv, W-1,H-1,1,1, W+b,H+b,b,b); }
+  return o;
+}
+async function jpegOctets(cv, q){ const bl = await new Promise(r => cv.toBlob(r, 'image/jpeg', q)); return new Uint8Array(await bl.arrayBuffer()); }
+
+/* ---- Petit générateur PDF : pages avec images JPEG, traits et texte Helvetica ---- */
+const PDF_WIN = {'’':'\\222','‘':'\\221','“':'\\223','”':'\\224','—':'\\227','–':'\\226','…':'\\205','œ':'\\234','Œ':'\\214','€':'\\200','•':'\\225',' ':' ',' ':' '};
+function pdfTxt(s){ let o = ''; for (const ch of String(s)) { const c = ch.charCodeAt(0);
+  if (ch === '(' || ch === ')' || ch === '\\') o += '\\' + ch; else if (c < 128) o += ch; else if (c < 256) o += '\\' + c.toString(8).padStart(3, '0'); else o += PDF_WIN[ch] || '?'; } return o; }
+function fairePdf(pages, titre){
+  const enc = new TextEncoder(), parts = [], offs = []; let len = 0;
+  const add = (x) => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const objets = []; const nouvel = () => objets.push(null);
+  const CAT = nouvel(), PAGES = nouvel(), FONT = nouvel(), FONTB = nouvel(), INFO = nouvel();
+  const kids = [];
+  const plan = pages.map(p => { const page = nouvel(), cont = nouvel(), imgs = p.images.map(() => nouvel()); kids.push(page); return {p, page, cont, imgs}; });
+  const ecrire = (n, corps, flux) => { offs[n] = len; add(`${n} 0 obj\n`); add(corps); if (flux) { add('\nstream\n'); add(flux); add('\nendstream'); } add('\nendobj\n'); };
+  add('%PDF-1.4\n'); add(new Uint8Array([37,226,227,207,211,10]));
+  ecrire(CAT, `<< /Type /Catalog /Pages ${PAGES} 0 R >>`);
+  ecrire(PAGES, `<< /Type /Pages /Kids [${kids.map(k => k + ' 0 R').join(' ')}] /Count ${kids.length} >>`);
+  ecrire(FONT, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+  ecrire(FONTB, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  ecrire(INFO, `<< /Title (${pdfTxt(titre || 'Technic Compo')}) /Producer (Technic Compo Design studio) /Creator (techniccompo.tn) >>`);
+  for (const {p, page, cont, imgs} of plan) {
+    const xo = imgs.map((n, i) => `/Im${i} ${n} 0 R`).join(' ');
+    const boites = (p.trim ? ` /TrimBox [${p.trim.map(v => v.toFixed(2)).join(' ')}]` : '') + (p.bleed ? ` /BleedBox [${p.bleed.map(v => v.toFixed(2)).join(' ')}]` : '');
+    ecrire(page, `<< /Type /Page /Parent ${PAGES} 0 R /MediaBox [0 0 ${p.w.toFixed(2)} ${p.h.toFixed(2)}]${boites} /Resources << /Font << /F1 ${FONT} 0 R /F2 ${FONTB} 0 R >> /XObject << ${xo} >> >> /Contents ${cont} 0 R >>`);
+    let ops = ''; p.images.forEach((im, i) => { ops += `q ${im.w.toFixed(3)} 0 0 ${im.h.toFixed(3)} ${im.x.toFixed(3)} ${im.y.toFixed(3)} cm /Im${i} Do Q\n`; });
+    ops += p.ops || '';
+    const flux = enc.encode(ops);
+    ecrire(cont, `<< /Length ${flux.length} >>`, flux);
+    p.images.forEach((im, i) => ecrire(imgs[i], `<< /Type /XObject /Subtype /Image /Width ${im.px} /Height ${im.py} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.jpeg.length} >>`, im.jpeg));
+  }
+  const xref = len; let t = `xref\n0 ${objets.length + 1}\n0000000000 65535 f \n`;
+  for (let n = 1; n <= objets.length; n++) t += String(offs[n]).padStart(10, '0') + ' 00000 n \n';
+  add(t + `trailer\n<< /Size ${objets.length + 1} /Root ${CAT} 0 R /Info ${INFO} 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+  return new Blob(parts, {type:'application/pdf'});
+}
+const MMPT = 72 / 25.4;
+const NOM_FACE = {recto:'recto', verso:'verso', couverture:'page 1 (face)', interieur:'pages 2 et 3 (intérieur)', dos:'page 4 (dos)'};
+
+/* Ce qui sera imprimé : sans le cadre « VOTRE LOGO ICI » quand le client n'a pas mis de logo */
+const pourImpression = (d) => ({...d, svg: d.svg.replace(/<g class="emplacement-logo">[\s\S]*?<\/g>/g, '')});
+/* Faces imprimées d'un produit */
+function facesImprimees(prod, e){
+  const P = PRODUITS[prod];
+  if (prod === 'cartes') return ['recto'].concat(e.verso !== 'blanc' ? ['verso'] : []);
+  if (P.faces) return facesDe(P, e);
+  return [undefined];
+}
+/* PDF de production d'un produit : format fini + 3 mm de fond perdu + traits de coupe, une page par face */
+async function pdfProduction(prod, design, e, numero, q){
+  const P = PRODUITS[prod], pages = [], env = prod === 'enveloppes', M = 13;
+  for (const fc of facesImprimees(prod, e)) {
+    const d = pourImpression(dessin(prod, design, e, fc)), dpi = Math.round((Math.max(d.W, d.H) < 100 ? 600 : 300) * (q.echelle || 1));
+    const bpx = Math.round(FONDPERDU / 25.4 * dpi), cv = avecFondPerdu(await enCanvas(d, dpi), bpx, !env);
+    const jpeg = await jpegOctets(cv, q.jpeg);
+    const W = d.W, H = d.H, pw = (W + 2*M) * MMPT, ph = (H + 2*M) * MMPT;
+    const x0 = M * MMPT, y0 = M * MMPT, x1 = (M + W) * MMPT, y1 = (M + H) * MMPT, b = FONDPERDU * MMPT, L = 6 * MMPT;
+    let ops = '0 G 0.25 w\n';
+    for (const [x, y, sx, sy] of [[x0,y0,-1,-1],[x1,y0,1,-1],[x0,y1,-1,1],[x1,y1,1,1]]) {
+      ops += `${(x + sx*b).toFixed(2)} ${y.toFixed(2)} m ${(x + sx*(b+L)).toFixed(2)} ${y.toFixed(2)} l S\n`;
+      ops += `${x.toFixed(2)} ${(y + sy*b).toFixed(2)} m ${x.toFixed(2)} ${(y + sy*(b+L)).toFixed(2)} l S\n`;
+    }
+    const lib = `TECHNIC COMPO  ·  ${numero}  ·  ${P.nom} ${design.id}  ·  ${fc ? (NOM_FACE[fc] || fc) : 'recto'}  ·  ${String(W).replace('.', ',')} × ${String(H).replace('.', ',')} mm  ·  ${env ? 'sans fond perdu (enveloppe fabriquée)' : 'fond perdu 3 mm'}  ·  ${dpi} dpi`;
+    ops += `BT /F1 ${W < 120 ? 4.2 : 5.5} Tf 0 g ${(4*MMPT).toFixed(2)} ${(ph - 2.6*MMPT).toFixed(2)} Td (${pdfTxt(lib)}) Tj ET\n`;
+    pages.push({w:pw, h:ph, trim:[x0, y0, x1, y1], bleed:[x0-b, y0-b, x1+b, y1+b], ops,
+      images:[{jpeg, px:cv.width, py:cv.height, x:x0-b, y:y0-b, w:(W + 2*FONDPERDU)*MMPT, h:(H + 2*FONDPERDU)*MMPT}]});
+  }
+  return new File([fairePdf(pages, `${numero} - ${P.nom} ${design.id}`)], `${numero}-production-${prod}-${design.id}.pdf`, {type:'application/pdf'});
+}
+/* Aperçu pour le client : basse définition + filigrane « Technic Compo Design » sur toute la surface */
+async function apercuClient(prod, design, e, fc, numero){
+  const d = pourImpression(dessin(prod, design, e, fc)), dpi = Math.min(200, 1150 / (Math.max(d.W, d.H) / 25.4));
+  const cv = await enCanvas(d, dpi), x = cv.getContext('2d'), W = cv.width, H = cv.height, t = Math.max(13, Math.round(Math.max(W, H) / 26));
+  x.save(); x.translate(W/2, H/2); x.rotate(-Math.PI/6);
+  x.font = `700 ${t}px "Instrument Sans", Arial, sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const D = Math.hypot(W, H), pasX = t * 13, pasY = t * 3.6;
+  for (let j = -D; j < D; j += pasY) for (let i = -D; i < D; i += pasX) {
+    const dx = i + ((j / pasY) % 2 ? pasX/2 : 0);
+    x.fillStyle = 'rgba(255,255,255,.34)'; x.fillText('Technic Compo Design', dx + 1, j + 1);
+    x.fillStyle = 'rgba(18,21,26,.20)'; x.fillText('Technic Compo Design', dx, j); }
+  x.restore();
+  /* bandeau sous le dessin (sans rien cacher de la conception) */
+  const hb = Math.max(22, Math.round(t * 1.6)), o = document.createElement('canvas'); o.width = W; o.height = H + hb;
+  const y = o.getContext('2d'); y.drawImage(cv, 0, 0); y.fillStyle = '#12151A'; y.fillRect(0, H, W, hb);
+  y.fillStyle = '#fff'; y.font = `600 ${Math.round(hb * 0.38)}px "Instrument Sans", Arial, sans-serif`; y.textAlign = 'center'; y.textBaseline = 'middle';
+  y.fillText(`Aperçu ${numero} · Technic Compo Design · ne pas imprimer`, W/2, H + hb/2, W - 12);
+  const bl = await new Promise(r => o.toBlob(r, 'image/jpeg', 0.8));
+  return new File([bl], `${numero}-apercu-${prod}-${design.id}${fc ? '-' + fc : ''}.jpg`, {type:'image/jpeg'});
+}
+
+/* ---- Montant en lettres (repris de l'outil Devis de Technic Compo App) ---- */
+const L_U = ['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf'];
+const L_D = ['','','vingt','trente','quarante','cinquante','soixante','soixante','quatre-vingt','quatre-vingt'];
+function l99(n){ if (n < 20) return L_U[n]; const d = n/10|0, u = n%10;
+  if (d === 7 || d === 9) { const r = n - (d === 7 ? 60 : 80); return (d === 7 ? 'soixante' : 'quatre-vingt') + (r === 11 && d === 7 ? '-et-' : '-') + L_U[r]; }
+  const s = L_D[d]; if (u === 0) return s + (d === 8 ? 's' : ''); if (u === 1 && d >= 2 && d <= 6) return s + '-et-un'; return s + '-' + L_U[u]; }
+function l999(n){ const c = n/100|0, r = n%100; let s = ''; if (c) s = (c === 1 ? 'cent' : L_U[c] + ' cent') + (c > 1 && r === 0 ? 's' : ''); if (r) s = (s ? s + ' ' : '') + l99(r); return s || 'zéro'; }
+function enLettres(x){ let ent = Math.floor(x), mil = Math.round((x - ent) * 1000); if (mil === 1000) { ent++; mil = 0; }
+  const parts = []; if (ent === 0) parts.push('zéro'); else { const m = ent/1e6|0, k = (ent%1e6)/1000|0, u = ent%1000;
+    if (m) parts.push(l999(m) + (m === 1 ? ' million' : ' millions')); if (k) parts.push(k === 1 ? 'mille' : l999(k) + ' mille'); if (u) parts.push(l999(u)); }
+  let s = parts.join(' ') + (ent === 1 ? ' dinar' : ' dinars'); if (mil) s += ' ' + l999(mil) + (mil === 1 ? ' millime' : ' millimes');
+  return s.charAt(0).toUpperCase() + s.slice(1); }
+const f3 = (n) => n.toLocaleString('fr-FR', {minimumFractionDigits:3, maximumFractionDigits:3}).replace(/[  ]/g, ' ');
+function fiscal(lignes){ const ht = Math.round(lignes.reduce((t, l) => t + (l.total || 0), 0) * 1000) / 1000;
+  const fodec = Math.round(ht * 0.01 * 1000) / 1000, tva = Math.round((ht + fodec) * 0.19 * 1000) / 1000;
+  return {ht, fodec, tva, timbre:1, ttc: Math.round((ht + fodec + tva + 1) * 1000) / 1000}; }
+
+/* ---- Le devis : même feuille que l'outil Devis de Technic Compo App (A4, charte papier / encre / CMJN) ---- */
+function devisDessin(o){
+  const INK = '#12151A', INK2 = '#3D434D', INK3 = '#71767F', PAPER = '#F7F5EF', PAPER2 = '#EFECE3', LINE = '#E1DDD1', LINE2 = '#D2CDBF';
+  const UNB = "'Unbounded', 'Instrument Sans', Arial, sans-serif", SANS = "'Instrument Sans', Arial, sans-serif", MONO = "'JetBrains Mono', 'DejaVu Sans Mono', monospace";
+  const pt = 0.3528, X0 = 14, X1 = 196;
+  const T = (x, y, s, taille, opt = {}) => `<text x="${x}" y="${y}" font-family="${opt.ff || SANS}" font-size="${(taille*pt).toFixed(2)}" font-weight="${opt.w || 400}" fill="${opt.fill || INK}"${opt.anchor ? ` text-anchor="${opt.anchor}"` : ''}${opt.ls ? ` letter-spacing="${opt.ls}"` : ''}>${ESC(s)}</text>`;
+  const cmjn = (x, y, w, h) => ['#00AEEF','#EC008C','#FFD400',INK].map((c, i) => `<rect x="${(x + i*w/4).toFixed(2)}" y="${y}" width="${(w/4).toFixed(2)}" height="${h}" fill="${c}"/>`).join('');
+  let s = `<rect width="210" height="297" fill="#fff"/>`;
+  s += `<rect x="${X0}" y="14" width="15" height="15" rx="3.5" fill="${INK}"/>` + T(X0 + 7.5, 23.2, 'TC', 14, {ff:UNB, w:700, fill:'#fff', anchor:'middle'}) + cmjn(X0 + 2.2, 25.2, 10.6, 1.2);
+  s += T(X0 + 20, 21.2, SOCIETE.nom, 13, {ff:UNB, w:700}) + T(X0 + 20, 25.6, SOCIETE.activite, 8, {fill:INK3});
+  s += `<rect x="${X1 - 56}" y="14" width="56" height="15" rx="4" fill="${INK}"/>` + T(X1 - 28, 23.9, 'DEVIS', 16, {ff:UNB, w:700, fill:'#fff', anchor:'middle', ls:1.6});
+  const panneau = (x, y, w, h, lignes, blanc) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${blanc ? '#fff' : PAPER}" stroke="${blanc ? LINE2 : LINE}" stroke-width="0.26"/>`
+    + lignes.map(([lab, val, mono], i) => T(x + 4, y + 6.4 + i*5.2, lab, 6.6, {w:700, fill:INK3, ls:0.18}) + T(x + 23, y + 6.6 + i*5.2, val, 9, {ff: mono ? MONO : SANS})).join('');
+  const cl = o.client;
+  const lignesCl = [['CLIENT', (cl.societe ? cl.societe + ' — ' : '') + cl.nom], ['ADRESSE', [cl.adresse, cl.ville].filter(Boolean).join(', ') || '—'], ['MF', cl.mf || '—'], ['CONTACT', [cl.telephone, cl.email].filter(Boolean).join(' · ')]];
+  const hP = 8 + lignesCl.length * 5.2;
+  s += panneau(X0, 35, 87.5, hP, [['DEVIS N°', o.numero, true], ['DATE', o.date, true], ['VALIDITÉ', '30 jours', true]]);
+  s += panneau(X0 + 94.5, 35, 87.5, hP, lignesCl.map(l => [l[0], l[1].length > 46 ? l[1].slice(0, 45) + '…' : l[1]]), true);
+  /* tableau */
+  let y = 35 + hP + 7; const cQ = 21, cPU = 31, cT = 31, cD = X1 - X0 - cQ - cPU - cT, hH = 8;
+  const xs = [X0, X0 + cQ, X0 + cQ + cD, X0 + cQ + cD + cPU, X1];
+  s += `<rect x="${X0}" y="${y}" width="${X1 - X0}" height="${hH}" fill="${PAPER2}" stroke="${LINE2}" stroke-width="0.26"/>`;
+  [['QUANTITÉ', 0], ['DÉSIGNATION', 1], ['PRIX UNITAIRE HT', 2], ['TOTAL HT', 3]].forEach(([t, i]) => s += T((xs[i] + xs[i+1]) / 2, y + 5.1, t, 6.8, {w:700, fill:INK2, anchor:'middle', ls:0.2}));
+  for (let i = 1; i < 4; i++) s += `<line x1="${xs[i]}" y1="${y}" x2="${xs[i]}" y2="${y + hH}" stroke="${LINE2}" stroke-width="0.26"/>`;
+  y += hH;
+  const rangs = o.lignes.slice(); while (rangs.length < 4) rangs.push(null);
+  for (const l of rangs) {
+    const des = l ? coupeLignes(l.des, Math.floor(cD / 1.45)) : [''], h = Math.max(9, 3.2 + des.length * 3.3);
+    s += `<rect x="${X0}" y="${y}" width="${X1 - X0}" height="${h}" fill="#fff" stroke="${LINE2}" stroke-width="0.26"/>`;
+    for (let i = 1; i < 4; i++) s += `<line x1="${xs[i]}" y1="${y}" x2="${xs[i]}" y2="${y + h}" stroke="${LINE2}" stroke-width="0.26"/>`;
+    if (l) {
+      const ym = y + h/2 + 1.2;
+      s += T(xs[0] + cQ/2, ym, nb(l.qte), 9, {ff:MONO, w:700, anchor:'middle'});
+      des.forEach((t, i) => s += T(xs[1] + 3, y + 5.2 + i*3.3, t, 7.6, {fill:INK2}));
+      s += T(xs[3] - 3, ym, l.pu == null ? 'sur devis' : f3(l.pu), 9, {ff:MONO, anchor:'end'}) + T(xs[4] - 3, ym, l.total == null ? '—' : f3(l.total), 9, {ff:MONO, w:700, anchor:'end'});
+    }
+    y += h;
+  }
+  /* totaux et somme en lettres */
+  const F = o.fiscal; y += 7;
+  const xT = X1 - 78; let yT = y;
+  for (const [lab, v] of [['Total HT', F.ht], ['FODEC 1%', F.fodec], ['T.V.A 19%', F.tva], ['Timbre', F.timbre]]) {
+    s += `<rect x="${xT}" y="${yT}" width="78" height="7.4" fill="${PAPER}" stroke="${LINE}" stroke-width="0.26"/>` + T(xT + 4, yT + 4.9, lab, 9, {fill:INK2}) + T(X1 - 4, yT + 4.9, f3(v) + ' TND', 9, {ff:MONO, anchor:'end'});
+    yT += 7.4; }
+  yT += 2; s += `<rect x="${xT}" y="${yT}" width="78" height="10.5" rx="2.5" fill="${INK}"/>` + cmjn(xT + 4, yT + 8.2, 16, 1.1)
+    + T(xT + 4, yT + 5.6, 'TOTAL TTC', 9, {w:700, fill:'#fff'}) + T(X1 - 4, yT + 6.3, f3(F.ttc) + ' TND', 10.5, {ff:MONO, w:700, fill:'#fff', anchor:'end'});
+  s += T(X0, y + 3, 'ARRÊTÉ LE PRÉSENT DEVIS À LA SOMME DE', 6.6, {w:700, fill:INK3, ls:0.18});
+  coupeLignes(enLettres(F.ttc), 52).forEach((t, i) => s += T(X0, y + 9 + i*5, t, 10, {w:700}));
+  const yN = y + 9 + coupeLignes(enLettres(F.ttc), 52).length * 5 + 4;
+  s += T(X0, yN, 'Devis valable 30 jours · Prix en dinars tunisiens (TND).', 7.6, {fill:INK3});
+  coupeLignes('Conception validée comme BAT par le client sur techniccompo.tn le ' + o.date + ' ; à confirmer par téléphone par notre service commercial avant impression.', 62)
+    .forEach((t, i) => s += T(X0, yN + 4.6 + i*3.6, t, 7.6, {fill:INK2}));
+  /* pied */
+  const yF = 297 - 12 - 13;
+  s += ['#00AEEF','#EC008C','#FFD400',INK].map((c, i) => `<rect x="${X0 + i*3.7}" y="${yF}" width="1.7" height="1.7" fill="${c}"/>`).join('') + `<line x1="${X0 + 16}" y1="${yF + 0.85}" x2="${X1}" y2="${yF + 0.85}" stroke="${LINE}" stroke-width="0.26"/>`;
+  s += T(X0, yF + 6, SOCIETE.adresse, 7.6, {w:700}) + T(X0, yF + 9.6, `Tél. ${SOCIETE.tel} · ${EMAIL}`, 7.5, {fill:INK3}) + T(X0, yF + 13, `MF ${SOCIETE.mf} · RIB ${SOCIETE.rib}`, 6.6, {ff:MONO, fill:INK3});
+  return {W:210, H:297, svg:s};
+}
+async function pdfDevis(o){
+  const d = devisDessin(o), cv = await enCanvas(d, 220), jpeg = await jpegOctets(cv, 0.9);
+  const page = {w:210*MMPT, h:297*MMPT, images:[{jpeg, px:cv.width, py:cv.height, x:0, y:0, w:210*MMPT, h:297*MMPT}], ops:''};
+  return new File([fairePdf([page], 'Devis ' + o.numero)], `Devis-${o.numero}.pdf`, {type:'application/pdf'});
+}
+/* Lignes du devis à partir de la commande du studio (+ livraison en ligne séparée) */
+function lignesDevis(prod, e){
+  const T = totalCommande(prod, e), lignes = T.L.map(([k, q, pt]) => ({qte:q, pu: pt == null ? null : pt / q, total: pt,
+    des: (k === prod ? PRODUITS[k].quoi(e) : PRODUITS[k].quoi({...e, design:assorti(k, e.design), verso:'assorti', format:'A4', pellic:'mat'}))}));
+  if (T.pack && T.remise) lignes.push({qte:1, des:'Remise pack identité (cartes, en-têtes et enveloppes)', pu:-T.remise, total:-T.remise});
+  lignes.push({qte:1, des:'Livraison', pu:LIVRAISON, total:LIVRAISON});
+  return lignes;
+}
+async function reserverNumero(){
+  try { const fd = new FormData(); fd.append('form-name', 'numero'); fd.append('bot-field', '');
+    const r = await fetch('/envoi.php', {method:'POST', body:fd, headers:{Accept:'application/json'}}); const j = await r.json();
+    if (j.ok && /^WEB-\d{4}-\d{4}$/.test(j.numero)) return j.numero; } catch(err) {}
+  return null;
+}
+/* Tous les fichiers de la commande, en restant sous 10 Mo (qualité baissée si besoin) */
+async function fichiersCommande(prod, e, numero){
+  const items = [[prod, e.design, e]].concat(Object.entries(e.extras || {}).filter(([k, x]) => x.actif && assorti(k, e.design)).map(([k, x]) => [k, assorti(k, e.design), {...e, verso:'assorti', format:x.format || 'A4', pellic:x.pellic || 'mat'}]));
+  let production = [];
+  for (const q of [{jpeg:0.92}, {jpeg:0.82}, {jpeg:0.8, echelle:0.8}]) {
+    production = []; for (const [k, d, ee] of items) production.push(await pdfProduction(k, d, ee, numero, q));
+    if (production.reduce((t, f) => t + f.size, 0) < 7.2e6) break;
+  }
+  const apercus = []; for (const [k, d, ee] of items) for (const fc of facesImprimees(k, ee)) apercus.push(await apercuClient(k, d, ee, fc, numero));
+  return {production, apercus};
+}
+/* Contrôles du formulaire (les mêmes que côté serveur, dans envoi.php) */
+const VALIDE = {
+  email:(v) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()),
+  tel:(v) => /^[2-9]\d{7}$/.test(v.replace(/[\s.\-()\/]/g, '').replace(/^(\+|00)216/, '')),
+  mf:(v) => !v.trim() || /^\d{5,8}\s*\/?\s*[A-Z](\s*\/?\s*[A-Z]){0,3}(\s*\/?\s*\d{3})?$/i.test(v.trim()),
+};
+
 function formulaire(prod, e){
-  const v = {...memo.contact, remarques:''};
-  const msg = el('p',{class:'erreur', role:'alert'}), zone = el('div');
-  const champ = (cle, lib, attrs={}) => el('label',{class:'champ'+(cle==='remarques'?' large':'')}, el('span',{},lib), el(cle==='remarques'?'textarea':'input',{...attrs, value: v[cle] || '', oninput:(ev)=>{ v[cle]=ev.target.value; if (cle !== 'remarques') { memo.contact[cle] = ev.target.value; sauverMemo(); } }}));
+  const v = {nom:'', societe:'', email:'', telephone:'', adresse:'', ville:'', mf:'', ...memo.contact, remarques:''};
+  const msg = el('p',{class:'erreur', role:'alert'}), zone = el('div'), errs = {};
+  const champ = (cle, lib, {large, ...attrs}={}, aide) => { const err = el('small',{class:'err-champ', id:'err-'+cle});
+    const inp = el(cle==='remarques'?'textarea':'input',{...attrs, name:cle, id:'cmd-'+cle, 'aria-describedby':'err-'+cle, value: v[cle] || '', oninput:(ev)=>{ v[cle]=ev.target.value; err.textContent=''; inp.classList.remove('invalide'); if (cle !== 'remarques') { memo.contact[cle] = ev.target.value; sauverMemo(); } }});
+    errs[cle] = (t) => { err.textContent = t; inp.classList.toggle('invalide', !!t); };
+    return el('label',{class:'champ'+(large || cle==='remarques' ? ' large' : ''), for:'cmd-'+cle}, el('span',{},lib), inp, aide ? el('small',{class:'aide'}, aide) : null, err); };
+  const controler = (auDesigner) => {
+    const pb = {};
+    if (!v.nom.trim()) pb.nom = 'Votre nom et prénom.';
+    if (!VALIDE.email(v.email)) pb.email = 'Une adresse e-mail valide, par exemple nom@domaine.tn.';
+    if (!auDesigner) {
+      if (!VALIDE.tel(v.telephone)) pb.telephone = 'Un numéro tunisien à 8 chiffres (ex. 24 678 721).';
+      if (!v.adresse.trim()) pb.adresse = 'L’adresse de livraison.';
+      if (!v.ville.trim()) pb.ville = 'La ville.';
+      if (!VALIDE.mf(v.mf)) pb.mf = 'Format attendu : 1234567A/A/M/000 (ou laissez vide).';
+    }
+    Object.keys(errs).forEach(k => errs[k](pb[k] || ''));
+    const premier = Object.keys(pb)[0]; if (premier) { const i = zone.querySelector('#cmd-'+premier); if (i) { i.focus(); i.scrollIntoView({block:'center'}); } }
+    return !premier;
+  };
   const envoyer = async (auDesigner) => {
     msg.textContent = '';
-    if (!v.nom.trim() || !/^\S+@\S+\.\S+$/.test(v.email.trim())) { msg.textContent = 'Nom et e-mail, s’il vous plaît.'; return; }
+    if (!controler(auDesigner)) { msg.textContent = 'Vérifiez les champs signalés.'; return; }
     if (!auDesigner && !e.quantite) { msg.textContent = 'Choisissez la quantité (étape « Quantité »).'; return; }
-    if (!auDesigner && !(v.telephone || '').replace(/\D/g, '').match(/\d{8,}/)) { msg.textContent = 'Votre téléphone, s’il vous plaît : notre commercial vous appelle pour confirmer le BAT.'; return; }
     if (!auDesigner && !bat.checked) { msg.textContent = 'Cochez la validation du BAT pour commander.'; return; }
     const P = PRODUITS[prod], f = textes(e.metier, e.champs, null);
     const T = totalCommande(prod, e), prix = e.quantite ? T.total : null;
@@ -2772,26 +3020,50 @@ function formulaire(prod, e){
     const lesTextes = P.champs.concat(prod==='cartes' && e.verso==='arabe' ? ['nom_ar','fonction_ar','societe_ar','adresse_ar'] : []).concat(P.ar && (e.design.bilingue || P.bilingue) ? P.ar : []).map(c => `${CHAMPS[c]} : ${(e.champs[c]||'').trim() || '(exemple non remplacé : '+(f[c]||'')+')'}`).join('\n');
     const texteCert = (prod === 'certificats' || e.extras.certificats?.actif) && e.champs.cert_mode === 'libre' ? `\n\nTEXTE DU CERTIFICAT (écrit par le client)\nFrançais :\n${(e.champs.cert_fr || '').trim() || '(aucun)'}\nArabe :\n${(e.champs.cert_ar || '').trim() || '(aucun)'}` : '';
     const quand = new Date().toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'});
-    const resume = `${auDesigner ? 'À AMÉLIORER PAR LE DESIGNER' : 'COMMANDE DEPUIS LE STUDIO — BAT VALIDÉ PAR LE CLIENT le ' + quand + ' (à confirmer par téléphone par le commercial avant impression)'}\n${quoi}\nMétier : ${METIERS[e.metier].nom} · Couleur : ${e.couleur}\n${e.quantite ? 'Total : '+dt(prix)+' HT'+devisTxt : 'Quantité : à définir'}\n\n${lesTextes}${texteCert}${v.remarques.trim() ? '\n\nRemarques : '+v.remarques.trim() : ''}\n\nFichiers joints : fichiers finis au format, 300 dpi (600 dpi pour les cartes), prêts pour la production.\n\nClient : ${v.nom} · ${v.email}${v.telephone?' · '+v.telephone:''}`;
     zone.querySelectorAll('button').forEach(b => b.disabled = true);
+    msg.classList.add('attente'); msg.textContent = auDesigner ? 'Envoi en cours…' : 'Préparation de vos fichiers et de votre devis…';
+    const numero = auDesigner ? null : (await reserverNumero()) || ('WEB-' + new Date().getFullYear() + '-0000');
+    const client = {nom:v.nom.trim(), societe:v.societe.trim(), email:v.email.trim(), telephone:v.telephone.trim(), adresse:v.adresse.trim(), ville:v.ville.trim(), mf:v.mf.trim().toUpperCase()};
+    const lignes = auDesigner ? [] : lignesDevis(prod, e), F = fiscal(lignes);
+    const coord = `Client : ${client.nom}${client.societe ? ' (' + client.societe + ')' : ''}\nE-mail : ${client.email}\nTéléphone : ${client.telephone || '—'}\nAdresse de livraison : ${[client.adresse, client.ville].filter(Boolean).join(', ') || '—'}\nMatricule fiscal : ${client.mf || '—'}`;
+    const resume = `${auDesigner ? 'À AMÉLIORER PAR LE DESIGNER' : 'COMMANDE ' + numero + ' — BAT VALIDÉ PAR LE CLIENT le ' + quand + ' (à confirmer par téléphone par le commercial avant impression)'}\n\n${coord}\n\n${quoi}\nMétier : ${METIERS[e.metier].nom} · Couleur : ${e.couleur}\n${e.quantite ? 'Total : '+dt(prix)+' HT'+devisTxt + (auDesigner ? '' : ` + livraison ${dt(LIVRAISON)} HT = ${dt(F.ht)} HT · ${dt(F.ttc)} TTC (devis joint)`) : 'Quantité : à définir'}\n\n${lesTextes}${texteCert}${v.remarques.trim() ? '\n\nRemarques : '+v.remarques.trim() : ''}${e.logo ? '\n\nLogo : fourni par le client (fichier joint).' : '\n\nLogo : aucun, l’emplacement reste vide sur les fichiers.'}${auDesigner ? '' : '\n\nFichiers joints : un PDF de production par produit (format fini, fond perdu 3 mm, traits de coupe, 300 dpi — 600 pour les cartes), le devis, et le logo du client s’il en a envoyé un. Le client a reçu de son côté l’aperçu filigrané et le devis.'}`;
     const fd = new FormData();
-    fd.append('form-name','conception'); fd.append('bot-field',''); fd.append('nom', v.nom); fd.append('email', v.email); fd.append('telephone', v.telephone); fd.append('demande', resume);
-    try {
-      if (prod === 'cartes') { fd.append('fichiers[]', await enPng(dessin(prod, e.design, e, 'recto'), 'carte-recto.png')); if (e.verso !== 'blanc') fd.append('fichiers[]', await enPng(dessin(prod, e.design, e, 'verso'), 'carte-verso.png')); }
-      else if (P.faces) { for (const x of facesDe(P, e)) fd.append('fichiers[]', await enPng(dessin(prod, e.design, e, x), prod+'-'+e.design.id+'-'+x+'.png')); }
-      else fd.append('fichiers[]', await enPng(dessin(prod, e.design, e), prod+'-'+e.design.id+'.png'));
-    } catch(err) {}
-    try { for (const [k,x] of Object.entries(e.extras)) if (x.actif) fd.append('fichiers[]', await enPng(dessin(k, assorti(k, e.design), {...e, verso:'assorti', format:'A4'}, k==='chemises'?'couverture':'recto'), k+'-'+assorti(k, e.design).id+'.png')); } catch(err) {}
-    if (memo.logoFichier && e.logo) fd.append('fichiers[]', memo.logoFichier, 'logo-'+memo.logoFichier.name);
-    else if (e.logo) { try { const bl = await (await fetch(e.logo)).blob(); fd.append('fichiers[]', bl, 'logo.' + ((bl.type.split('/')[1] || 'png').replace('jpeg','jpg').replace('svg+xml','svg'))); } catch(err) {} }
-    const ok = await poster(fd);
-    zone.replaceChildren(merci(ok, 'Bonjour, voici ma création (Design studio) :\n\n'+resume, !!e.logo));
+    fd.append('form-name','conception'); fd.append('bot-field',''); fd.append('mode', auDesigner ? 'designer' : 'commande');
+    for (const k of ['nom','societe','email','telephone','adresse','ville','mf']) fd.append(k, client[k]);
+    fd.append('demande', resume);
+    if (!auDesigner) {
+      fd.append('numero', numero);
+      fd.append('total_ttc', f3(F.ttc));
+      try { const fi = await fichiersCommande(prod, e, numero); fi.production.forEach(x => fd.append('production[]', x)); fi.apercus.forEach(x => fd.append('apercus[]', x)); } catch(err) { console.error(err); }
+      try { fd.append('devis', await pdfDevis({numero, date:new Date().toLocaleDateString('fr-FR'), client, lignes, fiscal:F})); } catch(err) { console.error(err); }
+    } else {
+      try {
+        if (prod === 'cartes') { fd.append('fichiers[]', await enPng(dessin(prod, e.design, e, 'recto'), 'carte-recto.png')); if (e.verso !== 'blanc') fd.append('fichiers[]', await enPng(dessin(prod, e.design, e, 'verso'), 'carte-verso.png')); }
+        else if (P.faces) { for (const x of facesDe(P, e)) fd.append('fichiers[]', await enPng(dessin(prod, e.design, e, x), prod+'-'+e.design.id+'-'+x+'.png')); }
+        else fd.append('fichiers[]', await enPng(dessin(prod, e.design, e), prod+'-'+e.design.id+'.png'));
+      } catch(err) {}
+    }
+    if (memo.logoFichier && e.logo) fd.append('logo', memo.logoFichier, 'logo-'+memo.logoFichier.name);
+    else if (e.logo) { try { const bl = await (await fetch(e.logo)).blob(); fd.append('logo', bl, 'logo.' + ((bl.type.split('/')[1] || 'png').replace('jpeg','jpg').replace('svg+xml','svg'))); } catch(err) {} }
+    msg.textContent = 'Envoi en cours…';
+    const rep = await posterJson(fd);
+    msg.classList.remove('attente'); msg.textContent = '';
+    if (rep.erreurs) { zone.querySelectorAll('button').forEach(b => b.disabled = false); Object.entries(rep.erreurs).forEach(([k, t]) => errs[k] && errs[k](t)); msg.textContent = 'Vérifiez les champs signalés.'; return; }
+    zone.replaceChildren(merci(rep.ok, 'Bonjour, voici ma création (Design studio) :\n\n'+resume, !!e.logo, auDesigner ? null : (rep.numero || numero)));
   };
-  const bat = el('input',{type:'checkbox'});
-  zone.append(el('div',{class:'champs'}, champ('nom','Nom *',{autocomplete:'name'}), champ('email','E-mail *',{type:'email', autocomplete:'email'}), champ('telephone','Téléphone * (pour confirmer le BAT)',{type:'tel', autocomplete:'tel'}), champ('remarques','Remarque (facultatif)',{rows:2})),
-    el('label',{class:'bat'}, bat, el('span',{}, el('b',{}, 'Ce design est mon BAT (bon à tirer). '), 'J’ai vérifié les textes, l’orthographe, les numéros, le logo et les couleurs : il sera imprimé tel qu’il apparaît ici. Notre commercial m’appelle pour le confirmer de vive voix avant l’impression.')),
+  const bat = el('input',{type:'checkbox', id:'cmd-bat'});
+  zone.append(el('div',{class:'champs'},
+      champ('nom','Nom et prénom *',{autocomplete:'name', required:true, maxlength:120}),
+      champ('societe','Société ou cabinet',{autocomplete:'organization', maxlength:120}),
+      champ('email','E-mail *',{type:'email', autocomplete:'email', inputmode:'email', required:true, maxlength:160}),
+      champ('telephone','Téléphone * (pour confirmer le BAT)',{type:'tel', autocomplete:'tel', inputmode:'tel', required:true, maxlength:20, placeholder:'24 678 721'}),
+      champ('adresse','Adresse de livraison *',{autocomplete:'street-address', required:true, maxlength:200, large:true}),
+      champ('ville','Ville *',{autocomplete:'address-level2', required:true, maxlength:80}),
+      champ('mf','Matricule fiscal',{autocomplete:'off', maxlength:30, placeholder:'1234567A/A/M/000'}, 'Facultatif, repris sur le devis et la facture.'),
+      champ('remarques','Remarque (facultatif)',{rows:2})),
+    el('label',{class:'bat', for:'cmd-bat'}, bat, el('span',{}, el('b',{}, 'Ce design est mon BAT (bon à tirer). '), 'J’ai vérifié les textes, l’orthographe, les numéros, le logo et les couleurs : il sera imprimé tel qu’il apparaît ici. Notre commercial m’appelle pour le confirmer de vive voix avant l’impression.')),
     el('div',{class:'actions'}, el('button',{class:'gros', type:'button', onclick:()=>envoyer(false)}, 'Valider mon BAT et commander'), el('button',{class:'gros contour', type:'button', onclick:()=>envoyer(true)}, 'Faire améliorer par le designer')),
-    msg, el('p',{class:'note'}, 'Rien à payer en ligne. Vos fichiers finis nous parviennent par e-mail ; votre validation vaut BAT, confirmée par téléphone avant l’impression.'));
+    msg, el('p',{class:'note'}, `Rien à payer en ligne. Vous recevez aussitôt par e-mail l’aperçu de votre conception et votre devis (livraison ${dt(LIVRAISON)} HT en plus). Notre service commercial vous appelle pour valider la commande avant l’impression.`));
   return zone;
 }
 
