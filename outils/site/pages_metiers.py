@@ -173,7 +173,7 @@ def textes(ar):
         tous_p='Choisissez votre métier pour voir les imprimés qu’il vous faut, prêts à personnaliser en ligne.',
         pied_p='Imprimerie offset à Bab Jedid, Tunis. Carnets autocopiants, imprimés médicaux, cartes de visite et papeterie.',
         adresse='Coin Sidi Abdeljalil et Bkira, Bab Jedid, Tunis 1008', liens='Liens', joindre='Nous joindre', droits='© 2026 Technic Compo SARL',
-        eco_p='<b>Pack médical éco</b> : ordonnances et certificats en 1 couleur dès 50 DT les 1 000, cartes de visite dès 50 DT.', eco_b='Voir le pack éco',
+        eco_p='<b>Pack médical éco</b> : ordonnances et certificats en 1 couleur dès 61 DT les 1 000, cartes de visite dès 50 DT.', eco_b='Voir le pack éco',
         ht=' HT', langue='عربي', langue_href='ar')
 
 def faq(ar, nom, famille_cle):
@@ -191,7 +191,7 @@ def faq(ar, nom, famille_cle):
          ('Est-ce que je vois le résultat avant l’impression ?', 'Oui. Vous voyez chaque imprimé dans le studio et vous recevez un aperçu par e-mail (BAT). Rien n’est imprimé avant l’appel de notre service commercial.'),
          ('Mes imprimés peuvent-ils être en arabe ?', 'Oui. La plupart des modèles acceptent un texte en français et en arabe ; les ordonnances et certificats médicaux sont bilingues.'),
          ('Quel est le délai ?', 'Comptez en général 48 à 72 h après la confirmation de la commande, avec livraison partout en Tunisie.')]
-    if famille_cle == 'medical': q.insert(1, ('Avez-vous une offre économique ?', 'Oui, le Pack médical éco : ordonnances et certificats en 1 couleur dès 50 DT les 1 000, cartes de visite dès 50 DT.'))
+    if famille_cle == 'medical': q.insert(1, ('Avez-vous une offre économique ?', 'Oui, le Pack médical éco : ordonnances et certificats en 1 couleur dès 61 DT les 1 000, cartes de visite dès 50 DT.'))
     return q
 
 def entete(ar, T, actif=None):

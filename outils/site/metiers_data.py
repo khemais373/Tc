@@ -167,7 +167,7 @@ SPECIALITES = [dict(slug=a, famille=b, fr=c, ar=d, activite=e, fonction=f, activ
 PRODUITS = {  # nom, nom AR, prix dès (HT), quantité de référence
  'cartes': ('Cartes de visite','بطاقات زيارة',168,'1 000 cartes','1000 بطاقة'),
  'entetes': ('En-têtes de lettre','رؤوس رسائل',210,'1 000 feuilles','1000 ورقة'),
- 'enveloppes': ('Enveloppes','ظروف',212,'1 000 enveloppes','1000 ظرف'),
+ 'enveloppes': ('Enveloppes','ظروف',200,'1 000 enveloppes','1000 ظرف'),
  'chemises': ('Chemises à rabat','ملفات بلسان',2500,'1 000 chemises','1000 ملف'),
  'blocs': ('Blocs-notes','كنشات',100,'50 blocs','50 كنش'),
  'ordonnances': ('Ordonnances','وصفات طبية',70,'1 000 ordonnances','1000 وصفة'),

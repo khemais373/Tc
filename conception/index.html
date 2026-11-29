@@ -2014,6 +2014,36 @@ function preparerMasque(src){
     im.onerror = () => res(); im.src = src; });
 }
 /* Ramène un dessin à une seule encre : tout passe dans la couleur choisie, les teintes claires disparaissent (pas de tramé) */
+/* Enveloppes : imprimées sur enveloppes déjà fabriquées, le calage ne tient pas au-delà de 2 encres.
+   Chaque couleur du dessin est ramenée à l'une des 2 encres du client (la plus proche) ; une couleur plus claire
+   que son encre devient une trame de cette encre ; les gris et le noir vont sur l'encre la plus foncée. */
+function deuxEncres(svg, c, a){
+  const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${svg}</svg>`, 'image/svg+xml');
+  if (doc.querySelector('parsererror')) return svg;
+  const rgb = (v) => { v = String(v).trim().toLowerCase();
+    if (v[0] === '#') { let h = v.slice(1); if (h.length === 3 || h.length === 4) h = [...h.slice(0,3)].map(x => x+x).join(''); return [0,2,4].map(i => parseInt(h.slice(i, i+2), 16)); }
+    const m = v.match(/rgba?\(([^)]*)\)/); if (m) return m[1].split(',').slice(0,3).map(x => parseFloat(x));
+    if (v === 'white') return [255,255,255]; if (v === 'black') return [0,0,0]; return null; };
+  const lum = (x) => (0.2126*x[0] + 0.7152*x[1] + 0.0722*x[2]) / 255;
+  const sat = (x) => (Math.max(...x) - Math.min(...x)) / 255;
+  const E = [c, a].map(v => ({v, x: rgb(v) || [0,0,0]})); E.forEach(o => o.l = lum(o.x));
+  const fonce = E[0].l <= E[1].l ? E[0] : E[1];
+  const ink = (t) => { const x = rgb(t); if (!x) return null; const l = lum(x);
+    if (l > 0.97) return {v:'#ffffff', k:1};
+    let e = fonce;
+    if (sat(x) > 0.12) e = E.reduce((b, o) => { const d = o.x.reduce((s, v, i) => s + (v - x[i])**2, 0); return d < b.d ? {o, d} : b; }, {o:E[0], d:Infinity}).o;
+    const k = l > e.l + 0.02 ? Math.max(0.1, Math.min(1, (1 - l) / Math.max(0.05, 1 - e.l))) : 1;
+    return {v:e.v, k}; };
+  const OP = {fill:'fill-opacity', stroke:'stroke-opacity', 'stop-color':'stop-opacity', 'flood-color':'flood-opacity'};
+  for (const n of doc.documentElement.querySelectorAll('*')) {
+    for (const at of Object.keys(OP)) if (n.hasAttribute(at)) { const t = n.getAttribute(at).trim(); if (t === 'none' || t.startsWith('url(') || t === 'transparent' || t === 'currentColor') continue;
+      const r = ink(t); if (!r) continue; n.setAttribute(at, r.v);
+      if (r.k < 1) n.setAttribute(OP[at], +((parseFloat(n.getAttribute(OP[at]) || '1')) * r.k).toFixed(3)); }
+    if (n.hasAttribute('style')) n.setAttribute('style', n.getAttribute('style').replace(/(fill|stroke|stop-color|color)\s*:\s*([^;]+)/g, (m, k2, v) => { const r = ink(v); return r ? k2 + ':' + r.v : m; }));
+  }
+  const ser = new XMLSerializer();
+  return [...doc.documentElement.childNodes].map(x => ser.serializeToString(x)).join('').replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '');
+}
 function monochrome(svg, c){
   const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${svg}</svg>`, 'image/svg+xml');
   if (doc.querySelector('parsererror')) return svg;
@@ -3687,8 +3717,7 @@ function pageOrdonnance(cfg, doc) {
 const ORDO_FIX = {'Angle':{zone:{d:0}, piedD:62}, 'Ondes':{zone:{b:26}}};   // décors du bas qui gêneraient le pied en A5
 const ORDONNANCES = ENTETES.filter(pourProduit('ordonnances')).map(d => { const cfg = {...d.cfg, ...(ORDO_FIX[d.nom] || {})}; return {id:'o'+d.id.slice(1), nom:d.nom, style:d.style, metiers:['medical', ...d.metiers.filter(m => m !== 'medical')], specialites:d.specialites, cfg, page:pageOrdonnance(cfg, 'ordonnance')}; });
 const CERTIFICATS = ORDONNANCES.map(d => ({...d, id:'k'+d.id.slice(1), page:pageOrdonnance(d.cfg, 'certificat')}));
-const PRIX_ORDO_1C = {1000:70, 2000:129, 3000:179};   // tarif de la page médicale (ordonnances et certificats, hors packs), 1 couleur
-const PRIX_ORDO_4C = {1000:127, 2000:170, 3000:215};  // quadri : 4 passages, 25 % de marge minimum (audit du 29/11/2026)
+const PRIX_ORDO_1C = {1000:70, 2000:129, 3000:179};   // ordonnances et certificats hors pack éco, quadri compris (décision de Khemais, 29/11/2026)
 
 /* ============ Fiches patients : chemise 44 × 31 cm pliée en 22 × 31, sans rabat ============
    Extérieur : face (médecin + cases du patient) et dos. Intérieur en option : fiche du patient et tableau Date / Observations. */
@@ -3742,6 +3771,7 @@ function faceFiche(cfg, face, cols) {
 const COLS_FICHE = [{fr:'Date', ar:'التاريخ'}, {fr:'Observations', ar:'الملاحظات'}];
 const FICHES = ORDONNANCES.map(d => ({...d, id:'f'+d.id.slice(1)}));
 const PRIX_FICHES = {350:{500:363, 1000:625}, 170:{500:192.5, 1000:315}};   // 1 couleur, extérieur seul (0,726 / 0,625 et 0,385 / 0,3125 DT l'unité)
+const PRIX_FICHES_4C = {350:{500:420, 1000:700}};   // quadri, 350 g (prix fixé par Khemais le 29/11/2026) ; 170 g quadri : sur devis
 /* ============ Blocs-notes A5 et A6 : la composition de l'en-tête A4, réduite (même proportion), avec des lignes ============ */
 const BLOC_FMT = {A4:{W:210, H:297, k:1, d:'21 × 29,7 cm'}, A5:{W:148, H:210, k:148/210, d:'14,8 × 21 cm'}, A6:{W:105, H:148, k:0.5, d:'10,5 × 14,8 cm'}};
 const REGLES = {lignes:'lignes', pointilles:'pointillés', blanc:'sans lignes'};
@@ -3920,8 +3950,8 @@ const PRODUITS = {
     quoi:(e) => `En-têtes de lettre A4, offset 80 g · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="9" y="4" width="26" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="9" y="4" width="26" height="3" fill="#0BA894"/><rect x="12" y="10" width="5" height="5" rx="1" fill="#12151A"/><rect x="19" y="11" width="12" height="1.8" fill="#12151A"/><rect x="12" y="19" width="20" height="1.2" fill="#C8CCD2"/><rect x="12" y="22.5" width="20" height="1.2" fill="#C8CCD2"/><rect x="12" y="26" width="14" height="1.2" fill="#C8CCD2"/><rect x="12" y="35" width="20" height="1" fill="#9AA0A8"/></svg>'},
   enveloppes: {nom:'Enveloppes', unite:'enveloppes', parUnite:' / enveloppe', designs:ENVELOPPES, duo:true, styles:{...STYLES, bilingue:'Français + arabe'}, principal:'societe', champs:['societe','activite','adresse','tel','email'], ar:['societe_ar','activite_ar','adresse_ar'],
-    quantites:() => [1000,2000,3000,5000], prix:(e,q) => estEco(e) ? PRIX_ECO.enveloppes[q] : ({1000:212,2000:370,3000:540,5000:766})[q],
-    note:() => '11 × 22 cm, blanches. Même prix quel que soit le nombre de couleurs.',
+    quantites:() => [1000,2000,3000,5000], prix:(e,q) => estEco(e) ? PRIX_ECO.enveloppes[q] : ({1000:200,2000:370,3000:540,5000:750})[q],
+    note:() => '11 × 22 cm, blanches. Impression en 2 couleurs au plus (enveloppes déjà fabriquées) ; votre logo est adapté à ces 2 couleurs par notre infographiste.',
     quoi:(e) => `Enveloppes 11 × 22 cm · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="3" y="11" width="38" height="22" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="6" y="14" width="4" height="4" rx=".8" fill="#0BA894"/><rect x="12" y="14.5" width="10" height="1.4" fill="#12151A"/><rect x="12" y="17.5" width="7" height="1" fill="#9AA0A8"/><rect x="24" y="24" width="13" height="1.2" fill="#C8CCD2"/><rect x="24" y="27" width="10" height="1.2" fill="#C8CCD2"/></svg>'},
   chemises: {nom:'Chemises à rabat', unite:'chemises', parUnite:' / chemise', designs:CHEMISES, duo:true, styles:STYLES, principal:'societe', champs:['societe','activite','adresse','tel','email','site','mf'], faces:['couverture','dos'],
@@ -3931,21 +3961,21 @@ const PRODUITS = {
     icone:'<svg viewBox="0 0 44 44"><path d="M7 6h24l6 6v26H7z" fill="#fff" stroke="#12151A" stroke-width="1.6"/><path d="M7 26h30v12H7z" fill="#0BA894"/><path d="M7 26l4-4h22l4 4" fill="none" stroke="#12151A" stroke-width="1.2"/><rect x="12" y="11" width="9" height="2" fill="#12151A"/><rect x="12" y="15" width="6" height="1.4" fill="#9AA0A8"/></svg>'},
   ordonnances: {nom:'Ordonnances', unite:'ordonnances', parUnite:' / ordonnance', designs:ORDONNANCES, duo:true, styles:STYLES, principal:'nom', bilingue:true,
     champs:['nom','fonction','societe','adresse','tel','site'], ar:['nom_ar','fonction_ar','societe_ar','adresse_ar'],
-    quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : (e.encre === 'mono' ? PRIX_ORDO_1C : PRIX_ORDO_4C)[q],
+    quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : PRIX_ORDO_1C[q],
     note:(e) => 'A5, offset 80 g, en blocs de 100 collés en tête. ' + (e.encre === 'mono' ? 'Impression 1 couleur.' : 'Impression quadri.'),
     quoi:(e) => `Ordonnances A5 bilingues, offset 80 g, blocs de 100 collés, ${e.encre === 'mono' ? '1 couleur' : 'quadri'} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="10" y="4" width="24" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="13" y="8" width="7" height="1.8" fill="#12151A"/><rect x="24" y="8" width="7" height="1.8" fill="#12151A"/><rect x="13" y="11.5" width="5" height="1.2" fill="#9AA0A8"/><rect x="26" y="11.5" width="5" height="1.2" fill="#9AA0A8"/><rect x="13" y="15" width="18" height="0.8" fill="#0BA894"/><path d="M15 21h3.2a2 2 0 0 1 0 4H15v-4zm0 4l4 4" fill="none" stroke="#0BA894" stroke-width="1.4"/><rect x="13" y="34" width="18" height="1" fill="#9AA0A8"/></svg>'},
   certificats: {nom:'Certificats médicaux', unite:'certificats', parUnite:' / certificat', designs:CERTIFICATS, duo:true, styles:STYLES, principal:'nom', bilingue:true,
     champs:['nom','fonction','societe','adresse','tel','site'], ar:['nom_ar','fonction_ar','societe_ar','adresse_ar'],
-    quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : (e.encre === 'mono' ? PRIX_ORDO_1C : PRIX_ORDO_4C)[q],
+    quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : PRIX_ORDO_1C[q],
     note:(e) => 'A5, offset 80 g, en blocs de 100 collés en tête. ' + (e.encre === 'mono' ? 'Impression 1 couleur.' : 'Impression quadri.'),
     quoi:(e) => `Certificats médicaux A5 bilingues, offset 80 g, blocs de 100 collés, ${e.encre === 'mono' ? '1 couleur' : 'quadri'} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="10" y="4" width="24" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="13" y="8" width="7" height="1.8" fill="#12151A"/><rect x="24" y="8" width="7" height="1.8" fill="#12151A"/><rect x="15" y="15" width="14" height="1.6" fill="#0BA894"/><rect x="13" y="20" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="20" width="8" height="1" fill="#9AA0A8"/><rect x="13" y="23.5" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="23.5" width="8" height="1" fill="#9AA0A8"/><rect x="13" y="27" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="27" width="8" height="1" fill="#9AA0A8"/><circle cx="27" cy="33.5" r="2.6" fill="none" stroke="#0BA894" stroke-width="1.2"/></svg>'},
   fiches: {nom:'Fiches patients pliées 22 × 31', unite:'fiches', parUnite:' / fiche', designs:FICHES, duo:true, styles:STYLES, principal:'nom', bilingue:true,
     champs:['nom','fonction','societe','adresse','tel','site'], ar:['nom_ar','fonction_ar','societe_ar','adresse_ar'],
     faces:['couverture','dos','interieur'],
-    quantites:() => [500,1000], prix:(e,q) => estEco(e) ? PRIX_ECO.fiches[e.papier || 350][q] : e.encre === 'mono' ? PRIX_FICHES[e.papier || 350][q] : null,
-    note:(e) => `44 × 31 cm pliée en 22 × 31, couché mat ${e.papier || 350} g${(e.papier || 350) == 350 ? ', rainée et pliée' : ', pliée'}. ` + (e.encre === 'mono' ? '4 pages en 1 couleur.' : 'Quadri : prix confirmé par notre commercial avec le BAT.'),
+    quantites:() => [500,1000], prix:(e,q) => estEco(e) ? PRIX_ECO.fiches[e.papier || 350][q] : e.encre === 'mono' ? PRIX_FICHES[e.papier || 350][q] : ((PRIX_FICHES_4C[e.papier || 350] || {})[q] ?? null),
+    note:(e) => `44 × 31 cm pliée en 22 × 31, couché mat ${e.papier || 350} g${(e.papier || 350) == 350 ? ', rainée et pliée' : ', pliée'}. ` + (e.encre === 'mono' ? '4 pages en 1 couleur.' : PRIX_FICHES_4C[e.papier || 350] ? '4 pages en quadri.' : 'Quadri : prix confirmé par notre commercial avec le BAT.'),
     quoi:(e) => `Fiches patients 44 × 31 cm pliées (22 × 31), couché mat ${e.papier || 350} g, 4 pages en ${e.encre === 'mono' ? '1 couleur' : 'quadri'}, tableau pages 2 et 3 : ${(e.cols || COLS_FICHE).map(k => [k.fr, k.ar].filter(Boolean).join(' / ') || '(sans titre)').join(' | ')} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><path d="M8 6h28v32H8z" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="18" y="9" width="8" height="5" rx="1" fill="#0BA894"/><rect x="14" y="17" width="16" height="1.8" fill="#12151A"/><rect x="11" y="22" width="22" height="10" rx="1" fill="none" stroke="#9AA0A8" stroke-width="1"/><rect x="13" y="25" width="18" height="0.9" fill="#9AA0A8"/><rect x="13" y="28.5" width="18" height="0.9" fill="#9AA0A8"/></svg>'},
   blocs: {nom:'Blocs-notes', unite:'blocs', parUnite:' / bloc', designs:BLOCS, duo:true, styles:STYLES, principal:'societe', champs:['societe','activite','adresse','tel','email','site','mf'],
@@ -4459,7 +4489,7 @@ function dessinBrut(prod, design, e, face){
   if (prod === 'cartes') { const [c,a] = e.couleur.split('|'); return {W:CW, H:CH, svg: `<rect width="${CW}" height="${CH}" fill="#fff"/>` + (face === 'verso' ? VERSOS[e.verso].dessin(f, c, a, design) : design.recto(f, c, a))}; }
   if (prod === 'entetes') { const [c,a] = e.couleur.split('|'); return {W:PW, H:PH, svg: design.page(f, c, a)}; }
   if (prod === 'chemises') { const [c,a] = e.couleur.split('|'), F = FMT_CHEMISE[e.format] || FMT_CHEMISE.A4; return {W:F.W, H:F.H, svg: faceChemise(design.cfg, (!face || face === 'recto') ? 'couverture' : face, F.nom, e.fond !== 'blanc')(f, c, a)}; }
-  if (prod === 'enveloppes') { const [c,a] = e.couleur.split('|'); return {W:EW, H:EH, svg: design.env(f, c, a)}; }
+  if (prod === 'enveloppes') { const [c,a] = e.couleur.split('|'); return {W:EW, H:EH, svg: deuxEncres(design.env(f, c, a), c, a)}; }   // 2 encres au plus (calage)
   if (prod === 'blocs') { const [c,a0] = e.couleur.split('|'), fm = fmtBloc(e), F = BLOC_FMT[fm]; return {W:F.W, H:F.H, svg: design.pages[fm](f, c, e.encre === 'mono' ? c : a0, e.regle)}; }
   if (prod === 'fiches') { const [c,a0] = e.couleur.split('|'), a = e.encre === 'mono' ? c : a0, fc = (!face || face === 'recto') ? 'couverture' : face; return {W: fc === 'interieur' ? 2*FW : FW, H:FH, svg: faceFiche(design.cfg, fc, e.cols)(f, c, a)}; }
   if (prod === 'ordonnances' || prod === 'certificats') { const [c,a] = e.couleur.split('|'); return {W:OW, H:OH, svg: design.page(f, c, e.encre === 'mono' ? c : a)}; }
@@ -4472,11 +4502,11 @@ function noeud(d){ const b = document.createElement('div'); b.innerHTML = enSvg(
 const FICHES_PRODUIT = {
   cartes:{usage:'La carte que vous donnez à vos clients et à vos patients.', l:[['Format','8,5 × 5,5 cm, en horizontal ou en vertical'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso (ou recto seul)'],['Finition','Pelliculage mat ou brillant compris'],['Quantité','À partir de 1 000 cartes']]},
   entetes:{usage:'Le papier à lettre de vos courriers, factures et comptes rendus.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Quantité','À partir de 1 000 feuilles']]},
-  enveloppes:{usage:'L’enveloppe assortie à votre papier à lettre.', l:[['Format','11 × 22 cm (DL), pour une feuille A4 pliée en 3'],['Papier','Enveloppe blanche 80 g, déjà fabriquée'],['Impression','Recto ; rien n’est imprimé au bord'],['Quantité','À partir de 1 000']]},
+  enveloppes:{usage:'L’enveloppe assortie à votre papier à lettre.', l:[['Format','11 × 22 cm (DL), pour une feuille A4 pliée en 3'],['Papier','Enveloppe blanche 80 g, déjà fabriquée'],['Impression','Recto, 2 couleurs au plus ; rien n’est imprimé au bord'],['Quantité','À partir de 1 000']]},
   chemises:{usage:'La chemise qui range et présente vos documents, devis ou dossiers.', l:[['Format','A4 : 22 × 32 cm fermée, avec rabat intérieur'],['Papier','Carton 300 g'],['Impression','Quadri sur la face et le dos ; intérieur et rabat non imprimés'],['Finition','Pelliculage mat ou brillant, découpe, pliage et collage compris'],['Quantité','À partir de 1 000 chemises']]},
   ordonnances:{usage:'Vos ordonnances en français et en arabe, à votre nom.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Finition','Blocs de 100 feuilles collés en tête'],['Quantité','Par 1 000 (10 blocs)']]},
   certificats:{usage:'Vos certificats médicaux en français et en arabe, avec le texte prêt à remplir.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Finition','Blocs de 100 feuilles collés en tête'],['Quantité','Par 1 000 (10 blocs)']]},
-  fiches:{usage:'Le dossier de suivi de chaque patient : la fiche se range dans votre classeur.', l:[['Format','44 × 31 cm ouverte, pliée en 22 × 31 cm'],['Pages','4 pages : face, dos et un grand tableau Date / Observations à l’intérieur'],['Papier','Couché mat 350 g (rainé et plié) ou 170 g (plié)'],['Impression','1 couleur ; quadri sur devis'],['Quantité','Par 500']]},
+  fiches:{usage:'Le dossier de suivi de chaque patient : la fiche se range dans votre classeur.', l:[['Format','44 × 31 cm ouverte, pliée en 22 × 31 cm'],['Pages','4 pages : face, dos et un grand tableau Date / Observations à l’intérieur'],['Papier','Couché mat 350 g (rainé et plié) ou 170 g (plié)'],['Impression','1 couleur ou quadri (quadri en 170 g : sur devis)'],['Quantité','Par 500']]},
   blocs:{usage:'Le bloc de prise de notes à votre nom, pour le bureau ou à offrir.', l:[['Format','A4, A5 ou A6'],['Pages','50 ou 100 feuilles par bloc, avec lignes, pointillés ou page libre'],['Papier','Offset blanc 80 g, carton gris au dos'],['Impression','1 couleur ou quadri'],['Finition','Collé en tête'],['Quantité','À partir de 50 blocs']]},
   carnets:{usage:'Factures, bons de livraison, reçus… en plusieurs exemplaires, sans carbone.', l:[['Format','A4, A5 ou A6'],['Pages','2 feuillets (50 liasses), 3 ou 4 feuillets (25 liasses) par carnet'],['Papier','Autocopiant : original blanc, copies jaune, bleue, verte selon le nombre de feuillets'],['Impression','En-tête en couleur ; intérieur en noir possible (−10 %)'],['Finition','Numérotés, perforés, agrafés'],['Quantité','À partir de 50 carnets']]},
   pochettes:{usage:'La pochette qui protège les films, CD et comptes rendus de vos patients.', l:[['Formats','22,9 × 32,4 · 25 × 35 · 30 × 40 cm, ou pochette patient A3 en carton'],['Papier','Pochette blanche déjà fabriquée'],['Impression','Recto ; rien n’est imprimé au bord'],['Quantité','Par 1 000 (pochette A3 : par 500)']]},
