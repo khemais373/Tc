@@ -605,17 +605,26 @@ function el(tag, attrs={}, ...enfants){
 const dt = (v) => v.toLocaleString('fr-FR', {minimumFractionDigits:3, maximumFractionDigits:3}) + ' DT';
 const nb = (v) => Number(v).toLocaleString('fr-FR');
 const ESC = (t) => String(t ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+/* Taille de l'écriture choisie par le client (1 = normale) : appliquée à tous les textes des modèles */
+let ECH_TEXTE = 1;
+let ECH_REEL = 1;
+const DY_TX = () => (ECH_TEXTE - 1) * 3;   // interligne ajouté sous un nom quand l'écriture grossit   // mm réels par unité de dessin (pages virtuelles des imprimés métier)
+/* Les petits textes (≤ 3,2 mm réels, coordonnées, mentions) grossissent pleinement ; les titres (≥ 6 mm) à peine, pour garder les interlignes.
+   1-2 signes = ornement ou monogramme : inchangé. */
+const tx = (size, t) => { if (ECH_TEXTE === 1 || (t != null && String(t).replace(/\s/g, '').length <= 2)) return size;
+  const r = size * ECH_REEL, p = r <= 3.2 ? 1 : r >= 6 ? 0.25 : 1 - 0.75 * (r - 3.2) / 2.8;
+  return +(size * (1 + (ECH_TEXTE - 1) * p)).toFixed(3); };
 const SANS = 'Arial, Helvetica, sans-serif', SERIF = 'Georgia, Times New Roman, serif';
 /* Texte ; `max` = largeur maximale en mm : au-delà, le texte est resserré pour tenir */
 function txt(x, y, t, size, o={}) {
-  if (!t) return '';
+  if (!t) return ''; size = tx(size, t);
   const largeur = String(t).length * size * (o.bold ? 0.58 : 0.52) * (o.serif ? 1.05 : 1);
   const serre = o.max && largeur > o.max ? ` textLength="${o.max}" lengthAdjust="spacingAndGlyphs"` : '';
   return `<text x="${x}" y="${y}" font-family="${o.serif?SERIF:SANS}" font-size="${size}"${o.bold?' font-weight="700"':''}${o.italic?' font-style="italic"':''}${o.anchor?` text-anchor="${o.anchor}"`:''} fill="${o.fill||'#16181D'}"${o.ls?` letter-spacing="${o.ls}"`:''}${serre}>${ESC(t)}</text>`;
 }
 /* Texte arabe : x = bord droit (ou centre). Le sens de lecture est géré par le navigateur. */
 function txtAr(x, y, t, size, o={}) {
-  if (!t) return '';
+  if (!t) return ''; size = tx(size, t);
   const largeur = String(t).length * size * 0.5;
   const serre = o.max && largeur > o.max ? ` textLength="${o.max}" lengthAdjust="spacingAndGlyphs"` : '';
   return `<text x="${x}" y="${y}" font-family="${o.ff || "Tahoma, Arial, 'Noto Sans Arabic', sans-serif"}" font-size="${size}"${o.bold?' font-weight="700"':''} text-anchor="${o.anchor||'end'}" fill="${o.fill||'#16181D'}"${serre}>&#x202B;${ESC(t)}&#x202C;</text>`;
@@ -666,7 +675,7 @@ const dorure = (id, a) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1"
 const PAPIER = '#F8F5EF';
 /* Texte de carte : o.f = 'pf' (serif) ou 'ms' ; o.w = graisse ; o.ls = interlettrage ; o.max = largeur maxi en mm */
 function tc(x, y, t, size, o={}) {
-  if (!t) return '';
+  if (!t) return ''; size = tx(size, t);
   const serif = o.f === 'pf', ls = o.ls || 0;
   const largeur = String(t).length * (size * (serif ? 0.5 : (o.w >= 600 ? 0.62 : 0.56)) + ls);
   const serre = o.max && largeur > o.max ? ` textLength="${o.max}" lengthAdjust="spacingAndGlyphs"` : '';
@@ -688,7 +697,7 @@ function coord(f, x, y, o={}) {
   const pas = o.pas || 4.4, ta = o.taille || 2.15;
   return quoi.map((k,i) => {
     const yy = y + i*pas;
-    if (o.anchor === 'end') return tc(x, yy, f[k], ta, {fill:o.fill||'#3A3A3A', anchor:'end', max:o.max}) + tc(x - Math.min(o.max||99, f[k].length*ta*0.56) - 2.2, yy, L[k], ta*0.85, {w:600, fill:o.lettre, anchor:'end'});
+    if (o.anchor === 'end') return tc(x, yy, f[k], ta, {fill:o.fill||'#3A3A3A', anchor:'end', max:o.max}) + tc(x - Math.min(o.max||99, f[k].length*tx(ta)*0.56) - 2.2, yy, L[k], ta*0.85, {w:600, fill:o.lettre, anchor:'end'});
     return tc(x, yy, L[k], ta*0.85, {w:600, fill:o.lettre}) + tc(x + 3.4, yy, f[k], ta, {fill:o.fill||'#3A3A3A', max:o.max});
   }).join('');
 }
@@ -775,7 +784,7 @@ const COULEUR = [
   {id:'diagonales', nom:'Diagonales', metiers:['btp','transport','auto'],
    recto(f,c,a){ const g = uid();
      return degrade(g, c, a, 1, 1) + `<path d="M58 0H${CW}V${CH}H44Z" fill="${c}"/><path d="M53 0H57L43 ${CH}H39Z" fill="${a}"/><path d="M${CW} 0V20L66 0Z" fill="url(#${g})" fill-opacity=".9"/>`
-       + logo(f, CW-M-13, 16, 13, c, c) + txt(CW-M-6.5, 36, f.societe, 2.7, {bold:true, anchor:'middle', fill:'#fff', max:24})
+       + logo(f, CW-M-13, 16, 13, c, c) + txt(CW-M-6.5, 36, f.societe, 2.7, {bold:true, anchor:'middle', fill:'#fff', max:20})
        + txt(M, M+8, f.nom, 4.5, {bold:true, max:40}) + txt(M, M+12.4, f.fonction, 2.6, {fill:a, bold:true, max:40}) + `<rect x="${M}" y="${M+15}" width="9" height="0.8" fill="${a}"/>`
        + contacts(f, M, 30, {fond:c, quoi:['tel','email','site'], max:28, taille:2.35, pas:5}) + txt(M, CH-M, f.adresse, 2.1, {fill:'#666', max:31}); },
    verso(f,c,a){ return `<rect width="${CW}" height="${CH}" fill="${c}"/><path d="M60 0H66L42 ${CH}H36Z" fill="${a}"/><path d="M68 0H${CW}V${CH}H44Z" fill="#fff" fill-opacity=".06"/>` + logo(f, 14, CH/2-10, 15, c, c) + txt(21.5, CH/2+12, f.societe, 2.8, {bold:true, anchor:'middle', fill:'#fff', max:26}); }},
@@ -2189,12 +2198,12 @@ function pageOrdonnance(cfg, doc) {
     const yR = (bande ? cfg.bande + 8 : y0 + 27) + (cfg.ordoDy || 0);
     s += `<rect x="${x0}" y="${yR}" width="${x1-x0}" height="0.3" fill="${c}" fill-opacity=".55"/><rect x="${PW/2-9}" y="${yR-0.4}" width="18" height="1.1" fill="${a}"/>`;
     const pts = (xa, xb, y) => `<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="#9a958a" stroke-width="0.3" stroke-dasharray="0.6 1.2"/>`;
-    s += tc(x0, yR + 11, 'Tunis, le', 3.6, {fill:'#444'}) + pts(x0 + 17, x0 + 58, yR + 11.4)
-      + ar(x1, yR + 11, 'تونس في', 4.2, {fill:'#444', ffa}) + pts(x1 - 56, x1 - 16, yR + 11.4);
+    s += tc(x0, yR + 11, 'Tunis, le', 3.6, {fill:'#444'}) + pts(x0 + 17*ECH_TEXTE, x0 + 58, yR + 11.4)
+      + ar(x1, yR + 11, 'تونس في', 4.2, {fill:'#444', ffa}) + pts(x1 - 56, x1 - 16*ECH_TEXTE, yR + 11.4);
     const cert = doc === 'certificat';
     s += tc(PW/2, yR + 25, cert ? 'CERTIFICAT MÉDICAL' : 'ORDONNANCE', 5.4, {ff, w:600, anchor:'middle', fill:c, ls:cert ? 1.6 : 2.2})
       + ar(PW/2, yR + 33, cert ? 'شهادة طبية' : 'وصفة طبية', 5.4, {ffa, anchor:'middle', fill:aT});
-    if (!cert) s += tc(x0, yR + 46, 'Nom et prénom', 3.4, {fill:'#444'}) + pts(x0 + 25, x1 - 25, yR + 46.4) + ar(x1, yR + 46, 'الاسم واللقب', 4, {fill:'#444', ffa});
+    if (!cert) s += tc(x0, yR + 46, 'Nom et prénom', 3.4, {fill:'#444'}) + pts(x0 + 25*ECH_TEXTE, x1 - 25*ECH_TEXTE, yR + 46.4) + ar(x1, yR + 46, 'الاسم واللقب', 4, {fill:'#444', ffa});
     else if (f.cert_mode === 'libre' && ((f.cert_fr || '').trim() || (f.cert_ar || '').trim())) {
       /* Texte écrit par le médecin : français à gauche, arabe à droite ; une seule langue = toute la largeur */
       const fr = (f.cert_fr || '').trim(), arb = (f.cert_ar || '').trim(), deux = fr && arb, mil = (x0 + x1) / 2, yT = yR + 50, lh = 6.4;
@@ -2246,7 +2255,7 @@ function faceFiche(cfg, face, cols) {
     if (face === 'dos') return faceChemise(cfg, 'dos', 'FICHE', false)(f, c, a);
     const ff = POLICES[cfg.ff] || MS, ffa = cfg.ffa || AR_DE[cfg.ff] || 'cairo', aT = lisible(a), M = 20;
     const pts = (xa, xb, y) => `<line x1="${xa}" y1="${y}" x2="${xb}" y2="${y}" stroke="#9a958a" stroke-width="0.3" stroke-dasharray="0.6 1.2"/>`;
-    const champ = (x0, x1, y, fr, arb, wf, wa) => tc(x0, y, fr, 3.6, {fill:'#444'}) + pts(x0 + wf, x1 - wa, y + 0.4) + ar(x1, y, arb, 4.2, {fill:'#444', ffa});
+    const champ = (x0, x1, y, fr, arb, wf, wa) => tc(x0, y, fr, 3.6, {fill:'#444'}) + pts(x0 + wf*ECH_TEXTE, x1 - wa*ECH_TEXTE, y + 0.4) + ar(x1, y, arb, 4.2, {fill:'#444', ffa});
     if (face === 'couverture') {
       let s = `<rect width="${FW}" height="${FH}" fill="#fff"/>` + (cfg.orn ? cfg.orn(c, a, f, {W:FW, H:FH, M}) : '');
       const cy = 74;
@@ -2529,10 +2538,10 @@ function identite(f, c, a, cfg, Z, o={}){
   const t = o.centre ? 'centre' : bande ? 'bande' : (cfg.tete === 'droite' ? 'droite' : cfg.tete === 'centre' ? 'centre' : 'gauche');
   const y0 = Math.max(o.y0 ?? ((cfg.y0 || 16) + z.h), o.decor !== false && cfg.bande && t !== 'bande' ? cfg.bande + 6 : 0);   // sous le bandeau du modèle
   let bas;
-  if (t === 'bande') { const yy = cfg.bande/2; svg += logo(f, x0, yy - 9*s, 18*s, c, c) + tc(x0 + 23*s, yy + 0.5*s, nom, 6*s, {ff, w:700, fill:'#fff', max:x1-x0-25*s}) + tc(x0 + 23*s, yy + 5.8*s, f.activite, 3*s, {fill:'#ffffffcc', max:x1-x0-25*s}); bas = cfg.bande + 6; }
-  else if (t === 'centre') { const mid = (x0 + x1)/2; svg += logo(f, mid - 11*s, y0, 22*s, c) + tc(mid, y0 + 31*s, nom, 6.4*s, {ff, w:700, fill:c, anchor:'middle', max:x1-x0, ls:cfg.maj ? 0.8 : 0}) + tc(mid, y0 + 37*s, f.activite, 3.1*s, {anchor:'middle', fill:aT, max:x1-x0}); bas = y0 + 41*s; }
-  else if (t === 'droite') { svg += logo(f, x1 - 20*s, y0, 20*s, c) + tc(x0, y0 + 8.5*s, nom, 6.4*s, {ff, w:700, fill:c, max:x1-x0-25*s}) + tc(x0, y0 + 14.2*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-25*s}); bas = y0 + 24*s; }
-  else { svg += logo(f, x0, y0, 20*s, c) + tc(x0 + 25*s, y0 + 8.5*s, nom, 6.2*s, {ff, w:700, fill:c, max:x1-x0-27*s}) + tc(x0 + 25*s, y0 + 14.2*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-27*s}); bas = y0 + 24*s; }
+  if (t === 'bande') { const yy = cfg.bande/2; svg += logo(f, x0, yy - 9*s, 18*s, c, c) + tc(x0 + 23*s, yy + 0.5*s, nom, 6*s, {ff, w:700, fill:'#fff', max:x1-x0-25*s}) + tc(x0 + 23*s, yy + (5.8 + DY_TX())*s, f.activite, 3*s, {fill:'#ffffffcc', max:x1-x0-25*s}); bas = cfg.bande + 6; }
+  else if (t === 'centre') { const mid = (x0 + x1)/2; svg += logo(f, mid - 11*s, y0, 22*s, c) + tc(mid, y0 + 31*s, nom, 6.4*s, {ff, w:700, fill:c, anchor:'middle', max:x1-x0, ls:cfg.maj ? 0.8 : 0}) + tc(mid, y0 + (37 + DY_TX())*s, f.activite, 3.1*s, {anchor:'middle', fill:aT, max:x1-x0}); bas = y0 + (41 + DY_TX())*s; }
+  else if (t === 'droite') { svg += logo(f, x1 - 20*s, y0, 20*s, c) + tc(x0, y0 + 8.5*s, nom, 6.4*s, {ff, w:700, fill:c, max:x1-x0-25*s}) + tc(x0, y0 + (14.2 + DY_TX())*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-25*s}); bas = y0 + 24*s; }
+  else { svg += logo(f, x0, y0, 20*s, c) + tc(x0 + 25*s, y0 + 8.5*s, nom, 6.2*s, {ff, w:700, fill:c, max:x1-x0-27*s}) + tc(x0 + 25*s, y0 + (14.2 + DY_TX())*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-27*s}); bas = y0 + 24*s; }
   return {svg, bas, x0, x1, ff, aT};
 }
 /* Pied : bande de couleur du modèle si elle existe, sinon filet + coordonnées */
@@ -2544,7 +2553,7 @@ function piedImp(f, c, a, cfg, Z, x0, x1, o={}){
 }
 /* Ligne à remplir à la main : libellé français, pointillés, libellé arabe */
 function ligneRemplir(x0, x1, y, fr, ar, cfg, c, s=1){
-  const lf = fr ? fr.length * 3.2*s*0.56 + 3*s : 0, la = ar ? ar.length * 3.2*s*0.5 + 3*s : 0;
+  const lf = fr ? fr.length * 3.2*s*0.56*ECH_TEXTE + 3*s : 0, la = ar ? ar.length * 3.2*s*0.5*ECH_TEXTE + 3*s : 0;
   return tc(x0, y, fr, 3.2*s, {w:600, fill:c}) + `<line x1="${x0 + lf}" y1="${y + 0.8*s}" x2="${x1 - la}" y2="${y + 0.8*s}" stroke="${c}" stroke-opacity=".55" stroke-width="${0.35*s}" stroke-dasharray="${0.6*s} ${0.9*s}"/>` + (ar ? arI(x1, y, ar, 3.2*s, cfg, {bold:true, fill:c}) : '');
 }
 const repere = (svg) => `<g class="repere">${svg}</g>`;              // vu à l'écran, jamais imprimé (découpe, pli, perforation)
@@ -2607,7 +2616,7 @@ const DESSINS_IMP = {
     const souche = tc(12, 24, 'SOUCHE', 6, {w:700, ls:1, fill:c}) + numeroImp(txt(98, 24, 'N° ' + num, 7, {bold:true, anchor:'end', fill:'#C0392B'})) + tc(12, 38, f.evenement, 5, {fill:'#444', max:86})
       + ['Nom', 'Téléphone', 'Chambre ou adresse'].map((k, i) => tc(12, 66 + i*22, k, 4.4, {w:600, fill:c}) + `<line x1="12" y1="${76 + i*22}" x2="98" y2="${76 + i*22}" stroke="#9AA0A8" stroke-width="0.4" stroke-dasharray="1 1.4"/>`).join('');
     const B = {W:301, H:148}, I = identite(f, c, a, cfg, B, {s:0.9});
-    const billet = I.svg + tc(I.x0, I.bas + 22, maj(f.evenement || 'Tombola'), 17, {ff, w:700, fill:c, max:I.x1 - I.x0 - 40}) + tc(I.x0, I.bas + 33, f.tirage, 6, {fill:I.aT, max:I.x1 - I.x0})
+    const billet = I.svg + tc(I.x0, I.bas + 22, maj(f.evenement || 'Tombola'), 17, {ff, w:700, fill:c, max:I.x1 - I.x0 - 40}) + tc(I.x0, I.bas + 34, f.tirage, 6, {fill:I.aT, max:I.x1 - I.x0})
       + paragraphe(I.x0, I.bas + 45, I.x1 - I.x0 - 70, f.lots, 4.6, {fill:'#444', lignes:3}).svg
       + `<rect x="${I.x1 - 60}" y="${B.H - 44}" width="60" height="24" rx="3" fill="${c}"/>` + tc(I.x1 - 30, B.H - 28, f.prix_billet, 9, {w:700, fill:'#fff', anchor:'middle', max:54})
       + numeroImp(txt(I.x1, B.H - 50, 'N° ' + num, 8, {bold:true, anchor:'end', fill:'#C0392B'})) + arI(I.x0 + 120, B.H - 22, 'حظ سعيد', 7, cfg, {bold:true, fill:c, anchor:'start'});
@@ -2653,7 +2662,7 @@ const DESSINS_IMP = {
     return {Z, svg: I.svg + t.svg + `<rect x="${I.x0}" y="${t.y - 4}" width="30" height="2" fill="${a}"/>` + paragraphe(I.x0, t.y + 14, I.x1 - I.x0, String(f.texte || '').split(/\n\s*\n/)[0].split('\n').slice(1).join(' '), 6, {fill:'#333', lignes:6}).svg + p.svg}; },
   etiquettes:(f, c, a, cfg) => { const Z = {W:211, H:148}, ff = POLICES[cfg.ff] || MS, I = identite(f, c, a, cfg, Z, {s:1.1});
     const t = paragraphe(I.x0, I.bas + 22, I.x1 - I.x0, f.produit_nom, 13, {ff, w:700, fill:c, lignes:2});
-    return {Z, svg: I.svg + t.svg + tc(I.x0, t.y + 6, f.contenance, 9, {w:600, fill:I.aT}) + tc(I.x0, Z.H - 14, [f.adresse, f.tel].filter(Boolean).join('   ·   '), 4.2, {fill:'#555', max:I.x1 - I.x0})}; },
+    return {Z, svg: I.svg + t.svg + tc(I.x0, Math.min(t.y + 6, Z.H - 27), f.contenance, 9, {w:600, fill:I.aT}) + tc(I.x0, Z.H - 14, [f.adresse, f.tel].filter(Boolean).join('   ·   '), 4.2, {fill:'#555', max:I.x1 - I.x0})}; },
   autocollants:(f, c, a, cfg, e) => { const Z = {W:222, H:148}, ff = POLICES[cfg.ff] || MS, dep = e.modele === 'depannage';
     const tete = logo(f, 14, 12, 30, c) + tc(52, 26, cfg.maj ? maj(f.societe) : f.societe, 10, {ff, w:700, fill:c, max:156}) + tc(52, 38, f.activite, 6, {fill:c, max:156}) + `<rect x="14" y="50" width="194" height="1" fill="${c}"/>`;
     if (dep) return {Z, svg: tete + tc(111, 78, 'DÉPANNAGE  7 j / 7', 13, {w:700, fill:c, anchor:'middle', max:194}) + tc(111, 112, f.tel, 22, {w:700, fill:c, anchor:'middle', max:194}) + arI(111, 134, 'للتدخل السريع', 9, cfg, {bold:true, fill:c, anchor:'middle'})};
@@ -2690,7 +2699,8 @@ const DESSINS_IMP = {
 /* Dessin d'un imprimé de métier au format réel */
 function dessinImp(prod, design, e, face, f){
   const I = IMPS[prod], [c0, a0] = String(e.couleur || '#1B3A8A|#C9A45C').split('|'), mono = I.mono || e.encre === 'mono', c = c0, a = mono ? c0 : (a0 || c0);
-  const {W, H} = I.format(e), r = DESSINS_IMP[prod](f, c, a, design.cfg || {}, e, face || I.faces?.[0] || 'recto');
+  const {W, H} = I.format(e); ECH_REEL = W <= H ? W / 210 : H / 148;
+  const r = DESSINS_IMP[prod](f, c, a, design.cfg || {}, e, face || I.faces?.[0] || 'recto'); ECH_REEL = 1;
   const k = W / r.Z.W, svg = `<rect width="${W}" height="${H}" fill="#fff"/><g transform="scale(${k})">${r.svg}</g>`;
   return {W, H, svg: mono ? monochrome(svg, c) : svg};
 }
@@ -2998,6 +3008,7 @@ function dessin(prod, design, e, face){
   return {...d, svg: monochrome(d.svg, c)};
 }
 function dessinBrut(prod, design, e, face){
+  ECH_TEXTE = +(memo.taille || 1); ECH_REEL = 1;
   const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo);
   f.teinte = e.couleur;
   if (IMPS[prod]) return dessinImp(prod, design, e, face, f);
@@ -3017,11 +3028,11 @@ function noeud(d){ const b = document.createElement('div'); b.innerHTML = enSvg(
 let produit = 'cartes', metier = 'tous', doc = 'facture', style = 'tous', affiches = 24;
 /* Ce que le client a tapé (textes, logo, colonnes, coordonnées) : repris sur tous les produits et gardé sur l'appareil */
 const CLE_MEMO = 'tc-conception-v1';
-const memo = (() => { const m = {champs:{}, logo:null, logoFichier:null, cols:null, contact:{nom:'', email:'', telephone:''}};
-  try { const d = JSON.parse(localStorage.getItem(CLE_MEMO) || 'null'); if (d) { Object.assign(m.champs, d.champs || {}); if (d.police) Object.assign(ECO, d.police); m.logo = d.logo || null; m.cols = d.cols || null; Object.assign(m.contact, d.contact || {}); } } catch(err) {}
+const memo = (() => { const m = {champs:{}, logo:null, logoFichier:null, cols:null, taille:1, contact:{nom:'', email:'', telephone:''}};
+  try { const d = JSON.parse(localStorage.getItem(CLE_MEMO) || 'null'); if (d) { Object.assign(m.champs, d.champs || {}); if (d.police) Object.assign(ECO, d.police); m.logo = d.logo || null; m.cols = d.cols || null; m.taille = [1, 1.2, 1.4].includes(+d.taille) ? +d.taille : 1; Object.assign(m.contact, d.contact || {}); } } catch(err) {}
   return m; })();
 function sauverMemo(){
-  const d = {champs:memo.champs, cols:memo.cols, contact:memo.contact, logo:memo.logo, police:{...ECO}};
+  const d = {champs:memo.champs, cols:memo.cols, taille:memo.taille, contact:memo.contact, logo:memo.logo, police:{...ECO}};
   try { localStorage.setItem(CLE_MEMO, JSON.stringify(d)); } catch(err) { try { localStorage.setItem(CLE_MEMO, JSON.stringify({...d, logo:null})); } catch(err2) {} }
   majRappel();
 }
@@ -3165,6 +3176,7 @@ function ouvrirStudio(design, couleur, met){
   const rendreAutres = () => autres.replaceChildren(...memeStyle().map(d => { const b = el('button',{type:'button', title:d.nom, 'aria-pressed':String(d===e.design), onclick:()=>{ e.design=d; face='recto'; rendreAutres(); rendreFaces(); rendu(); }}); b.append(noeud(dessin(prod, d, e, 'recto'))); return b; }));
   const choix = (opts, cle, apres) => { const box = el('div',{class:'choix'}); const r = () => box.replaceChildren(...opts.map(([v,l,d]) => el('button',{type:'button','aria-pressed':String(e[cle]===v), onclick:()=>{ e[cle]=v; r(); apres && apres(); rendu(); rendreAutres(); majEtapes(); }}, l, d? el('small',{},d):null))); r(); return box; };
 
+  const choixTaille = () => { const box = el('div',{class:'choix'}); const r = () => box.replaceChildren(...[[1,'Normale'],[1.2,'Grande','+20 %'],[1.4,'Très grande','+40 %']].map(([v,l,d]) => el('button',{type:'button','aria-pressed':String(+memo.taille===v), onclick:()=>{ memo.taille = v; sauverMemo(); r(); rendu(); rendreAutres(); majEtapes(); }}, l, d ? el('small',{},d) : null))); r(); return box; };
   /* Étapes du panneau */
   const teintes = el('div',{class:'teintes'});
   const rendreTeintes = () => teintes.replaceChildren(...(estEco(e) ? ECO_COULEURS.map(x => x+'|'+x) : P.duo?DUOS:COULEURS).map(v => el('button',{type:'button', 'aria-label':'Couleur', 'aria-pressed':String(e.couleur===v), style:'background:'+fondPastille(v), onclick:()=>{ e.couleur=v; rendreTeintes(); rendu(); rendreAutres(); }})));
@@ -3274,6 +3286,8 @@ function ouvrirStudio(design, couleur, met){
       el('p',{class:'etiquette'}, 'Français'), choixPolice(ECO_FR, 'fr'), el('p',{class:'etiquette'}, 'Arabe'), choixPolice(ECO_AR, 'ar'),
       el('p',{class:'note'}, 'La police choisie passe sur tous vos imprimés du pack médical éco : carte, en-tête, enveloppe, ordonnance…')]}] : []),
     {t:'Vos textes et logo', resume:()=> (e.champs[P.principal]||'').trim() || 'Exemple', corps:()=>[ el('p',{class:'partout'}, el('b',{},'Écrit une fois, repris partout.'), ' Vos textes et votre logo passent automatiquement sur la carte, l’en-tête, l’enveloppe et tous les autres imprimés.'), el('div',{class:'champs'}, P.champs.map(c => champ(c))), champsArEnv, zoneLogo ]},
+    {t:'Taille de l’écriture', resume:()=> ({1:'Normale', 1.2:'Grande', 1.4:'Très grande'})[memo.taille] || 'Normale', corps:()=>[ choixTaille(),
+      el('p',{class:'note'}, 'La taille choisie passe sur tous vos imprimés. Un texte trop long est resserré pour rester dans le cadre.')]},
     ...(prod === 'cartes' ? [{t:'Verso', resume:()=> VERSOS[e.verso].nom, corps:()=>[ choix(Object.entries(VERSOS).map(([v,x]) => [v, x.nom, v==='blanc'?'−10 DT / 1 000':null]), 'verso', () => { champsAr.hidden = e.verso!=='arabe'; }), champsAr ]}] : []),
     {t:'Quantité', resume:()=> { const T = totalCommande(prod, e); return e.quantite ? (T.L.length > 1 ? T.L.length+' produits · ' : nb(e.quantite)+' · ')+dt(T.total)+' HT' : ''; }, corps:()=>[ qte, el('p',{class:'note'}, P.note(e)), blocExtras ]},
     {t:'Envoyer', resume:()=> '', corps:()=>[ formulaire(prod, e) ]},
