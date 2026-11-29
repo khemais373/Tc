@@ -12,3 +12,10 @@ Un template = un **découpage** de la surface + une **disposition** des textes. 
 
 Les chemins /tmp des scripts sont ceux de l'atelier de travail : à adapter.
 Prochaine étape après validation : déclinaison de chaque template sur les 28 produits, puis intégration au studio.
+
+## Lot 2 premium (T051–T100)
+- `moteur_premium.js` : 62 compositions dessinées une à une (dorure en dégradé de l'accent, filets fins, capitales espacées, fonds profonds, guilloché, médaillons, Art déco).
+- `premium_silhouettes.py` → `premium_distance.py` : test au seuil 0,40 contre les 101 existants et les 50 du lot 1 (52 passent).
+- `premium_rendre.py` : rendu avec polices réelles (fontsource, embarquées en base64) ; `premium_verif.py` : chevauchements et marges.
+- `50-templates-premium.json` : les 50 retenus après tri à l'œil (P29 et P61 écartés).
+- À l'intégration : ajouter au lien Google Fonts du studio *Cormorant Garamond italique 500* (modèle P26).
