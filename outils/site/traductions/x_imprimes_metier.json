@@ -42,7 +42,7 @@
  "+40 %": "‎+40 %",
  "1 couleur": "لون واحد",
  "1 couleur ; quadri sur devis": "لون واحد؛ الألوان الأربعة حسب عرض سعر",
- "1 couleur ou quadri": "لون واحد أو الألوان الأربعة",
+ "1 couleur ou quadri": "لون واحد أو أربعة ألوان",
  "10 × 14 cm par face (10 × 31 cm à plat)": "10 × 14 سم لكل وجه (10 × 31 سم مسطّحة)",
  "10 × 7 cm": "10 × 7 سم",
  "11 × 22 cm (DL), pour une feuille A4 pliée en 3": "11 × 22 سم (DL)، لورقة A4 مطوية في 3",
@@ -373,5 +373,8 @@
  "[1]ÉCO[/1][2][3]Pack médical éco[/3] — 1 000 ordonnances dès 61 DT HT[/2][4]→[/4]": "[1]اقتصادي[/1][2][3]الباقة الطبية الاقتصادية[/3] — 1000 وصفة ابتداءً من 61 د.ت دون الأداءات[/2][4]←[/4]",
  "[1]Fiches patients pliées[/1][2]Dossier 4 pages, rainé et plié — couché 350 g, 1 couleur[/2]": "[1]بطاقات مرضى مطوية[/1][2]ملف من 4 صفحات، مخطوط ومطوي — ورق مطلي 350 غ، لون واحد[/2]",
  "[1]Fiches patients pliées[/1][2]Dossier 4 pages, rainé et plié — couché 350 g, quadri[/2]": "[1]بطاقات مرضى مطوية[/1][2]ملف من 4 صفحات، مخطوط ومطوي — ورق مطلي 350 غ، أربعة ألوان[/2]",
- "[1]Fiches patients pliées[/1][2]Dossier 4 pages, tableau d’observations à l’intérieur — couché 170 g, 1 couleur[/2]": "[1]بطاقات مرضى مطوية[/1][2]ملف من 4 صفحات، جدول ملاحظات في الداخل — ورق مطلي 170 غ، لون واحد[/2]"
+ "[1]Fiches patients pliées[/1][2]Dossier 4 pages, tableau d’observations à l’intérieur — couché 170 g, 1 couleur[/2]": "[1]بطاقات مرضى مطوية[/1][2]ملف من 4 صفحات، جدول ملاحظات في الداخل — ورق مطلي 170 غ، لون واحد[/2]",
+ "500, 1 000 ou 2 000 (quadri : 500 ou 1 000)": "500 أو 1000 أو 2000 (الألوان الأربعة: 500 أو 1000)",
+ "[1]Chemises à rabat quadri[/1][2]de 1 000 à 3 000 exemplaires[/2]": "[1]ملفات بلسان بالألوان الأربعة[/1][2]من 1000 إلى 3000 نسخة[/2]",
+ "[1]Fiches patients pliées[/1][2]Dossier 4 pages, tableau d’observations à l’intérieur — couché 170 g, quadri[/2]": "[1]بطاقات مرضى مطوية[/1][2]ملف من 4 صفحات، جدول ملاحظات في الداخل — ورق مطلي 170 غ، أربعة ألوان[/2]"
 }
