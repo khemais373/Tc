@@ -267,5 +267,5 @@ const PALETTES = {
 const STYLES = [
   {n:{ff:F.pop, w:600, s:4.3}}, {n:{ff:F.jos, w:700, s:4.6}}, {n:{ff:F.mont, w:700, s:4.1}}, {n:{ff:F.osw, w:500, s:5, caps:true, ls:.3}}, {n:{ff:F.ral, w:600, s:4.4}},
 ];
-window.MOTEUR_GEO = {combinaisons, dessiner, PALETTES, STYLES, PL, MOTIFS, COMPOS};
+window.MOTEUR_GEO = {combinaisons, dessiner, PALETTES, STYLES, PL, MOTIFS, COMPOS, grille:grilleTuiles};
 })();

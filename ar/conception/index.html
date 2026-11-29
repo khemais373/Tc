@@ -460,6 +460,26 @@ h1,h2,h3{letter-spacing:-.02em}
 }
 .langue{text-decoration:none}
 .produits .tous-produits{border-style:dashed!important;background:transparent!important}
+
+.tuile .coeur{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.tuile .coeur svg{width:17px;height:17px;fill:none;stroke:var(--ink2);stroke-width:1.8}
+.tuile .coeur.on svg{fill:#EC008C;stroke:#EC008C}
+.tuile .coeur:active{transform:scale(.9)}
+.tuile:has(.coeur) .num{right:52px}
+#styles .btn-favoris{display:inline-flex;align-items:center;gap:6px}
+#styles .btn-favoris svg{width:15px;height:15px;fill:#EC008C;stroke:#EC008C;stroke-width:1.8}
+.vide-favoris{grid-column:1/-1;padding:34px 20px;text-align:center;color:var(--ink2);border:1px dashed var(--line);border-radius:18px}
+.coeur-studio{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 14px;font:inherit;font-size:.86rem;cursor:pointer;color:var(--ink)}
+.coeur-studio svg{width:16px;height:16px;fill:none;stroke:var(--ink2);stroke-width:1.8}
+.coeur-studio.on svg{fill:#EC008C;stroke:#EC008C}
+@media (max-width:640px){.coeur-studio span{display:none}.coeur-studio{padding:8px}}
+.tuile .ap.cartes.vertical{flex-direction:row;align-items:center;gap:10px}
+.tuile .ap.cartes.vertical svg{width:44%;height:auto}
+#sens .btn-sens{display:inline-flex;align-items:center;gap:8px}
+#sens .btn-sens i{display:inline-block;border:1.6px solid currentColor;border-radius:2px}
+#sens .btn-sens.h i{width:17px;height:11px}
+#sens .btn-sens.v i{width:11px;height:17px}
+#sens .btn-sens small{opacity:.6;font-size:.78em}
 </style>
 <link href="https://techniccompo.tn/conception/" hreflang="fr" rel="alternate"/><link href="https://techniccompo.tn/ar/conception/" hreflang="ar" rel="alternate"/><link href="https://techniccompo.tn/conception/" hreflang="x-default" rel="alternate"/>
 <link href="/commun/site.css" rel="stylesheet"/>
@@ -497,6 +517,7 @@ h1,h2,h3{letter-spacing:-.02em}
 <div class="etape-titre"><span>02</span><h2>مهنتك، أسلوبك</h2></div>
 <div class="filtres">
 <div data-aide="مهنتك: النماذج والأمثلة تتكيف معها" data-aide-etape="2"><p class="etiquette">المهنة</p><div class="rangee" id="metiers"></div></div>
+<div hidden="" id="blocSens"><p class="etiquette">اتجاه البطاقة</p><div class="rangee docs" id="sens"></div></div>
 <div id="blocStyles"><p class="etiquette">الأسلوب</p><div class="rangee docs" id="styles"></div></div>
 <div id="blocDocs"><p class="etiquette">الوثيقة</p><div class="rangee docs" id="docs"></div></div>
 </div>
@@ -536,7 +557,7 @@ h1,h2,h3{letter-spacing:-.02em}
 <div aria-hidden="true" class="cmyk"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
 </footer>
 <div aria-labelledby="studioTitre" aria-modal="true" class="studio" data-aide-groupe="studio" id="studio" role="dialog">
-<div class="barre-h"><div class="wrap"><button id="fermerStudio" type="button">→ النماذج</button><b id="studioTitre"></b><span class="sp"></span></div></div>
+<div class="barre-h"><div class="wrap"><button id="fermerStudio" type="button">→ النماذج</button><b id="studioTitre"></b><span class="sp"></span><button class="coeur-studio" id="studioCoeur" type="button"></button></div></div>
 <div class="wrap atelier">
 <div class="scene-col"><div class="scene" data-aide="المعاينة تتغير وأنت تكتب. اضغط عليها لإضافة شعارك" data-aide-etape="1" id="scene"></div><div class="faces" id="faces"></div><p class="note" id="astuceLogo" style="text-align:center">اضغط على المعاينة لإضافة شعارك</p><div class="trio" id="trio"></div><div aria-label="تصاميم أخرى" class="autres" id="autres"></div></div>
 <div class="panneau" id="panneau"></div>
@@ -551,6 +572,8 @@ const PRIX_CARNETS = {   // prix d'un carnet, numéroté et perforé
   A4:{2:{50:10,100:6.798,200:6.273,300:5.916,500:5.559,1000:5.304,2000:5.1}, 3:{50:10,100:6.532,200:6.027,300:5.684,500:5.341,1000:5.096,2000:4.9}, 4:{50:10,100:6.998,200:6.458,300:6.09,500:5.723,1000:5.46,2000:5.25}},
   A6:{2:{50:3.881,100:2.427,200:2.16,300:2.007,500:1.865,1000:1.763,2000:1.687}, 3:{50:4.085,100:2.411,200:2.087,300:1.925,500:1.768,1000:1.662,2000:1.584}, 4:{50:4.004,100:3.013,200:2.61,300:2.409,500:2.213,1000:2.081,2000:1.984}},
 };
+// Intérieur en noir : −10 %, mais jamais sous 10 % de marge (coût de revient du skill devis ÷ 0,9)
+const PLANCHER_NOIR = {A4:{2:{500:5.086,1000:5.055,2000:5.039}, 4:{1000:4.956,2000:4.932}}};
 const LIASSES = {2:50, 3:25, 4:25};
 
 /* ============ Base de données : métiers (thèmes) ============
@@ -2959,7 +2982,7 @@ const PALETTES = {
 const STYLES = [
   {n:{ff:F.pop, w:600, s:4.3}}, {n:{ff:F.jos, w:700, s:4.6}}, {n:{ff:F.mont, w:700, s:4.1}}, {n:{ff:F.osw, w:500, s:5, caps:true, ls:.3}}, {n:{ff:F.ral, w:600, s:4.4}},
 ];
-window.MOTEUR_GEO = {combinaisons, dessiner, PALETTES, STYLES, PL, MOTIFS, COMPOS};
+window.MOTEUR_GEO = {combinaisons, dessiner, PALETTES, STYLES, PL, MOTIFS, COMPOS, grille:grilleTuiles};
 })();
 
 /* Lot 4 — cartes de visite PREMIUM « identité métier » : 10 par sous-métier (45 sous-métiers, 6 familles).
@@ -3150,20 +3173,168 @@ function versoNouveau(d){
 }
 const NOUVELLES_CARTES = (() => {
   const L = [], combos1 = Object.fromEntries(MOTEUR.combinaisons().map(x => [x.id, x])), combosG = Object.fromEntries(MOTEUR_GEO.combinaisons().map(x => [x.id, x]));
-  NC_DATA.L1.forEach(([id, p, met, ass], i) => L.push({nom:'Formes ' + (i+1), style:'formes', metiers:[met], assortiDe:ass, recto:(f, c, a) => MOTEUR.dessiner(combos1[id], f, c, a, NC_POL1[p])}));
+  NC_DATA.L1.forEach(([id, p, met, ass], i) => L.push({nom:'Formes ' + (i+1), style:'formes', metiers:[met], assortiDe:ass, police:NC_POL1[p], recto:(f, c, a) => MOTEUR.dessiner(combos1[id], f, c, a, NC_POL1[p])}));
   NC_DATA.L2.forEach(([id, ass], i) => { const t = MOTEUR_PREMIUM.T.find(x => x.id === id), [c0, a0] = NC_PAL2[i % 4];
     L.push({nom:'Premium ' + (i+1), style:'luxe', metiers:t.metiers, teinte:c0 + '|' + a0, assortiDe:ass, recto:(f, c, a) => t.dessin(f, c, a)}); });
   NC_DATA.L3.forEach(([id, st, met, ass], i) => { const pals = MOTEUR_GEO.PALETTES[met], pal0 = pals[(i + 1) % pals.length];
-    L.push({nom:'Géométrie ' + (i+1), style:'geo', metiers:[met], teinte:pal0[0] + '|' + pal0[1], assortiDe:ass,
+    L.push({nom:'Géométrie ' + (i+1), style:'geo', metiers:[met], teinte:pal0[0] + '|' + pal0[1], assortiDe:ass, motifGeo:combosG[id].motif,
+      palV:(c, a) => (c === pal0[0] && a === pal0[1]) ? pal0 : [c, a, ncTourne(a, 38, .06), ncTourne(c, -42, .18)],
       recto:(f, c, a) => { const pal = (c === pal0[0] && a === pal0[1]) ? pal0 : [c, a, ncTourne(a, 38, .06), ncTourne(c, -42, .18)];
         return MOTEUR_GEO.dessiner(combosG[id], f, pal, {...MOTEUR_GEO.STYLES[st], acc:melange(c, '#000000', .05)}); }}); });
   const vus = {};
   NC_DATA.L4.forEach(([sm, mise, mir, p, fam, ass, q]) => { const k = (vus[sm] = (vus[sm] || 0) + 1), [c0, a0] = MOTEUR_METIERS.PAL[fam][q];
-    L.push({nom:(NC_SM[sm] || sm) + ' ' + k, style:'identite', metiers:[fam], specialites:[sm], teinte:c0 + '|' + a0, assortiDe:ass,
+    L.push({nom:(NC_SM[sm] || sm) + ' ' + k, style:'identite', metiers:[fam], specialites:[sm], teinte:c0 + '|' + a0, assortiDe:ass, police:MOTEUR_METIERS.POL[p],
       recto:(f, c, a) => MOTEUR_METIERS.dessiner({mise, miroir:!!mir}, f, c, a, sm, MOTEUR_METIERS.POL[p])}); });
   return L.map(d => ({...d, nouveau:true, verso: d.verso || versoNouveau(d)}));
 })();
 CARTES.push(...NOUVELLES_CARTES.map((d, i) => ({...d, id:'c' + String(CARTES.length + i + 1).padStart(3, '0')})));
+/* Cartes de visite VERTICALES (55 × 85 mm) : une version verticale pour chacune des 869 cartes.
+   16 mises en page verticales, habillées avec l'identité de la carte horizontale :
+   sa palette, sa police, son habillage (tuiles du lot géométrie, dorure du premium, motif du métier,
+   formes, dégradé ou aplat selon le style) et son emblème (motif du sous-métier, sinon le logo du client).
+   S'exécute dans la page du studio : utilise tc, melange, logo, POLICES, MOTEUR_METIERS, MOTEUR_GEO, qrFactice, txtAr, monogramme. */
+(function(){
+const W = 55, H = 85, X = W/2, Mg = 5, LU = W - 2*Mg, r2 = (v) => +(+v).toFixed(2);
+const GRIS = '#3B3B3B', GRIS2 = '#6B6B6B';
+let n = 0; const uid = (p) => p + 'v' + (++n);
+const fonce = (h, t) => melange(h, '#000000', t), clair = (h, t) => melange(h, '#ffffff', t);
+const MS = POLICES.montserrat;
+/* largeur moyenne d'un signe (en corps) par police, pour ne resserrer que ce qui dépasse */
+const LG = {[POLICES.cormorant]:.43, [POLICES.cinzel]:.66, [POLICES.dmserif]:.5, [POLICES.baskerville]:.58, [POLICES.playfair]:.56, [MS]:.6, [POLICES.oswald]:.47, [POLICES.raleway]:.56, [POLICES.poppins]:.6, [POLICES.josefin]:.55, [POLICES.lora]:.52};
+// estimation faite à la taille réellement imprimée (tx agrandit l'écriture si le client l'a demandé)
+const aj = (t, s, ff, ls, max, caps) => (max && t && String(t).length * (tx(s, t)*(LG[ff]||.56)*(caps?1.18:1) + (ls||0)) > max) ? max : undefined;
+const anc = (al) => al === 'c' ? 'middle' : al === 'd' ? 'end' : null;
+const filet = (x1, y1, x2, y2, col, e=.2) => `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" stroke="${col}" stroke-width="${e}"/>`;
+const losange = (cx, cy, r, col) => `<polygon points="${r2(cx)},${r2(cy-r)} ${r2(cx+r)},${r2(cy)} ${r2(cx)},${r2(cy+r)} ${r2(cx-r)},${r2(cy)}" fill="${col}"/>`;
+const sep = (cx, cy, l, col) => filet(cx - l/2, cy, cx - 1.6, cy, col) + losange(cx, cy, .7, col) + filet(cx + 1.6, cy, cx + l/2, cy, col);
+/* contraste (WCAG) entre deux couleurs hex, et une couleur de texte assez lisible sur un fond donné */
+const lum = (h) => { const x = h.replace('#', ''); return [0, 2, 4].map(i => { const v = parseInt(x.substr(i, 2), 16) / 255; return v <= .03928 ? v/12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0); };
+const contraste = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B) + .05) / (Math.min(A, B) + .05); };
+function lisibleSur(col, fond, min) { let c = col; for (let t = .12; contraste(c, fond) < min && t <= 1; t += .12) c = melange(col, lum(fond) > .4 ? '#000000' : '#ffffff', t); return c; }
+function or(a){ const g = uid('or'); return {url:`url(#${g})`, defs:`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="${fonce(a,.22)}"/><stop offset=".38" stop-color="${clair(a,.42)}"/><stop offset=".62" stop-color="${a}"/><stop offset="1" stop-color="${fonce(a,.28)}"/></linearGradient>`}; }
+
+/* ---------- textes ---------- */
+const nom = (f, x, y, al, o) => { const t = o.caps ? (f.nom||'').toUpperCase() : f.nom, s = o.s || 4.2, ff = o.ff;
+  return tc(x, y, t, s, {ff, w:o.w || 600, anchor:anc(al), fill:o.fill, ls:o.ls||0, max:aj(t, s, ff, o.ls, o.max || LU, o.caps)}); };
+const fonc = (f, x, y, al, o) => { const t = (f.fonction||'').toUpperCase(), s = o.s || 1.7, ls = o.ls ?? .45, mx = aj(t, s, MS, ls, o.max || LU, true);
+  return tc(x, y, t, s, {ff:MS, w:500, anchor:anc(al), fill:o.fill, ls: mx ? 0 : ls, max:mx}); };
+const soc = (f, x, y, al, o) => { const t = (f.societe||'').toUpperCase(), s = o.s || 1.9, mx = aj(t, s, o.ff || MS, .3, o.max || LU, true);
+  return tc(x, y, t, s, {ff:o.ff || MS, w:700, anchor:anc(al), fill:o.fill, ls: mx ? 0 : .3, max:mx}); };
+const lignes = (f, x, y, al, o) => (o.cles || ['tel','email','site','adresse']).filter(k => f[k]).map((k, i) => tc(x, y + i*(o.pas || 3.4), f[k], o.s || 1.8, {ff:MS, anchor:anc(al), fill:o.fill || GRIS, max:aj(f[k], o.s || 1.8, MS, 0, o.max || LU)})).join('');
+/* bloc complet : nom, fonction, société, puis coordonnées */
+function bloc(f, x, y, al, S, o={}) {
+  const max = o.max || LU, dy = DYV();
+  return nom(f, x, y, al, {ff:S.ff, fill:o.nc || S.c, max, s:o.s})
+    + fonc(f, x, y + 4.1 + dy, al, {fill:o.fc || S.fc, max})
+    + (o.sansSoc ? '' : soc(f, x, y + 8.2 + dy, al, {fill:o.sc || GRIS2, max}))
+    + (o.sep === false ? '' : o.sep === 'filet' ? filet(al === 'c' ? x - 8 : al === 'd' ? x - 16 : x, y + 11.6 + dy, al === 'c' ? x + 8 : al === 'd' ? x : x + 16, y + 11.6 + dy, S.g, .3) : sep(x, y + 11.6 + dy, 18, S.g))
+    + lignes(f, x, y + (o.gap || 17) + dy, al, {fill:o.lc, max, pas:3.4*Math.min(1.25, ECH_TEXTE)});
+}
+const DYV = () => (ECH_TEXTE - 1) * 3;
+
+/* ---------- habillage : remplit une zone avec la matière de la carte horizontale ---------- */
+function habillage(S, x, y, w, h) {
+  if (S.hab === 'formes') { const id = uid('hz'); return `<defs><clipPath id="${id}"><rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}"/></clipPath></defs><g clip-path="url(#${id})">${matiere(S, x, y, w, h)}</g>`; }
+  return matiere(S, x, y, w, h);
+}
+function matiere(S, x, y, w, h) {
+  const k = S.hab, m = Math.min(w, h);
+  if (k === 'tuiles') return MOTEUR_GEO.grille(x, y, w, h, S.motifGeo, S.pal, Math.max(6.2, Math.min(9.5, w / 6)));
+  let s = `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}" fill="${S.c}"/>`;
+  if (k === 'motif') s += `<g opacity=".13">${MOTEUR_METIERS.motif(S.sm, x + w - m*0.62, y + h - m*0.78, m*0.95, S.a, 1.6)}</g>`;
+  else if (k === 'or') { const p = 2.2; for (let i = -h; i < w; i += p*2.4) s += `<line x1="${r2(x+i)}" y1="${r2(y+h)}" x2="${r2(x+i+h)}" y2="${r2(y)}" stroke="${S.a}" stroke-opacity=".09" stroke-width=".25"/>`; }
+  else if (k === 'formes') s += `<circle cx="${r2(x + w*0.86)}" cy="${r2(y + h*0.12)}" r="${r2(m*0.62)}" fill="${S.a}"/>` + `<circle cx="${r2(x + w*0.08)}" cy="${r2(y + h*0.98)}" r="${r2(m*0.48)}" fill="${melange(S.a, S.c, .55)}"/>` + `<circle cx="${r2(x + w*0.86)}" cy="${r2(y + h*0.12)}" r="${r2(m*0.3)}" fill="${melange(S.a, '#ffffff', .25)}"/>`;
+  else if (k === 'degrade') { const g = uid('dg'); s = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${S.c}"/><stop offset="1" stop-color="${melange(S.c, S.a, .55)}"/></linearGradient></defs><rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}" fill="url(#${g})"/>`; }
+  else s += `<rect x="${r2(x)}" y="${r2(y + h - .9)}" width="${r2(w)}" height=".9" fill="${S.a}"/>`;
+  return s;
+}
+/* zone d'habillage découpée par une forme (cercle, arche, polygone) */
+const decoupe = (S, forme, x, y, w, h) => { const id = uid('cl'); return `<defs><clipPath id="${id}">${forme}</clipPath></defs><g clip-path="url(#${id})">${habillage(S, x, y, w, h)}</g>`; };
+/* emblème : le motif du sous-métier, sinon le logo du client (ou l'emplacement « votre logo ») */
+const charge = (S) => S.hab === 'tuiles' || S.hab === 'formes';   // habillage chargé : le texte et le logo posés dessus ont besoin d'un fond calme
+const emb = (S, f, x, y, s, sombre) => S.sm && !f.logo ? MOTEUR_METIERS.motif(S.sm, x, y, s, sombre ? S.or : S.c, 3.8)
+  : sombre && charge(S) ? `<rect x="${r2(x - 1.6)}" y="${r2(y - 1.6)}" width="${r2(s + 3.2)}" height="${r2(s + 3.2)}" rx="${r2(s*0.2)}" fill="#fff"/>` + logo(f, x, y, s, S.c)
+  : logo(f, x, y, s, S.c, sombre ? S.c : undefined);
+
+/* ---------- 16 mises en page verticales ---------- */
+const MISES = [
+  {id:'tete', nom:'Tête habillée', d:(f, S) => habillage(S, 0, 0, W, 32) + filet(0, 32.6, W, 32.6, S.g, .45) + emb(S, f, X-7, 9, 14, true) + bloc(f, X, 43.5, 'c', S)},
+  {id:'pied', nom:'Pied habillé', d:(f, S) => habillage(S, 0, H-22, W, 22) + filet(0, H-22.6, W, H-22.6, S.g, .45) + (charge(S) ? `<rect x="4" y="${H-19.6}" width="${W-8}" height="15.6" rx="1.4" fill="${S.c}"/>` : '') + emb(S, f, X-7, 8, 14) + nom(f, X, 33, 'c', {ff:S.ff, fill:S.c})
+    + fonc(f, X, 37.2 + DYV(), 'c', {fill:S.fc}) + soc(f, X, 41.4 + DYV(), 'c', {fill:GRIS2}) + sep(X, 45 + DYV(), 18, S.g) + lignes(f, X, H-16, 'c', {fill:S.surC, pas:3.1, s:1.75})},
+  {id:'colonne', nom:'Colonne', d:(f, S) => habillage(S, 0, 0, 14, H) + filet(14.6, 0, 14.6, H, S.g, .4) + emb(S, f, 2.5, 6, 9, true) + bloc(f, 19.5, 30, 'g', S, {max:31, sep:'filet'})},
+  {id:'colonne_d', nom:'Colonne à droite', d:(f, S) => habillage(S, W-14, 0, 14, H) + filet(W-14.6, 0, W-14.6, H, S.g, .4) + emb(S, f, W-11.5, 6, 9, true) + bloc(f, W-19.5, 30, 'd', S, {max:31, sep:'filet'})},
+  {id:'cadre', nom:'Cadre', d:(f, S) => `<rect x="3.5" y="3.5" width="${W-7}" height="${H-7}" fill="none" stroke="${S.c}" stroke-width=".35"/><rect x="4.7" y="4.7" width="${W-9.4}" height="${H-9.4}" fill="none" stroke="${S.g}" stroke-width=".2"/>`
+    + [[3.5,3.5],[W-9.5,3.5],[3.5,H-9.5],[W-9.5,H-9.5]].map(([x, y]) => habillage(S, x, y, 6, 6)).join('') + emb(S, f, X-7, 12, 14) + bloc(f, X, 39, 'c', S, {max:40})},
+  {id:'demi', nom:'Moitié pleine', d:(f, S) => habillage(S, 0, 0, W, 45) + (charge(S) ? `<rect y="25.5" width="${W}" height="19.5" fill="${S.c}"/>` + filet(0, 25.5, W, 25.5, S.g, .4) : '') + emb(S, f, Mg, 6, 11, true) + nom(f, Mg, 34, 'g', {ff:S.ff, fill:S.surC})
+    + fonc(f, Mg, 38.4 + DYV(), 'g', {fill:S.clairA}) + soc(f, Mg, 52, 'g', {fill:S.c}) + filet(Mg, 55, Mg + 16, 55, S.g, .3) + lignes(f, Mg, 61, 'g', {})},
+  {id:'nuit', nom:'Fond profond', d:(f, S) => habillage(S, 0, 0, W, H) + `<rect width="${W}" height="${H}" fill="${S.c}" fill-opacity="${S.hab === 'tuiles' || S.hab === 'formes' ? .9 : .55}"/>`
+    + `<rect x="3.5" y="3.5" width="${W-7}" height="${H-7}" fill="none" stroke="${S.g}" stroke-width=".25"/>` + emb(S, f, X-7, 11, 14, true)
+    + bloc(f, X, 40, 'c', S, {nc:S.surC, fc:S.clairA, sc:S.surC2, lc:S.surC2, max:42})},
+  {id:'arche', nom:'Arche', d:(f, S) => decoupe(S, `<path d="M8 44V25A19.5 19.5 0 0 1 47 25V44Z"/>`, 8, 5, 39, 39) + `<path d="M6.6 45.4V25A20.9 20.9 0 0 1 48.4 25V45.4" fill="none" stroke="${S.g}" stroke-width=".3"/>`
+    + emb(S, f, X-8, 20, 16, true) + nom(f, X, 54, 'c', {ff:S.ff, fill:S.c}) + fonc(f, X, 58.2 + DYV(), 'c', {fill:S.fc}) + soc(f, X, 62.2 + DYV(), 'c', {fill:GRIS2}) + lignes(f, X, 68 + DYV(), 'c', {pas:3.1, s:1.75})},
+  {id:'medaillon', nom:'Médaillon', d:(f, S) => decoupe(S, `<circle cx="${X}" cy="23" r="14"/>`, X-14, 9, 28, 28) + `<circle cx="${X}" cy="23" r="15.4" fill="none" stroke="${S.g}" stroke-width=".3"/>`
+    + emb(S, f, X-7, 16, 14, true) + bloc(f, X, 48, 'c', S)},
+  {id:'diagonale', nom:'Coupe oblique', d:(f, S) => decoupe(S, `<polygon points="0,0 ${W},0 ${W},16 0,38"/>`, 0, 0, W, 38) + `<line x1="0" y1="39.4" x2="${W}" y2="17.4" stroke="${S.g}" stroke-width=".35"/>`
+    + emb(S, f, Mg, 5, 11, true) + bloc(f, Mg, 50, 'g', S, {sep:'filet'})},
+  {id:'bandes', nom:'Deux bandes', d:(f, S) => habillage(S, 0, 0, W, 8) + habillage(S, 0, H-8, W, 8) + filet(0, 8.6, W, 8.6, S.g, .35) + filet(0, H-8.6, W, H-8.6, S.g, .35)
+    + emb(S, f, X-8, 16, 16) + bloc(f, X, 43, 'c', S)},
+  {id:'filigrane', nom:'Filigrane', d:(f, S) => habillage(S, 0, 0, 3.2, H) + `<g opacity=".07">${S.sm ? MOTEUR_METIERS.motif(S.sm, X-20, 24, 40, S.c, 1.8) : monogramme(f, X, 44, 18, S.c, {initiales:true})}</g>`
+    + emb(S, f, X-5.5, 8, 11) + bloc(f, X, 32, 'c', S, {gap:20})},
+  {id:'coin', nom:'Coin habillé', d:(f, S) => decoupe(S, `<path d="M${W} ${H-26}V${H}H${W-26}A26 26 0 0 1 ${W} ${H-26}Z"/>`, W-26, H-26, 26, 26)
+    + (S.sm && !f.logo ? emb(S, f, W-13.5, H-13.5, 9.5, true) : `<circle cx="${W}" cy="${H}" r="14" fill="none" stroke="${S.g}" stroke-width=".3"/>` + logo(f, Mg, 7, 11, S.c)) + bloc(f, Mg, S.sm && !f.logo ? 19 : 28, 'g', S, {sep:'filet', max:44})},
+  {id:'fenetre', nom:'Fenêtre', d:(f, S) => decoupe(S, `<rect x="${Mg}" y="${Mg}" width="${W-2*Mg}" height="32" rx="2.6"/>`, Mg, Mg, W-2*Mg, 32)
+    + emb(S, f, X-7, 14, 14, true) + bloc(f, Mg, 48, 'g', S, {sep:'filet'})},
+  {id:'lettrine', nom:'Lettrine', d:(f, S) => '<g class="deco">' + tc(Mg - .6, 33, ((f.nom || f.societe || 'A').trim()[0] || 'A').toUpperCase(), 26, {ff:S.ff, w:600, fill:S.a}) + '</g>'
+    + habillage(S, 0, H-6, W, 6) + emb(S, f, W-Mg-10, 7, 10) + bloc(f, Mg, 44, 'g', S, {sep:'filet'})},
+  {id:'pastille', nom:'Pastille', d:(f, S) => decoupe(S, `<circle cx="${W-4}" cy="4" r="22"/>`, W-26, 0, 26, 26) + `<circle cx="${W-4}" cy="4" r="23.4" fill="none" stroke="${S.g}" stroke-width=".3"/>`
+    + emb(S, f, W-17, 4.5, 10.5, true) + bloc(f, Mg, 42, 'g', S, {sep:'filet'})},
+];
+
+/* ---------- identité d'une carte : de quoi habiller la version verticale ---------- */
+const HAB_STYLE = {simple:'uni', moderne:'degrade', couleur:'formes', prestige:'or', creatif:'formes', signature:'uni', sante:'or', eco:'uni', formes:'formes', luxe:'or', geo:'tuiles', identite:'motif'};
+const SERIF = ['prestige', 'signature', 'sante', 'luxe', 'identite'];
+const MOTIFS_GEO = ['bauhaus', 'quarts', 'demis', 'triangles', 'pastilles', 'arches'];
+function identite(d, c, a) {
+  const num = parseInt(String(d.id || '').replace(/\D/g, ''), 10) || 0, st = d.style;
+  const S = {c, a, hab:HAB_STYLE[st] || 'uni', sm:d.specialites && d.specialites[0], num};
+  S.ff = d.police || (SERIF.includes(st) ? (st === 'luxe' ? POLICES.cormorant : POLICES.playfair) : (st === 'geo' ? POLICES.oswald : MS));
+  if (st === 'identite' && d.policeId) S.ff = d.policeId;
+  S.fc = lisibleSur(melange(a, '#000000', .18), '#ffffff', 3.2);
+  S.surC = lum(c) > .4 ? '#1E1E1E' : '#ffffff';                       // texte posé sur la couleur principale
+  S.clairA = lisibleSur(melange(a, '#ffffff', .35), c, 3.2);           // accent lisible sur la couleur principale
+  S.surC2 = lum(c) > .4 ? '#3B3B3B' : '#ffffffd9';
+  S.or = melange(a, '#ffffff', .15);
+  if (st === 'geo') { S.pal = d.palV ? d.palV(c, a) : [c, a, melange(a, '#ffffff', .4), melange(c, '#ffffff', .3)]; S.motifGeo = d.motifGeo || MOTIFS_GEO[num % MOTIFS_GEO.length]; }
+  return S;
+}
+/* la mise en page verticale d'une carte : tournante, pour que deux cartes voisines ne se ressemblent pas */
+const SUR_BLANC = ['tete', 'cadre', 'arche', 'medaillon', 'bandes', 'filigrane', 'fenetre', 'lettrine'];   // le texte reste sur fond blanc (pack éco : une seule encre)
+const miseDe = (d) => { const num = parseInt(String(d.id || '').replace(/\D/g, ''), 10) || 0; if (d.miseV) return MISES.find(m => m.id === d.miseV);
+  if (d.style === 'eco') return MISES.find(m => m.id === SUR_BLANC[num % SUR_BLANC.length]);
+  return MISES[(num * 7 + Math.floor(num / 16)) % MISES.length]; };
+function recto(d, f, c, a) {
+  const S = identite(d, c, a), dor = ['or', 'motif'].includes(S.hab) ? or(a) : null;
+  S.g = dor ? dor.url : a;
+  return (dor ? `<defs>${dor.defs}</defs>` : '') + `<rect width="${W}" height="${H}" fill="#fff"/>` + miseDe(d).d(f, S);
+}
+/* versos verticaux : assorti (habillage + emblème), QR code, arabe, blanc */
+function verso(type, d, f, c, a) {
+  const S = identite(d, c, a), dor = or(a); S.g = dor.url;
+  const fondV = `<defs>${dor.defs}</defs><rect width="${W}" height="${H}" fill="#fff"/>`;
+  if (type === 'blanc') return fondV + tc(X, H/2, 'Verso blanc', 3, {anchor:'middle', fill:'#bbb'});
+  if (type === 'qr') return fondV + `<rect width="${W}" height="${H}" fill="#F8F5EF"/>` + qrFactice(X-13, 20, 26, c) + tc(X, 56, 'Scannez-moi', 4, {ff:POLICES.playfair, w:600, anchor:'middle', fill:c})
+    + tc(X, 61, (f.site || f.email || '').toUpperCase(), 1.8, {anchor:'middle', fill:melange(a, '#000000', .18), ls:.3, max:LU});
+  if (type === 'arabe') return fondV + habillage(S, 0, 0, W, 6) + emb(S, f, X-6, 12, 12) + txtAr(X, 38, f.societe_ar, 3.4, {bold:true, fill:c, max:LU, anchor:'middle'})
+    + txtAr(X, 47, f.nom_ar, 4.6, {bold:true, max:LU, anchor:'middle'}) + txtAr(X, 52.5, f.fonction_ar, 2.8, {fill:a, bold:true, max:LU, anchor:'middle'})
+    + sep(X, 57, 18, dor.url) + lignes(f, X, 63, 'c', {cles:['tel','email'], pas:3.4}) + txtAr(X, H-Mg, f.adresse_ar, 2.3, {fill:'#666', max:LU, anchor:'middle'});
+  /* assorti */
+  return fondV + habillage(S, 0, 0, W, H) + `<rect width="${W}" height="${H}" fill="${c}" fill-opacity="${S.hab === 'tuiles' || S.hab === 'formes' ? .78 : .35}"/>`
+    + `<rect x="3.5" y="3.5" width="${W-7}" height="${H-7}" fill="none" stroke="${dor.url}" stroke-width=".3"/>` + emb(S, f, X-9, 25, 18, true)
+    + soc(f, X, 55, 'c', {ff:S.ff, s:2.6, fill:S.surC, max:LU-4}) + tc(X, 60, f.site || f.email || '', 1.8, {anchor:'middle', fill:S.surC2, max:LU-4});
+}
+window.MOTEUR_VERTICAL = {W, H, MISES, recto, verso, miseDe, identite};
+})();
+
 const ENTETES = CARTES.filter(d => !d.nouveau).map((d, i) => {
   let cfg;
   if (d.style === 'moderne') { const k = i - 10, mi = Math.floor(k/10), de = k % 10; const D = DECORS_A4[de], Mi = MISES_A4[mi]; cfg = {...Mi, ...D, pied: D.pied || Mi.pied}; }
@@ -3569,7 +3740,7 @@ const PRODUITS = {
   cartes:  {nom:'Cartes de visite', unite:'cartes', parUnite:' / carte', designs:CARTES, duo:true, styles:STYLES, principal:'nom', champs:['nom','fonction','societe','activite','tel','email','site','adresse'],
     quantites:() => Object.keys(PRIX_CARTES).map(Number), prix:(e,q) => estEco(e) ? PRIX_ECO.cartes[e.verso === 'blanc' ? 'r' : 'rv'][q] : PRIX_CARTES[q] - (e.verso==='blanc' ? 10*q/1000 : 0),
     note:() => '350 g, quadri, pelliculage mat ou brillant compris.',
-    quoi:(e) => `Cartes de visite 8,5 × 5,5 cm, 350 g, quadri, pelliculées · modèle ${e.design.id.slice(1)} « ${e.design.nom} » · verso « ${VERSOS[e.verso].nom} »`,
+    quoi:(e) => `Cartes de visite ${e.sens === 'v' ? 'verticales 5,5 × 8,5 cm' : '8,5 × 5,5 cm'}, 350 g, quadri, pelliculées · modèle ${e.design.id.slice(1)} « ${e.design.nom} » · verso « ${VERSOS[e.verso].nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="4" y="11" width="36" height="23" rx="2.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="8" y="16" width="8" height="8" rx="1.5" fill="#0BA894"/><rect x="19" y="17" width="15" height="2.2" rx="1" fill="#12151A"/><rect x="19" y="21.5" width="10" height="1.6" rx=".8" fill="#9AA0A8"/><rect x="8" y="28" width="22" height="1.6" rx=".8" fill="#9AA0A8"/></svg>'},
   entetes: {nom:'En-têtes de lettre', unite:'feuilles', parUnite:' / feuille', designs:ENTETES, duo:true, styles:STYLES, principal:'societe', champs:['societe','activite','adresse','tel','email','site','mf'],
     quantites:() => [1000,2000,3000,5000], prix:(e,q) => estEco(e) ? PRIX_ECO.entetes[q] : ({1000:210,2000:378,3000:546,5000:875})[q],
@@ -3611,9 +3782,9 @@ const PRODUITS = {
     quoi:(e) => `Blocs-notes ${fmtBloc(e)}, ${REGLES[e.regle] || 'lignes'}, offset 80 g, ${e.feuilles || 50} feuilles par bloc, ${e.encre === 'mono' ? '1 couleur' : 'quadri'} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="10" y="6" width="24" height="33" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="10" y="6" width="24" height="4" fill="#12151A"/><rect x="13" y="13" width="5" height="4" rx="1" fill="#0BA894"/><rect x="20" y="14" width="10" height="1.6" fill="#12151A"/><rect x="13" y="21" width="18" height="0.9" fill="#C8CCD2"/><rect x="13" y="25" width="18" height="0.9" fill="#C8CCD2"/><rect x="13" y="29" width="18" height="0.9" fill="#C8CCD2"/><rect x="13" y="33" width="18" height="0.9" fill="#C8CCD2"/></svg>'},
   carnets: {nom:'Carnets autocopiants', unite:'carnets', parUnite:' / carnet', designs:CARNETS, principal:'societe', champs:['societe','activite','adresse','tel','email','mf'],
-    quantites:(e) => Object.keys(PRIX_CARNETS[e.format][e.plis]).map(Number), prix:(e,q) => Math.round(PRIX_CARNETS[e.format][e.plis][q]*q*1000)/1000,
+    quantites:(e) => Object.keys(PRIX_CARNETS[e.format][e.plis]).map(Number), prix:(e,q) => { const u = PRIX_CARNETS[e.format][e.plis][q]; return Math.round((e.encreCarnet === 'noir' ? Math.max(u*0.9, ((PLANCHER_NOIR[e.format]||{})[e.plis]||{})[q] || 0) : u)*q*1000)/1000; },   // intérieur en noir : −10 %, sans passer sous 10 % de marge
     note:(e) => 'Numérotés, perforés, agrafés · '+LIASSES[e.plis]+' liasses par carnet.',
-    quoi:(e) => `Carnets ${DOCS[e.doc]} ${e.format}, ${e.plis} feuillets, numérotés perforés${e.numero?' dès n° '+e.numero:''} · design « ${e.design.nom} »`,
+    quoi:(e) => `Carnets ${DOCS[e.doc]} ${e.format}, ${e.plis} feuillets, numérotés perforés, ${e.encreCarnet === 'noir' ? 'intérieur imprimé en noir (−10 %)' : 'intérieur en couleur'}${e.numero?' dès n° '+e.numero:''} · design « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="12" y="5" width="24" height="32" rx="2" fill="#F4E28A"/><rect x="10" y="7" width="24" height="32" rx="2" fill="#9CC8F0"/><rect x="8" y="9" width="24" height="32" rx="2" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="11" y="13" width="18" height="3.6" rx="1" fill="#0BA894"/><rect x="11" y="20" width="18" height="1.4" fill="#9AA0A8"/><rect x="11" y="24" width="18" height="1.4" fill="#9AA0A8"/><rect x="11" y="28" width="18" height="1.4" fill="#9AA0A8"/></svg>'},
 };
 /* ============ Imprimés de métier (hôtel, restauration, commerce, santé…) : même identité que l'en-tête du même numéro ============
@@ -4112,6 +4283,7 @@ function dessinBrut(prod, design, e, face){
   const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo);
   f.teinte = e.couleur;
   if (IMPS[prod]) return dessinImp(prod, design, e, face, f);
+  if (prod === 'cartes' && e.sens === 'v') { const [c,a] = e.couleur.split('|'); return {W:MOTEUR_VERTICAL.W, H:MOTEUR_VERTICAL.H, svg: face === 'verso' ? MOTEUR_VERTICAL.verso(e.verso, design, f, c, a) : MOTEUR_VERTICAL.recto(design, f, c, a)}; }
   if (prod === 'cartes') { const [c,a] = e.couleur.split('|'); return {W:CW, H:CH, svg: `<rect width="${CW}" height="${CH}" fill="#fff"/>` + (face === 'verso' ? VERSOS[e.verso].dessin(f, c, a, design) : design.recto(f, c, a))}; }
   if (prod === 'entetes') { const [c,a] = e.couleur.split('|'); return {W:PW, H:PH, svg: design.page(f, c, a)}; }
   if (prod === 'chemises') { const [c,a] = e.couleur.split('|'), F = FMT_CHEMISE[e.format] || FMT_CHEMISE.A4; return {W:F.W, H:F.H, svg: faceChemise(design.cfg, (!face || face === 'recto') ? 'couverture' : face, F.nom, e.fond !== 'blanc')(f, c, a)}; }
@@ -4119,13 +4291,19 @@ function dessinBrut(prod, design, e, face){
   if (prod === 'blocs') { const [c,a0] = e.couleur.split('|'), fm = fmtBloc(e), F = BLOC_FMT[fm]; return {W:F.W, H:F.H, svg: design.pages[fm](f, c, e.encre === 'mono' ? c : a0, e.regle)}; }
   if (prod === 'fiches') { const [c,a0] = e.couleur.split('|'), a = e.encre === 'mono' ? c : a0, fc = (!face || face === 'recto') ? 'couverture' : face; return {W: fc === 'interieur' ? 2*FW : FW, H:FH, svg: faceFiche(design.cfg, fc, e.cols)(f, c, a)}; }
   if (prod === 'ordonnances' || prod === 'certificats') { const [c,a] = e.couleur.split('|'); return {W:OW, H:OH, svg: design.page(f, c, e.encre === 'mono' ? c : a)}; }
-  return carnetSvg(design, e.doc, e.format, f, e.couleur, e.numero);
+  return carnetSvg(design, e.doc, e.format, f, e.encreCarnet === 'noir' ? '#000000' : e.couleur, e.numero);
 }
 const enSvg = (d, w) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${d.W} ${d.H}"${w?` width="${d.W*w}" height="${d.H*w}"`:''}>${d.svg}</svg>`;
 function noeud(d){ const b = document.createElement('div'); b.innerHTML = enSvg(d); return b.firstChild; }
 
 /* ============ Galerie ============ */
-let produit = 'cartes', metier = 'tous', doc = 'facture', style = 'tous', affiches = 24;
+let produit = 'cartes', metier = 'tous', doc = 'facture', style = 'tous', affiches = 24, sens = 'h';   // sens : cartes horizontales (h) ou verticales (v)
+// Favoris : gardés sur l'appareil du client (produit:id)
+const CLE_FAV = 'tc-favoris';
+let FAVORIS = (() => { try { return new Set(JSON.parse(localStorage.getItem(CLE_FAV) || '[]')); } catch (_) { return new Set(); } })();
+const estFavori = (k, d) => FAVORIS.has(k + ':' + d.id);
+function basculerFavori(k, d){ const c = k + ':' + d.id; FAVORIS.has(c) ? FAVORIS.delete(c) : FAVORIS.add(c); try { localStorage.setItem(CLE_FAV, JSON.stringify([...FAVORIS])); } catch (_) {} return FAVORIS.has(c); }
+const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 /* Ce que le client a tapé (textes, logo, colonnes, coordonnées) : repris sur tous les produits et gardé sur l'appareil */
 const CLE_MEMO = 'tc-conception-v1';
 const memo = (() => { const m = {champs:{}, logo:null, logoFichier:null, cols:null, taille:1, contact:{nom:'', email:'', telephone:''}};
@@ -4166,23 +4344,31 @@ function galerie(){
     const pic = el('span',{class:'pic', style:'background:'+(k==='tous'?'#E4E1D8':x.couleur)}); if (x.picto) pic.innerHTML = pictoSvg(x.picto, x.couleur); else pic.textContent = '★';
     return el('button',{type:'button','aria-pressed':String(k===metier), onclick:()=>{ metier=k; specialite=null; tousProduits=false; galerie(); }}, pic, x.nom); }));
   $('#blocDocs').hidden = produit !== 'carnets';
+  $('#blocSens').hidden = produit !== 'cartes';
+  $('#sens').replaceChildren(...[['h','Horizontales','8,5 × 5,5'],['v','Verticales','5,5 × 8,5']].map(([k, l, d]) => el('button',{type:'button', class:'btn-sens '+k, 'aria-pressed':String(k===sens), onclick:()=>{ sens=k; galerie(); }}, el('i',{}), el('span',{}, l), el('small',{}, d + ' cm'))));
   const PP = PRODUITS[produit];
   $('#trioInfo').hidden = !TRIO.includes(produit);
-  $('#blocStyles').hidden = !PP.styles;
-  if (PP.styles) $('#styles').replaceChildren(...Object.entries(PP.styles).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, l+' · '+(k==='tous'?PP.designs.length:PP.designs.filter(d=>d.style===k).length))));
+  if (style !== 'tous' && style !== 'favoris' && !(PP.styles && PP.styles[style])) style = 'tous';
+  const nFav = PP.designs.filter(d => estFavori(produit, d)).length;
+  $('#blocStyles').hidden = false;
+  $('#styles').replaceChildren(...Object.entries(PP.styles || {tous:'Tous'}).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, l+' · '+(k==='tous'?PP.designs.length:PP.designs.filter(d=>d.style===k).length))),
+    (() => { const b = el('button',{type:'button', class:'btn-favoris', 'aria-pressed':String(style==='favoris'), 'data-aide':'Les modèles que vous avez marqués d’un cœur', onclick:()=>{ style='favoris'; affiches=24; galerie(); }}); b.innerHTML = COEUR; b.append(el('span',{}, 'Favoris · ' + nFav)); return b; })());
   const docsM = metier !== 'tous' && !tousProduits ? docsUtiles(metier) : Object.keys(DOCS);
   if (!docsM.includes(doc) || !docChoisi) doc = docsM[0];   // le document du métier d'abord, tant que le client n'en a pas choisi un
   $('#docs').replaceChildren(...docsM.map(k => el('button',{type:'button','aria-pressed':String(k===doc), onclick:()=>{ doc=k; docChoisi=true; galerie(); }}, DOCS[k])));
   const P = PRODUITS[produit];
   const pert = (d) => (specialite && d.specialites && d.specialites.includes(specialite) ? 2 : 0) + (metier!=='tous' && d.metiers.includes(metier) ? 1 : 0);
-  const designs = [...P.designs].filter(d => !P.styles || style==='tous' || d.style===style).sort((a,b) => pert(b) - pert(a));
+  const designs = [...P.designs].filter(d => style==='favoris' ? estFavori(produit, d) : (!P.styles || style==='tous' || d.style===style)).sort((a,b) => pert(b) - pert(a));
   const visibles = P.styles ? designs.slice(0, affiches) : designs;
+  const coeurTuile = (d) => { const on = estFavori(produit, d); const b = el('button',{type:'button', class:'coeur'+(on?' on':''), 'aria-pressed':String(on), 'aria-label': on ? 'Retirer des favoris' : 'Ajouter aux favoris', title: on ? 'Retirer des favoris' : 'Ajouter aux favoris',
+    onclick:(ev)=>{ ev.stopPropagation(); const now = basculerFavori(produit, d); if (style === 'favoris' && !now) { galerie(); return; } b.classList.toggle('on', now); b.setAttribute('aria-pressed', String(now)); b.setAttribute('aria-label', now ? 'Retirer des favoris' : 'Ajouter aux favoris'); b.title = b.getAttribute('aria-label');
+      const f = $('#styles .btn-favoris span'); if (f) f.textContent = 'Favoris · ' + PRODUITS[produit].designs.filter(x => estFavori(produit, x)).length; }}); b.innerHTML = COEUR; return b; };
   const tuiles = visibles.map(d => {
     const base = teinteDe(d);
     const teintes = [base, ...(d.style === 'eco' ? ECO_COULEURS.map(x => x+'|'+x) : P.duo?DUOS:COULEURS).filter(c=>c!==base)].slice(0,4);
     let couleur = base;
-    const ap = el('div',{class:'ap '+produit});
-    const maj = () => { const e = {metier: metier==='tous' ? d.metiers[0] : metier, couleur, verso:'assorti', doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
+    const ap = el('div',{class:'ap '+produit+(produit === 'cartes' && sens === 'v' ? ' vertical' : '')});
+    const maj = () => { const e = {metier: metier==='tous' ? d.metiers[0] : metier, couleur, verso:'assorti', sens, doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
       ap.replaceChildren(...(produit==='cartes' ? ['recto','verso'] : ['recto']).map(x => noeud(dessin(produit, d, e, x)))); };
     maj();
     const past = el('div',{class:'pastilles'}, teintes.map(c => el('span',{style:'background:'+fondPastille(c), class:c===couleur?'on':'', role:'button', 'aria-label':'Autre couleur',
@@ -4190,10 +4376,11 @@ function galerie(){
     const ouvrir = () => ouvrirStudio(d, couleur, metier==='tous' ? d.metiers[0] : metier);
     return el('div',{class:'tuile', role:'button', tabindex:'0', onclick:ouvrir, onkeydown:(e)=>{ if (e.key==='Enter') ouvrir(); }},
       metier!=='tous' && d.metiers.includes(metier) ? el('span',{class:'conseille'},'Conseillé') : null,
-      ap, P.styles ? el('span',{class:'num'}, d.id.slice(1)) : null, el('div',{class:'survol'}, el('span',{},'Personnaliser')), el('div',{class:'tx'}, el('b',{}, d.nom), past));
+      ap, P.styles ? el('span',{class:'num'}, d.id.slice(1)) : null, coeurTuile(d), el('div',{class:'survol'}, el('span',{},'Personnaliser')), el('div',{class:'tx'}, el('b',{}, d.nom), past));
   });
   const versDesigner = (titre, sous, ic, fonce, go) => el('button',{class:'tuile speciale'+(fonce?' fonce':''), type:'button', onclick:()=>{ const sel = $('#formDesigner select[name=produit]'); if (sel) sel.value = P.nom; $('#designer').scrollIntoView({behavior:'smooth'}); setTimeout(() => { const t = $('#formDesigner textarea'); if (t) t.focus({preventScroll:true}); }, 600); }},
     el('span',{class:'ic'},ic), el('b',{},titre), el('small',{},sous), go ? el('span',{class:'go'}, go, ' →') : null);
+  if (style === 'favoris' && !tuiles.length) tuiles.push(el('div',{class:'vide-favoris'}, el('b',{}, 'Aucun favori pour l’instant.'), el('br'), 'Touchez le cœur d’un modèle pour le retrouver ici.'));
   tuiles.splice(Math.min(6, tuiles.length), 0, versDesigner('Parlez à notre designer', 'On vous aide à créer votre modèle, votre logo ou votre imprimé.', '✦', true, 'Écrire au designer'));
   $('#grille').replaceChildren(versDesigner('J’ai déjà mon fichier', 'Envoyez votre logo, un PDF ou la photo de l’ancien imprimé.', '⇪', false, 'Envoyer'), ...tuiles);
   const reste = designs.length - visibles.length, plus = $('#plus');
@@ -4230,7 +4417,7 @@ function lienPage(d){ try { const q = new URLSearchParams(); if (produit !== 'ca
 
 function ouvrirStudio(design, couleur, met){
   const prod = produit, P = PRODUITS[prod]; lienPage(design);
-  const e = {design, metier:met, couleur, verso:'assorti', doc, format:'A5', plis:'2', numero:'', quantite:null, champs:memo.champs, logo:memo.logo, extras:{}};
+  const e = {design, metier:met, couleur, verso:'assorti', sens: prod === 'cartes' ? sens : 'h', doc, format:'A5', plis:'2', encreCarnet:'couleur', numero:'', quantite:null, champs:memo.champs, logo:memo.logo, extras:{}};
   if (prod === 'chemises') { e.format = 'A4'; e.pellic = 'mat'; e.fond = 'couleur'; }
   if (MEDICAL.includes(prod)) e.encre = 'quadri';
   if (design.style === 'eco') { e.encre = 'mono'; if (!e.couleur.includes('|') || !ECO_COULEURS.includes(e.couleur.split('|')[0])) e.couleur = ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; if (prod === 'cartes') e.verso = 'blanc'; }
@@ -4240,7 +4427,9 @@ function ouvrirStudio(design, couleur, met){
   if (TRIO.includes(prod)) trioDe(prod, met).filter(k => k !== prod).forEach(k => { if (assorti(k, design)) { const qs = PRODUITS[k].quantites({...e}); e.extras[k] = {actif:false, q: qs.includes(1000) ? 1000 : qs[1] || qs[0]}; } });
   let face = 'recto', ouvert = 0;
   const scene = $('#scene'), faces = $('#faces'), autres = $('#autres'), panneau = $('#panneau');
-  const titre = () => $('#studioTitre').textContent = P.nom + ' · ' + e.design.nom + (prod==='carnets' ? ' · ' + DOCS[e.doc] : '');
+  const coeurStudio = () => { const bt = $('#studioCoeur'), on = estFavori(prod, e.design); bt.innerHTML = COEUR; bt.append(el('span',{}, on ? 'Dans mes favoris' : 'Ajouter aux favoris')); bt.classList.toggle('on', on); bt.setAttribute('aria-pressed', String(on));
+    bt.onclick = () => { basculerFavori(prod, e.design); coeurStudio(); }; };
+  const titre = () => { $('#studioTitre').textContent = P.nom + ' · ' + e.design.nom + (prod==='carnets' ? ' · ' + DOCS[e.doc] : ''); coeurStudio(); };
   const rendu = () => {
     champsArEnv.hidden = !(P.ar && (e.design.bilingue || P.bilingue)); scene.classList.toggle('sans-logo', !e.logo); $('#astuceLogo').hidden = !!e.logo; scene.title = e.logo ? '' : 'Cliquez pour ajouter votre logo';
     if (P.faces) scene.replaceChildren(el('div',{class:'faces3'}, ...facesDe(P, e).map(x => { const d = dessin(prod, e.design, e, x); return el('figure',{class:x==='interieur' || d.W > d.H*1.25 ? 'large' : ''}, noeud(d), el('figcaption',{}, (P.legendes || (prod === 'fiches' ? {couverture:'Page 1 · face', dos:'Page 4 · dos', interieur:'Pages 2 et 3 · intérieur'} : {couverture:'Face', dos:'Dos', recto:'Recto', verso:'Verso'}))[x])); })));
@@ -4354,6 +4543,7 @@ function ouvrirStudio(design, couleur, met){
   };
   const etapes = [
     {t:'Design', resume:()=> e.design.nom, corps:()=>[ el('div',{class:'choix'}, memeStyle().map(d => el('button',{type:'button','aria-pressed':String(d===e.design), onclick:(ev)=>{ e.design=d; ev.currentTarget.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b===ev.currentTarget))); face='recto'; rendreFaces(); rendu(); rendreAutres(); majEtapes(); }}, d.nom))) ]},
+    ...(prod === 'cartes' ? [{t:'Sens', resume:()=> e.sens === 'v' ? 'Verticale' : 'Horizontale', corps:()=>[ choix([['h','Horizontale','8,5 × 5,5 cm'],['v','Verticale','5,5 × 8,5 cm']], 'sens', () => { sens = e.sens; face = 'recto'; rendreFaces(); }) ]}] : []),
     ...(prod === 'blocs' ? [{t:'Format et impression', resume:()=> e.fmtBloc + ' · ' + REGLES[e.regle] + ' · ' + e.feuilles + ' feuilles · ' + (e.encre === 'mono' ? '1 couleur' : 'quadri'), corps:()=>[
       choix([['A4','A4','21 × 29,7 cm'],['A5','A5','14,8 × 21 cm'],['A6','A6','10,5 × 14,8 cm']], 'fmtBloc', () => { rendreQte(); rendreExtras(); }),
       el('div',{style:'height:10px'}), choix([['lignes','Lignes','Pour les notes'],['pointilles','Pointillés','Plus discret'],['blanc','Sans lignes','Page libre, pour une lettre']], 'regle'),
@@ -4373,10 +4563,11 @@ function ouvrirStudio(design, couleur, met){
       choix([['couleur','Couverture en couleur'],['blanc','Couverture sur fond blanc']], 'fond'),
       el('div',{style:'height:10px'}), choix([['mat','Pelliculage mat'],['brillant','Pelliculage brillant']], 'pellic', () => { rendreQte(); rendreExtras(); }),
       el('p',{class:'note'}, 'Format A4 : fermée 22 × 32 cm. Carton 300 g, impression quadri, pelliculage compris, découpe, pliage et collage compris. Seuls la face et le dos sont imprimés, l\'intérieur et le rabat restent blancs.')]}] : []),
-    ...(prod === 'carnets' ? [{t:'Document', resume:()=> DOCS[e.doc]+' · '+e.format+' · '+e.plis+' feuillets', corps:()=>[
+    ...(prod === 'carnets' ? [{t:'Document', resume:()=> DOCS[e.doc]+' · '+e.format+' · '+e.plis+' feuillets'+(e.encreCarnet === 'noir' ? ' · en noir' : ''), corps:()=>[
       choix((tousProduits ? Object.keys(DOCS) : docsUtiles(e.metier)).concat(docsUtiles(e.metier).includes(e.doc) || tousProduits ? [] : [e.doc]).map(v => [v, DOCS[v]]), 'doc'),
       el('div',{style:'height:10px'}), choix([['A5','A5'],['A4','A4'],['A6','A6']], 'format', rendreQte),
       el('div',{style:'height:10px'}), choix([['2','2 feuillets'],['3','3 feuillets'],['4','4 feuillets']], 'plis', rendreQte),
+      el('div',{style:'height:10px'}), choix([['couleur','Intérieur en couleur'],['noir','Intérieur en noir · −10 %']], 'encreCarnet', () => { rendreQte(); rendu(); }),
       el('label',{class:'champ', style:'margin-top:10px'}, el('span',{},'N° de départ'), el('input',{inputmode:'numeric', placeholder:'0001', value:e.numero, oninput:(ev)=>{ e.numero=ev.target.value; rendu(); }}))]}] : []),
     ...(P.imp && (IMPS[prod].options || P.numerote) ? [{t:'Format et options', resume:()=> [...(IMPS[prod].options || []).map(o => ((o.choix.find(x => x[0] === e[o.cle]) || [])[1] || '')), P.numerote && e.numero ? 'dès n° ' + e.numero : ''].filter(Boolean).join(' · '), corps:()=>[
       ...(IMPS[prod].options || []).flatMap((o, i) => [i ? el('div',{style:'height:10px'}) : null, el('p',{class:'etiquette'}, o.titre), choix(o.choix, o.cle, () => { rendreQte(); rendreExtras(); })]),
