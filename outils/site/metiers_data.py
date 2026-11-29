@@ -167,12 +167,12 @@ SPECIALITES = [dict(slug=a, famille=b, fr=c, ar=d, activite=e, fonction=f, activ
 PRODUITS = {  # nom, nom AR, prix dès (HT), quantité de référence
  'cartes': ('Cartes de visite','بطاقات زيارة',168,'1 000 cartes','1000 بطاقة'),
  'entetes': ('En-têtes de lettre','رؤوس رسائل',210,'1 000 feuilles','1000 ورقة'),
- 'enveloppes': ('Enveloppes','ظروف',200,'1 000 enveloppes','1000 ظرف'),
+ 'enveloppes': ('Enveloppes','ظروف',212,'1 000 enveloppes','1000 ظرف'),
  'chemises': ('Chemises à rabat','ملفات بلسان',2500,'1 000 chemises','1000 ملف'),
  'blocs': ('Blocs-notes','كنشات',100,'50 blocs','50 كنش'),
  'ordonnances': ('Ordonnances','وصفات طبية',70,'1 000 ordonnances','1000 وصفة'),
  'certificats': ('Certificats médicaux','شهائد طبية',70,'1 000 certificats','1000 شهادة'),
- 'fiches': ('Fiches patients','ملفات المرضى',312.5,'500 fiches','500 ملف'),
+ 'fiches': ('Fiches patients','ملفات المرضى',192.5,'500 fiches','500 ملف'),
  'carnets': ('Carnets autocopiants','دفاتر بنسخ',None,'devis selon format','حسب المقاس'),
  # Imprimés de métier (studio, 29/11/2026) : prix de la plus petite quantité
  'pochettes': ('Pochettes d’imagerie','حافظات التصوير الطبي',260,'500 pochettes','500 حافظة'),

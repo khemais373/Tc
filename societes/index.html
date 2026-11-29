@@ -304,7 +304,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
   <!-- REMISES -->
   <div class="card">
     <span class="tag">Ce que vous économisez</span>
-    <div class="h2">Trois façons de payer moins</div>
+    <div class="h2">Deux façons de payer moins</div>
     <div class="bar"><i style="background:var(--mg)"></i><i style="background:var(--cy)"></i><i style="background:var(--yl)"></i><i style="background:var(--ink)"></i></div>
     <div class="sep"></div>
     <div class="rem"><div class="b">jusqu'à<br>−25 %</div>
@@ -312,10 +312,6 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
       <div class="s">Imprimer mille ou cinq mille, la préparation est la même — et vous la payez
         à chaque commande. Groupez votre année en une seule fois : jusqu'à 25 % de moins,
         et vous n'y pensez plus.</div></div></div>
-    <div class="rem"><div class="b">−10 %</div>
-      <div><div class="t">Le premier essai est pour nous</div>
-      <div class="s">Changer d'imprimeur, c'est prendre un risque sur votre image.
-        On en prend 10 % à notre charge. Vous jugez le travail une fois en main.</div></div></div>
     <div class="rem"><div class="b">−12 à<br>−15 %</div>
       <div><div class="t">Une identité, une seule commande</div>
       <div class="s">En-tête, cartes, enveloppes : même logo, même couleur, même série.
@@ -442,9 +438,6 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
       <div class="tx end"><span>TOTAL TTC</span><span id="tT"></span></div>
     </div>
     <div class="sep"></div>
-    <div class="sw" id="swP"><div class="kn"><i></i></div>
-      <div><div class="st">C'est ma première commande chez vous</div>
-      <div class="ss">Remise de 10 % appliquée sur l'ensemble de la commande</div></div></div>
     <div class="hint">Prix HT hors livraison. Taxes calculées selon la réglementation tunisienne :
       FODEC 1 %, TVA 19 %, timbre fiscal 1,000 DT. Validité 30 jours.
       Envoyer cette commande ne vous engage pas : vous recevez d'abord un devis écrit,
@@ -597,14 +590,16 @@ const KLIAS ={2:50,3:25,4:25};
 const TINT={blanc:{n:"Blanc",f:"#FFFFFF"},jaune:{n:"Jaune",f:"#FBEFA8"},bleu:{n:"Bleu",f:"#C9E3F4"},
             vert:{n:"Vert",f:"#C9E7CE"},rose:{n:"Rose",f:"#F6D0DD"}};
 const TDEF ={2:["blanc","jaune"],3:["blanc","bleu","jaune"],4:["blanc","bleu","vert","jaune"]};
-const KCOEF ={100:1.333,200:1.230,300:1.160,500:1.090,1000:1.040,2000:1.000};
+// prix d'un carnet par quantité (révisés le 29/11/2026 : 25 % de marge minimum ; f = numérotés perforés, n = sans façonnage)
+const KPRIX ={"A5":{"f":{"2":{"100":4,"200":3.69,"300":3.499,"500":3.446,"1000":3.408,"2000":3.389},"3":{"100":3.866,"200":3.567,"300":3.364,"500":3.161,"1000":3.016,"2000":2.9},"4":{"100":4.932,"200":4.551,"300":4.292,"500":4.033,"1000":3.848,"2000":3.7}},"n":{"2":{"100":3.839,"200":3.542,"300":3.341,"500":3.139,"1000":2.995,"2000":2.88},"3":{"100":3.706,"200":3.419,"300":3.225,"500":3.03,"1000":2.891,"2000":2.78},"4":{"100":4.772,"200":4.403,"300":4.153,"500":3.902,"1000":3.723,"2000":3.58}}},"A4":{"f":{"2":{"100":6.798,"200":6.382,"300":6.319,"500":6.268,"1000":6.23,"2000":6.211},"3":{"100":6.532,"200":6.027,"300":5.684,"500":5.341,"1000":5.096,"2000":4.9},"4":{"100":6.998,"200":6.458,"300":6.254,"500":6.171,"1000":6.111,"2000":6.082}},"n":{"2":{"100":6.638,"200":6.125,"300":5.777,"500":5.72,"1000":5.683,"2000":5.664},"3":{"100":6.372,"200":5.879,"300":5.545,"500":5.21,"1000":4.971,"2000":4.78},"4":{"100":6.838,"200":6.31,"300":5.951,"500":5.815,"1000":5.755,"2000":5.726}}}};
+const KCOEF ={100:1,200:1,300:1,500:1,1000:1,2000:1};   // quantités proposées
 const USAGES=[{v:"Bon de livraison"},{v:"Bon de commande"},{v:"Facture"},{v:"Reçu"},{v:"Ordre de mission"},{v:"Autre imprimé"}];
 const PACKS=[
  {n:"Pack Démarrage",d:["1 000 en-têtes A4, 1 couleur","1 000 cartes de visite quadri R/V","1 000 enveloppes 11 × 22"],ref:518,p:455},
  {n:"Pack Société",  d:["2 000 en-têtes A4, 2 couleurs","2 000 cartes de visite quadri R/V","2 000 enveloppes à fenêtre"],ref:1054,p:905},
  {n:"Pack Complet",  d:["3 000 en-têtes A4, 2 couleurs","2 000 cartes quadri recto-verso","3 000 enveloppes à fenêtre"],ref:1404,p:1195}
 ];
-const REM1 = 0.10;
+const REM1 = 0;   // remise de première commande supprimée le 29/11/2026 (marge minimum 25 %)
 
 const S={ e:{c:1,q:1000}, c:{c:44,q:1000}, v:{c:"sf",q:1000},
           k:{c:4,q:100,fmt:"A5",fac:1,us:"Bon de livraison",tint:["blanc","bleu","vert","jaune"]},
@@ -767,7 +762,7 @@ function paint(){
   $('hKfac').textContent = S.k.fac
     ? "Numérotage et perforation se font en une seule opération : le second ne coûte rien de plus."
     : "Ni numéro ni perforation : le carnet reste relié, on le détache au massicot.";
-  const kp=(c,q)=>KBASE[S.k.fmt][S.k.fac?"f":"n"][c]*KCOEF[q];
+  const kp=(c,q)=>KPRIX[S.k.fmt][S.k.fac?"f":"n"][c][q];
   table('tK',[{v:2,t:"2 feuillets"},{v:3,t:"3 feuillets"},{v:4,t:"4 feuillets"}],
     [100,200,300,500,1000,2000], kp, S.k, (c,q)=>{S.k.c=c;S.k.q=q;paint();});
   if(S.k.tint.length!==S.k.c) S.k.tint=TDEF[S.k.c].slice();
@@ -798,7 +793,7 @@ function paint(){
 }
 
 /* première commande */
-$('swP').onclick=()=>{ S.premiere=!S.premiere; $('swP').classList.toggle('on',S.premiere); paintCart(); };
+
 
 /* fichiers */
 function limite(){ return Math.min(12, Math.max(3, order.length*3)); }

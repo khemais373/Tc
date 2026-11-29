@@ -578,13 +578,13 @@ h1,h2,h3{letter-spacing:-.02em}
 const EMAIL = 'hello@techniccompo.tn';
 /* ============ Prix HT (grille sociétés Technic Compo) ============ */
 const PRIX_CARTES = {1000:168, 2000:294, 3000:420, 5000:665};   // quadri recto-verso pelliculées ; sans verso −10 DT / 1 000
-const PRIX_CARNETS = {   // prix d'un carnet, numéroté et perforé
-  A5:{2:{50:6,100:4,200:3.69,300:3.48,500:3.27,1000:3.12,2000:3}, 3:{50:6,100:3.866,200:3.567,300:3.364,500:3.161,1000:3.016,2000:2.9}, 4:{50:6,100:4.932,200:4.551,300:4.292,500:4.033,1000:3.848,2000:3.7}},
-  A4:{2:{50:10,100:6.798,200:6.273,300:5.916,500:5.559,1000:5.304,2000:5.1}, 3:{50:10,100:6.532,200:6.027,300:5.684,500:5.341,1000:5.096,2000:4.9}, 4:{50:10,100:6.998,200:6.458,300:6.09,500:5.723,1000:5.46,2000:5.25}},
-  A6:{2:{50:3.881,100:2.427,200:2.16,300:2.007,500:1.865,1000:1.763,2000:1.687}, 3:{50:4.085,100:2.411,200:2.087,300:1.925,500:1.768,1000:1.662,2000:1.584}, 4:{50:4.004,100:3.013,200:2.61,300:2.409,500:2.213,1000:2.081,2000:1.984}},
+const PRIX_CARNETS = {   // prix d'un carnet, numéroté et perforé (révisé le 29/11/2026 : 25 % de marge minimum)
+  A5:{2:{50:6,100:4,200:3.69,300:3.499,500:3.446,1000:3.408,2000:3.389}, 3:{50:6,100:3.866,200:3.567,300:3.364,500:3.161,1000:3.016,2000:2.9}, 4:{50:6,100:4.932,200:4.551,300:4.292,500:4.033,1000:3.848,2000:3.7}},
+  A4:{2:{50:10,100:6.798,200:6.382,300:6.319,500:6.268,1000:6.23,2000:6.211}, 3:{50:10,100:6.532,200:6.027,300:5.684,500:5.341,1000:5.096,2000:4.9}, 4:{50:10,100:6.998,200:6.458,300:6.254,500:6.171,1000:6.111,2000:6.082}},
+  A6:{2:{50:3.881,100:2.427,200:2.16,300:2.087,500:2.036,1000:1.997,2000:1.978}, 3:{50:4.085,100:2.411,200:2.087,300:1.925,500:1.768,1000:1.662,2000:1.584}, 4:{50:4.004,100:3.013,200:2.61,300:2.409,500:2.213,1000:2.081,2000:1.984}}
 };
-// Intérieur en noir : −10 %, mais jamais sous 10 % de marge (coût de revient du skill devis ÷ 0,9)
-const PLANCHER_NOIR = {A4:{2:{500:5.086,1000:5.055,2000:5.039}, 4:{1000:4.956,2000:4.932}}};
+// Intérieur en noir : −10 %, mais jamais sous 25 % de marge (coût de revient de l'outil de devis ÷ 0,75)
+const PLANCHER_NOIR = {A5: {2: {100: 3.754, 200: 3.558, 300: 3.499, 500: 3.446, 1000: 3.408, 2000: 3.389}}, A4: {2: {100: 6.568, 200: 6.382, 300: 6.319, 500: 6.268, 1000: 6.23, 2000: 6.211}, 3: {1000: 4.663, 2000: 4.64}, 4: {100: 6.653, 200: 6.345, 300: 6.254, 500: 6.171, 1000: 6.111, 2000: 6.082}}, A6: {2: {100: 2.342, 200: 2.151, 300: 2.087, 500: 2.036, 1000: 1.997, 2000: 1.978}, 3: {2000: 1.445}, 4: {2000: 1.81}}};
 const LIASSES = {2:50, 3:25, 4:25};
 
 /* ============ Base de données : métiers (thèmes) ============
@@ -1891,7 +1891,7 @@ const ECO_FR = [['montserrat','Montserrat'],['poppins','Poppins'],['raleway','Ra
 const ECO_AR = [['cairo','Cairo'],['tajawal','Tajawal'],['almarai','Almarai'],['changa','Changa'],['kufi','Kufi'],['reemkufi','Reem Kufi'],['amiri','Amiri'],['messiri','El Messiri']];
 const ECO = {fr:'montserrat', ar:'cairo'};   // police choisie par le client (gardée avec ses textes)
 const ecoFF = () => POLICES[ECO.fr] || MS;
-const PRIX_ECO = {"cartes": {"r": {"1000": 50, "2000": 63, "3000": 75, "5000": 101}, "rv": {"1000": 70, "2000": 85, "3000": 99, "5000": 127}}, "entetes": {"1000": 79, "2000": 113, "3000": 146, "5000": 213}, "enveloppes": {"1000": 99, "2000": 171, "3000": 242, "5000": 384}, "ordonnances": {"1000": 50, "2000": 77, "3000": 104}, "fiches": {"350": {"500": 250, "1000": 444}, "170": {"500": 138, "1000": 237}}, "blocs": {"A4": {"50": {"50": 180.0, "100": 330.0, "200": 640.0, "500": 1550.0}, "100": {"50": 280.0, "100": 540.0, "200": 1040.0, "500": 2600.0}}, "A5": {"50": {"50": 115.0, "100": 200.0, "200": 380.0, "500": 900.0}, "100": {"50": 170.0, "100": 310.0, "200": 600.0, "500": 1450.0}}, "A6": {"50": {"50": 80.0, "100": 140.0, "200": 260.0, "500": 600.0}, "100": {"50": 110.0, "100": 200.0, "200": 380.0, "500": 900.0}}}};   // HT, prix fixés par Khemais le 24/11/2026 à 1 000 ex. (500 pour les fiches), puis dégressifs au coût + 10 %. Ancienne note :, coût de revient + 10 % (outil de devis, papier au prorata), calculé le 24/11/2026
+const PRIX_ECO = {"cartes": {"r": {"1000": 50, "2000": 63, "3000": 75, "5000": 105}, "rv": {"1000": 70, "2000": 85, "3000": 99, "5000": 132}}, "entetes": {"1000": 79, "2000": 113, "3000": 149, "5000": 229}, "enveloppes": {"1000": 112, "2000": 206, "3000": 300, "5000": 487}, "ordonnances": {"1000": 61, "2000": 93, "3000": 126}, "fiches": {"350": {"500": 302, "1000": 549}, "170": {"500": 181, "1000": 315}}, "blocs": {"A4": {"50": {"50": 214, "100": 400, "200": 768, "500": 1876}, "100": {"50": 336, "100": 644, "200": 1258, "500": 3100}}, "A5": {"50": {"50": 135, "100": 240, "200": 452, "500": 1084}, "100": {"50": 201, "100": 372, "200": 716, "500": 1742}}, "A6": {"50": {"50": 96, "100": 162, "200": 296, "500": 698}, "100": {"50": 133, "100": 236, "200": 444, "500": 1068}}}};   // HT. Révisé le 29/11/2026 : 25 % de marge minimum sur le prix de vente (audit des prix), au lieu de coût + 10 %
 const ECO_LISTE = [
   {nom:'Éco · Classique', metiers:['medical','conseil','commerce','avocat','beaute','restaurant','transport','btp','auto','informatique','agriculture'],
     recto:(f,c) => { const ff = ecoFF(); return logo(f, CW/2-5, 5.5, 10, c)
@@ -3527,7 +3527,8 @@ function pageOrdonnance(cfg, doc) {
 const ORDO_FIX = {'Angle':{zone:{d:0}, piedD:62}, 'Ondes':{zone:{b:26}}};   // décors du bas qui gêneraient le pied en A5
 const ORDONNANCES = ENTETES.map(d => { const cfg = {...d.cfg, ...(ORDO_FIX[d.nom] || {})}; return {id:'o'+d.id.slice(1), nom:d.nom, style:d.style, metiers:['medical', ...d.metiers.filter(m => m !== 'medical')], cfg, page:pageOrdonnance(cfg, 'ordonnance')}; });
 const CERTIFICATS = ORDONNANCES.map(d => ({...d, id:'k'+d.id.slice(1), page:pageOrdonnance(d.cfg, 'certificat')}));
-const PRIX_ORDO_1C = {1000:70, 2000:129, 3000:179};   // tarif de la page médicale (ordonnances et certificats, hors packs), 1 couleur et quadri
+const PRIX_ORDO_1C = {1000:70, 2000:129, 3000:179};   // tarif de la page médicale (ordonnances et certificats, hors packs), 1 couleur
+const PRIX_ORDO_4C = {1000:127, 2000:170, 3000:215};  // quadri : 4 passages, 25 % de marge minimum (audit du 29/11/2026)
 
 /* ============ Fiches patients : chemise 44 × 31 cm pliée en 22 × 31, sans rabat ============
    Extérieur : face (médecin + cases du patient) et dos. Intérieur en option : fiche du patient et tableau Date / Observations. */
@@ -3580,7 +3581,7 @@ function faceFiche(cfg, face, cols) {
 }
 const COLS_FICHE = [{fr:'Date', ar:'التاريخ'}, {fr:'Observations', ar:'الملاحظات'}];
 const FICHES = ORDONNANCES.map(d => ({...d, id:'f'+d.id.slice(1)}));
-const PRIX_FICHES = {350:{500:363, 1000:625}, 170:{500:192.5, 1000:312.5}};   // 1 couleur, extérieur seul (0,726 / 0,625 et 0,385 / 0,3125 DT l'unité)
+const PRIX_FICHES = {350:{500:363, 1000:625}, 170:{500:192.5, 1000:315}};   // 1 couleur, extérieur seul (0,726 / 0,625 et 0,385 / 0,3125 DT l'unité)
 /* ============ Blocs-notes A5 et A6 : la composition de l'en-tête A4, réduite (même proportion), avec des lignes ============ */
 const BLOC_FMT = {A4:{W:210, H:297, k:1, d:'21 × 29,7 cm'}, A5:{W:148, H:210, k:148/210, d:'14,8 × 21 cm'}, A6:{W:105, H:148, k:0.5, d:'10,5 × 14,8 cm'}};
 const REGLES = {lignes:'lignes', pointilles:'pointillés', blanc:'sans lignes'};
@@ -3759,7 +3760,7 @@ const PRODUITS = {
     quoi:(e) => `En-têtes de lettre A4, offset 80 g · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="9" y="4" width="26" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="9" y="4" width="26" height="3" fill="#0BA894"/><rect x="12" y="10" width="5" height="5" rx="1" fill="#12151A"/><rect x="19" y="11" width="12" height="1.8" fill="#12151A"/><rect x="12" y="19" width="20" height="1.2" fill="#C8CCD2"/><rect x="12" y="22.5" width="20" height="1.2" fill="#C8CCD2"/><rect x="12" y="26" width="14" height="1.2" fill="#C8CCD2"/><rect x="12" y="35" width="20" height="1" fill="#9AA0A8"/></svg>'},
   enveloppes: {nom:'Enveloppes', unite:'enveloppes', parUnite:' / enveloppe', designs:ENVELOPPES, duo:true, styles:{...STYLES, bilingue:'Français + arabe'}, principal:'societe', champs:['societe','activite','adresse','tel','email'], ar:['societe_ar','activite_ar','adresse_ar'],
-    quantites:() => [1000,2000,3000,5000], prix:(e,q) => estEco(e) ? PRIX_ECO.enveloppes[q] : ({1000:200,2000:370,3000:540,5000:750})[q],
+    quantites:() => [1000,2000,3000,5000], prix:(e,q) => estEco(e) ? PRIX_ECO.enveloppes[q] : ({1000:212,2000:370,3000:540,5000:766})[q],
     note:() => '11 × 22 cm, blanches. Même prix quel que soit le nombre de couleurs.',
     quoi:(e) => `Enveloppes 11 × 22 cm · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="3" y="11" width="38" height="22" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="6" y="14" width="4" height="4" rx=".8" fill="#0BA894"/><rect x="12" y="14.5" width="10" height="1.4" fill="#12151A"/><rect x="12" y="17.5" width="7" height="1" fill="#9AA0A8"/><rect x="24" y="24" width="13" height="1.2" fill="#C8CCD2"/><rect x="24" y="27" width="10" height="1.2" fill="#C8CCD2"/></svg>'},
@@ -3770,14 +3771,14 @@ const PRODUITS = {
     icone:'<svg viewBox="0 0 44 44"><path d="M7 6h24l6 6v26H7z" fill="#fff" stroke="#12151A" stroke-width="1.6"/><path d="M7 26h30v12H7z" fill="#0BA894"/><path d="M7 26l4-4h22l4 4" fill="none" stroke="#12151A" stroke-width="1.2"/><rect x="12" y="11" width="9" height="2" fill="#12151A"/><rect x="12" y="15" width="6" height="1.4" fill="#9AA0A8"/></svg>'},
   ordonnances: {nom:'Ordonnances', unite:'ordonnances', parUnite:' / ordonnance', designs:ORDONNANCES, duo:true, styles:STYLES, principal:'nom', bilingue:true,
     champs:['nom','fonction','societe','adresse','tel','site'], ar:['nom_ar','fonction_ar','societe_ar','adresse_ar'],
-    quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : PRIX_ORDO_1C[q],
-    note:(e) => 'A5, offset 80 g, en blocs de 100 collés en tête. ' + (e.encre === 'mono' ? 'Impression 1 couleur.' : 'Impression quadri, même prix que la 1 couleur.'),
+    quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : (e.encre === 'mono' ? PRIX_ORDO_1C : PRIX_ORDO_4C)[q],
+    note:(e) => 'A5, offset 80 g, en blocs de 100 collés en tête. ' + (e.encre === 'mono' ? 'Impression 1 couleur.' : 'Impression quadri.'),
     quoi:(e) => `Ordonnances A5 bilingues, offset 80 g, blocs de 100 collés, ${e.encre === 'mono' ? '1 couleur' : 'quadri'} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="10" y="4" width="24" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="13" y="8" width="7" height="1.8" fill="#12151A"/><rect x="24" y="8" width="7" height="1.8" fill="#12151A"/><rect x="13" y="11.5" width="5" height="1.2" fill="#9AA0A8"/><rect x="26" y="11.5" width="5" height="1.2" fill="#9AA0A8"/><rect x="13" y="15" width="18" height="0.8" fill="#0BA894"/><path d="M15 21h3.2a2 2 0 0 1 0 4H15v-4zm0 4l4 4" fill="none" stroke="#0BA894" stroke-width="1.4"/><rect x="13" y="34" width="18" height="1" fill="#9AA0A8"/></svg>'},
   certificats: {nom:'Certificats médicaux', unite:'certificats', parUnite:' / certificat', designs:CERTIFICATS, duo:true, styles:STYLES, principal:'nom', bilingue:true,
     champs:['nom','fonction','societe','adresse','tel','site'], ar:['nom_ar','fonction_ar','societe_ar','adresse_ar'],
-    quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : PRIX_ORDO_1C[q],
-    note:(e) => 'A5, offset 80 g, en blocs de 100 collés en tête. ' + (e.encre === 'mono' ? 'Impression 1 couleur.' : 'Impression quadri, même prix que la 1 couleur.'),
+    quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : (e.encre === 'mono' ? PRIX_ORDO_1C : PRIX_ORDO_4C)[q],
+    note:(e) => 'A5, offset 80 g, en blocs de 100 collés en tête. ' + (e.encre === 'mono' ? 'Impression 1 couleur.' : 'Impression quadri.'),
     quoi:(e) => `Certificats médicaux A5 bilingues, offset 80 g, blocs de 100 collés, ${e.encre === 'mono' ? '1 couleur' : 'quadri'} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="10" y="4" width="24" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="13" y="8" width="7" height="1.8" fill="#12151A"/><rect x="24" y="8" width="7" height="1.8" fill="#12151A"/><rect x="15" y="15" width="14" height="1.6" fill="#0BA894"/><rect x="13" y="20" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="20" width="8" height="1" fill="#9AA0A8"/><rect x="13" y="23.5" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="23.5" width="8" height="1" fill="#9AA0A8"/><rect x="13" y="27" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="27" width="8" height="1" fill="#9AA0A8"/><circle cx="27" cy="33.5" r="2.6" fill="none" stroke="#0BA894" stroke-width="1.2"/></svg>'},
   fiches: {nom:'Fiches patients', unite:'fiches', parUnite:' / fiche', designs:FICHES, duo:true, styles:STYLES, principal:'nom', bilingue:true,
