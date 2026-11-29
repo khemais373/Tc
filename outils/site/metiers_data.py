@@ -74,7 +74,7 @@ S = [
  ('kinesitherapeute','medical','Kinésithérapeute','مختص في العلاج الطبيعي','Kinésithérapie','Kinésithérapeute','العلاج الطبيعي','مختص في العلاج الطبيعي',6,'kinesitherapeute kine kinesitherapie reeducation physiotherapie ترويض علاج طبيعي'),
  ('psychiatre','medical','Psychiatre, psychologue','طبيب نفسي','Psychiatrie','Psychiatre','الطب النفسي','طبيب نفسي',1,'psychiatre psychologue psy psychotherapeute نفسي'),
  ('laboratoire','medical','Laboratoire d’analyses','مخبر تحاليل','Analyses médicales','Biologiste','التحاليل الطبية','طبيب بيولوجي',7,'laboratoire labo analyses biologiste biologie مخبر تحاليل'),
- ('radiologie','medical','Radiologie, imagerie','الأشعة والتصوير الطبي','Imagerie médicale','Radiologue','التصوير الطبي','طبيب أشعة',1,'radiologie radiologue imagerie scanner irm echographie radio اشعة أشعة تصوير سكانير'),
+ ('radiologie','medical','Radiologie, IRM, scanner','الأشعة والرنين المغناطيسي والسكانير','Imagerie médicale','Radiologue','التصوير الطبي','طبيب أشعة',1,'radiologie radiologue imagerie scanner irm rm resonance echographie radio mammographie اشعة أشعة تصوير سكانير رنين مغناطيسي'),
  ('pharmacie','medical','Pharmacie','صيدلية','Pharmacie','Pharmacien','صيدلية','صيدلي',8,'pharmacie pharmacien parapharmacie صيدلية صيدلي farmacia'),
  ('infirmier','medical','Infirmier, soins','ممرض','Soins infirmiers','Infirmier','العلاج والتمريض','ممرض',0,'infirmier infirmiere soins a domicile ممرض ممرضة تمريض'),
  ('sage-femme','medical','Sage-femme','قابلة','Suivi de grossesse','Sage-femme','متابعة الحمل','قابلة',1,'sage femme maieuticienne قابلة'),
@@ -174,6 +174,26 @@ PRODUITS = {  # nom, nom AR, prix dès (HT), quantité de référence
  'certificats': ('Certificats médicaux','شهائد طبية',70,'1 000 certificats','1000 شهادة'),
  'fiches': ('Fiches patients','ملفات المرضى',312.5,'500 fiches','500 ملف'),
  'carnets': ('Carnets autocopiants','دفاتر بنسخ',None,'devis selon format','حسب المقاس'),
+ # Imprimés de métier (studio, 29/11/2026) : prix de la plus petite quantité
+ 'pochettes': ('Pochettes d’imagerie','حافظات التصوير الطبي',260,'500 pochettes','500 حافظة'),
+ 'bandes': ('Bandes de toilette','أشرطة المراحيض',150,'1 000 bandes','1000 شريط'),
+ 'portecartes': ('Porte-cartes clés','حافظات بطاقات المفاتيح',153,'500 porte-cartes','500 حافظة'),
+ 'accroches': ('Accroche-portes','معلقات الأبواب',204.25,'250 accroche-portes','250 معلقة'),
+ 'tombola': ('Carnets de tombola','دفاتر تومبولا',159.44,'20 carnets','20 دفتر'),
+ 'chevalets': ('Chevalets QR code','حوامل طاولة بكود QR',116.95,'50 chevalets','50 حاملا'),
+ 'minimenus': ('Mini-menus QR code','قوائم صغيرة بكود QR',137.25,'50 mini-menus','50 قائمة'),
+ 'sets': ('Sets de table','مفارش الطاولة',110,'1 000 sets','1000 مفرش'),
+ 'menus': ('Menus A4','قوائم طعام A4',218.15,'50 menus','50 قائمة'),
+ 'depliants': ('Dépliants 3 volets','مطويات بثلاث طيات',276.5,'500 dépliants','500 مطوية'),
+ 'flyers': ('Flyers A5','مناشير A5',244,'1 000 flyers','1000 منشور'),
+ 'affiches': ('Affiches A3','معلقات A3',96.35,'50 affiches','50 معلقة'),
+ 'etiquettes': ('Étiquettes produit','ملصقات المنتجات',100.5,'500 étiquettes','500 ملصقة'),
+ 'autocollants': ('Petits autocollants','ملصقات صغيرة',35,'500 autocollants','500 ملصقة'),
+ 'etiqcles': ('Étiquettes porte-clés','بطاقات المفاتيح',60,'500 étiquettes','500 بطاقة'),
+ 'colis': ('Étiquettes colis','ملصقات الطرود',79,'1 000 étiquettes','1000 ملصقة'),
+ 'boncadeaux': ('Bons cadeaux','قسائم هدايا',178.1,'100 bons','100 قسيمة'),
+ 'garanties': ('Certificats de garantie','شهائد ضمان',105.5,'250 certificats','250 شهادة'),
+ 'attestations': ('Attestations A4','شهائد A4',92.6,'50 attestations','50 شهادة'),
 }
 
 # ======================= Imprimés utiles par métier (29/11/2026) =======================
@@ -271,6 +291,38 @@ IMPRIMES = {
  'pepiniere': P('carnets cartes', 'facture devis bl recu', ''),
  'apiculture': P('cartes carnets', 'facture recu', ''),
 }
+# ======================= Imprimés propres au métier, ajoutés au studio (29/11/2026) =======================
+# Insérés après les deux premiers imprimés du métier (ou en tête : pochettes pour la radiologie).
+# Les imprimés qui passent dans le studio sortent de la liste « Aussi chez Technic Compo ».
+METIER_EN_PLUS = {
+ 'kinesitherapeute': 'depliants', 'laboratoire': 'depliants', 'radiologie': 'pochettes depliants', 'clinique': 'pochettes depliants affiches',
+ 'pharmacie': 'etiquettes flyers', 'opticien': 'garanties flyers boncadeaux', 'veterinaire': 'etiquettes',
+ 'expert-comptable': 'depliants', 'assurance': 'depliants flyers', 'immobilier': 'affiches depliants flyers', 'agence-voyage': 'depliants flyers affiches',
+ 'formation': 'attestations depliants flyers affiches', 'association': 'affiches flyers attestations', 'bureau-etudes': 'depliants',
+ 'transport-marchandises': 'colis depliants', 'transit': 'colis depliants', 'demenagement': 'flyers colis affiches', 'livraison': 'colis flyers',
+ 'entreprise-batiment': 'depliants', 'architecte': 'depliants', 'electricien': 'autocollants flyers', 'plombier': 'autocollants flyers',
+ 'menuiserie': 'flyers depliants', 'peinture-decoration': 'flyers', 'materiaux': 'flyers depliants affiches',
+ 'restaurant': 'menus chevalets minimenus sets depliants flyers boncadeaux', 'cafe': 'menus chevalets minimenus sets flyers',
+ 'patisserie': 'etiquettes depliants flyers', 'traiteur': 'depliants menus flyers etiquettes', 'fast-food': 'chevalets depliants sets flyers menus',
+ 'hotel': 'bandes portecartes accroches tombola chevalets minimenus menus sets depliants boncadeaux',
+ 'alimentation': 'flyers affiches etiquettes', 'boutique': 'boncadeaux flyers affiches', 'bijouterie': 'garanties boncadeaux flyers',
+ 'grossiste': 'colis depliants flyers', 'librairie': 'flyers affiches etiquettes', 'fleuriste': 'boncadeaux flyers etiquettes',
+ 'garage-mecanique': 'autocollants etiqcles flyers', 'carrosserie': 'etiqcles flyers', 'pieces-auto': 'garanties autocollants flyers',
+ 'location-voiture': 'flyers depliants', 'auto-ecole': 'attestations flyers affiches', 'lavage-auto': 'flyers',
+ 'coiffure': 'boncadeaux flyers', 'esthetique': 'boncadeaux depliants', 'parfumerie': 'boncadeaux etiquettes flyers', 'salle-sport': 'flyers affiches depliants',
+ 'services-informatiques': 'garanties autocollants depliants', 'agence-web': 'depliants flyers', 'telephonie': 'garanties flyers affiches', 'photographe': 'boncadeaux depliants flyers',
+ 'exploitation-agricole': 'etiquettes', 'huilerie': 'etiquettes depliants flyers', 'dattes': 'etiquettes colis', 'pepiniere': 'etiquettes flyers', 'apiculture': 'etiquettes flyers',
+}
+AUTRES_DANS_STUDIO = {'Affiches', 'Affiches de vitrine', 'Attestations (sur devis)', 'Certificats de garantie (sur devis)', 'Dépliants', 'Dépliants de présentation', 'Dépliants et menus',
+                      'Pochettes d’imagerie', 'Pochettes d’imagerie 25 × 35, 30 × 40 et 22,9 × 32,4'}
+REMPLACE_AUTRES = {'Stickers et chevalets QR': 'Stickers QR', 'Chevalets et stickers QR Scandar (chambres, réception)': 'Stickers QR Scandar (chambres, réception)'}
+for _slug, _codes in METIER_EN_PLUS.items():
+    _i = IMPRIMES[_slug]; _n = [c for c in _codes.split() if c not in _i['produits']]
+    _pos = 0 if _slug == 'radiologie' else min(2, len(_i['produits']))
+    _i['produits'][_pos:_pos] = _n
+    _i['autres'] = [REMPLACE_AUTRES.get(a, a) for a in _i['autres'] if a not in AUTRES_DANS_STUDIO]
+assert all(c in PRODUITS for _i in IMPRIMES.values() for c in _i['produits']), [c for _i in IMPRIMES.values() for c in _i['produits'] if c not in PRODUITS]
+
 DOCS_CARNETS = {'facture': ('Facture', 'فاتورة'), 'bl': ('Bon de livraison', 'وصل تسليم'), 'bc': ('Bon de commande', 'وصل طلب'), 'devis': ('Devis', 'عرض سعر'),
                 'recu': ('Reçu', 'وصل'), 'mission': ('Ordre de mission', 'أمر بمهمة'), 'reparation': ('Ordre de réparation', 'أمر بالتصليح'),
                 'intervention': ('Bon d’intervention', 'وصل تدخل'), 'salle': ('Bon de commande en salle', 'وصل طلب في القاعة')}
@@ -307,6 +359,6 @@ AUTRES_AR = {
  'Pack laboratoire : en-têtes et enveloppes à fenêtre pour les résultats': 'باقة المخبر: رؤوس رسائل وظروف بنافذة للنتائج', 'Pochettes de voyage (chemises à rabat)': 'حافظات السفر (ملفات بلسان)',
  'Pochettes d’accueil (chemises à rabat)': 'حافظات الاستقبال (ملفات بلسان)', 'Pochettes d’imagerie': 'حافظات التصوير الطبي',
  'Pochettes d’imagerie 25 × 35, 30 × 40 et 22,9 × 32,4': 'حافظات التصوير الطبي 25 × 35 و30 × 40 و22,9 × 32,4', 'Registres': 'سجلات', 'Sous-main calendrier': 'لوحة مكتب برزنامة',
- 'Sous-verres QR': 'قواعد كؤوس QR', 'Stickers QR': 'ملصقات QR', 'Stickers QR de vitrine': 'ملصقات QR للواجهة', 'Stickers et chevalets QR': 'ملصقات وحوامل QR',
+ 'Sous-verres QR': 'قواعد كؤوس QR', 'Stickers QR': 'ملصقات QR', 'Stickers QR de vitrine': 'ملصقات QR للواجهة', 'Stickers et chevalets QR': 'ملصقات وحوامل QR', 'Stickers QR Scandar (chambres, réception)': 'ملصقات QR من Scandar (الغرف، الاستقبال)',
 }
 assert {a for i in IMPRIMES.values() for a in i['autres']} <= set(AUTRES_AR), {a for i in IMPRIMES.values() for a in i['autres']} - set(AUTRES_AR)
