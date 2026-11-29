@@ -20,9 +20,9 @@ def section():
         <h2 class="sec-title" id="metiers-titre">Quel est votre métier ?</h2>
         <p class="sec-sub">Tapez-le ou touchez votre domaine : vous voyez les imprimés qu’il vous faut, déjà prêts à personnaliser en ligne.</p>
       </div>
-      <div class="rm" data-recherche-metier data-aide="Tapez votre métier, même avec une faute : « dentiste », « garage », « محامي »…" data-aide-etape="1"></div>
+      <div class="rm" data-recherche-metier data-aide="Tapez votre métier, même avec une faute : « dentiste », « garage », « محامي »…" data-aide-etape="2"></div>
     </div>
-    <div class="metiers-grille" data-aide="Ou touchez directement votre domaine pour voir ses imprimés" data-aide-etape="2">{tuiles}</div>
+    <div class="metiers-grille" data-aide="Ou touchez directement votre domaine pour voir ses imprimés" data-aide-etape="3">{tuiles}</div>
   </div>
 </section>
 <!-- METIERS:fin -->'''
