@@ -444,15 +444,32 @@ h1,h2,h3{letter-spacing:-.02em}
 .lien-x{margin-top:6px;border:none;background:none;color:#C2185B;font:600 .8rem 'Instrument Sans',sans-serif;cursor:pointer;padding:4px 0}
 .vg svg,.rappel-ic svg{width:100%;height:100%}
 .hero-logo{margin:-6px 0 18px;font-size:.92rem;color:var(--ink2)}.hero-logo b{color:var(--ink)}
+.outils-tete{display:flex;align-items:center;gap:8px;margin-inline-start:18px}
+@media(max-width:860px){.outils-tete{margin-inline-start:auto}.top .wrap .btn.petit{margin-left:0;margin-inline-start:8px}}
+@media(max-width:600px){.top .btn.petit{display:none}}
+.studio-barre{display:none}
+@media(max-width:760px){
+  .studio-barre{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(247,245,239,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .studio-barre button{min-height:50px;border:1px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+  .studio-barre button:active{transform:scale(.96)}
+  .studio-barre .fort{background:var(--ink);color:#fff;border-color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .studio-barre .fort small{font-size:.72rem;font-weight:500;opacity:.8}
+  .studio .atelier{padding-bottom:90px}
+  .studio{scroll-padding-bottom:96px;scroll-padding-top:70px}
+}
+.langue{text-decoration:none}
 </style>
+<link rel="alternate" hreflang="fr" href="https://techniccompo.tn/conception/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/conception/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/conception/">
+<link rel="stylesheet" href="/commun/site.css">
 </head>
-<body>
+<body data-visite="conception">
 <div class="cmyk" aria-hidden="true"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><span class="badge">TC</span><span>Technic <em>Compo</em></span></a>
     <nav class="liens" aria-label="Pages du site"><a href="/medical/">Médical</a><a href="/societes/">Sociétés</a><a href="/tarifs/">Tarifs</a><a href="/conception/" aria-current="page">Design studio</a></nav>
-    <a class="btn btn-ink petit" href="#designer">Parler au designer</a>
+    <span class="outils-tete"><button type="button" class="btn-loupe" data-ouvrir-recherche aria-label="Rechercher votre métier" data-aide="Trouvez les imprimés de votre métier (touche /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="langue" data-langue href="/ar/conception/" lang="ar" data-aide="Version arabe — النسخة العربية">ع</a></span>
+    <a class="btn btn-ink petit" href="#designer" data-aide="Notre designer crée ou refait votre logo et vos imprimés, avec proposition et prix par e-mail">Parler au designer</a>
   </div>
 </header>
 
@@ -475,16 +492,16 @@ h1,h2,h3{letter-spacing:-.02em}
   <div class="wrap catalogue" id="catalogue">
     <div class="rappel" id="rappel" hidden></div>
     <div class="etape-titre"><span>01</span><h2>Le produit</h2></div>
-    <div class="produits" id="produits"></div>
+    <div class="produits" id="produits" data-aide="Choisissez le produit : carte, en-tête, ordonnance…" data-aide-etape="1"></div>
     <p class="trio-info" id="trioInfo">Chaque modèle numéroté existe en <b>carte de visite</b>, <b>en-tête de lettre</b>, <b>enveloppe</b>, <b>chemise à rabat</b>, <b>bloc-notes</b> et, pour les médecins, <b>ordonnance</b>, <b>certificat médical</b> et <b>fiche patient</b> : même design, mêmes couleurs.</p>
     <div class="etape-titre"><span>02</span><h2>Votre métier, votre style</h2></div>
     <div class="filtres">
-      <div><p class="etiquette">Métier</p><div class="rangee" id="metiers"></div></div>
+      <div data-aide="Votre métier : les modèles et les exemples s’adaptent" data-aide-etape="2"><p class="etiquette">Métier</p><div class="rangee" id="metiers"></div></div>
       <div id="blocStyles"><p class="etiquette">Style</p><div class="rangee docs" id="styles"></div></div>
       <div id="blocDocs"><p class="etiquette">Document</p><div class="rangee docs" id="docs"></div></div>
     </div>
     <div class="etape-titre"><span>03</span><h2>Le modèle</h2><p>Touchez un modèle pour le personnaliser. Les pastilles changent la couleur.</p></div>
-    <div class="grille" id="grille"></div>
+    <div class="grille" id="grille" data-aide="Touchez un modèle pour l’ouvrir et le personnaliser" data-aide-etape="3"></div>
     <div style="text-align:center;margin:28px 0 0"><button type="button" class="btn btn-line" id="plus" hidden></button></div>
 
     <section class="designer" id="designer">
@@ -521,10 +538,10 @@ h1,h2,h3{letter-spacing:-.02em}
   <div class="cmyk" aria-hidden="true"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
 </footer>
 
-<div class="studio" id="studio" role="dialog" aria-modal="true" aria-labelledby="studioTitre">
+<div class="studio" id="studio" role="dialog" aria-modal="true" aria-labelledby="studioTitre" data-aide-groupe="studio">
   <div class="barre-h"><div class="wrap"><button type="button" id="fermerStudio">← Modèles</button><b id="studioTitre"></b><span class="sp"></span></div></div>
   <div class="wrap atelier">
-    <div class="scene-col"><div class="scene" id="scene"></div><div class="faces" id="faces"></div><p class="note" id="astuceLogo" style="text-align:center">Touchez l’aperçu pour ajouter votre logo</p><div class="trio" id="trio"></div><div class="autres" id="autres" aria-label="Autres designs"></div></div>
+    <div class="scene-col"><div class="scene" id="scene" data-aide="L’aperçu change pendant que vous tapez. Touchez-le pour ajouter votre logo" data-aide-etape="1"></div><div class="faces" id="faces"></div><p class="note" id="astuceLogo" style="text-align:center">Touchez l’aperçu pour ajouter votre logo</p><div class="trio" id="trio"></div><div class="autres" id="autres" aria-label="Autres designs"></div></div>
     <div class="panneau" id="panneau"></div>
   </div>
 </div>
@@ -2960,16 +2977,31 @@ function ouvrirStudio(design, couleur, met){
     {t:'Envoyer', resume:()=> '', corps:()=>[ formulaire(prod, e) ]},
   ];
   champsAr.hidden = true;
-  const blocs = etapes.map((x,i) => { const corps = el('div',{class:'corps'}, ...x.corps()); const tete = el('button',{type:'button', onclick:()=>ouvrirPas(ouvert===i?-1:i)}); return {x, el: el('div',{class:'pas'}, tete, corps), tete}; });
-  function majEtapes(){ sauverMemo(); blocs.forEach((b,i) => {
+  const AIDES = {'Design':['Changez la mise en page du modèle'], 'Couleur':['Choisissez vos couleurs : elles passent sur tous vos imprimés'],
+    'Vos textes et logo':['Tapez vos textes et ajoutez votre logo une seule fois : ils passent partout', 2], 'Quantité':['Choisissez la quantité : le prix s’affiche tout de suite', 4],
+    'Envoyer':['Vos coordonnées, puis validez : vous recevez l’aperçu et le devis par e-mail', 5]};
+  const blocs = etapes.map((x,i) => { const corps = el('div',{class:'corps'}, ...x.corps()); const a = AIDES[x.t] || [];
+    const tete = el('button',{type:'button', onclick:()=>ouvrirPas(ouvert===i?-1:i), 'data-aide':a[0], 'data-aide-etape':a[1]}); return {x, el: el('div',{class:'pas'}, tete, corps), tete}; });
+  let majEtapes = function(){ sauverMemo(); blocs.forEach((b,i) => {
     const r = b.x.resume(); b.el.classList.toggle('ouvert', i===ouvert); b.el.classList.toggle('fait', !!r || (b.x.pastille));
     b.tete.replaceChildren(el('span',{class:'n'}, String(i+1)), el('b',{}, b.x.t), b.x.pastille ? el('span',{style:`width:18px;height:18px;border-radius:50%;background:${fondPastille(e.couleur)}`}) : el('small',{}, r)); }); }
   function ouvrirPas(i){ ouvert = i; majEtapes(); }
+  const iPas = (t) => etapes.findIndex(x => x.t === t);
+  const allerPas = (t) => { const i = iPas(t); if (i < 0) return; ouvrirPas(i); requestAnimationFrame(() => blocs[i].el.scrollIntoView({block:'start', behavior:'smooth'})); };
+  const totalBarre = el('small',{});
+  const barreStudio = el('div',{class:'studio-barre', role:'navigation', 'aria-label':'Actions du studio'},
+    el('button',{type:'button', onclick:()=>{ studio.scrollTo({top:0, behavior:'smooth'}); }, 'data-aide':'Revoir l’aperçu de votre imprimé'}, 'Aperçu'),
+    el('button',{type:'button', onclick:()=>allerPas('Vos textes et logo'), 'data-aide':'Vos textes et votre logo'}, 'Mes textes'),
+    el('button',{type:'button', class:'fort', onclick:()=>allerPas(e.quantite ? 'Envoyer' : 'Quantité'), 'data-aide':'Choisir la quantité puis commander'}, el('b',{}, 'Commander'), totalBarre));
+  const majBarre = () => { const T = totalCommande(prod, e); totalBarre.textContent = e.quantite && T.total ? dt(T.total) + ' HT' : ''; };
+  studio.querySelector('.studio-barre')?.remove(); studio.append(barreStudio);
+  const _maj = majEtapes; majEtapes = function(){ _maj(); majBarre(); };
   panneau.replaceChildren(...blocs.map(b => b.el));
   teintes.addEventListener('click', majEtapes);
   ouvert = Math.max(0, etapes.findIndex(x => x.t === 'Vos textes et logo'));   // on ouvre directement « Vos textes et logo »
   rendreQte(); rendreExtras(); majEtapes(); rendreFaces(); rendreAutres(); rendu();
   studio.classList.add('ouvert'); studio.scrollTop = 0; document.body.style.overflow = 'hidden';
+  if (window.TC) setTimeout(() => window.TC.lancerVisite('studio'), 900);
 }
 
 /* ============ Envoi ============ */
@@ -3270,7 +3302,7 @@ function formulaire(prod, e){
     const coord = `Client : ${client.nom}${client.societe ? ' (' + client.societe + ')' : ''}\nE-mail : ${client.email}\nTéléphone : ${client.telephone || '—'}\nAdresse de livraison : ${[client.adresse, client.ville].filter(Boolean).join(', ') || '—'}\nMatricule fiscal : ${client.mf || '—'}`;
     const resume = `${auDesigner ? 'À AMÉLIORER PAR LE DESIGNER' : 'COMMANDE ' + numero + ' — BAT VALIDÉ PAR LE CLIENT le ' + quand + ' (à confirmer par téléphone par le commercial avant impression)'}\n\n${coord}\n\n${quoi}\nMétier : ${METIERS[e.metier].nom} · Couleur : ${e.couleur}\n${e.quantite ? 'Total : '+dt(prix)+' HT'+devisTxt + (auDesigner ? '' : ` + livraison ${dt(LIVRAISON)} HT = ${dt(F.ht)} HT · ${dt(F.ttc)} TTC (devis joint)`) : 'Quantité : à définir'}\n\n${lesTextes}${texteCert}${v.remarques.trim() ? '\n\nRemarques : '+v.remarques.trim() : ''}${estLogoBase(e.logo) ? (() => { const {id, compo} = lireLogoBase(e.logo), L = LOGO_PAR_ID[id]; return `\n\nLogo : logo de base n° ${id.slice(1)} (${L ? NOMS_STYLES[L.famille] + ', ' + L.nom : ''} · ${COMPOS[compo]}), aux couleurs du modèle ; fichiers SVG et PNG joints.`; })() : e.logo ? '\n\nLogo : fourni par le client (fichier joint).' : '\n\nLogo : aucun, l’emplacement reste vide sur les fichiers.'}${auDesigner ? '' : '\n\nFichiers joints : un PDF de production par produit (format fini, fond perdu 3 mm, traits de coupe, 300 dpi — 600 pour les cartes), le devis, et le logo du client s’il en a envoyé un. Le client a reçu de son côté l’aperçu filigrané et le devis.'}`;
     const fd = new FormData();
-    fd.append('form-name','conception'); fd.append('bot-field',''); fd.append('mode', auDesigner ? 'designer' : 'commande');
+    fd.append('form-name','conception'); fd.append('bot-field',''); fd.append('langue', document.documentElement.lang || 'fr'); fd.append('mode', auDesigner ? 'designer' : 'commande');
     for (const k of ['nom','societe','email','telephone','adresse','ville','mf']) fd.append(k, client[k]);
     fd.append('demande', resume);
     if (!auDesigner) {
@@ -3340,6 +3372,10 @@ function vitrine(){
   if (pr && PRODUITS[pr]) produit = pr;
   if (me && METIERS[me]) metier = me;
   if (st && PRODUITS[produit].styles && PRODUITS[produit].styles[st]) style = st;
+  /* Depuis une page métier : activité et fonction pré-remplies (sans écraser ce que le client a déjà tapé) */
+  let rempli = false;
+  for (const k of ['activite', 'fonction', 'activite_ar', 'fonction_ar']) { const v = (q.get(k) || '').trim().slice(0, 80); if (v && !(memo.champs[k] || '').trim()) { memo.champs[k] = v; rempli = true; } }
+  if (rempli) sauverMemo();
   galerie(); majRappel(); vitrine();
   const d = mo && PRODUITS[produit].designs.find(x => x.id.slice(1) === mo.padStart(3, '0'));
   if (d) ouvrirStudio(d, teinteDe(d), metier === 'tous' ? d.metiers[0] : metier);
@@ -3347,5 +3383,8 @@ function vitrine(){
 })();
 if (memo.logo) preparerMasque(memo.logo).then(() => { if (studio.classList.contains('ouvert') && window.rerendreStudio) window.rerendreStudio(); else galerie(); });
 </script>
+<script src="/commun/pictos.js" defer></script>
+<script src="/commun/metiers.js" defer></script>
+<script src="/commun/site.js" defer></script>
 </body>
 </html>

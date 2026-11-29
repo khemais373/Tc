@@ -162,10 +162,13 @@ html.lock,html.lock body{overflow:hidden}
 .tc-eco-tag{flex:none;font:700 10px/1 'JetBrains Mono',monospace;letter-spacing:.1em;padding:6px 8px;border-radius:8px;background:#0B7F71;color:#fff}
 .tc-eco span:nth-child(2){flex:1}.tc-eco-go{color:#94A3B8;font-size:16px}
 </style>
+<link rel="alternate" hreflang="fr" href="https://techniccompo.tn/medical/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/medical/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/medical/">
+<link rel="stylesheet" href="/commun/site.css">
 </head>
 <body>
 <nav class="tcnav" style="--nv-bg:#F7F5EF;--nv-line:#E7E3D8;--nv-ink:#12151A;--nv-mut:#6E747C">
   <a class="home" href="/"><span class="bdg">TC</span> techniccompo.tn</a>
+  <a href="/metier/" data-aide="Trouvez les imprimés de votre métier">Métiers</a>
   <a href="/medical/" class="on">Médical</a>
   <a href="/conception/?metier=medical">Design studio</a>
   <a href="/medical/?espace=img">Imagerie</a>
@@ -175,6 +178,7 @@ html.lock,html.lock body{overflow:hidden}
   <a href="/scandar/commander/">Scandar Hôtel</a>
   <a href="/tarifs/">Tarifs</a>
   <a href="/partenaires/">Partenaires</a>
+  <a class="tc-langue" data-langue href="/ar/" lang="ar" data-aide="Version arabe du site — النسخة العربية">ع عربي</a>
 </nav>
 
 
@@ -2196,5 +2200,8 @@ document.getElementById('account-ville').innerHTML =
 renderProducts(); refreshProfileChip(); updateBadge(); renderCartBar(); initCropEvents();
 
 </script>
+<script src="/commun/pictos.js" defer></script>
+<script src="/commun/metiers.js" defer></script>
+<script src="/commun/site.js" defer></script>
 </body>
 </html>

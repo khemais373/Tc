@@ -686,8 +686,34 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
 @media(max-width:1020px){.studio-grid{grid-template-columns:repeat(2,1fr)}.studio-steps{grid-template-columns:1fr}.st-vis{height:210px}}
 @media(max-width:560px){.studio-grid{gap:12px}.st-vis{height:160px;padding:14px}.st-tx{padding:12px 14px 14px}.st-tx b{font-size:.8rem}.st-tx>span:not(.st-go){display:none}.st-tile.fonce{min-height:0;padding:20px;grid-column:span 2}}
 </style>
+<!-- METIERS-CSS:debut --><style>
+.metiers-sec{border-bottom:1px solid var(--line);background:var(--paper)}
+.metiers-in{max-width:1320px;margin:0 auto;padding:72px 40px 80px}
+.metiers-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:end;margin-bottom:36px}
+.metiers-tete .sec-sub{margin-top:12px}
+.metiers-grille{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.mt{display:flex;flex-direction:column;gap:14px;padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--card);min-height:150px;transition:border-color .15s ease,transform .16s cubic-bezier(.23,1,.32,1),box-shadow .2s ease}
+.mt-ic{width:48px;height:48px;border-radius:14px;background:var(--paper2);color:var(--ink);display:grid;place-items:center;transition:background .15s ease,color .15s ease}
+.mt-ic svg{width:32px;height:32px}
+.mt-tx{display:flex;flex-direction:column;gap:4px}
+.mt-tx b{font-size:.98rem;font-weight:600;line-height:1.25}
+.mt-tx small{font-size:.8rem;color:var(--ink3);line-height:1.35}
+.mt:active{transform:scale(.98)}
+@media (hover:hover) and (pointer:fine){.mt:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(18,21,26,.45)}.mt:hover .mt-ic{background:var(--ink);color:#fff}}
+.mt-autre{border-style:dashed;border-color:var(--line2);background:transparent}
+.mt-autre .mt-ic svg{width:22px;height:22px}
+@media(max-width:1180px){.metiers-grille{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1020px){.metiers-in{padding:56px 22px 60px}.metiers-tete{grid-template-columns:1fr;gap:22px;align-items:start}}
+@media(max-width:640px){.metiers-grille{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mt{min-height:0;padding:12px 8px;gap:8px;align-items:center;text-align:center;border-radius:14px}.mt-ic{width:42px;height:42px}.mt-ic svg{width:28px;height:28px}.mt-tx b{font-size:.8rem}.mt-tx small{display:none}}
+@media(max-width:360px){.metiers-grille{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nav-outils{display:flex;align-items:center;gap:8px;margin-inline-start:16px}
+@media(max-width:600px){.hero-cta{flex-direction:column;align-items:stretch}.hero-cta .btn{justify-content:center;width:100%}}
+@media(max-width:1020px){.nav-outils{margin-inline-start:auto;margin-inline-end:10px}}
+</style><!-- METIERS-CSS:fin -->
+<link rel="stylesheet" href="/commun/site.css">
+<link rel="alternate" hreflang="fr" href="https://techniccompo.tn/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/">
 </head>
-<body>
+<body data-visite="accueil" data-barre="accueil">
 
 <!-- Préchargeur : calage presse CMJN -->
 <div class="loader" id="loader" aria-hidden="true">
@@ -714,14 +740,19 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
     <li><a href="/scandar/">Scandar</a></li>
     <li><a href="/tarifs/">Tarifs</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="/conception/" class="nstudio"><i aria-hidden="true"></i>Design studio</a></li>
-    <li><a href="#envoyer-demande" class="nbtn">Demander un devis</a></li>
+    <li><a href="/conception/" class="nstudio" data-aide="Créez vos imprimés en ligne, prix affichés"><i aria-hidden="true"></i>Design studio</a></li>
+    <li><a href="#envoyer-demande" class="nbtn" data-aide="Un prix ferme sous 2 h, sans engagement">Demander un devis</a></li>
   </ul>
+  <div class="nav-outils">
+    <button type="button" class="btn-loupe" data-ouvrir-recherche aria-label="Rechercher votre métier" data-aide="Trouvez les imprimés de votre métier (raccourci : touche /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="langue" data-langue href="/ar/" lang="ar" hreflang="ar" data-aide="Version arabe du site — النسخة العربية">ع</a>
+  </div>
   <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
 
 <div class="mmenu" id="mmenu">
   <a href="/conception/" class="m-studio"><i aria-hidden="true"></i>Design studio<small>Créer en ligne</small></a>
+  <a href="/metier/">Tous les métiers</a>
   <a href="/medical/">Imprimés médicaux</a>
   <a href="#espaces">Nos espaces</a>
   <a href="/medical/?espace=labo">Laboratoires</a>
@@ -749,8 +780,8 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
       <h1 class="reveal-print">Le papier,<br>version <span class="t">connectée</span>.</h1>
       <p class="hero-sub reveal">Le savoir-faire de l'offset traditionnel allié aux QR codes dynamiques. Carnets, imprimés médicaux, papeterie — et des supports vivants, mesurables et mis à jour à distance.</p>
       <div class="hero-cta reveal">
-        <a href="#envoyer-demande" class="btn btn-ink">Demander un devis <span class="ar">→</span></a>
-        <a href="/conception/" class="btn btn-teal">Créer mon design <span class="ar">→</span></a>
+        <a href="#envoyer-demande" class="btn btn-ink" data-aide="Décrivez votre travail : nous vous envoyons un prix sous 2 h" data-aide-etape="4">Demander un devis <span class="ar">→</span></a>
+        <a href="/conception/" class="btn btn-teal" data-aide="Ouvrez le studio : choisissez un modèle, tapez vos textes, voyez le résultat tout de suite" data-aide-etape="3">Créer mon design <span class="ar">→</span></a>
       </div>
       <a href="#connecte" class="hero-qr reveal">Découvrir le QR connecté <span class="ar">→</span></a>
       <div class="hero-specs reveal">
@@ -773,6 +804,20 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
   </div>
 </section>
 
+<!-- METIERS:debut -->
+<section class="metiers-sec" id="metiers" aria-labelledby="metiers-titre">
+  <div class="metiers-in">
+    <div class="metiers-tete">
+      <div>
+        <h2 class="sec-title" id="metiers-titre">Quel est votre métier ?</h2>
+        <p class="sec-sub">Tapez-le ou touchez votre domaine : vous voyez les imprimés qu’il vous faut, déjà prêts à personnaliser en ligne.</p>
+      </div>
+      <div class="rm" data-recherche-metier data-aide="Tapez votre métier, même avec une faute : « dentiste », « garage », « محامي »…" data-aide-etape="1"></div>
+    </div>
+    <div class="metiers-grille" data-aide="Ou touchez directement votre domaine pour voir ses imprimés" data-aide-etape="2"><a class="mt" href="/metier/sante/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M42 24h16v18h18v16H58v18H42V58H24V42h18z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-tx"><b>Santé</b><small>Ordonnances, certificats, cartes</small></span></a><a class="mt" href="/metier/transport/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M18 40h38v26H18zM56 48h14l9 10v8H56" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="68" r="6" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="67" cy="68" r="6" fill="none" stroke="currentColor" stroke-width="5.5"/></svg></span><span class="mt-tx"><b>Transport</b><small>Bons de livraison, cartes, en-têtes</small></span></a><a class="mt" href="/metier/btp/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M22 50L50 26l28 24M30 44v32h40V44" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 76V60h12v16" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-tx"><b>BTP</b><small>En-têtes, chemises, cartes</small></span></a><a class="mt" href="/metier/restauration/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M34 24v14M40 24v14M46 24v14M34 38c0 6 12 6 12 0M40 42v34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 24c-7 7-7 23 0 28v24" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-tx"><b>Restauration</b><small>Bons de commande, cartes, blocs</small></span></a><a class="mt" href="/metier/commerce/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M26 40h48l-4 36H30zM40 40v-6c0-6 4-10 10-10s10 4 10 10v6" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-tx"><b>Commerce</b><small>Factures, reçus, cartes</small></span></a><a class="mt" href="/metier/garage/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M18 62v-9l9-2 8-12h26l11 12 10 2v9H18zM39 39v12M27 51h46" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="62" r="6" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="67" cy="62" r="6" fill="none" stroke="currentColor" stroke-width="5.5"/></svg></span><span class="mt-tx"><b>Garage et auto</b><small>Ordres de réparation, cartes</small></span></a><a class="mt" href="/metier/beaute/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M40 58L70 26M56 58L30 26" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="36" cy="66" r="8" fill="none" stroke="currentColor" stroke-width="5.5"/><circle cx="60" cy="66" r="8" fill="none" stroke="currentColor" stroke-width="5.5"/></svg></span><span class="mt-tx"><b>Beauté</b><small>Cartes, blocs-notes, en-têtes</small></span></a><a class="mt" href="/metier/bureau-conseil/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><rect x="22" y="38" width="56" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/><path d="M40 38v-8h20v8M22 54h56M46 54v6h8v-6" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-tx"><b>Bureau et conseil</b><small>En-têtes, chemises, cartes</small></span></a><a class="mt" href="/metier/informatique/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><rect x="20" y="28" width="60" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round"/><path d="M42 64v8M32 74h36" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-tx"><b>Informatique et communication</b><small>Cartes, en-têtes, chemises</small></span></a><a class="mt" href="/metier/avocat/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M50 24v50M36 76h28M26 34h48" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 34l-8 18h16zM74 34l-8 18h16z" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="24" r="3" fill="currentColor"/></svg></span><span class="mt-tx"><b>Avocat et justice</b><small>En-têtes bilingues, chemises</small></span></a><a class="mt" href="/metier/agriculture/"><span class="mt-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M26 74c0-26 16-46 48-48-2 30-20 48-48 48zM26 74l28-28" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="mt-tx"><b>Agriculture</b><small>Cartes, bons de livraison</small></span></a><a class="mt mt-autre" href="/conception/#designer"><span class="mt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="mt-tx"><b>Un autre métier</b><small>Notre designer s’en occupe</small></span></a></div>
+  </div>
+</section>
+<!-- METIERS:fin -->
 <!-- ============ MARQUEE ============ -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track" id="mqtrack">
@@ -1212,7 +1257,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
         <div class="fcol"><h4>Contact</h4><ul><li><a href="tel:+21624678721">+216 24 678 721</a></li><li><a href="tel:+21621730367">+216 21 730 367</a></li><li><a href="mailto:hello@techniccompo.tn">hello@techniccompo.tn</a></li><li><a href="#envoyer-demande">Demander un devis</a></li></ul></div>
       </div>
     </div>
-    <div class="fbot"><p>© 2026 Technic Compo SARL · Tous droits réservés.</p><p>Fait à Tunis 🇹🇳</p></div>
+    <div class="fbot"><p>© 2026 Technic Compo SARL · Tous droits réservés.</p><p><button type="button" class="aide-relancer" data-lancer-visite><b>?</b>Revoir la visite guidée</button></p><p>Fait à Tunis 🇹🇳</p></div>
   </div>
 </footer>
 
@@ -1511,5 +1556,8 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
     },{passive:true});
   })();
 </script>
+<script src="/commun/pictos.js" defer></script>
+<script src="/commun/metiers.js" defer></script>
+<script src="/commun/site.js" defer></script>
 </body>
 </html>
