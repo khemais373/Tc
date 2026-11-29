@@ -7,7 +7,7 @@
 <meta name="description" content="Studio de conception Technic Compo : choisissez un modèle, ajoutez votre logo une fois, et retrouvez-le sur vos cartes de visite, en-têtes, enveloppes, chemises, blocs-notes et imprimés médicaux. Ou parlez à notre designer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@500;600&family=Raleway:wght@300;600&family=Poppins:wght@400;600&family=Lora:ital@0;1&family=Oswald:wght@500;600&family=Cinzel:wght@600&family=Josefin+Sans:wght@600;700&family=Libre+Baskerville:ital,wght@0,700;1,400&family=DM+Serif+Display&family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Reem+Kufi:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=El+Messiri:wght@400;700&family=Changa:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Unbounded:wght@500;600;700&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Raleway:wght@300;600&family=Poppins:wght@400;600&family=Lora:ital@0;1&family=Oswald:wght@500;600&family=Cinzel:wght@600&family=Josefin+Sans:wght@600;700&family=Libre+Baskerville:ital,wght@0,700;1,400&family=DM+Serif+Display&family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Reem+Kufi:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=El+Messiri:wght@400;700&family=Changa:wght@400;700&family=Almarai:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23101418'/><text x='50' y='66' font-size='46' font-weight='700' text-anchor='middle' fill='%230DAF9B' font-family='Arial'>TC</text></svg>">
 <style>
 :root{
@@ -484,7 +484,7 @@ h1,h2,h3{letter-spacing:-.02em}
         <p class="hero-sub">Choisissez un modèle, ajoutez votre logo et vos textes une seule fois : ils passent sur la carte, l’en-tête, l’enveloppe et tous vos imprimés.</p>
         <div class="hero-cta"><a class="btn btn-ink" href="#catalogue">Choisir un modèle <span class="ar">→</span></a><a class="btn btn-line" href="#designer">Parler à notre designer</a></div>
         <p class="hero-logo">Pas de logo ? Choisissez-en un parmi nos <b>logos de base</b>, inclus avec votre commande.</p>
-        <div class="hero-specs"><span><b>219</b>modèles</span><span><b>10</b>produits assortis</span><span><b>FR · ع</b>français et arabe</span><span><b>BAT</b>avant impression</span></div>
+        <div class="hero-specs"><span><b>869</b>modèles de cartes</span><span><b>10</b>produits assortis</span><span><b>FR · ع</b>français et arabe</span><span><b>BAT</b>avant impression</span></div>
       </div>
       <div class="vitrine" id="vitrine" aria-hidden="true"></div>
     </div>
@@ -1128,7 +1128,7 @@ const VERSOS = {
 };
 
 /* ---------- Bibliothèque complète, du plus simple au plus travaillé ---------- */
-const STYLES = {tous:'Tous', eco:'Pack médical éco', simple:'Simples', moderne:'Modernes', couleur:'Couleur', prestige:'Prestige', creatif:'Créatifs', signature:'Signature', sante:'Santé premium'};
+const STYLES = {tous:'Tous', eco:'Pack médical éco', simple:'Simples', moderne:'Modernes', couleur:'Couleur', prestige:'Prestige', creatif:'Créatifs', signature:'Signature', sante:'Santé premium', identite:'Identité métier', luxe:'Premium', geo:'Géométrie colorée', formes:'Formes'};
 const versoSimple = (f,c) => fond(c) + logo(f, CW/2-9, CH/2-13, 18, c, c) + txt(CW/2, CH/2+13, f.societe, 3.4, {bold:true, anchor:'middle', fill:'#fff', ls:0.3, max:LU});
 /* ============ Série Signature : 50 designs premium, faisables en offset (aplats, filets ≥ 0,15 mm, deux tons) ============
    Chaque design = un motif dessiné (patrimoine tunisien, haute facture, géométrie, cartographie, métiers)
@@ -2069,7 +2069,1104 @@ SPEC_ENTETE.eco = {'Éco · Classique':{tete:'centre', pied:'ligne', ff:'montser
   'Éco · Bandeau':{tete:'droite', pied:'colonnes', ff:'montserrat'}, 'Éco · Bilingue':{tete:'centre', pied:'ligne', ff:'montserrat'}};
 SPEC_ENTETE.signature = Object.fromEntries([...SIGNATURE, ...AVOCATS].map(d => [d.nom, d.a4]));
 SPEC_ENTETE.sante = Object.fromEntries(SANTE.map(d => [d.nom, d.a4]));
-const ENTETES = CARTES.map((d, i) => {
+
+/* ============ Nouveaux modèles de cartes de visite (29 nov. 2026) ============
+   Lot 1 « Formes » (50), lot 2 « Premium » (50), lot 3 « Géométrie colorée » (100), lot 4 « Identité métier » (450, 10 par sous-métier).
+   Moteurs et données : outils/templates/. Les autres imprimés de ces modèles reprennent l'identité existante la plus proche (assortiDe). */
+/* Moteur de templates de cartes de visite (8,5 × 5,5 cm) — Technic Compo
+   Un template = un DÉCOUPAGE de la surface (formes) + une DISPOSITION des textes (nom, fonction, coordonnées, logo).
+   Polices et couleurs ne comptent pas : le client les change. Le moteur assemble, le test de silhouette trie.
+   S'exécute dans la page du studio (conception/index.html) : utilise tc, logo, icone, PF, MS, POLICES, CW, CH, M, uid. */
+(function(){
+const W = CW, H = CH;
+const r2 = (v) => +(+v).toFixed(2);
+const P = (pts) => pts.map(p => p.map(r2).join(',')).join(' ');
+const blanc = '#ffffff', gris = '#3A3A3A', gris2 = '#6A6A6A';
+
+/* ---------- Découpages ----------
+   z  = zone blanche où vont les textes {x0, x1, y0, y1}
+   zc = zone colorée qui reçoit un élément en blanc : 'logo', 'coords' ou 'nom' (le reste va dans z) */
+const D = [];
+const dec = (id, fam, nom, dessin, z, zc) => D.push({id, fam, nom, dessin, z, zc});
+
+dec('nu', 'Épurés', 'Page blanche', () => '', {x0:6, x1:79, y0:6, y1:49});
+dec('filet_g', 'Épurés', 'Filet vertical', (c,a) => `<rect x="0" y="0" width="2.2" height="${H}" fill="${c}"/><rect x="2.2" y="0" width="0.8" height="${H}" fill="${a}"/>`, {x0:9, x1:79, y0:6, y1:49});
+dec('bande_h_logo', 'Bandes', 'Bandeau haut', (c,a) => `<rect width="${W}" height="13" fill="${c}"/><rect y="13" width="${W}" height="0.9" fill="${a}"/>`, {x0:6, x1:79, y0:18.5, y1:49}, {role:'logo', x0:6, x1:79, y0:2, y1:11});
+dec('bande_b_coords', 'Bandes', 'Bandeau bas', (c,a) => `<rect y="${H-12}" width="${W}" height="12" fill="${c}"/><rect y="${H-12.9}" width="${W}" height="0.9" fill="${a}"/>`, {x0:6, x1:79, y0:6, y1:39}, {role:'coords', x0:6, x1:79, y0:H-12, y1:H});
+dec('bande_g_logo', 'Bandes', 'Colonne gauche', (c,a) => `<rect width="25" height="${H}" fill="${c}"/><rect x="25" width="0.9" height="${H}" fill="${a}"/>`, {x0:31, x1:79, y0:6, y1:49}, {role:'logo', x0:0, x1:25, y0:0, y1:H});
+dec('bande_d_logo', 'Bandes', 'Colonne droite', (c,a) => `<rect x="${W-25}" width="25" height="${H}" fill="${c}"/><rect x="${W-25.9}" width="0.9" height="${H}" fill="${a}"/>`, {x0:6, x1:54, y0:6, y1:49}, {role:'logo', x0:W-25, x1:W, y0:0, y1:H});
+dec('moitie_nom', 'Moitiés', 'Moitié nom', (c,a) => `<rect width="40" height="${H}" fill="${c}"/><rect x="6" y="${H-9}" width="10" height="0.9" fill="${a}"/>`, {x0:45, x1:80, y0:7, y1:48}, {role:'nom', x0:6, x1:36, y0:6, y1:49});
+dec('tiers_nom', 'Moitiés', 'Tiers haut nom', (c,a) => `<rect width="${W}" height="21" fill="${c}"/><rect x="6" y="21" width="16" height="1.2" fill="${a}"/>`, {x0:6, x1:79, y0:27, y1:50}, {role:'nom', x0:6, x1:79, y0:4, y1:19});
+dec('echarpe', 'Diagonales', 'Écharpe', (c,a) => `<polygon points="${P([[50,H],[W,22],[W,32],[61,H]])}" fill="${c}"/><polygon points="${P([[63.5,H],[W,34.5],[W,37.5],[66.5,H]])}" fill="${a}"/>`, {x0:6, x1:54, y0:6, y1:49});
+dec('coin_plie', 'Coins', 'Coin plié', (c,a) => `<polygon points="${P([[W-18,0],[W,0],[W,18]])}" fill="${c}"/><polygon points="${P([[W-18,0],[W,18],[W-18,18]])}" fill="${a}" fill-opacity=".85"/>`, {x0:6, x1:64, y0:6, y1:49});
+dec('escalier', 'Formes', 'Marches', (c,a) => `<rect x="${W-30}" y="${H-8}" width="30" height="8" fill="${a}"/><rect x="${W-20}" y="${H-16}" width="20" height="16" fill="${c}"/><rect x="${W-10}" y="${H-26}" width="10" height="26" fill="${c}" fill-opacity=".75"/>`, {x0:6, x1:52, y0:6, y1:49});
+dec('demi_soleil', 'Cercles', 'Demi-soleil', (c,a) => `<circle cx="${W/2}" cy="${H+2}" r="15" fill="${c}"/><circle cx="${W/2}" cy="${H+2}" r="18" fill="none" stroke="${a}" stroke-width="0.8"/>`, {x0:8, x1:77, y0:5, y1:37});
+dec('pilule_logo', 'Cercles', 'Pilule droite', (c,a) => `<rect x="${W-27}" y="7" width="45" height="41" rx="20.5" fill="${c}"/><rect x="${W-30}" y="7" width="0.9" height="41" fill="${a}"/>`, {x0:6, x1:53, y0:6, y1:49}, {role:'logo', x0:W-27, x1:W, y0:7, y1:48});
+dec('cadre_l', 'Cadres', 'Équerre', (c,a) => `<rect x="4" y="4" width="22" height="1.3" fill="${c}"/><rect x="4" y="4" width="1.3" height="22" fill="${c}"/><rect x="${W-26}" y="${H-5.3}" width="22" height="1.3" fill="${a}"/><rect x="${W-5.3}" y="${H-26}" width="1.3" height="22" fill="${a}"/>`, {x0:9, x1:76, y0:9, y1:46});
+dec('mosaique', 'Formes', 'Mosaïque', (c,a) => `<rect x="${W-23}" y="6" width="8" height="8" fill="${c}"/><rect x="${W-14}" y="6" width="8" height="8" fill="${a}"/><rect x="${W-23}" y="15" width="8" height="8" fill="${a}" fill-opacity=".5"/><rect x="${W-14}" y="15" width="8" height="8" fill="${c}" fill-opacity=".85"/>`, {x0:6, x1:58, y0:6, y1:49});
+dec('hexa_logo', 'Formes', 'Hexagone', (c,a) => { const pts = [0,1,2,3,4,5].map(i => { const t = Math.PI/180*(60*i-30); return [17+15*Math.cos(t), H/2+15*Math.sin(t)]; });
+  const pts2 = [0,1,2,3,4,5].map(i => { const t = Math.PI/180*(60*i-30); return [17+17.2*Math.cos(t), H/2+17.2*Math.sin(t)]; });
+  return `<polygon points="${P(pts)}" fill="${c}"/><polygon points="${P(pts2)}" fill="none" stroke="${a}" stroke-width="0.7"/>`; }, {x0:37, x1:80, y0:6, y1:49}, {role:'logo', x0:4, x1:30, y0:H/2-13, y1:H/2+13});
+dec('vague_g', 'Vagues', 'Vague gauche', (c,a) => `<path d="M0 0H16C24 9 10 18 18 27.5S26 46 16 ${H}H0Z" fill="${c}"/><path d="M16 0C24 9 10 18 18 27.5S26 46 16 ${H}" fill="none" stroke="${a}" stroke-width="0.9" transform="translate(2.2 0)"/>`, {x0:28, x1:79, y0:6, y1:49});
+dec('onglet_nom', 'Bandes', 'Onglet du nom', (c,a) => `<rect x="0" y="9" width="58" height="16" fill="${c}"/><rect x="58" y="9" width="2.4" height="16" fill="${a}"/>`, {x0:6, x1:79, y0:30, y1:50}, {role:'nom', x0:6, x1:54, y0:10, y1:24});
+dec('points_d', 'Motifs', 'Trame de points', (c,a) => { let s = ''; for (let i = 0; i < 7; i++) for (let j = 0; j < 9; j++) s += `<circle cx="${r2(W-4-i*3.6)}" cy="${r2(4+j*3.6)}" r="${r2(0.55+0.05*(6-i))}" fill="${(i+j)%5 ? c : a}" fill-opacity="${r2(1-i*0.12)}"/>`; return s; }, {x0:6, x1:58, y0:6, y1:49});
+dec('double_bande', 'Bandes', 'Double bande', (c,a) => `<rect width="${W}" height="2.4" fill="${c}"/><rect y="${H-7}" width="${W}" height="7" fill="${a}"/><rect y="${H-8.2}" width="${W}" height="0.5" fill="${c}"/>`, {x0:6, x1:79, y0:7, y1:44});
+dec('ruban', 'Motifs', 'Ruban', (c,a) => `<polygon points="${P([[W-17,0],[W-7,0],[W-7,24],[W-12,20],[W-17,24]])}" fill="${a}"/><rect x="${W-17}" y="0" width="10" height="2" fill="${c}"/>`, {x0:6, x1:64, y0:6, y1:49});
+dec('arc_coin', 'Cercles', 'Quart de cercle', (c,a) => `<path d="M0 ${H-24}A24 24 0 0 1 24 ${H}H0Z" fill="${c}"/><path d="M0 ${H-29}A29 29 0 0 1 29 ${H}" fill="none" stroke="${a}" stroke-width="0.9"/>`, {x0:33, x1:79, y0:6, y1:49});
+dec('barres_v', 'Motifs', 'Trois barres', (c,a) => `<rect x="5" y="6" width="1.6" height="43" fill="${c}"/><rect x="8.2" y="14" width="1.6" height="35" fill="${a}"/><rect x="11.4" y="24" width="1.6" height="25" fill="${c}" fill-opacity=".45"/>`, {x0:17, x1:79, y0:6, y1:49});
+dec('cercles_d', 'Cercles', 'Cercles croisés', (c,a) => `<circle cx="${W+1}" cy="12" r="17" fill="${c}"/><circle cx="${W-6}" cy="${H+2}" r="13" fill="${a}" fill-opacity=".9"/>`, {x0:6, x1:60, y0:6, y1:49});
+dec('trapeze_coords', 'Diagonales', 'Socle incliné', (c,a) => `<polygon points="${P([[0,H-11],[W,H-17],[W,H],[0,H]])}" fill="${c}"/><polygon points="${P([[0,H-12.6],[W,H-18.6],[W,H-17.6],[0,H-11.6]])}" fill="${a}"/>`, {x0:6, x1:79, y0:6, y1:34}, {role:'coords', x0:6, x1:79, y0:H-10, y1:H-1});
+dec('cartouche', 'Cadres', 'Cartouche', (c,a) => `<rect x="12" y="8" width="${W-24}" height="22" fill="none" stroke="${c}" stroke-width="0.7"/><rect x="${W/2-5}" y="29.3" width="10" height="1.4" fill="${a}"/>`, {x0:8, x1:77, y0:33, y1:50}, {role:'nomcadre', x0:14, x1:W-14, y0:10, y1:28});
+dec('bande_texte_v', 'Bandes', 'Bande à texte vertical', (c,a) => `<rect width="12" height="${H}" fill="${c}"/><rect x="12" width="0.8" height="${H}" fill="${a}"/>`, {x0:18, x1:79, y0:6, y1:49}, {role:'societe_v', x0:0, x1:12, y0:0, y1:H});
+dec('chevron_g', 'Diagonales', 'Flèche gauche', (c,a) => `<polygon points="${P([[0,0],[14,0],[24,H/2],[14,H],[0,H]])}" fill="${c}"/><polygon points="${P([[16,0],[19,0],[29,H/2],[19,H],[16,H],[26,H/2]])}" fill="${a}"/>`, {x0:33, x1:79, y0:6, y1:49});
+dec('fenetre', 'Cadres', 'Fenêtre', (c,a) => `<rect x="${W-30}" y="6" width="24" height="24" fill="${c}"/><rect x="${W-33}" y="9" width="24" height="24" fill="none" stroke="${a}" stroke-width="0.8"/>`, {x0:6, x1:50, y0:6, y1:49}, {role:'logo', x0:W-30, x1:W-6, y0:6, y1:30});
+dec('ligne_mediane', 'Épurés', 'Ligne médiane', (c,a) => `<rect x="6" y="${H/2-0.25}" width="${W-12}" height="0.5" fill="${c}"/><rect x="6" y="${H/2-1}" width="9" height="2" fill="${a}"/>`, {x0:6, x1:79, y0:6, y1:49}, {role:'mediane'});
+dec('bloc_bas_g', 'Formes', 'Bloc d’angle', (c,a) => `<rect x="0" y="${H-20}" width="36" height="20" fill="${c}"/><rect x="36" y="${H-20}" width="3" height="20" fill="${a}"/>`, {x0:6, x1:79, y0:6, y1:31}, {role:'nom', x0:5, x1:33, y0:H-19, y1:H-2});
+
+/* ---------- Dispositions des textes ----------
+   Chaque disposition écrit dans z ; o = {sans:{logo,coords,nom}, ff (police du nom), c, a} */
+const nomF = (o) => o.ff || PF;
+function blocNom(f, x, y, o, al, larg, inv){
+  const an = al === 'g' ? null : (al === 'c' ? 'middle' : 'end');
+  return tc(x, y, f.nom, 4.6, {f: o.ff === MS ? null : 'pf', ff:nomF(o), w:700, anchor:an, fill: inv ? blanc : o.c, max:larg})
+    + tc(x, y + 4.6, f.fonction, 2.5, {w:600, ls:0.35, anchor:an, fill: inv ? '#ffffffd0' : o.aT, max:larg});
+}
+function lignesCoords(f, x, y, o, al, larg, inv, quoi=['tel','email','site','adresse'], pas=4.1){
+  const an = al === 'g' ? null : (al === 'c' ? 'middle' : 'end');
+  return quoi.filter(k => f[k]).map((k, i) => tc(x, y + i*pas, f[k], 2.15, {anchor:an, fill: inv ? '#ffffffe0' : gris, max:larg})).join('');
+}
+function lignesIcones(f, x, y, o, larg, inv){
+  return ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => icone(k, x+1.5, y + i*4.6 - 0.8, 1.5, inv ? blanc : o.c, inv ? o.c : blanc) + tc(x + 4.4, y + i*4.6, f[k], 2.15, {fill: inv ? '#ffffffe0' : gris, max:larg - 4.4})).join('');
+}
+const unLigne = (f) => [f.tel, f.email].filter(Boolean).join('   ·   ');
+const deuxLigne = (f) => [f.site, f.adresse].filter(Boolean).join('   ·   ');
+const S = [];
+const disp = (id, nom, min, ecrire) => S.push({id, nom, min, ecrire});
+/* min = {w, h} de la zone blanche nécessaire */
+disp('pile', 'Empilé à gauche', {w:42, h:40}, (f, z, o) => { let s = '', y = z.y0;
+  if (!o.sans.logo) { s += logo(f, z.x0, y, 10, o.c); y += 15.5; } else y += 4;
+  if (!o.sans.nom) { s += blocNom(f, z.x0, y, o, 'g', z.x1 - z.x0); y += 10.5; }
+  if (!o.sans.coords) s += lignesCoords(f, z.x0, Math.max(y + 1, z.y1 - 4.1*3 - 0.5), o, 'g', z.x1 - z.x0);
+  return s; });
+disp('haut_bas', 'Nom en haut, coordonnées en bas', {w:52, h:34}, (f, z, o) => { let s = '';
+  if (!o.sans.nom) s += blocNom(f, z.x0, z.y0 + 4.2, o, 'g', z.x1 - z.x0 - (o.sans.logo ? 0 : 14));
+  if (!o.sans.logo) s += logo(f, z.x1 - 10, z.y0, 10, o.c);
+  if (!o.sans.coords) { const m = (z.x1 - z.x0)/2; s += lignesCoords(f, z.x0, z.y1 - 4.6, o, 'g', m - 2, false, ['tel','email'], 4.2) + lignesCoords(f, z.x0 + m, z.y1 - 4.6, o, 'g', m, false, ['site','adresse'], 4.2); }
+  return s; });
+disp('centre', 'Centré', {w:46, h:36}, (f, z, o) => { let s = '', x = (z.x0 + z.x1)/2, y = z.y0;
+  if (!o.sans.logo) { s += logo(f, x - 5, y, 10, o.c); y += 15.5; } else y += 5;
+  if (!o.sans.nom) { s += blocNom(f, x, y, o, 'c', z.x1 - z.x0); s += `<rect x="${r2(x-6)}" y="${r2(y+7.3)}" width="12" height="0.45" fill="${o.a}"/>`; }
+  if (!o.sans.coords) s += tc(x, z.y1 - 4.4, unLigne(f), 2.1, {anchor:'middle', fill:gris, max:z.x1 - z.x0}) + tc(x, z.y1 - 0.2, deuxLigne(f), 2.1, {anchor:'middle', fill:gris2, max:z.x1 - z.x0});
+  return s; });
+disp('droite', 'Aligné à droite', {w:42, h:40}, (f, z, o) => { let s = '', y = z.y0;
+  if (!o.sans.logo) { s += logo(f, z.x1 - 10, y, 10, o.c); y += 15.5; } else y += 4;
+  if (!o.sans.nom) { s += blocNom(f, z.x1, y, o, 'd', z.x1 - z.x0); y += 10.5; }
+  if (!o.sans.coords) s += lignesCoords(f, z.x1, Math.max(y + 1, z.y1 - 4.1*3 - 0.5), o, 'd', z.x1 - z.x0);
+  return s; });
+disp('split', 'Nom à gauche, coordonnées à droite', {w:64, h:30}, (f, z, o) => { let s = '', m = z.x0 + (z.x1 - z.x0)*0.46, yc = (z.y0 + z.y1)/2;
+  if (!o.sans.logo) s += logo(f, z.x0, yc - 15, 10, o.c);
+  if (!o.sans.nom) s += blocNom(f, z.x0, o.sans.logo ? yc - 1 : yc + 3, o, 'g', m - z.x0 - 3);
+  s += `<rect x="${r2(m)}" y="${r2(yc-11)}" width="0.35" height="22" fill="${o.a}"/>`;
+  if (!o.sans.coords) s += lignesIcones(f, m + 3, yc - 6.5, o, z.x1 - m - 3);
+  return s; });
+disp('nom_bas', 'Nom en bas', {w:52, h:40}, (f, z, o) => { let s = '';
+  if (!o.sans.logo) s += logo(f, z.x0, z.y0, 10, o.c);
+  if (!o.sans.coords) s += lignesCoords(f, z.x1, z.y0 + 2.4, o, 'd', (z.x1 - z.x0) - (o.sans.logo ? 0 : 14), false, ['tel','email','site'], 3.8);
+  if (!o.sans.nom) s += tc(z.x0, z.y1 - 8.6, f.fonction, 2.4, {w:600, ls:0.35, fill:o.aT, max:z.x1 - z.x0}) + tc(z.x0, z.y1 - 1.2, f.nom, 5.6, {f:'pf', ff:nomF(o), w:700, fill:o.c, max:z.x1 - z.x0});
+  if (!o.sans.coords && f.adresse) s += tc(z.x1, z.y1 - 1.2, '', 2);
+  return s; });
+disp('ligne', 'Coordonnées sur une ligne', {w:56, h:30}, (f, z, o) => { let s = '', y = z.y0 + (z.y1 - z.y0)*0.42;
+  if (!o.sans.logo) s += logo(f, z.x0, y - 8.5, 12, o.c);
+  if (!o.sans.nom) s += blocNom(f, z.x0 + (o.sans.logo ? 0 : 16), y - 1.5, o, 'g', z.x1 - z.x0 - 16);
+  if (!o.sans.coords) s += `<rect x="${z.x0}" y="${r2(z.y1 - 8.2)}" width="${r2(z.x1 - z.x0)}" height="0.3" fill="${o.c}" fill-opacity=".35"/>` + tc(z.x0, z.y1 - 4.2, unLigne(f), 2.05, {fill:gris, max:z.x1 - z.x0}) + tc(z.x0, z.y1 - 0.4, deuxLigne(f), 2.05, {fill:gris2, max:z.x1 - z.x0});
+  return s; });
+disp('icones', 'Coordonnées à pictogrammes', {w:44, h:40}, (f, z, o) => { let s = '';
+  if (!o.sans.nom) s += blocNom(f, z.x0, z.y0 + 4.4, o, 'g', z.x1 - z.x0 - (o.sans.logo ? 0 : 13));
+  if (!o.sans.logo) s += logo(f, z.x1 - 10, z.y0, 10, o.c);
+  if (!o.sans.coords) s += lignesIcones(f, z.x0, z.y1 - 4.6*3 - 0.4, o, z.x1 - z.x0);
+  return s; });
+
+/* ---------- Contenu de la zone colorée (en blanc) ---------- */
+function zoneColoree(f, zc, o){
+  if (!zc) return '';
+  const cx = (zc.x0 + zc.x1)/2, cy = (zc.y0 + zc.y1)/2;
+  if (zc.role === 'logo') { const s = Math.min(14, (zc.x1 - zc.x0) - 8, (zc.y1 - zc.y0) - 3); return logo(f, cx - s/2, cy - s/2, s, o.c, o.c); }
+  if (zc.role === 'coords') return tc(zc.x0, cy - 0.9, unLigne(f), 2.05, {fill:'#ffffffe8', max:zc.x1 - zc.x0}) + tc(zc.x0, cy + 2.7, deuxLigne(f), 1.95, {fill:'#ffffffb8', max:zc.x1 - zc.x0});
+  if (zc.role === 'nom') { const larg = zc.x1 - zc.x0, h = zc.y1 - zc.y0; const y = h > 20 ? zc.y1 - 9 : cy + 0.6;
+    return (h > 20 ? logo(f, zc.x0, zc.y0, 10, o.c, o.c) : '') + blocNom(f, zc.x0, y, o, 'g', larg, true); }
+  if (zc.role === 'nomcadre') return blocNom(f, cx, cy + 0.6, o, 'c', zc.x1 - zc.x0);
+  if (zc.role === 'societe_v') return `<g transform="translate(${r2(cx + 1.2)} ${r2(H/2)}) rotate(-90)">${tc(0, 0, (f.societe || '').toUpperCase(), 2.6, {w:700, ls:0.9, anchor:'middle', fill:blanc, max:H - 12})}</g>`;
+  return '';
+}
+const SANS_DE = {logo:{logo:true}, coords:{coords:true}, nom:{nom:true}, nomcadre:{nom:true}, societe_v:{}, mediane:{}};
+
+/* Toutes les combinaisons qui tiennent */
+function combinaisons(){
+  const out = [];
+  for (const d of D) for (const s of S) {
+    const zw = d.z.x1 - d.z.x0, zh = d.z.y1 - d.z.y0;
+    if (zw < s.min.w || zh < s.min.h) continue;
+    if (d.zc && d.zc.role === 'mediane' && !['split','haut_bas'].includes(s.id)) continue;
+    if (d.zc && d.zc.role === 'nomcadre' && s.id !== 'centre') continue;
+    if (d.zc && d.zc.role === 'nom' && ['split','nom_bas'].includes(s.id)) continue;
+    if (d.zc && d.zc.role === 'coords' && s.id === 'split') continue;
+    if (d.zc && d.zc.role === 'mediane' && s.id !== 'haut_bas') continue;
+    if (s.id === 'droite' && ['points_d','echarpe','escalier','cercles_d'].includes(d.id)) continue;
+    if (s.id === 'nom_bas' && ['points_d','mosaique'].includes(d.id)) continue;
+    out.push({id: d.id + '+' + s.id, d, s});
+  }
+  return out;
+}
+function dessiner(cmb, f, c, a, ff){
+  const aT = typeof lisible === 'function' ? lisible(a) : a;
+  const o = {sans: (cmb.d.zc && SANS_DE[cmb.d.zc.role]) || {}, c, a, aT, ff};
+  return `<rect width="${W}" height="${H}" fill="#fff"/>` + cmb.d.dessin(c, a) + zoneColoree(f, cmb.d.zc, o) + cmb.s.ecrire(f, cmb.d.z, o);
+}
+window.MOTEUR = {DECOUPAGES:D, DISPOSITIONS:S, combinaisons, dessiner};
+})();
+
+/* Lot 2 — templates PREMIUM de cartes de visite (8,5 × 5,5 cm), Technic Compo.
+   Chaque template est une composition dessinée à la main (pas d'assemblage automatique) :
+   dorure (dégradé de l'accent), filets fins, typographie espacée, fonds profonds, guilloché, médaillons.
+   S'exécute dans la page du studio : utilise tc, melange, initiales, logoBaseDans, estLogoBase, emplacementLogo, POLICES, CW, CH. */
+(function(){
+const W = CW, H = CH, X = W/2;
+const r2 = (v) => +(+v).toFixed(2);
+const F = {cormorant:POLICES.cormorant, cinzel:POLICES.cinzel, playfair:POLICES.playfair, dm:POLICES.dmserif, bask:POLICES.baskerville, lora:POLICES.lora,
+           mont:POLICES.montserrat, josefin:POLICES.josefin, raleway:POLICES.raleway};
+const GRIS = '#3B3B3B', GRIS2 = '#727272';
+let n = 0; const id = (p) => p + 'p' + (++n);
+
+/* ---- outils de couleur ---- */
+const fonce = (h, t) => melange(h, '#000000', t), clair = (h, t) => melange(h, '#ffffff', t);
+/* Dorure : dégradé métallique tiré de l'accent (imprimé en quadri ; en dorure à chaud sur demande) */
+function or(a){ const g = id('or');
+  return {url:`url(#${g})`, defs:`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="${fonce(a,.22)}"/><stop offset=".38" stop-color="${clair(a,.42)}"/><stop offset=".62" stop-color="${a}"/><stop offset="1" stop-color="${fonce(a,.28)}"/></linearGradient>`}; }
+
+/* ---- textes ---- */
+const LARG = {[POLICES.cormorant]:.43, [POLICES.cinzel]:.66, [POLICES.dmserif]:.5, [POLICES.baskerville]:.58, [POLICES.lora]:.52, [POLICES.playfair]:.52, [POLICES.montserrat]:.6, [POLICES.josefin]:.52, [POLICES.raleway]:.55};
+function ajuste(t, s, ff, ls, max, caps){ if (!max || !t) return undefined; const k = (LARG[ff] || .56) * (caps ? 1.18 : 1);
+  return String(t).length * (s*k + (ls||0)) > max ? max : undefined; }
+const coordsL1 = (f) => [f.tel, f.email].filter(Boolean).join('   ·   ');
+const coordsL2 = (f) => [f.site, f.adresse].filter(Boolean).join('   ·   ');
+function nom(f, x, y, o){
+  const an = o.al === 'c' ? 'middle' : o.al === 'd' ? 'end' : null;
+  const t = o.caps ? (f.nom||'').toUpperCase() : f.nom;
+  const ff = o.ff || F.cormorant, s = o.s || 4.4;
+  return tc(x, y, t, s, {ff, w:o.w || 600, it:o.it, anchor:an, fill:o.fill, ls:o.ls || 0, max:ajuste(t, s, ff, o.ls, o.max, o.caps || ff === F.cinzel)});
+}
+function fonction(f, x, y, o){
+  const an = o.al === 'c' ? 'middle' : o.al === 'd' ? 'end' : null;
+  const t = (f.fonction||'').toUpperCase(), s = o.s || 1.85, ls = o.ls ?? 0.55, ff = o.ff || F.mont;
+  return tc(x, y, t, s, {ff, w:o.w || 500, anchor:an, fill:o.fill, ls, max:ajuste(t, s, ff, ls, o.max, true)});
+}
+function lignes(f, x, y, o){
+  const an = o.al === 'c' ? 'middle' : o.al === 'd' ? 'end' : null, pas = o.pas || 3.7;
+  return (o.cles || ['tel','email','site','adresse']).filter(k => f[k]).map((k, i) => tc(x, y + i*pas, f[k], o.s || 2, {ff:o.ff || F.mont, anchor:an, fill:o.fill || GRIS, max:o.max, ls:o.ls || 0})).join('');
+}
+function deuxLignes(f, x, y, o){
+  const an = o.al === 'c' ? 'middle' : o.al === 'd' ? 'end' : null;
+  return tc(x, y, coordsL1(f), o.s || 1.95, {ff:F.mont, anchor:an, fill:o.fill || GRIS, max:o.max}) + tc(x, y + (o.pas || 3.5), coordsL2(f), o.s || 1.95, {ff:F.mont, anchor:an, fill:o.fill2 || o.fill || GRIS2, max:o.max});
+}
+/* coordonnées avec petites étiquettes dorées T / E / W / A */
+function registre(f, x, y, o){
+  const lab = {tel:'T', email:'E', site:'W', adresse:'A'};
+  return ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => tc(x, y + i*(o.pas || 3.8), lab[k], 1.7, {ff:F.cinzel, w:700, fill:o.or}) + tc(x + 3.4, y + i*(o.pas || 3.8), f[k], 1.95, {ff:F.mont, fill:o.fill || GRIS, max:o.max})).join('');
+}
+
+/* ---- logo : sur fond sombre, le logo de la logothèque passe en doré, sans pastille blanche ---- */
+function L(f, x, y, s, o={}){
+  if (o.sombre && estLogoBase(f.logo)) return logoBaseDans({...f, teinte: clair(o.a, .35) + '|' + o.a}, x, y, s, s);
+  if (o.sombre && !f.logo) return emplacementLogo(x, y, s, s, '#ffffffcc');
+  return logo(f, x, y, s, o.c || '#333', o.sombre ? o.c : undefined);
+}
+const mono = (f) => initiales(f);
+
+/* ---- ornements ---- */
+const filet = (x1, y1, x2, y2, col, e=0.2) => `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" stroke="${col}" stroke-width="${e}"/>`;
+const losange = (cx, cy, r, col) => `<polygon points="${r2(cx)},${r2(cy-r)} ${r2(cx+r)},${r2(cy)} ${r2(cx)},${r2(cy+r)} ${r2(cx-r)},${r2(cy)}" fill="${col}"/>`;
+function separateur(cx, cy, l, col){ return filet(cx - l/2, cy, cx - 1.6, cy, col, .2) + losange(cx, cy, .75, col) + filet(cx + 1.6, cy, cx + l/2, cy, col, .2); }
+function coinOrne(x, y, sx, sy, col, l=7){ // équerre fine + petit losange
+  return `<path d="M${r2(x)} ${r2(y + sy*l)}V${r2(y)}H${r2(x + sx*l)}" fill="none" stroke="${col}" stroke-width=".3"/>` + `<path d="M${r2(x + sx*1.4)} ${r2(y + sy*(l-2))}V${r2(y + sy*1.4)}H${r2(x + sx*(l-2))}" fill="none" stroke="${col}" stroke-width=".15"/>` + losange(x + sx*1.4, y + sy*1.4, .55, col);
+}
+function guilloche(cx, cy, R, col, op=.5, tours=28){ // rosace de lignes fines
+  let s = '';
+  for (let k = 0; k < 9; k++) { let d = ''; const rr = R*(1 - k*0.085);
+    for (let i = 0; i <= 540; i++) { const t = i/540*2*Math.PI, r = rr*(0.94 + 0.06*Math.cos(tours*t + k*0.7)); d += (i ? 'L' : 'M') + r2(cx + r*Math.cos(t)) + ' ' + r2(cy + r*Math.sin(t)); }
+    s += `<path d="${d}Z" fill="none" stroke="${col}" stroke-width=".12" stroke-opacity="${op}"/>`; }
+  return s;
+}
+function ondes(x0, x1, y, nb, amp, col, op=.8, ecart=1.1){ let s = '';
+  for (let k = 0; k < nb; k++) { let d = ''; for (let i = 0; i <= 80; i++) { const x = x0 + (x1-x0)*i/80; d += (i ? 'L' : 'M') + r2(x) + ' ' + r2(y + k*ecart + amp*Math.sin(i/80*Math.PI*2*1.5 + k*0.5)); }
+    s += `<path d="${d}" fill="none" stroke="${col}" stroke-width=".16" stroke-opacity="${op}"/>`; }
+  return s; }
+function eventail(cx, cy, R, a0, a1, nb, col){ let s = '';
+  for (let k = 1; k <= 4; k++) { const r = R*k/4; s += `<path d="M${r2(cx + r*Math.cos(a0))} ${r2(cy + r*Math.sin(a0))}A${r2(r)} ${r2(r)} 0 0 1 ${r2(cx + r*Math.cos(a1))} ${r2(cy + r*Math.sin(a1))}" fill="none" stroke="${col}" stroke-width=".22"/>`; }
+  for (let i = 0; i <= nb; i++) { const t = a0 + (a1-a0)*i/nb; s += filet(cx + R*0.25*Math.cos(t), cy + R*0.25*Math.sin(t), cx + R*Math.cos(t), cy + R*Math.sin(t), col, .15); }
+  return s; }
+
+/* ================= TEMPLATES ================= */
+const T = [];
+const tpl = (id, fam, nomT, metiers, dessin) => T.push({id, fam, nom:nomT, metiers, dessin});
+
+/* 1. Double cadre fin, tout centré */
+tpl('P01', 'Cadres', 'Double cadre', ['avocat','medical','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect x="3.6" y="3.6" width="${W-7.2}" height="${H-7.2}" fill="none" stroke="${c}" stroke-width=".35"/><rect x="4.7" y="4.7" width="${W-9.4}" height="${H-9.4}" fill="none" stroke="${g.url}" stroke-width=".22"/>`
+   + L(f, X-4.5, 8.6, 9, {c}) + nom(f, X, 24.6, {al:'c', caps:true, s:3.6, ls:.55, ff:F.cinzel, fill:c, max:66}) + separateur(X, 27.7, 22, g.url)
+   + fonction(f, X, 31.6, {al:'c', fill:fonce(a,.18), max:64}) + deuxLignes(f, X, 41.6, {al:'c', max:68}); });
+
+/* 2. Coins ornés dorés, aligné à gauche */
+tpl('P02', 'Cadres', 'Coins ornés', ['avocat','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + coinOrne(4, 4, 1, 1, g.url) + coinOrne(W-4, H-4, -1, -1, g.url)
+   + nom(f, 11, 17.5, {s:4.6, ff:F.cormorant, w:600, fill:c, max:52}) + fonction(f, 11, 21.6, {fill:fonce(a,.18), max:50}) + L(f, W-19, 9, 9, {c})
+   + filet(11, 26.5, 31, 26.5, g.url, .3) + lignes(f, 11, 33.2, {max:60, pas:3.6}); });
+
+/* 3. Nuit et or, tout centré */
+tpl('P03', 'Fonds profonds', 'Nuit et or', ['avocat','medical','conseil','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/><rect x="3.5" y="3.5" width="${W-7}" height="${H-7}" fill="none" stroke="${g.url}" stroke-width=".25"/>`
+   + L(f, X-4.5, 8, 9, {sombre:true, a}) + nom(f, X, 24.2, {al:'c', caps:true, s:3.5, ls:.6, ff:F.cinzel, fill:'#fff', max:66}) + separateur(X, 27.4, 20, g.url)
+   + fonction(f, X, 31.4, {al:'c', fill:clair(a,.25), max:64}) + deuxLignes(f, X, 41.6, {al:'c', fill:'#ffffffd8', fill2:'#ffffffa8', max:68}); });
+
+/* 4. Nuit, nom en bas à gauche, coordonnées en haut à droite */
+tpl('P04', 'Fonds profonds', 'Nuit éditoriale', ['avocat','conseil','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/>` + filet(7, 7, 7, H-7, g.url, .3)
+   + L(f, 10.5, 7, 8, {sombre:true, a}) + lignes(f, W-6, 9, {al:'d', fill:'#ffffffd0', cles:['tel','email','site'], max:44, pas:3.5, s:1.9})
+   + fonction(f, 10.5, H-15.5, {fill:clair(a,.25), max:66}) + nom(f, 10.5, H-8.2, {s:5.6, ff:F.dm, w:400, fill:'#fff', max:66}); });
+
+/* 5. Monogramme fin centré */
+tpl('P05', 'Monogrammes', 'Monogramme centré', ['avocat','beaute','conseil','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><circle cx="${X}" cy="15" r="7.4" fill="none" stroke="${g.url}" stroke-width=".25"/><circle cx="${X}" cy="15" r="6.5" fill="none" stroke="${g.url}" stroke-width=".12"/>`
+   + tc(X, 17.4, mono(f), 6.2, {ff:F.cormorant, w:500, anchor:'middle', fill:c, ls:.2})
+   + nom(f, X, 30.2, {al:'c', s:4.2, ff:F.cormorant, w:600, fill:c, max:66}) + fonction(f, X, 34.4, {al:'c', fill:fonce(a,.18), max:64})
+   + deuxLignes(f, X, 43.8, {al:'c', max:68, pas:3.4}); });
+
+/* 6. Monogramme à gauche, filet vertical, texte à droite */
+tpl('P06', 'Monogrammes', 'Monogramme latéral', ['avocat','medical','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><circle cx="17" cy="${H/2}" r="9" fill="none" stroke="${g.url}" stroke-width=".3"/>`
+   + tc(17, H/2 + 2.9, mono(f), 7.6, {ff:F.cormorant, w:500, anchor:'middle', fill:c})
+   + filet(31, 12, 31, H-12, g.url, .25)
+   + nom(f, 35, 21, {s:4.2, ff:F.cormorant, w:600, fill:c, max:45}) + fonction(f, 35, 25.2, {fill:fonce(a,.18), max:45})
+   + lignes(f, 35, 32.5, {max:45, pas:3.5, s:1.9}); });
+
+/* 7. Capitales espacées, composition typographique */
+tpl('P07', 'Typographiques', 'Grandes capitales', ['avocat','conseil','restaurant','beaute'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + fonction(f, X, 18.5, {al:'c', fill:fonce(a,.18), ls:1.1, max:66})
+   + nom(f, X, 27.6, {al:'c', caps:true, s:4.6, ls:1.1, ff:F.cinzel, w:600, fill:c, max:72}) + filet(X-14, 31.4, X+14, 31.4, g.url, .35)
+   + tc(X, H-8.6, coordsL1(f), 1.85, {ff:F.mont, anchor:'middle', fill:GRIS, ls:.3, max:72}) + tc(X, H-5.4, coordsL2(f), 1.85, {ff:F.mont, anchor:'middle', fill:GRIS2, ls:.3, max:72}); });
+
+/* 8. Bande guillochée sombre à gauche */
+tpl('P08', 'Guilloché', 'Bande guillochée', ['avocat','conseil','medical'], (f, c, a) => { const g = or(a), cl = id('cl');
+  return `<defs>${g.defs}<clipPath id="${cl}"><rect width="24" height="${H}"/></clipPath></defs><rect width="24" height="${H}" fill="${c}"/><g clip-path="url(#${cl})">${guilloche(12, H/2, 19, clair(a,.2), .55, 30)}</g>`
+   + filet(24.6, 0, 24.6, H, g.url, .45) + L(f, 7.5, H/2 - 4.5, 9, {sombre:true, a})
+   + nom(f, 31, 17.5, {s:4.3, ff:F.playfair, w:600, fill:c, max:48}) + fonction(f, 31, 21.6, {fill:fonce(a,.18), max:48})
+   + lignes(f, 31, 32.5, {max:48, pas:3.6, s:1.95}); });
+
+/* 9. Rosace guillochée discrète en coin */
+tpl('P09', 'Guilloché', 'Rosace', ['medical','conseil','avocat','beaute'], (f, c, a) => { const g = or(a), cl = id('cl');
+  return `<defs>${g.defs}<clipPath id="${cl}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cl})">${guilloche(W-6, H-4, 24, a, .55, 34)}</g>`
+   + L(f, 6, 6, 9, {c}) + nom(f, 6, 25, {s:4.5, ff:F.bask, w:700, fill:c, max:50}) + fonction(f, 6, 29.2, {fill:fonce(a,.18), max:50})
+   + lignes(f, 6, 37, {max:44, pas:3.5, s:1.9}); });
+
+/* 10. Médaillon doré en tête, fonction entre deux filets */
+tpl('P10', 'Médaillons', 'Médaillon', ['medical','avocat','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><circle cx="${X}" cy="13.4" r="8" fill="none" stroke="${g.url}" stroke-width=".45"/><circle cx="${X}" cy="13.4" r="7.1" fill="none" stroke="${g.url}" stroke-width=".12"/>`
+   + L(f, X-4.4, 9, 8.8, {c}) + nom(f, X, 29.2, {al:'c', s:4.4, ff:F.playfair, w:600, fill:c, max:66})
+   + fonction(f, X, 33.4, {al:'c', fill:fonce(a,.18), max:60}) + separateur(X, 36.4, 16, g.url)
+   + deuxLignes(f, X, 43.8, {al:'c', max:68, pas:3.3}); });
+
+/* 11. Coupe nette : panneau sombre en biais, filet doré sur la coupe */
+tpl('P11', 'Coupes', 'Coupe nette', ['conseil','avocat','btp','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><polygon points="${W-31},0 ${W},0 ${W},${H} ${W-19},${H}" fill="${c}"/>` + filet(W-32.2, 0, W-20.2, H, g.url, .45)
+   + L(f, W-15, H/2 - 6, 11, {sombre:true, a}) + nom(f, 6, 18.5, {s:4.5, ff:F.cormorant, w:600, fill:c, max:44}) + fonction(f, 6, 22.6, {fill:fonce(a,.18), max:42})
+   + lignes(f, 6, 33, {max:40, pas:3.6, s:1.9}); });
+
+/* 12. Horizon doré : un filet traverse la carte */
+tpl('P12', 'Filets', 'Horizon', ['conseil','avocat','btp','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + filet(0, 35, W, 35, g.url, .35) + L(f, W-15, 8, 9, {c})
+   + nom(f, 6, 26.5, {s:5.2, ff:F.dm, w:400, fill:c, max:56}) + fonction(f, 6, 31.4, {fill:fonce(a,.18), max:56})
+   + lignes(f, 6, 41.5, {cles:['tel','email'], max:34, s:1.9, pas:3.5}) + lignes(f, W-6, 41.5, {al:'d', cles:['site','adresse'], max:38, s:1.9, pas:3.5}); });
+
+/* 13. Grand blanc, nom en bas à droite */
+tpl('P13', 'Épurés', 'Grand blanc', ['avocat','conseil','beaute'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + L(f, 6, 6, 8, {c}) + lignes(f, W-6, 8.3, {al:'d', cles:['tel','email','site'], max:44, s:1.85, pas:3.4})
+   + filet(W-18, H-18.6, W-6, H-18.6, g.url, .4) + fonction(f, W-6, H-13.6, {al:'d', fill:fonce(a,.18), max:60})
+   + nom(f, W-6, H-6.6, {al:'d', s:5.6, ff:F.cormorant, w:600, fill:c, max:72}); });
+
+/* 14. Pli central : deux moitiés séparées par un filet doré */
+tpl('P14', 'Filets', 'Pli central', ['medical','avocat','conseil'], (f, c, a) => { const g = or(a), m = 40;
+  return `<defs>${g.defs}</defs>` + filet(m, 9, m, H-9, g.url, .3) + L(f, m/2 - 4.5, 10, 9, {c})
+   + nom(f, m/2, 28.5, {al:'c', s:3.7, ff:F.cormorant, w:600, fill:c, max:32}) + fonction(f, m/2, 32.6, {al:'c', fill:fonce(a,.18), max:31, s:1.65})
+   + lignes(f, (m+W)/2, 19.5, {al:'c', max:38, pas:4.2, s:1.9}); });
+
+/* 15. Fond profond, cadre aux coins coupés */
+tpl('P15', 'Fonds profonds', 'Coins coupés', ['restaurant','beaute','avocat'], (f, c, a) => { const g = or(a), k = 3.2;
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/><polygon points="${4+k},4 ${W-4-k},4 ${W-4},${4+k} ${W-4},${H-4-k} ${W-4-k},${H-4} ${4+k},${H-4} 4,${H-4-k} 4,${4+k}" fill="none" stroke="${g.url}" stroke-width=".3"/>`
+   + nom(f, X, 22.5, {al:'c', s:5, ff:F.playfair, w:400, it:true, fill:'#fff', max:64}) + fonction(f, X, 27.4, {al:'c', fill:clair(a,.25), max:60, ls:.9})
+   + losange(X, 32, .7, g.url) + deuxLignes(f, X, 40.5, {al:'c', fill:'#ffffffd8', fill2:'#ffffffa0', max:66}); });
+
+/* 16. Cartouche à crochets dorés autour du nom */
+tpl('P16', 'Cadres', 'Cartouche à crochets', ['avocat','conseil'], (f, c, a) => { const g = or(a), x0 = 13, x1 = W-13, y0 = 10, y1 = 29;
+  const cro = (x, s) => `<path d="M${x + s*2.4} ${y0}H${x}V${y1}H${x + s*2.4}" fill="none" stroke="${g.url}" stroke-width=".35"/>`;
+  return `<defs>${g.defs}</defs>` + cro(x0, 1) + cro(x1, -1) + nom(f, X, 20, {al:'c', caps:true, s:3.4, ls:.5, ff:F.cinzel, fill:c, max:54}) + fonction(f, X, 24.5, {al:'c', fill:fonce(a,.18), max:52})
+   + lignes(f, X, 37, {al:'c', cles:['tel','email'], max:66, s:1.95, pas:3.5}) + tc(X, 45.5, coordsL2(f), 1.85, {ff:F.mont, anchor:'middle', fill:GRIS2, max:70}); });
+
+/* 17. Lignes fines en tête qui s'estompent */
+tpl('P17', 'Filets', 'Lignes de tête', ['medical','conseil','beaute'], (f, c, a) => { const g = or(a); let s = '';
+  s = `<rect width="${W}" height="5" fill="${c}"/>`; for (let i = 0; i < 3; i++) s += filet(0, 6.6 + i*1.3, W, 6.6 + i*1.3, g.url, .34 - i*0.09);
+  return `<defs>${g.defs}</defs>` + s + L(f, W-15, 17, 9, {c}) + nom(f, 6, 26, {s:4.6, ff:F.lora, w:400, fill:c, max:54}) + fonction(f, 6, 30.4, {fill:fonce(a,.18), max:54})
+   + lignes(f, 6, 38, {max:62, pas:3.4, s:1.9}); });
+
+/* 18. Arche fine contenant le logo */
+tpl('P18', 'Arches', 'Arche', ['medical','beaute','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><path d="M7 ${H-8}V21A9.5 9.5 0 0 1 26 21V${H-8}Z" fill="none" stroke="${g.url}" stroke-width=".35"/><path d="M8.3 ${H-9.3}V21.2A8.2 8.2 0 0 1 24.7 21.2V${H-9.3}" fill="none" stroke="${g.url}" stroke-width=".12"/>`
+   + L(f, 11.5, 22, 10, {c}) + nom(f, 32, 21, {s:4.4, ff:F.cormorant, w:600, fill:c, max:47}) + fonction(f, 32, 25.2, {fill:fonce(a,.18), max:47})
+   + lignes(f, 32, 33.5, {max:47, pas:3.5, s:1.9}); });
+
+/* 19. Arche pleine sombre à droite */
+tpl('P19', 'Arches', 'Arche pleine', ['medical','beaute','restaurant','avocat'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><path d="M${W-27} ${H}V22A13.5 13.5 0 0 1 ${W} 22V${H}Z" fill="${c}"/><path d="M${W-29} ${H}V22A15.5 15.5 0 0 1 ${W+2} 22" fill="none" stroke="${g.url}" stroke-width=".3"/>`
+   + L(f, W-19, 26, 11, {sombre:true, a}) + nom(f, 6, 17, {s:4.5, ff:F.playfair, w:600, fill:c, max:46}) + fonction(f, 6, 21.2, {fill:fonce(a,.18), max:46})
+   + lignes(f, 6, 33, {max:44, pas:3.6, s:1.9}); });
+
+/* 20. Séparateur à losange entre nom et coordonnées, centré, logo à gauche du nom */
+tpl('P20', 'Typographiques', 'Losange central', ['medical','conseil','avocat'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + nom(f, X, 19.5, {al:'c', s:4.8, ff:F.playfair, w:400, fill:c, max:70}) + fonction(f, X, 24, {al:'c', fill:fonce(a,.18), max:66})
+   + filet(8, 30, X-2.4, 30, g.url, .2) + losange(X, 30, 1, g.url) + filet(X+2.4, 30, W-8, 30, g.url, .2)
+   + lignes(f, X, 37.5, {al:'c', cles:['tel','email','adresse'], max:70, pas:3.6, s:1.9}); });
+
+/* 21. Moitié basse sombre */
+tpl('P21', 'Fonds profonds', 'Socle sombre', ['medical','conseil','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect y="31" width="${W}" height="${H-31}" fill="${c}"/>` + filet(0, 31, W, 31, g.url, .6)
+   + L(f, X-4.5, 5.5, 9, {c}) + nom(f, X, 21.5, {al:'c', s:4.4, ff:F.cormorant, w:600, fill:c, max:70}) + fonction(f, X, 25.8, {al:'c', fill:fonce(a,.18), max:66})
+   + deuxLignes(f, X, 40.5, {al:'c', fill:'#ffffffde', fill2:'#ffffffa8', max:72, pas:3.8}); });
+
+/* 22. Moitié haute sombre avec le nom */
+tpl('P22', 'Fonds profonds', 'Tête sombre', ['avocat','medical','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="27" fill="${c}"/>` + filet(0, 27, W, 27, g.url, .6)
+   + nom(f, 6, 15.5, {s:4.8, ff:F.dm, w:400, fill:'#fff', max:56}) + fonction(f, 6, 20.6, {fill:clair(a,.25), max:56}) + L(f, W-15, 8.5, 9, {sombre:true, a})
+   + lignes(f, 6, 35, {cles:['tel','email'], max:36, s:1.9, pas:3.8}) + lignes(f, W-6, 35, {al:'d', cles:['site','adresse'], max:38, s:1.9, pas:3.8}); });
+
+/* 23. Filet vertical doré, logo isolé à droite */
+tpl('P23', 'Filets', 'Colonne dorée', ['avocat','conseil','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect x="58" y="0" width="2" height="${H}" fill="${g.url}"/>` + L(f, 64.5, H/2 - 7, 14, {c})
+   + nom(f, 6, 16.5, {s:4.4, ff:F.bask, w:700, fill:c, max:47}) + fonction(f, 6, 20.6, {fill:fonce(a,.18), max:47})
+   + lignes(f, 6, 31.5, {max:47, pas:3.6, s:1.9}); });
+
+/* 24. Étiquette sombre flottante portant le nom */
+tpl('P24', 'Fonds profonds', 'Étiquette', ['avocat','beaute','restaurant','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect x="0" y="12" width="56" height="17" fill="${c}"/><rect x="56" y="12" width="1.2" height="17" fill="${g.url}"/>`
+   + nom(f, 6, 20.6, {s:4.2, ff:F.cormorant, w:600, fill:'#fff', max:47}) + fonction(f, 6, 25.2, {fill:clair(a,.25), max:47}) + L(f, W-15, 13, 9, {c})
+   + deuxLignes(f, 6, 40.5, {max:73, pas:3.6}); });
+
+/* 25. Doubles filets en haut et en bas */
+tpl('P25', 'Filets', 'Doubles filets', ['avocat','medical','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + filet(0, 5, W, 5, c, .3) + filet(0, 6.1, W, 6.1, g.url, .15) + filet(0, H-6.1, W, H-6.1, g.url, .15) + filet(0, H-5, W, H-5, c, .3)
+   + L(f, 7, 14.5, 9, {c}) + nom(f, 20, 18.6, {s:4.3, ff:F.playfair, w:600, fill:c, max:58}) + fonction(f, 20, 22.6, {fill:fonce(a,.18), max:58})
+   + deuxLignes(f, 7, 38.5, {max:71, pas:3.5}); });
+
+/* 26. Signature : nom en italique comme une griffe */
+tpl('P26', 'Typographiques', 'Signature', ['beaute','avocat','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + nom(f, 6, 22, {s:6, ff:F.cormorant, w:500, it:true, fill:c, max:43}) + filet(6, 25.4, 30, 25.4, g.url, .3)
+   + fonction(f, 6, 30, {fill:fonce(a,.18), max:44}) + filet(52, 12, 52, H-12, '#00000022', .2)
+   + registre(f, 55.5, 19, {or:g.url, max:21.5, pas:4.2}); });
+
+/* 27. Registre : étiquettes dorées T / E / W / A */
+tpl('P27', 'Typographiques', 'Registre', ['conseil','avocat','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + L(f, 6, 7, 8, {c}) + nom(f, 6, 24.5, {s:4.4, ff:F.cormorant, w:600, fill:c, max:72}) + fonction(f, 6, 28.6, {fill:fonce(a,.18), max:70})
+   + registre(f, 6, 37, {or:g.url, max:68, pas:3.7}); });
+
+/* 28. Triptyque : logo | nom | coordonnées */
+tpl('P28', 'Filets', 'Triptyque', ['medical','conseil','btp'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + L(f, 5.5, H/2 - 5.5, 11, {c}) + filet(20.5, 14, 20.5, H-14, g.url, .25) + filet(52, 14, 52, H-14, g.url, .25)
+   + nom(f, 36.2, H/2 - 0.4, {al:'c', s:3.3, ff:F.cormorant, w:600, fill:c, max:28}) + fonction(f, 36.2, H/2 + 3.6, {al:'c', fill:fonce(a,.18), max:28, s:1.55})
+   + lignes(f, 55.5, H/2 - 5.6, {max:25, pas:3.6, s:1.7}); });
+
+/* 29. Monogramme géant en filigrane sur fond profond */
+tpl('P29', 'Monogrammes', 'Filigrane', ['avocat','conseil','beaute'], (f, c, a) => { const g = or(a), cl = id('cl');
+  return `<defs>${g.defs}<clipPath id="${cl}"><rect width="${W}" height="${H}"/></clipPath></defs><rect width="${W}" height="${H}" fill="${c}"/>`
+   + `<g clip-path="url(#${cl})"><text x="${W+4}" y="${H+5}" font-family="${F.cormorant}" font-size="46" font-weight="500" text-anchor="end" fill="none" stroke="${clair(a,.1)}" stroke-width=".18" stroke-opacity=".75">${mono(f)}</text></g>`
+   + nom(f, 6, 17, {s:4.6, ff:F.cormorant, w:600, fill:'#fff', max:56}) + fonction(f, 6, 21.4, {fill:clair(a,.25), max:56})
+   + lignes(f, 6, 34, {fill:'#ffffffd6', max:46, pas:3.6, s:1.9}); });
+
+/* 30. Bandeau sombre fin avec la raison sociale */
+tpl('P30', 'Fonds profonds', 'Bandeau de raison sociale', ['avocat','medical','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="9" fill="${c}"/>` + filet(0, 9.3, W, 9.3, g.url, .4)
+   + tc(X, 6, (f.societe||'').toUpperCase(), 2.1, {ff:F.mont, w:600, anchor:'middle', fill:clair(a,.3), ls:1, max:72})
+   + L(f, X-4.5, 14, 9, {c}) + nom(f, X, 30.2, {al:'c', s:4.4, ff:F.playfair, w:600, fill:c, max:70}) + fonction(f, X, 34.4, {al:'c', fill:fonce(a,.18), max:66})
+   + deuxLignes(f, X, 43.5, {al:'c', max:72, pas:3.4}); });
+
+/* 31. Axe central : nom à gauche de l'axe, coordonnées à droite */
+tpl('P31', 'Filets', 'Axe central', ['avocat','conseil','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + filet(X, 12, X, H-12, g.url, .3) + losange(X, 12, .6, g.url) + losange(X, H-12, .6, g.url)
+   + nom(f, X-3.5, 26, {al:'d', s:3.9, ff:F.cormorant, w:600, fill:c, max:34}) + fonction(f, X-3.5, 30.2, {al:'d', fill:fonce(a,.18), max:34, s:1.6})
+   + lignes(f, X+3.5, 21.4, {max:34, pas:3.7, s:1.8}); });
+
+/* 32. Cadre ouvert autour du logo */
+tpl('P32', 'Cadres', 'Cadre ouvert', ['medical','avocat','conseil','restaurant'], (f, c, a) => { const g = or(a), m = 4.5;
+  return `<defs>${g.defs}</defs><path d="M${X-8} ${m}H${m}V${H-m}H${W-m}V${m}H${X+8}" fill="none" stroke="${g.url}" stroke-width=".3"/>`
+   + L(f, X-5, m-4.2, 10, {c}) + nom(f, X, 22.5, {al:'c', s:4.4, ff:F.cormorant, w:600, fill:c, max:66}) + fonction(f, X, 26.8, {al:'c', fill:fonce(a,.18), max:64})
+   + deuxLignes(f, X, 39.5, {al:'c', max:68, pas:3.6}); });
+
+/* 33. Perles dorées sous le nom */
+tpl('P33', 'Ornements', 'Rang de perles', ['beaute','medical','restaurant'], (f, c, a) => { const g = or(a); let p = '';
+  for (let i = 0; i < 9; i++) p += `<circle cx="${r2(6.5 + i*2.4)}" cy="26.2" r="${i === 0 ? .6 : .45}" fill="${g.url}"/>`;
+  return `<defs>${g.defs}</defs>` + L(f, W-15, 6, 9, {c}) + nom(f, 6, 18.5, {s:4.6, ff:F.playfair, w:400, it:true, fill:c, max:56}) + fonction(f, 6, 22.4, {fill:fonce(a,.18), max:56})
+   + p + lignes(f, 6, 34, {max:60, pas:3.6, s:1.9}); });
+
+/* 34. Marge à texte vertical doré */
+tpl('P34', 'Typographiques', 'Marge verticale', ['avocat','medical','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><g transform="translate(9.2 ${H/2}) rotate(-90)">${tc(0, 0, (f.societe||'').toUpperCase(), 1.9, {ff:F.mont, w:600, anchor:'middle', fill:fonce(a,.12), ls:1, max:44})}</g>`
+   + filet(12.5, 8, 12.5, H-8, g.url, .2) + nom(f, 18, 18, {s:4.5, ff:F.bask, w:700, fill:c, max:52}) + fonction(f, 18, 22.2, {fill:fonce(a,.18), max:52})
+   + L(f, W-15, 6, 9, {c}) + lignes(f, 18, 33, {max:61, pas:3.6, s:1.9}); });
+
+/* 35. Grand cercle fin coupé par le bord */
+tpl('P35', 'Médaillons', 'Grand cercle', ['medical','beaute','conseil'], (f, c, a) => { const g = or(a), cl = id('cl');
+  return `<defs>${g.defs}<clipPath id="${cl}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cl})"><circle cx="${W+6}" cy="${H/2}" r="26" fill="none" stroke="${g.url}" stroke-width=".35"/><circle cx="${W+6}" cy="${H/2}" r="23.5" fill="none" stroke="${g.url}" stroke-width=".12"/></g>`
+   + L(f, W-16, H/2 - 5, 10, {c}) + nom(f, 6, 18, {s:4.5, ff:F.cormorant, w:600, fill:c, max:46}) + fonction(f, 6, 22.2, {fill:fonce(a,.18), max:46})
+   + lignes(f, 6, 33, {max:46, pas:3.6, s:1.9}); });
+
+/* 36. Fond profond, demi-cercle doré en pied */
+tpl('P36', 'Fonds profonds', 'Lever d’or', ['restaurant','beaute','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/><path d="M${X-15} ${H}A15 15 0 0 1 ${X+15} ${H}" fill="none" stroke="${g.url}" stroke-width=".4"/><path d="M${X-12} ${H}A12 12 0 0 1 ${X+12} ${H}" fill="none" stroke="${g.url}" stroke-width=".15"/>`
+   + L(f, X-4, 5.5, 8, {sombre:true, a}) + nom(f, X, 21, {al:'c', s:4.4, ff:F.cormorant, w:600, fill:'#fff', max:66}) + fonction(f, X, 25.2, {al:'c', fill:clair(a,.25), max:62})
+   + deuxLignes(f, X, 32.6, {al:'c', fill:'#ffffffd8', fill2:'#ffffffa0', max:70, pas:3.4}); });
+
+/* 37. Éventail Art déco en coin */
+tpl('P37', 'Art déco', 'Éventail', ['restaurant','beaute','conseil','avocat'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + eventail(W, 0, 24, Math.PI/2, Math.PI, 12, g.url)
+   + L(f, 6, 7, 8, {c}) + nom(f, 6, 26.5, {s:4.6, ff:F.dm, w:400, fill:c, max:58}) + fonction(f, 6, 31, {fill:fonce(a,.18), max:56})
+   + lignes(f, 6, 38.5, {max:66, pas:3.4, s:1.85}); });
+
+/* 38. Éventail Art déco en tête, centré */
+tpl('P38', 'Art déco', 'Soleil Art déco', ['restaurant','beaute','avocat'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + eventail(X, 17, 12, Math.PI, 2*Math.PI, 14, g.url)
+   + nom(f, X, 25.5, {al:'c', caps:true, s:3.4, ls:.6, ff:F.cinzel, fill:c, max:68}) + fonction(f, X, 29.8, {al:'c', fill:fonce(a,.18), max:64})
+   + deuxLignes(f, X, 41.5, {al:'c', max:70, pas:3.5}); });
+
+/* 39. Écusson doré autour du logo */
+tpl('P39', 'Médaillons', 'Écusson', ['avocat','conseil'], (f, c, a) => { const g = or(a), x = 7, y = 10, w = 18, h = 22;
+  const p = `M${x} ${y}H${x+w}V${y+h*0.55}Q${x+w} ${y+h*0.85} ${x+w/2} ${y+h}Q${x} ${y+h*0.85} ${x} ${y+h*0.55}Z`;
+  return `<defs>${g.defs}</defs><path d="${p}" fill="none" stroke="${g.url}" stroke-width=".4"/><path d="${p}" fill="none" stroke="${g.url}" stroke-width=".12" transform="translate(${x+w/2} ${y+h/2}) scale(.88) translate(${-(x+w/2)} ${-(y+h/2)})"/>`
+   + L(f, x + w/2 - 5, y + 4.5, 10, {c}) + nom(f, 31, 18.5, {s:4.3, ff:F.cinzel, w:600, fill:c, max:49}) + fonction(f, 31, 22.8, {fill:fonce(a,.18), max:49})
+   + lignes(f, 31, 32.5, {max:49, pas:3.6, s:1.9}) + filet(7, H-7, W-7, H-7, g.url, .15); });
+
+/* 40. Colonne de coordonnées sombre à droite */
+tpl('P40', 'Fonds profonds', 'Colonne sombre', ['medical','conseil','avocat'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect x="${W-30}" width="30" height="${H}" fill="${c}"/>` + filet(W-30.6, 0, W-30.6, H, g.url, .5)
+   + L(f, 6, 8, 9, {c}) + nom(f, 6, 30, {s:4.4, ff:F.cormorant, w:600, fill:c, max:46}) + fonction(f, 6, 34.4, {fill:fonce(a,.18), max:46})
+   + lignes(f, W-26, 20, {fill:'#ffffffd8', max:22.5, pas:4.4, s:1.7}); });
+
+/* 41. Fond profond, coins dorés seulement */
+tpl('P41', 'Fonds profonds', 'Coins d’or', ['avocat','medical','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/>` + coinOrne(4, 4, 1, 1, g.url, 6) + coinOrne(W-4, 4, -1, 1, g.url, 6) + coinOrne(4, H-4, 1, -1, g.url, 6) + coinOrne(W-4, H-4, -1, -1, g.url, 6)
+   + nom(f, X, 22, {al:'c', s:4.8, ff:F.cormorant, w:600, fill:'#fff', max:62}) + fonction(f, X, 26.6, {al:'c', fill:clair(a,.25), max:60})
+   + separateur(X, 31, 14, g.url) + deuxLignes(f, X, 39, {al:'c', fill:'#ffffffd8', fill2:'#ffffffa0', max:62, pas:3.5}); });
+
+/* 42. Nom vertical en grand, à gauche */
+tpl('P42', 'Typographiques', 'Nom vertical', ['beaute','conseil','avocat'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><g transform="translate(13.4 ${H/2}) rotate(-90)">${nom(f, 0, 0, {al:'c', s:5, ff:F.cormorant, w:600, fill:c, max:46})}</g>`
+   + filet(17, 6, 17, H-6, g.url, .3) + L(f, 22, 7, 8, {c}) + fonction(f, 22, 25, {fill:fonce(a,.18), max:57})
+   + lignes(f, 22, 33, {max:57, pas:3.6, s:1.9}); });
+
+/* 43. Trame fine d'architecte en coin */
+tpl('P43', 'Lignes fines', 'Trame d’architecte', ['btp','conseil','informatique'], (f, c, a) => { const g = or(a); let s = '';
+  for (let i = 0; i <= 8; i++) s += filet(W-28 + i*3.5, 0, W-28 + i*3.5, 28 - i*3.5 + 3.5 > 0 ? 28 - i*2.4 : 0, g.url, .12) + filet(W - (28 - i*2.4), i*3.5, W, i*3.5, g.url, .12);
+  return `<defs>${g.defs}</defs>` + s + L(f, 6, 7, 8, {c}) + nom(f, 6, 26.5, {s:4.6, ff:F.josefin, w:600, fill:c, max:58}) + fonction(f, 6, 30.8, {fill:fonce(a,.18), max:56})
+   + lignes(f, 6, 38.5, {max:62, pas:3.4, s:1.85}); });
+
+/* 44. Ondes fines en pied */
+tpl('P44', 'Lignes fines', 'Ondes', ['medical','beaute','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + ondes(0, W, H-9.5, 5, 1.4, g.url, .9, 1.05)
+   + L(f, X-4.5, 6, 9, {c}) + nom(f, X, 22, {al:'c', s:4.4, ff:F.lora, w:400, fill:c, max:68}) + fonction(f, X, 26.3, {al:'c', fill:fonce(a,.18), max:64})
+   + deuxLignes(f, X, 33.6, {al:'c', max:70, pas:3.4}); });
+
+/* 45. Fond profond et ondes dorées */
+tpl('P45', 'Fonds profonds', 'Ondes de nuit', ['medical','beaute','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/>` + ondes(0, W, 6, 4, 1.3, g.url, .85, 1.1)
+   + nom(f, 6, 25.5, {s:4.6, ff:F.cormorant, w:600, fill:'#fff', max:56}) + fonction(f, 6, 29.8, {fill:clair(a,.25), max:56}) + L(f, W-15, 18, 9, {sombre:true, a})
+   + lignes(f, 6, 37.5, {fill:'#ffffffd6', max:73, pas:3.4, s:1.85}); });
+
+/* 46. Bande dorée sous fond sombre en tiers gauche */
+tpl('P46', 'Fonds profonds', 'Tiers sombre', ['avocat','conseil','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="31" height="${H}" fill="${c}"/>` + filet(31, 0, 31, H, g.url, .8) + filet(32.4, 0, 32.4, H, g.url, .15)
+   + L(f, 9.5, 9, 12, {sombre:true, a}) + tc(15.5, 32, mono(f), 6.4, {ff:F.cormorant, w:500, anchor:'middle', fill:clair(a,.2), ls:.3})
+   + filet(11, 36.5, 20, 36.5, g.url, .2)
+   + nom(f, 37, 18.5, {s:4.2, ff:F.cormorant, w:600, fill:c, max:43}) + fonction(f, 37, 22.6, {fill:fonce(a,.18), max:43})
+   + lignes(f, 37, 32, {max:43, pas:3.6, s:1.85}); });
+
+/* 47. Médaillon sombre centré avec monogramme */
+tpl('P47', 'Médaillons', 'Sceau', ['avocat','restaurant','beaute'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><circle cx="15.5" cy="${H/2}" r="10" fill="${c}"/><circle cx="15.5" cy="${H/2}" r="8.6" fill="none" stroke="${g.url}" stroke-width=".25"/><circle cx="15.5" cy="${H/2}" r="11.3" fill="none" stroke="${g.url}" stroke-width=".2"/>`
+   + tc(15.5, H/2 + 2.4, mono(f), 6.4, {ff:F.cormorant, w:600, anchor:'middle', fill:clair(a,.3)})
+   + nom(f, 32, 21, {s:4.4, ff:F.playfair, w:600, fill:c, max:47}) + fonction(f, 32, 25.2, {fill:fonce(a,.18), max:47})
+   + lignes(f, 32, 33, {max:47, pas:3.5, s:1.85}); });
+
+/* 48. Ligne d'horizon sur fond profond */
+tpl('P48', 'Fonds profonds', 'Horizon de nuit', ['avocat','conseil','btp'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/>` + filet(6, 33.5, W-6, 33.5, g.url, .3)
+   + L(f, W-15, 7, 9, {sombre:true, a}) + nom(f, 6, 25, {s:5, ff:F.dm, w:400, fill:'#fff', max:58}) + fonction(f, 6, 29.6, {fill:clair(a,.25), max:58})
+   + lignes(f, 6, 40.5, {cles:['tel','email'], fill:'#ffffffd6', max:36, s:1.85, pas:3.5}) + lignes(f, W-6, 40.5, {al:'d', cles:['site','adresse'], fill:'#ffffffb0', max:36, s:1.85, pas:3.5}); });
+
+/* 49. Petit cadre doré décalé autour du logo, à droite */
+tpl('P49', 'Cadres', 'Écrin', ['beaute','conseil','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect x="${W-26}" y="9" width="19" height="19" fill="none" stroke="${g.url}" stroke-width=".3"/><rect x="${W-24}" y="11" width="19" height="19" fill="${c}"/>`
+   + L(f, W-19.5, 15.5, 10, {sombre:true, a}) + nom(f, 6, 18.5, {s:4.4, ff:F.cormorant, w:600, fill:c, max:48}) + fonction(f, 6, 22.6, {fill:fonce(a,.18), max:48})
+   + lignes(f, 6, 35, {max:73, pas:3.5, s:1.9}); });
+
+/* 50. Double ligne verticale à droite, tout aligné à droite */
+tpl('P50', 'Filets', 'Fer à droite', ['avocat','medical','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + filet(W-5, 7, W-5, H-7, c, .35) + filet(W-6.2, 7, W-6.2, H-7, g.url, .15)
+   + L(f, W-19.5, 7, 9, {c}) + nom(f, W-10, 24.5, {al:'d', s:4.4, ff:F.cormorant, w:600, fill:c, max:68}) + fonction(f, W-10, 28.7, {al:'d', fill:fonce(a,.18), max:66})
+   + lignes(f, W-10, 36, {al:'d', max:68, pas:3.4, s:1.85}); });
+
+/* 51. Encadré du nom sur fond ivoire */
+tpl('P51', 'Cadres', 'Ivoire encadré', ['avocat','restaurant','beaute'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${clair(a,.9)}"/><rect x="9" y="9" width="${W-18}" height="21" fill="#fff" stroke="${g.url}" stroke-width=".3"/>`
+   + nom(f, X, 19.6, {al:'c', s:4.3, ff:F.cormorant, w:600, fill:c, max:62}) + fonction(f, X, 24, {al:'c', fill:fonce(a,.18), max:60})
+   + deuxLignes(f, X, 40, {al:'c', max:72, pas:3.5}); });
+
+/* 52. Plein profond, nom en capitales espacées, filet d'or court */
+tpl('P52', 'Fonds profonds', 'Capitales de nuit', ['avocat','conseil','beaute','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/>`
+   + nom(f, X, 26.5, {al:'c', caps:true, s:4.2, ls:1.1, ff:F.cinzel, w:600, fill:'#fff', max:72}) + filet(X-7, 30.6, X+7, 30.6, g.url, .45)
+   + fonction(f, X, 35.2, {al:'c', fill:clair(a,.25), ls:1, max:66})
+   + tc(X, H-9.4, coordsL1(f), 1.8, {ff:F.mont, anchor:'middle', fill:'#ffffffc8', ls:.3, max:72}) + tc(X, H-6.2, coordsL2(f), 1.75, {ff:F.mont, anchor:'middle', fill:'#ffffff98', ls:.3, max:72}); });
+/* 53. Diptyque : tête blanche, pied ivoire */
+tpl('P53', 'Ivoire', 'Diptyque ivoire', ['avocat','medical','conseil'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect y="34" width="${W}" height="${H-34}" fill="${clair(a,.86)}"/>` + filet(0, 33.3, W, 33.3, g.url, .25) + filet(0, 34, W, 34, g.url, .5)
+   + L(f, 6, 7.5, 8.5, {c}) + nom(f, 6, 25, {s:4.8, ff:F.playfair, w:600, fill:c, max:56}) + fonction(f, 6, 29.4, {fill:fonce(a,.18), max:56})
+   + lignes(f, 6, 41.3, {cles:['tel','email'], max:36, s:1.9, pas:3.6}) + lignes(f, W-6, 41.3, {al:'d', cles:['site','adresse'], max:38, s:1.9, pas:3.6}); });
+
+/* 54. Liseré sombre épais tout autour */
+tpl('P54', 'Cadres', 'Liseré', ['avocat','medical','restaurant'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><path d="M0 0H${W}V${H}H0Z M3 3V${H-3}H${W-3}V3Z" fill="${c}" fill-rule="evenodd"/><rect x="4.2" y="4.2" width="${W-8.4}" height="${H-8.4}" fill="none" stroke="${g.url}" stroke-width=".2"/>`
+   + L(f, W-17, 9, 9, {c}) + nom(f, 9.5, 19.5, {s:4.5, ff:F.cormorant, w:600, fill:c, max:50}) + fonction(f, 9.5, 23.8, {fill:fonce(a,.18), max:50})
+   + lignes(f, 9.5, 33.5, {max:64, pas:3.5, s:1.85}); });
+
+/* 55. Quart de médaillon sombre en coin */
+tpl('P55', 'Médaillons', 'Médaillon d’angle', ['medical','avocat','beaute'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><circle cx="0" cy="0" r="21" fill="${c}"/><circle cx="0" cy="0" r="23.2" fill="none" stroke="${g.url}" stroke-width=".35"/><circle cx="0" cy="0" r="24.6" fill="none" stroke="${g.url}" stroke-width=".12"/>`
+   + L(f, 3.8, 3.8, 9, {sombre:true, a}) + nom(f, W-6, 25, {al:'d', s:4.6, ff:F.cormorant, w:600, fill:c, max:50}) + fonction(f, W-6, 29.3, {al:'d', fill:fonce(a,.18), max:50})
+   + lignes(f, W-6, 37.5, {al:'d', max:52, pas:3.4, s:1.85}); });
+
+/* 56. Cartouche ovale */
+tpl('P56', 'Médaillons', 'Ovale', ['beaute','restaurant','avocat','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><ellipse cx="${X}" cy="22" rx="30" ry="12.5" fill="none" stroke="${g.url}" stroke-width=".35"/><ellipse cx="${X}" cy="22" rx="28.6" ry="11.2" fill="none" stroke="${g.url}" stroke-width=".12"/>`
+   + nom(f, X, 22.4, {al:'c', s:4.3, ff:F.cormorant, w:600, fill:c, max:48}) + fonction(f, X, 26.6, {al:'c', fill:fonce(a,.18), max:44, s:1.6})
+   + deuxLignes(f, X, 43.4, {al:'c', max:72, pas:3.5}); });
+
+/* 57. Bande sombre verticale décalée, logo doré */
+tpl('P57', 'Fonds profonds', 'Pilier', ['avocat','conseil','medical'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect x="${W-23}" width="13" height="${H}" fill="${c}"/>` + filet(W-24, 0, W-24, H, g.url, .2) + filet(W-9, 0, W-9, H, g.url, .2)
+   + L(f, W-21, 8, 9, {sombre:true, a}) + nom(f, 6, 20, {s:4.5, ff:F.playfair, w:600, fill:c, max:50}) + fonction(f, 6, 24.4, {fill:fonce(a,.18), max:50})
+   + lignes(f, 6, 34, {max:52, pas:3.6, s:1.85}); });
+
+/* 58. Pied sombre étroit portant les coordonnées */
+tpl('P58', 'Fonds profonds', 'Plinthe', ['medical','restaurant','conseil','beaute'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect y="${H-11}" width="${W}" height="11" fill="${c}"/>` + filet(0, H-11.7, W, H-11.7, g.url, .35)
+   + L(f, X-4.5, 6, 9, {c}) + nom(f, X, 25.5, {al:'c', s:5, ff:F.dm, w:400, fill:c, max:70}) + fonction(f, X, 30.4, {al:'c', fill:fonce(a,.18), max:66})
+   + deuxLignes(f, X, H-6.4, {al:'c', fill:'#ffffffe0', fill2:'#ffffffa8', max:73, pas:3.2, s:1.8}); });
+
+/* 59. Frise Art déco en tête */
+tpl('P59', 'Art déco', 'Frise', ['restaurant','beaute','avocat'], (f, c, a) => { const g = or(a); let s = '';
+  for (let i = 0; i < 22; i++) { const x = i*4; s += `<path d="M${x} 7.5L${x+2} 4.5L${x+4} 7.5" fill="none" stroke="${g.url}" stroke-width=".22"/>`; }
+  return `<defs>${g.defs}</defs><rect width="${W}" height="3.4" fill="${c}"/>` + s + filet(0, 8.6, W, 8.6, g.url, .2)
+   + nom(f, X, 24.5, {al:'c', caps:true, s:3.5, ls:.6, ff:F.cinzel, w:600, fill:c, max:70}) + fonction(f, X, 28.8, {al:'c', fill:fonce(a,.18), max:64})
+   + L(f, X-3.5, 31.8, 7, {c}) + deuxLignes(f, X, 45, {al:'c', max:72, pas:3.4}); });
+
+/* 60. Lettrine dorée */
+tpl('P60', 'Typographiques', 'Lettrine', ['avocat','beaute','conseil','restaurant'], (f, c, a) => { const g = or(a);
+  const ini = (mono(f) || 'A').slice(0, 1);
+  return `<defs>${g.defs}</defs>` + `<text x="15" y="33" font-family="${F.cormorant}" font-size="30" font-weight="500" text-anchor="middle" fill="${g.url}">${ini}</text>`
+   + filet(27, 13, 27, 42, g.url, .2) + nom(f, 31, 21, {s:4.4, ff:F.cormorant, w:600, fill:c, max:48}) + fonction(f, 31, 25.2, {fill:fonce(a,.18), max:48})
+   + lignes(f, 31, 33, {max:48, pas:3.4, s:1.85}) + L(f, W-13, H-13, 7, {c}); });
+
+/* 61. Nom en haut, filet long, coordonnées en bas à droite */
+tpl('P61', 'Filets', 'Diagonale de lecture', ['conseil','avocat','btp','informatique'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs>` + nom(f, 6, 13, {s:4.6, ff:F.dm, w:400, fill:c, max:60}) + fonction(f, 6, 17.6, {fill:fonce(a,.18), max:60})
+   + filet(6, 21.5, W-6, 21.5, g.url, .25) + L(f, 6, H-16, 10, {c})
+   + lignes(f, W-6, 33, {al:'d', max:52, pas:3.6, s:1.9}); });
+
+/* 62. Fond profond, médaillon blanc au centre */
+tpl('P62', 'Fonds profonds', 'Médaillon clair', ['medical','restaurant','beaute','avocat'], (f, c, a) => { const g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="${c}"/><circle cx="18" cy="${H/2}" r="10.5" fill="#fff"/><circle cx="18" cy="${H/2}" r="12" fill="none" stroke="${g.url}" stroke-width=".3"/>`
+   + L(f, 12, H/2 - 6, 12, {c}) + nom(f, 35, 21.5, {s:4.5, ff:F.cormorant, w:600, fill:'#fff', max:44}) + fonction(f, 35, 25.8, {fill:clair(a,.25), max:44})
+   + lignes(f, 35, 33.5, {fill:'#ffffffd6', max:44, pas:3.4, s:1.85}); });
+window.MOTEUR_PREMIUM = {T};
+})();
+
+/* Lot 3 — « Géométrie colorée » : cartes de visite (8,5 × 5,5 cm), Technic Compo.
+   Un template = un PLACEMENT (où vit la composition géométrique) + un MOTIF (vocabulaire de formes) + une DISPOSITION des textes.
+   Les formes sont des tuiles (quart de cercle, demi-cercle, triangle, cercle, anneau, losange, arche…) en 4 couleurs.
+   S'exécute dans la page du studio : utilise tc, logo, logoBaseDans, estLogoBase, POLICES, CW, CH. */
+(function(){
+const W = CW, H = CH, r2 = (v) => +(+v).toFixed(2);
+const F = {pop:POLICES.poppins, mont:POLICES.montserrat, jos:POLICES.josefin, ral:POLICES.raleway, osw:POLICES.oswald};
+const GRIS = '#333a40', GRIS2 = '#6b7177';
+let nId = 0; const uid = (p) => p + 'g' + (++nId);
+
+/* ---------- tuiles : (x, y, t, fg, bg, rot) ---------- */
+const rect = (x, y, w, h, c) => `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}" fill="${c}"/>`;
+const TUILES = {
+  plein: (x, y, t, fg) => rect(x, y, t, t, fg),
+  quart: (x, y, t, fg, bg, k) => { const c = [[x, y], [x+t, y], [x+t, y+t], [x, y+t]][k%4]; const a = [[x+t, y], [x+t, y+t], [x, y+t], [x, y]][k%4], b = [[x, y+t], [x, y], [x+t, y], [x+t, y+t]][k%4];
+    return `<path d="M${r2(c[0])} ${r2(c[1])}L${r2(a[0])} ${r2(a[1])}A${r2(t)} ${r2(t)} 0 0 1 ${r2(b[0])} ${r2(b[1])}Z" fill="${fg}"/>`; },
+  demi: (x, y, t, fg, bg, k) => { const m = t/2; const P = [[x, y+t, x+t, y+t, 0, -1], [x, y, x, y+t, 1, 0], [x+t, y, x, y, 0, 1], [x+t, y+t, x+t, y, -1, 0]][k%4];
+    return `<path d="M${r2(P[0])} ${r2(P[1])}A${r2(m)} ${r2(m)} 0 0 1 ${r2(P[2])} ${r2(P[3])}Z" fill="${fg}"/>`; },
+  triangle: (x, y, t, fg, bg, k) => { const p = [[[x, y], [x+t, y], [x, y+t]], [[x+t, y], [x+t, y+t], [x, y]], [[x+t, y+t], [x, y+t], [x+t, y]], [[x, y+t], [x, y], [x+t, y+t]]][k%4];
+    return `<polygon points="${p.map(q => q.map(r2).join(',')).join(' ')}" fill="${fg}"/>`; },
+  cercle: (x, y, t, fg) => `<circle cx="${r2(x+t/2)}" cy="${r2(y+t/2)}" r="${r2(t*0.42)}" fill="${fg}"/>`,
+  anneau: (x, y, t, fg) => `<circle cx="${r2(x+t/2)}" cy="${r2(y+t/2)}" r="${r2(t*0.34)}" fill="none" stroke="${fg}" stroke-width="${r2(t*0.14)}"/>`,
+  losange: (x, y, t, fg) => `<polygon points="${r2(x+t/2)},${r2(y+t*0.08)} ${r2(x+t*0.92)},${r2(y+t/2)} ${r2(x+t/2)},${r2(y+t*0.92)} ${r2(x+t*0.08)},${r2(y+t/2)}" fill="${fg}"/>`,
+  arche: (x, y, t, fg) => `<path d="M${r2(x+t*0.12)} ${r2(y+t)}V${r2(y+t*0.5)}A${r2(t*0.38)} ${r2(t*0.38)} 0 0 1 ${r2(x+t*0.88)} ${r2(y+t*0.5)}V${r2(y+t)}Z" fill="${fg}"/>`,
+  feuille: (x, y, t, fg, bg, k) => k%2 ? `<path d="M${r2(x)} ${r2(y)}A${r2(t)} ${r2(t)} 0 0 0 ${r2(x+t)} ${r2(y+t)}A${r2(t)} ${r2(t)} 0 0 0 ${r2(x)} ${r2(y)}Z" fill="${fg}"/>` : `<path d="M${r2(x+t)} ${r2(y)}A${r2(t)} ${r2(t)} 0 0 0 ${r2(x)} ${r2(y+t)}A${r2(t)} ${r2(t)} 0 0 0 ${r2(x+t)} ${r2(y)}Z" fill="${fg}"/>`,
+  rayures: (x, y, t, fg) => [0, 1, 2].map(i => rect(x, y + t*(0.1 + i*0.32), t, t*0.16, fg)).join(''),
+  point: (x, y, t, fg) => `<circle cx="${r2(x+t/2)}" cy="${r2(y+t/2)}" r="${r2(t*0.18)}" fill="${fg}"/>`,
+  croix: (x, y, t, fg) => rect(x + t*0.38, y + t*0.12, t*0.24, t*0.76, fg) + rect(x + t*0.12, y + t*0.38, t*0.76, t*0.24, fg),
+};
+
+/* ---------- motifs : suites de tuiles [forme, couleurFG, couleurFond (-1 = blanc), rotation] ---------- */
+const MOTIFS = {
+  bauhaus:  [['quart',0,2,0],['cercle',1,3,0],['triangle',2,-1,1],['demi',3,0,2],['plein',1,-1,0],['quart',2,1,2],['anneau',0,-1,0],['demi',1,2,1]],
+  arches:   [['arche',0,-1,0],['arche',1,-1,0],['arche',2,-1,0],['arche',3,-1,0]],
+  quarts:   [['quart',0,-1,0],['quart',1,-1,1],['quart',2,-1,2],['quart',3,-1,3],['quart',1,-1,2],['quart',0,-1,3]],
+  demis:    [['demi',0,1,0],['demi',2,3,2],['demi',1,-1,1],['demi',3,0,3],['demi',2,-1,0],['demi',0,2,2]],
+  triangles:[['triangle',0,-1,0],['triangle',1,-1,2],['triangle',2,3,1],['triangle',3,-1,3],['triangle',0,1,2],['plein',2,-1,0]],
+  pastilles:[['cercle',0,-1,0],['anneau',1,-1,0],['cercle',2,-1,0],['point',3,-1,0],['cercle',3,-1,0],['anneau',2,-1,0]],
+  losanges: [['losange',0,-1,0],['losange',1,2,0],['losange',3,-1,0],['losange',2,0,0]],
+  feuilles: [['feuille',0,-1,0],['feuille',1,-1,1],['feuille',2,-1,0],['feuille',3,-1,1],['feuille',1,-1,0],['feuille',0,-1,1]],
+  rayures:  [['rayures',0,-1,0],['plein',1,-1,0],['rayures',2,-1,0],['cercle',3,1,0],['plein',3,-1,0],['rayures',1,-1,0]],
+  mosaique: [['plein',0,-1,0],['quart',1,0,1],['plein',2,-1,0],['cercle',3,2,0],['triangle',1,3,3],['plein',3,-1,0],['demi',0,1,2],['plein',1,-1,0]],
+  croix:    [['croix',0,-1,0],['point',2,-1,0],['croix',1,-1,0],['cercle',3,-1,0],['croix',2,-1,0],['point',0,-1,0]],
+  mixte:    [['anneau',0,-1,0],['triangle',1,2,1],['arche',3,-1,0],['losange',2,-1,0],['quart',0,3,3],['cercle',1,-1,0]],
+};
+function grilleTuiles(x, y, w, h, motif, pal, t){
+  const seq = MOTIFS[motif], cols = Math.max(1, Math.round(w / t)), rows = Math.max(1, Math.round(h / t)), tw = w / cols, th = h / rows, tt = Math.min(tw, th);
+  let s = '', i = 0;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const [f, fg, bg, k] = seq[(i + r) % seq.length]; i++;
+    const X = x + c*tw + (tw - tt)/2, Y = y + r*th + (th - tt)/2;
+    if (bg >= 0) s += rect(x + c*tw, y + r*th, tw + 0.02, th + 0.02, pal[bg]);
+    s += TUILES[f](X, Y, tt, pal[fg], bg >= 0 ? pal[bg] : '#fff', k + r + c); }
+  return s;
+}
+
+/* ---------- placements : où vit la composition, et la zone blanche des textes ---------- */
+const PL = {
+  droite:     {nom:'Panneau droit',     box:[57, 0, 28, H], t:14, z:{x0:6, x1:51, y0:6, y1:49}},
+  gauche:     {nom:'Panneau gauche',    box:[0, 0, 28, H], t:14, z:{x0:34, x1:79, y0:6, y1:49}},
+  haut:       {nom:'Bande haute',       box:[0, 0, W, 14.2], t:14.2, z:{x0:6, x1:79, y0:20, y1:49}},
+  bas:        {nom:'Bande basse',       box:[0, H-14, W, 14], t:14, z:{x0:6, x1:79, y0:6, y1:37}},
+  coin:       {nom:'Coin',              box:[W-24, 0, 24, 24], t:12, z:{x0:6, x1:57, y0:6, y1:49}},
+  coin_bas:   {nom:'Coin bas',          box:[0, H-22, 22, 22], t:11, z:{x0:28, x1:79, y0:6, y1:49}},
+  liseré_d:   {nom:'Liseré droit',      box:[W-11, 0, 11, H], t:11, z:{x0:6, x1:68, y0:6, y1:49}},
+  liseré_g:   {nom:'Liseré gauche',     box:[0, 0, 11, H], t:11, z:{x0:17, x1:79, y0:6, y1:49}},
+  bloc:       {nom:'Bloc central',      box:[W/2-12, 5, 24, 12], t:12, z:{x0:6, x1:79, y0:21, y1:49}, centre:true},
+  deux_coins: {nom:'Deux coins',        box2:[[0, 0, 16, 16], [W-16, H-16, 16, 16]], t:8, z:{x0:21, x1:64, y0:6, y1:49}},
+  equerre:    {nom:'Équerre',           box2:[[0, H-10, W, 10], [W-10, 0, 10, H-10]], t:10, z:{x0:6, x1:70, y0:6, y1:40}},
+  cadre:      {nom:'Cadre de tuiles',   cadre:true, t:6.875, z:{x0:12, x1:73, y0:12, y1:43}},
+  colonne:    {nom:'Colonne centrale',  box:[W/2-6, 0, 12, H], t:12, z:null, split:true},
+  moitie:     {nom:'Moitié',            box:[0, 0, W/2, H], t:13.75, z:{x0:W/2+5, x1:79, y0:6, y1:49}},
+};
+
+/* ---------- textes ---------- */
+const coordsL1 = (f) => [f.tel, f.email].filter(Boolean).join('   ·   ');
+const coordsL2 = (f) => [f.site, f.adresse].filter(Boolean).join('   ·   ');
+const LG = {[F.pop]:.58, [F.mont]:.6, [F.jos]:.52, [F.ral]:.55, [F.osw]:.6};
+const aj = (t, s, ff, ls, max, caps) => (max && t && String(t).length * (s*(LG[ff]||.58)*(caps?1.12:1) + (ls||0)) > max) ? max : undefined;
+const anc = (al) => al === 'c' ? 'middle' : al === 'd' ? 'end' : null;
+function nom(f, x, y, al, o){ const s = o.s || 4.3, ff = o.ff || F.pop, t = o.caps ? (f.nom||'').toUpperCase() : f.nom;
+  return tc(x, y, t, s, {ff, w:o.w || 600, anchor:anc(al), fill:o.fill, ls:o.ls||0, max:aj(t, s, ff, o.ls, o.max, o.caps)}); }
+function fonc(f, x, y, al, o){ const t = (f.fonction||'').toUpperCase(), s = 1.8, ls = .45;
+  return tc(x, y, t, s, {ff:F.mont, w:600, anchor:anc(al), fill:o.fill, ls, max:aj(t, s, F.mont, ls, o.max, true)}); }
+/* coordonnées avec puces géométriques colorées */
+function coords(f, x, y, al, o){ const pas = o.pas || 3.7, puce = ['cercle','losange','plein','triangle'];
+  return ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => { const yy = y + i*pas;
+    const p = al === 'g' ? TUILES[puce[i%4]](x, yy - 1.55, 1.6, o.pal[i%4], '#fff', 1) : '';
+    return p + tc(al === 'g' ? x + 3 : x, yy, f[k], 1.95, {ff:F.mont, anchor:anc(al), fill:GRIS, max:aj(f[k], 1.95, F.mont, 0, (o.max||60) - (al === 'g' ? 3 : 0))}); }).join(''); }
+function deux(f, x, y, al, o){ return tc(x, y, coordsL1(f), 1.9, {ff:F.mont, anchor:anc(al), fill:GRIS, max:aj(coordsL1(f), 1.9, F.mont, 0, o.max)}) + tc(x, y + 3.5, coordsL2(f), 1.85, {ff:F.mont, anchor:anc(al), fill:GRIS2, max:aj(coordsL2(f), 1.85, F.mont, 0, o.max)}); }
+const sousligne = (x, y, al, l, pal) => { const x0 = al === 'c' ? x - l/2 : al === 'd' ? x - l : x; return rect(x0, y, l*0.5, 0.7, pal[0]) + rect(x0 + l*0.5, y, l*0.25, 0.7, pal[1]) + rect(x0 + l*0.75, y, l*0.25, 0.7, pal[2]); };
+
+const lg = (o, ...a) => o.sansLogo ? '' : logo(...a);
+const DISP = {
+  pile:    {min:[42, 40], ecrire:(f, z, o) => { const w = z.x1 - z.x0;
+    return lg(o, f, z.x0, z.y0, 9, o.pal[0]) + nom(f, z.x0, z.y0 + 18, 'g', {...o.n, max:w}) + fonc(f, z.x0, z.y0 + 22.2, 'g', {fill:o.acc, max:w}) + sousligne(z.x0, z.y0 + 24.6, 'g', 12, o.pal)
+      + coords(f, z.x0, z.y1 - 3.7*3 - 0.6, 'g', {pal:o.pal, max:w}); }},
+  haut_bas:{min:[50, 34], ecrire:(f, z, o) => { const w = z.x1 - z.x0;
+    return nom(f, z.x0, z.y0 + 4.3, 'g', {...o.n, max:w - 13}) + fonc(f, z.x0, z.y0 + 8.6, 'g', {fill:o.acc, max:w - 13}) + lg(o, f, z.x1 - 10, z.y0, 10, o.pal[0])
+      + coords(f, z.x0, z.y1 - 3.6 - 0.6, 'g', {pal:o.pal, max:w/2 - 2, pas:3.6}).split('</text>').slice(0, 2).join('</text>') + '</text>'
+      + tc(z.x1, z.y1 - 4.2, f.site, 1.9, {ff:F.mont, anchor:'end', fill:GRIS, max:aj(f.site, 1.9, F.mont, 0, w/2)}) + tc(z.x1, z.y1 - 0.6, f.adresse, 1.9, {ff:F.mont, anchor:'end', fill:GRIS2, max:aj(f.adresse, 1.9, F.mont, 0, w/2)}); }},
+  centre:  {min:[46, 34], ecrire:(f, z, o) => { const w = z.x1 - z.x0, x = (z.x0 + z.x1)/2, sansLogo = o.sansLogo;
+    return (sansLogo ? '' : lg(o, f, x - 4.5, z.y0, 9, o.pal[0])) + nom(f, x, z.y0 + (sansLogo ? 6 : 16.5), 'c', {...o.n, max:w}) + fonc(f, x, z.y0 + (sansLogo ? 10.3 : 20.8), 'c', {fill:o.acc, max:w})
+      + sousligne(x, z.y0 + (sansLogo ? 12.6 : 23.1), 'c', 12, o.pal) + deux(f, x, z.y1 - 4.1, 'c', {max:w}); }},
+  droite:  {min:[42, 40], ecrire:(f, z, o) => { const w = z.x1 - z.x0;
+    return lg(o, f, z.x1 - 9, z.y0, 9, o.pal[0]) + nom(f, z.x1, z.y0 + 18, 'd', {...o.n, max:w}) + fonc(f, z.x1, z.y0 + 22.2, 'd', {fill:o.acc, max:w}) + sousligne(z.x1, z.y0 + 24.6, 'd', 12, o.pal)
+      + coords(f, z.x1, z.y1 - 3.7*3 - 0.6, 'd', {pal:o.pal, max:w}); }},
+  nom_bas: {min:[50, 40], ecrire:(f, z, o) => { const w = z.x1 - z.x0;
+    return lg(o, f, z.x0, z.y0, 9, o.pal[0]) + coords(f, z.x1, z.y0 + 2.2, 'd', {pal:o.pal, max:w - 13, pas:3.4}).split('</text>').slice(0, 3).join('</text>') + '</text>'
+      + fonc(f, z.x0, z.y1 - 7.6, 'g', {fill:o.acc, max:w}) + nom(f, z.x0, z.y1 - 0.6, 'g', {...o.n, s:5.6, max:w}); }},
+  icones:  {min:[50, 36], ecrire:(f, z, o) => { const w = z.x1 - z.x0;
+    return nom(f, z.x0, z.y0 + 4.3, 'g', {...o.n, max:w - 13}) + fonc(f, z.x0, z.y0 + 8.6, 'g', {fill:o.acc, max:w - 13}) + lg(o, f, z.x1 - 10, z.y0, 10, o.pal[0])
+      + ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => icone(k, z.x0 + 1.6, z.y1 - 15.4 + i*4.4 - 0.75, 1.6, o.pal[i%4], '#fff') + tc(z.x0 + 4.6, z.y1 - 15.4 + i*4.4, f[k], 1.95, {ff:F.mont, fill:GRIS, max:aj(f[k], 1.95, F.mont, 0, w - 5)})).join(''); }},
+};
+const DISP_SPLIT = (f, o) => { // colonne centrale : nom à gauche, coordonnées à droite
+  const xl = W/2 - 9.5, xr = W/2 + 9.5;
+  return lg(o, f, xl - 9, 7, 9, o.pal[0]) + nom(f, xl, 27, 'd', {...o.n, s:3.8, max:xl - 5}) + fonc(f, xl, 31, 'd', {fill:o.acc, max:xl - 5}) + sousligne(xl, 33.3, 'd', 10, o.pal)
+    + coords(f, xr, 21.5, 'g', {pal:o.pal, max:W - 5 - xr, pas:3.9}); };
+
+/* ---------- rendu d'un template ---------- */
+function dessiner(cmb, f, pal, style){
+  style = {titre:style.n.fill || pal[0], ...style}; style.n = {...style.n, fill:style.n.fill || style.titre};
+  if (cmb.compo) return dessinerCompo(cmb, f, pal, style);
+  const P = PL[cmb.pl], cl = uid('cl');
+  let deco = '';
+  const tuiles = (b) => grilleTuiles(b[0], b[1], b[2], b[3], cmb.motif, pal, P.t);
+  if (P.box) deco = tuiles(P.box);
+  if (P.box2) deco = P.box2.map(tuiles).join('');
+  if (P.cadre) { const t = P.t; for (let x = 0; x < W - 0.1; x += t) { deco += grilleTuiles(x, 0, t, t, cmb.motif, pal, t); deco += grilleTuiles(x, H - t, t, t, cmb.motif, [pal[2], pal[3], pal[0], pal[1]], t); }
+    for (let y = t; y < H - t - 0.1; y += t) { deco += grilleTuiles(0, y, t, t, cmb.motif, [pal[1], pal[0], pal[3], pal[2]], t); deco += grilleTuiles(W - t, y, t, t, cmb.motif, [pal[3], pal[2], pal[1], pal[0]], t); } }
+  const o = {pal, acc:style.acc, n:style.n, sansLogo:false};
+  const txt = P.split ? DISP_SPLIT(f, o) : DISP[cmb.disp].ecrire(f, P.z, o);
+  return `<defs><clipPath id="${cl}"><rect width="${W}" height="${H}"/></clipPath></defs><rect width="${W}" height="${H}" fill="#fff"/><g clip-path="url(#${cl})">${deco}</g>${txt}`;
+}
+function combinaisons(){
+  const out = [];
+  for (const [k, C] of Object.entries(COMPOS)) { const zw = C.z.x1 - C.z.x0, zh = C.z.y1 - C.z.y0, L = new Set(C.disp);
+    if (!C.zc && C.auto !== false) { for (const [d, D] of Object.entries(DISP)) if (zw >= D.min[0] && zh >= D.min[1]) L.add(d); if (zw >= 40 && zh >= 40) L.add('deux_lignes'); }
+    for (const d of L) out.push({id:`compo:${k}+${d}`, compo:k, disp:d}); }
+  for (const [pl, P] of Object.entries(PL)) for (const motif of Object.keys(MOTIFS)) {
+    if (P.split) { out.push({id:`${pl}+${motif}+split`, pl, motif, disp:'split'}); continue; }
+    for (const [d, D] of Object.entries(DISP)) {
+      const zw = P.z.x1 - P.z.x0, zh = P.z.y1 - P.z.y0; if (zw < D.min[0] || zh < D.min[1]) continue;
+      if (P.centre && d !== 'centre') continue;
+      out.push({id:`${pl}+${motif}+${d}`, pl, motif, disp:d}); }
+  }
+  return out;
+}
+
+/* ---------- compositions libres : grandes formes qui structurent la carte ----------
+   d(p) dessine avec la palette p ; z = zone des textes ; disp = dispositions qui tiennent ; zc = zone colorée (texte en blanc) */
+const X = W/2;
+const circ = (cx, cy, r, c, o='') => `<circle cx="${r2(cx)}" cy="${r2(cy)}" r="${r2(r)}" fill="${c}"${o}/>`;
+const poly = (pts, c) => `<polygon points="${pts.map(q => q.map(r2).join(',')).join(' ')}" fill="${c}"/>`;
+const arcB = (cx, cy, r, c, e) => `<path d="M${r2(cx-r)} ${r2(cy)}A${r2(r)} ${r2(r)} 0 0 1 ${r2(cx+r)} ${r2(cy)}" fill="none" stroke="${c}" stroke-width="${e}"/>`;
+const COMPOS = {
+  soleil_coupe:  {nom:'Soleil coupé', d:(p) => circ(W-4, 4, 22, p[0]) + circ(W-27, 25, 4.5, p[1]) + circ(W-9, 33, 2.2, p[2]), z:{x0:6, x1:52, y0:6, y1:49}, disp:['pile','nom_bas','deux_lignes']},
+  lune_bas:      {nom:'Lune basse', d:(p) => circ(3, H, 20, p[0]) + `<circle cx="3" cy="${H}" r="24" fill="none" stroke="${p[1]}" stroke-width="1.2"/>`, z:{x0:32, x1:79, y0:6, y1:49}, disp:['pile','droite','haut_bas','deux_lignes']},
+  demi_soleil:   {nom:'Demi-soleil', d:(p) => circ(X, H+1, 17, p[0]) + circ(X, H+1, 10, p[1]) + circ(X, H+1, 4.5, p[2]), z:{x0:8, x1:77, y0:5, y1:34}, disp:['centre_court'], auto:false},
+  diagonale:     {nom:'Diagonale bicolore', d:(p) => poly([[0,0],[36,0],[20,H],[0,H]], p[0]) + poly([[36,0],[40,0],[24,H],[20,H]], p[1]) + circ(11, 12, 4, p[2]), z:{x0:42, x1:79, y0:6, y1:49}, disp:['pile','droite','deux_lignes'], logoBlanc:[8.5, H-16, 9]},
+  grand_triangle:{nom:'Grand triangle', d:(p) => poly([[W,0],[W,H],[W-42,H]], p[0]) + poly([[W,H*0.45],[W,H],[W-23,H]], p[1]) + circ(W-8, 9, 3.2, p[2]), z:{x0:6, x1:44, y0:6, y1:49}, disp:['pile','deux_lignes']},
+  coin_concentrique:{nom:'Coin concentrique', d:(p) => circ(0, 0, 27, p[0]) + circ(0, 0, 18, p[1]) + circ(0, 0, 9, p[2]), z:{x0:31, x1:79, y0:7, y1:49}, disp:['pile','droite','haut_bas']},
+  arcs_coin:     {nom:'Arcs en coin', d:(p) => [0,1,2,3].map(i => `<path d="M${W} ${r2(H-30+i*6.5)}A${r2(30-i*6.5)} ${r2(30-i*6.5)} 0 0 0 ${r2(W-30+i*6.5)} ${H}" fill="none" stroke="${p[i]}" stroke-width="2.4"/>`).join(''), z:{x0:6, x1:54, y0:6, y1:49}, disp:['pile','haut_bas','deux_lignes']},
+  confettis:     {nom:'Confettis', d:(p) => poly([[4,4],[13,4],[4,13]], p[0]) + circ(W-8, 9, 4, p[1]) + `<path d="M4 ${H-4}A8 8 0 0 1 20 ${H-4}Z" fill="${p[2]}"/>` + poly([[W-10,H-15],[W-4,H-9],[W-10,H-3],[W-16,H-9]], p[3]) + `<circle cx="${W-6}" cy="${H/2}" r="2.4" fill="none" stroke="${p[0]}" stroke-width="1"/>` + `<path d="M${X-5} 0A5 5 0 0 0 ${X+5} 0Z" fill="${p[3]}"/>`, z:{x0:19, x1:66, y0:9, y1:46}, disp:['centre'], auto:false},
+  trois_cercles: {nom:'Trois cercles', d:(p) => circ(W-11, 11, 7, p[0]) + circ(W-11, 27.5, 7, p[1]) + circ(W-11, 44, 7, p[2]), z:{x0:6, x1:63, y0:6, y1:49}, disp:['pile','haut_bas','deux_lignes']},
+  frise_haut:    {nom:'Frise de formes', d:(p) => { let s = ''; const seq = ['cercle','triangle','demi','losange','quart','anneau','plein','arche','cercle','triangle']; for (let i = 0; i < 10; i++) s += TUILES[seq[i]](4 + i*7.75, 4, 6.2, p[i%4], '#fff', i); return s; }, z:{x0:6, x1:79, y0:16, y1:49}, disp:['haut_bas','centre','icones'], auto:false},
+  decoupe:       {nom:'Moitié découpée', d:(p) => rect(0, 0, 36, H, p[0]) + circ(18, H/2, 10, '#fff') + `<circle cx="18" cy="${H/2}" r="12.5" fill="none" stroke="${p[1]}" stroke-width=".9"/>` + rect(0, H-4, 36, 4, p[2]), z:{x0:42, x1:79, y0:6, y1:49}, disp:['pile','deux_lignes'], logoDans:[11, H/2-7, 14]},
+  bande_evidee:  {nom:'Bande évidée', d:(p) => rect(W-16, 0, 16, H, p[0]) + [0,1,2].map(i => circ(W-8, 10 + i*17.5, 4.2, '#fff') + circ(W-8, 10 + i*17.5, 2, p[1+i])).join(''), z:{x0:6, x1:63, y0:6, y1:49}, disp:['pile','haut_bas','deux_lignes','icones']},
+  pilule_nom:    {nom:'Pilule du nom', d:(p) => `<rect x="-8" y="11" width="66" height="15" rx="7.5" fill="${p[0]}"/>` + circ(64, 18.5, 3.2, p[1]) + circ(72, 18.5, 2, p[2]), z:{x0:6, x1:79, y0:30, y1:49}, zc:{x0:6, x1:54, y0:11, y1:26}, disp:['coords_bas']},
+  demis_faces:   {nom:'Demi-lunes', d:(p) => `<path d="M0 ${H/2-13}A13 13 0 0 1 0 ${H/2+13}Z" fill="${p[0]}"/>` + `<path d="M${W} ${H/2-13}A13 13 0 0 0 ${W} ${H/2+13}Z" fill="${p[1]}"/>` + circ(13.5, H/2, 1.6, p[2]) + circ(W-13.5, H/2, 1.6, p[3]), z:{x0:17, x1:68, y0:6, y1:49}, disp:['centre']},
+  losange_coupe: {nom:'Losange coupé', d:(p) => poly([[W,H/2-22],[W+22,H/2],[W,H/2+22],[W-22,H/2]], p[0]) + poly([[W,H/2-11],[W+11,H/2],[W,H/2+11],[W-11,H/2]], p[1]), z:{x0:6, x1:58, y0:6, y1:49}, disp:['pile','haut_bas','deux_lignes']},
+  points_coin:   {nom:'Grille de points', d:(p) => { let s = ''; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) s += circ(W-21 + i*7, H-21 + j*7, 2.6, p[(i+j)%4]); return s; }, z:{x0:6, x1:79, y0:6, y1:27}, disp:['haut_bas_court'], auto:false},
+  plein_formes:  {nom:'Plein et formes', d:(p) => rect(0, 0, W, H, p[0]) + circ(W+4, H/2, 20, p[1]) + circ(W-19, 9, 3.4, p[2]) + `<path d="M${W-26} ${H}A7 7 0 0 1 ${W-12} ${H}Z" fill="${p[3]}"/>`, z:{x0:6, x1:58, y0:6, y1:49}, disp:['pile_blanc'], auto:false},
+  barres:        {nom:'Barres', d:(p) => [16, 30, 22, 38].map((h, i) => rect(W-26 + i*5.5, H-h, 4.2, h, p[i])).join(''), z:{x0:6, x1:55, y0:6, y1:49}, disp:['pile','haut_bas','deux_lignes']},
+  zigzag:        {nom:'Zigzag', d:(p) => { let s = ''; for (let i = 0; i < 12; i++) s += poly([[i*7.2, H],[i*7.2+3.6, H-7],[i*7.2+7.2, H]], p[i%4]); return s + rect(0, H-1.2, W, 1.2, p[0]); }, z:{x0:6, x1:79, y0:6, y1:42}, disp:['pile_court','haut_bas_court','centre_court']},
+  cercle_partage:{nom:'Cercle partagé', d:(p) => `<path d="M18 ${H/2-13}A13 13 0 0 0 18 ${H/2+13}Z" fill="${p[0]}"/>` + `<path d="M18 ${H/2-13}A13 13 0 0 1 18 ${H/2+13}Z" fill="${p[1]}"/>` + circ(18, H/2, 4, '#fff'), z:{x0:37, x1:79, y0:6, y1:49}, disp:['pile','deux_lignes']},
+  arches_bas:    {nom:'Arches emboîtées', d:(p) => [[22, p[0]], [15, p[1]], [8, p[2]]].map(([r, c]) => `<path d="M${r2(17-r)} ${H}V${r2(H-r*0.6)}A${r} ${r} 0 0 1 ${r2(17+r)} ${r2(H-r*0.6)}V${H}Z" fill="${c}"/>`).join(''), z:{x0:44, x1:79, y0:6, y1:49}, disp:['pile','deux_lignes']},
+  triangles_opposes:{nom:'Triangles opposés', d:(p) => poly([[0,0],[24,0],[0,24]], p[0]) + poly([[W,H],[W-24,H],[W,H-24]], p[1]) + poly([[0,0],[12,0],[0,12]], p[2]) + poly([[W,H],[W-12,H],[W,H-12]], p[3]), z:{x0:14, x1:71, y0:9, y1:46}, disp:['centre']},
+  disque_logo:   {nom:'Disque', d:(p) => circ(X, 13, 10, p[0]) + arcB(X, 13, 12.6, p[1], .9), z:{x0:8, x1:77, y0:26, y1:49}, disp:['centre_sans_logo'], logoDans:[X-6, 7, 12]},
+  pixels:        {nom:'Pixels', d:(p) => { let s = ''; const g = [[0,0,0],[1,0,1],[0,1,2],[2,0,3],[1,1,0],[3,0,1],[2,1,2],[0,2,3]]; g.forEach(([i, j, k]) => s += rect(W-5.5*(i+1), 5.5*j, 5.5, 5.5, p[k])); return s; }, z:{x0:6, x1:60, y0:6, y1:49}, disp:['pile','deux_lignes']},
+  cercles_croissants:{nom:'Cercles croissants', d:(p) => [2, 3, 4.2, 5.6, 7.2].map((r, i) => circ(W-48 + i*9.5 + r, 4 + r, r, p[i%4])).join(''), z:{x0:6, x1:79, y0:22, y1:49}, disp:['nom_bas','haut_bas','icones']},
+  grand_anneau:  {nom:'Grand anneau', d:(p) => `<circle cx="${W+1}" cy="${H/2}" r="19" fill="none" stroke="${p[0]}" stroke-width="4"/>` + circ(W-18, H/2 - 15, 3, p[1]) + circ(W-12, H/2 + 17, 2, p[2]), z:{x0:6, x1:58, y0:6, y1:49}, disp:['pile','deux_lignes','haut_bas']},
+  quart_bas:     {nom:'Quart de lune', d:(p) => circ(W, H, 26, p[0]) + circ(W, H, 15, p[1]) + circ(W-31, H-6, 2.6, p[2]), z:{x0:6, x1:79, y0:6, y1:27}, disp:['haut_court2']},
+  carres_decales:{nom:'Carrés décalés', d:(p) => rect(W-25, 5, 15, 15, p[0]) + `<rect x="${W-20}" y="10" width="15" height="15" fill="${p[1]}" fill-opacity=".85"/>` + `<rect x="${W-15}" y="15" width="10" height="10" fill="${p[2]}" fill-opacity=".9"/>`, z:{x0:6, x1:56, y0:6, y1:49}, disp:['pile','deux_lignes']},
+  demi_suspendu: {nom:'Demi-lune suspendue', d:(p) => `<path d="M${W-36} 0A15 15 0 0 0 ${W-6} 0Z" fill="${p[0]}"/>` + `<path d="M${W-28} 0A7 7 0 0 0 ${W-14} 0Z" fill="${p[1]}"/>` + circ(W-21, 21, 1.8, p[2]), z:{x0:6, x1:79, y0:23, y1:49}, disp:['nom_bas'], auto:false},
+  pyramide:      {nom:'Pyramide', d:(p) => poly([[0,H],[26,H],[13,H-22]], p[0]) + poly([[13,H],[33,H],[23,H-16]], p[1]) + poly([[0,H],[11,H],[0,H-15]], p[2]), z:{x0:38, x1:79, y0:6, y1:49}, disp:['droite','pile']},
+  festons:       {nom:'Festons', d:(p) => [0,1,2,3,4].map(i => `<path d="M0 ${r2(i*11)}A5.5 5.5 0 0 1 0 ${r2(i*11+11)}Z" fill="${p[i%4]}"/>`).join('') + rect(0, 0, 1.4, H, p[0]), z:{x0:12, x1:79, y0:6, y1:49}, disp:['haut_bas','deux_lignes','icones']},
+  socle_festonne:{nom:'Socle festonné', d:(p) => { let s = rect(0, H-14, W, 14, p[0]); for (let i = 0; i < 9; i++) s += circ(4.7 + i*9.45, H-14, 4.7, p[0]); return s; }, z:{x0:6, x1:79, y0:6, y1:34}, zc:{x0:6, x1:79, y0:H-10, y1:H-2}, disp:['coords_socle']},
+  equerres:      {nom:'Équerres pleines', d:(p) => rect(0, 0, 22, 4.5, p[0]) + rect(0, 0, 4.5, 22, p[0]) + rect(W-22, H-4.5, 22, 4.5, p[1]) + rect(W-4.5, H-22, 4.5, 22, p[1]) + rect(7, 7, 3, 3, p[2]) + rect(W-10, H-10, 3, 3, p[3]), z:{x0:13, x1:72, y0:9, y1:46}, disp:['centre']},
+  eventail:      {nom:'Éventail', d:(p) => [0,1,2,3].map(i => { const a0 = -Math.PI/2 + i*Math.PI/4, a1 = a0 + Math.PI/4; return `<path d="M0 ${H/2}L${r2(26*Math.cos(a0))} ${r2(H/2+26*Math.sin(a0))}A26 26 0 0 1 ${r2(26*Math.cos(a1))} ${r2(H/2+26*Math.sin(a1))}Z" fill="${p[i]}"/>`; }).join(''), z:{x0:32, x1:79, y0:6, y1:49}, disp:['pile','droite','deux_lignes']},
+  panneau_cercles:{nom:'Panneau à cercles', d:(p) => rect(W-30, 0, 30, H, p[0]) + `<circle cx="${W-15}" cy="${H/2}" r="11" fill="none" stroke="${p[1]}" stroke-width="1"/>` + `<circle cx="${W-15}" cy="${H/2}" r="7" fill="none" stroke="${p[2]}" stroke-width="1"/>`, z:{x0:6, x1:50, y0:6, y1:49}, disp:['pile','deux_lignes','haut_bas'], logoBlanc:[W-20, H/2-5, 10]},
+  damier:        {nom:'Damier', d:(p) => { let s = ''; for (let j = 0; j < 11; j++) for (let i = 0; i < 2; i++) if ((i+j)%2 === 0) s += rect(i*5, j*5, 5, 5, p[(j>>1)%4]); return s; }, z:{x0:16, x1:79, y0:6, y1:49}, disp:['haut_bas','deux_lignes','icones','pile']},
+  goutte:        {nom:'Goutte', d:(p) => `<path d="M${W-6} 6H${W-20}A14 14 0 1 0 ${W-6} 20Z" fill="${p[0]}"/>` + circ(W-13, 13, 3.4, p[1]), z:{x0:6, x1:48, y0:6, y1:49}, disp:['pile','deux_lignes'], auto:false},
+  anneaux:       {nom:'Trois anneaux', d:(p) => [0,1,2].map(i => `<circle cx="${r2(W-26 + i*7.5)}" cy="${H-9.5}" r="5.8" fill="none" stroke="${p[i]}" stroke-width="1.3"/>`).join(''), z:{x0:6, x1:79, y0:6, y1:35}, disp:['haut_bas_court','centre_court'], auto:false},
+  triangle_haut: {nom:'Triangle pendant', d:(p) => poly([[X-16,0],[X+16,0],[X,18]], p[0]) + poly([[X-7,0],[X+7,0],[X,8]], p[1]) + circ(X+19, 5, 2.2, p[2]), z:{x0:8, x1:77, y0:22, y1:49}, disp:['centre_sans_logo2'], auto:false},
+  bande_mediane: {nom:'Bande médiane', d:(p) => rect(0, 24, W, 7.5, p[0]) + circ(W-9, 27.75, 2.3, p[1]) + circ(W-15, 27.75, 1.5, p[2]) + rect(6, 26.6, 2.3, 2.3, p[3]), z:{x0:6, x1:79, y0:4, y1:51}, disp:['autour_bande'], auto:false},
+  colonne_formes:{nom:'Colonne de formes', d:(p) => TUILES.cercle(5, 6, 9, p[0]) + TUILES.triangle(5, 17, 9, p[1], '#fff', 1) + TUILES.plein(5.8, 28.8, 7.4, p[2]) + TUILES.demi(5, 39, 9, p[3], '#fff', 0), z:{x0:20, x1:79, y0:6, y1:49}, disp:['haut_bas','deux_lignes','pile','icones']},
+  arcs_haut:     {nom:'Arc-en-ciel', d:(p) => [0,1,2].map(i => `<path d="M${r2(X-15+i*4)} 18A${r2(15-i*4)} ${r2(15-i*4)} 0 0 1 ${r2(X+15-i*4)} 18" fill="none" stroke="${p[i]}" stroke-width="2.6"/>`).join(''), z:{x0:8, x1:77, y0:22, y1:49}, disp:['centre_sans_logo2'], auto:false, logoDans:[X-3.5, 11, 7]},
+  coins_ronds:   {nom:'Coins ronds', d:(p) => circ(0, 0, 11, p[0]) + circ(W, 0, 7, p[1]) + circ(0, H, 7, p[2]) + circ(W, H, 11, p[3]), z:{x0:16, x1:69, y0:8, y1:47}, disp:['centre'], auto:false},
+  vague_bas:     {nom:'Vague pleine', d:(p) => `<path d="M0 ${H-10}C14 ${H-18} 28 ${H-2} 44 ${H-9}S72 ${H-17} ${W} ${H-11}V${H}H0Z" fill="${p[1]}"/>` + `<path d="M0 ${H-6}C16 ${H-13} 30 ${H} 46 ${H-5}S74 ${H-12} ${W} ${H-7}V${H}H0Z" fill="${p[0]}"/>`, z:{x0:6, x1:79, y0:6, y1:37}, disp:['haut_bas_court','centre_court','pile_court'], auto:false},
+  losanges_grille:{nom:'Grille de losanges', d:(p) => { let s = ''; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) s += TUILES.losange(W-27 + i*7, 4 + j*7, 7, p[(i*2+j)%4]); return s; }, z:{x0:6, x1:56, y0:6, y1:49}, disp:['pile','deux_lignes']},
+  bandes_obliques:{nom:'Bandes obliques', d:(p) => [0,1,2,3].map(i => poly([[W-34+i*7,0],[W-29+i*7,0],[W-44+i*7,H],[W-49+i*7,H]], p[i])).join(''), z:{x0:6, x1:33, y0:6, y1:49}, disp:['pile_etroit']},
+};
+function prenomNom(n){ const m = String(n||'').split(' '); const t = /^(Dr|Maître|Me|Pr)$/i.test(m[0]) ? 2 : 1; return [m.slice(0, t).join(' '), m.slice(t).join(' ')]; }
+const DISP2 = {
+  deux_lignes: (f, z, o) => { const [a, b] = prenomNom(f.nom), w = z.x1 - z.x0, ff = o.n.ff, sz = 5.4;
+    return lg(o, f, z.x0, z.y0, 8, o.pal[0]) + tc(z.x0, z.y0 + 17, a, sz, {ff, w:o.n.w, fill:o.pal[0] === '#F4F4F9' ? GRIS : o.titre, max:aj(a, sz, ff, 0, w)}) + tc(z.x0, z.y0 + 23, b, sz, {ff, w:o.n.w, fill:o.titre, max:aj(b, sz, ff, 0, w)})
+      + fonc(f, z.x0, z.y0 + 27.6, 'g', {fill:o.acc, max:w}) + tc(z.x0, z.y1 - 4.1, coordsL1(f), 1.85, {ff:F.mont, fill:GRIS, max:aj(coordsL1(f), 1.85, F.mont, 0, w)}) + tc(z.x0, z.y1 - 0.6, coordsL2(f), 1.8, {ff:F.mont, fill:GRIS2, max:aj(coordsL2(f), 1.8, F.mont, 0, w)}); },
+  coords_bas: (f, z, o, zc) => nom(f, zc.x0, zc.y0 + 7.4, 'g', {...o.n, fill:'#fff', max:zc.x1 - zc.x0}) + fonc(f, zc.x0, zc.y0 + 11.6, 'g', {fill:'#ffffffd0', max:zc.x1 - zc.x0})
+      + lg(o, f, z.x1 - 9, 3.5, 7, o.pal[0]) + coords(f, z.x0, z.y0 + 4, 'g', {pal:o.pal, max:(z.x1 - z.x0)/2, pas:3.7}).split('</text>').slice(0, 2).join('</text>') + '</text>'
+      + tc(z.x1, z.y0 + 4, f.site, 1.9, {ff:F.mont, anchor:'end', fill:GRIS, max:aj(f.site, 1.9, F.mont, 0, 34)}) + tc(z.x1, z.y0 + 7.7, f.adresse, 1.9, {ff:F.mont, anchor:'end', fill:GRIS2, max:aj(f.adresse, 1.9, F.mont, 0, 34)})
+      + sousligne(z.x0, z.y1 - 2, 'g', z.x1 - z.x0, o.pal),
+  haut_court2: (f, z, o) => { const w = z.x1 - z.x0;
+    return lg(o, f, z.x1 - 9, z.y0 - 0.5, 9, o.pal[0]) + nom(f, z.x0, z.y0 + 4.3, 'g', {...o.n, max:w - 12}) + fonc(f, z.x0, z.y0 + 8.4, 'g', {fill:o.acc, max:w - 12})
+      + ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => tc(z.x0, z.y0 + 16 + i*3.6, f[k], 1.9, {ff:F.mont, fill:GRIS, max:aj(f[k], 1.9, F.mont, 0, 44)})).join(''); },
+  icones_bas: (f, z, o) => { const w = z.x1 - z.x0;
+    return lg(o, f, z.x0, z.y0, 9, o.pal[0]) + nom(f, z.x0, z.y0 + 18, 'g', {...o.n, max:w - 30}) + fonc(f, z.x0, z.y0 + 22.2, 'g', {fill:o.acc, max:w - 30})
+      + ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => { const x = z.x0 + (i%2)*(w/2), y = z.y1 - 4.2 + Math.floor(i/2)*4 - 3.4; return icone(k, x + 1.5, y - 0.75, 1.5, o.pal[i%4], '#fff') + tc(x + 4.2, y, f[k], 1.85, {ff:F.mont, fill:GRIS, max:aj(f[k], 1.85, F.mont, 0, w/2 - 5)}); }).join(''); },
+  coords_socle: (f, z, o, zc) => DISP2.centre_court(f, {x0:z.x0, x1:z.x1, y0:z.y0 + 2, y1:z.y1 - 2}, o).replace(/<text[^>]*>[^<]*<\/text><text[^>]*>[^<]*<\/text>$/, '')
+      + tc(W/2, zc.y0 + 3.2, coordsL1(f), 1.9, {ff:F.mont, anchor:'middle', fill:'#ffffffe8', max:aj(coordsL1(f), 1.9, F.mont, 0, 72)}) + tc(W/2, zc.y0 + 6.6, coordsL2(f), 1.8, {ff:F.mont, anchor:'middle', fill:'#ffffffb8', max:aj(coordsL2(f), 1.8, F.mont, 0, 72)}),
+  centre_sans_logo2: (f, z, o) => { const x = (z.x0 + z.x1)/2, w = z.x1 - z.x0;
+    return nom(f, x, z.y0 + 6, 'c', {...o.n, max:w}) + fonc(f, x, z.y0 + 10.3, 'c', {fill:o.acc, max:w}) + sousligne(x, z.y0 + 12.6, 'c', 12, o.pal) + deux(f, x, z.y1 - 4, 'c', {max:w}); },
+  autour_bande: (f, z, o) => { const w = z.x1 - z.x0;
+    return lg(o, f, z.x0, 6, 9, o.pal[0]) + nom(f, z.x0, 20.5, 'g', {...o.n, max:w}) + tc(13, 29, (f.fonction||'').toUpperCase(), 1.8, {ff:F.mont, w:600, fill:'#ffffffe0', ls:.45, max:aj((f.fonction||'').toUpperCase(), 1.8, F.mont, .45, 55, true)})
+      + tc(z.x0, 40, coordsL1(f), 1.9, {ff:F.mont, fill:GRIS, max:aj(coordsL1(f), 1.9, F.mont, 0, w)}) + tc(z.x0, 43.6, coordsL2(f), 1.85, {ff:F.mont, fill:GRIS2, max:aj(coordsL2(f), 1.85, F.mont, 0, w)}); },
+  haut_bas_court: (f, z, o) => DISP.haut_bas.ecrire(f, {...z, y1:z.y1 + 1}, o),
+  centre_court: (f, z, o) => { const x = (z.x0 + z.x1)/2, w = z.x1 - z.x0;
+    return lg(o, f, x - 4, z.y0 - 0.5, 8, o.pal[0]) + nom(f, x, z.y0 + 13, 'c', {...o.n, max:w}) + fonc(f, x, z.y0 + 17, 'c', {fill:o.acc, max:w}) + deux(f, x, z.y1 - 3.2, 'c', {max:w}); },
+  pile_court: (f, z, o) => { const w = z.x1 - z.x0;
+    return lg(o, f, z.x0, z.y0, 8, o.pal[0]) + nom(f, z.x0, z.y0 + 15.5, 'g', {...o.n, max:w}) + fonc(f, z.x0, z.y0 + 19.6, 'g', {fill:o.acc, max:w})
+      + tc(z.x0, z.y1 - 4.2, coordsL1(f), 1.85, {ff:F.mont, fill:GRIS, max:aj(coordsL1(f), 1.85, F.mont, 0, w)}) + tc(z.x0, z.y1 - 0.7, coordsL2(f), 1.8, {ff:F.mont, fill:GRIS2, max:aj(coordsL2(f), 1.8, F.mont, 0, w)}); },
+  pile_blanc: (f, z, o) => { const w = z.x1 - z.x0;
+    return L_blanc(f, z.x0, z.y0, 9, o) + nom(f, z.x0, z.y0 + 18, 'g', {...o.n, fill:'#fff', max:w}) + fonc(f, z.x0, z.y0 + 22.2, 'g', {fill:'#ffffffcc', max:w})
+      + ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => tc(z.x0, z.y1 - 11.8 + i*3.7, f[k], 1.95, {ff:F.mont, fill:'#ffffffe0', max:aj(f[k], 1.95, F.mont, 0, w)})).join(''); },
+  pile_etroit: (f, z, o) => { const w = z.x1 - z.x0;
+    return lg(o, f, z.x0, z.y0, 9, o.pal[0]) + nom(f, z.x0, z.y0 + 18, 'g', {...o.n, s:3.9, max:w}) + fonc(f, z.x0, z.y0 + 22, 'g', {fill:o.acc, max:w})
+      + ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => tc(z.x0, z.y1 - 11.8 + i*3.7, f[k], 1.85, {ff:F.mont, fill:GRIS, max:aj(f[k], 1.85, F.mont, 0, w)})).join(''); },
+  centre_sans_logo: (f, z, o) => { const x = (z.x0 + z.x1)/2, w = z.x1 - z.x0;
+    return nom(f, x, z.y0 + 5, 'c', {...o.n, max:w}) + fonc(f, x, z.y0 + 9.2, 'c', {fill:o.acc, max:w}) + deux(f, x, z.y1 - 3.4, 'c', {max:w}); },
+};
+function L_blanc(f, x, y, s, o){ if (estLogoBase(f.logo)) return logoBaseDans({...f, teinte:'#ffffff|' + o.pal[2]}, x, y, s, s); if (!f.logo) return emplacementLogo(x, y, s, s, '#ffffffcc'); return lg(o, f, x, y, s, o.pal[0], o.pal[0]); }
+function dessinerCompo(cmb, f, pal, style){
+  const C = COMPOS[cmb.compo], cl = uid('cl'), o = {pal, acc:style.acc, n:style.n, titre:style.titre};
+  let s = C.d(pal);
+  if (C.logoDans) { const [x, y, t] = C.logoDans; s += estLogoBase(f.logo) ? logoBaseDans(f, x, y, t, t) : logo(f, x, y, t, pal[0]); }
+  if (C.logoBlanc) { const [x, y, t] = C.logoBlanc; s += L_blanc(f, x, y, t, o); }
+  const sansLogo = !!(C.logoDans || C.logoBlanc); o.sansLogo = sansLogo;
+  let txt;
+  if (DISP2[cmb.disp]) txt = DISP2[cmb.disp](f, C.z, o, C.zc);
+  else txt = DISP[cmb.disp].ecrire(f, C.z, o);
+  return `<defs><clipPath id="${cl}"><rect width="${W}" height="${H}"/></clipPath></defs><rect width="${W}" height="${H}" fill="#fff"/><g clip-path="url(#${cl})">${s}</g>${txt}`;
+}
+
+/* palettes par métier : 4 couleurs franches mais accordées ; s = style du nom */
+const PALETTES = {
+  medical:      [['#0F7C80','#F28C7A','#8FD3C7','#12355B'], ['#2A6F97','#F4A259','#9CC5A1','#1B263B']],
+  avocat:       [['#1C2541','#E0A526','#B5452B','#5BC0BE'], ['#3D2645','#D4A373','#2A9D8F','#E76F51']],
+  conseil:      [['#2B3A67','#F08A24','#7FB7D8','#E5446D'], ['#264653','#E9C46A','#F4A261','#2A9D8F']],
+  restaurant:   [['#C8553D','#F2A541','#6A7B3A','#2D3047'], ['#9B2226','#EE9B00','#0A9396','#94D2BD']],
+  beaute:       [['#6D2E46','#E7A3B0','#F6C9A4','#7C9A7E'], ['#9D4EDD','#FFB4A2','#E5989B','#6D597A']],
+  btp:          [['#2E2E2E','#F2C230','#E2711D','#7D8B99'], ['#1D3557','#F4A261','#E63946','#A8DADC']],
+  auto:         [['#1B1B1E','#D7263D','#F4F4F9','#2E86AB'], ['#212529','#FCA311','#E63946','#4A6FA5']],
+  transport:    [['#1B4F8C','#F5B700','#5DA9E9','#E4572E'], ['#003049','#F77F00','#FCBF49','#D62828']],
+  informatique: [['#5B3FD9','#2EC4B6','#FF5D8F','#1A1A2E'], ['#3A0CA3','#4CC9F0','#F72585','#7209B7']],
+  agriculture:  [['#3A7D44','#E9C46A','#8B5E34','#7FB069'], ['#386641','#F2A541','#BC4749','#A7C957']],
+  commerce:     [['#E63946','#1D3557','#A8DADC','#F4A261'], ['#118AB2','#EF476F','#FFD166','#06D6A0']],
+};
+const STYLES = [
+  {n:{ff:F.pop, w:600, s:4.3}}, {n:{ff:F.jos, w:700, s:4.6}}, {n:{ff:F.mont, w:700, s:4.1}}, {n:{ff:F.osw, w:500, s:5, caps:true, ls:.3}}, {n:{ff:F.ral, w:600, s:4.4}},
+];
+window.MOTEUR_GEO = {combinaisons, dessiner, PALETTES, STYLES, PL, MOTIFS, COMPOS};
+})();
+
+/* Lot 4 — cartes de visite PREMIUM « identité métier » : 10 par sous-métier (45 sous-métiers, 6 familles).
+   Chaque sous-métier a son motif au trait (dessin original, grille de 100) ; 24 mises en page premium,
+   la plupart en deux sens (miroir), habillées du motif, de la palette de la famille et de vrais textes.
+   S'exécute dans la page du studio : utilise tc, melange, logo, PICTOS_LOGO, POLICES, CW, CH. */
+(function(){
+const W = CW, H = CH, X = W/2, r2 = (v) => +(+v).toFixed(2);
+const F = {cor:POLICES.cormorant, cin:POLICES.cinzel, pf:POLICES.playfair, dm:POLICES.dmserif, bask:POLICES.baskerville, mont:POLICES.montserrat};
+const GRIS = '#3B3B3B', GRIS2 = '#737373';
+let n = 0; const uid = (p) => p + 'm' + (++n);
+const fonce = (h, t) => melange(h, '#000000', t), clair = (h, t) => melange(h, '#ffffff', t);
+function or(a){ const g = uid('or'); return {url:`url(#${g})`, defs:`<linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="${H}"><stop offset="0" stop-color="${fonce(a,.22)}"/><stop offset=".38" stop-color="${clair(a,.42)}"/><stop offset=".62" stop-color="${a}"/><stop offset="1" stop-color="${fonce(a,.28)}"/></linearGradient>`}; }
+
+/* ---------- motifs nouveaux (trait, grille 100, comme la logothèque) ---------- */
+const T = (k, d) => `<path d="${d}" fill="none" stroke="${k.s}" stroke-width="${k.w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const C = (k, cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${k.s}" stroke-width="${k.w}"/>`;
+const P = (k, cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${k.s}"/>`;
+const NOUVEAUX = {
+  seringue: (k) => T(k, 'M30 70L62 38M56 32L68 44M52 36L64 48M40 60L46 66M34 54L40 60M62 38L74 26M70 22L78 30M30 70L22 78'),
+  clinique: (k) => T(k, 'M22 80V34L50 22L78 34V80Z') + T(k, 'M14 80H86') + T(k, 'M50 40V60M40 50H60') + T(k, 'M42 80V68H58V80'),
+  gyneco: (k) => C(k, 50, 38, 16) + T(k, 'M50 54V82M40 70H60') + T(k, 'M44 36Q50 30 56 36'),
+  dermato: (k) => T(k, 'M50 18C50 18 30 42 30 56A20 20 0 0 0 70 56C70 42 50 18 50 18Z') + T(k, 'M38 58Q44 52 50 58T62 58') + T(k, 'M40 66Q46 61 52 66T62 66'),
+  oreille: (k) => T(k, 'M36 40A16 18 0 1 1 66 48C66 58 56 60 56 70A10 10 0 0 1 38 74') + T(k, 'M44 44A8 8 0 0 1 58 46C58 52 52 54 50 58'),
+  psy: (k) => T(k, 'M62 82V70C72 66 78 58 78 46A28 28 0 0 0 26 34L20 48L28 50V62A8 8 0 0 0 36 70H44V82') + T(k, 'M42 40A6 6 0 1 1 52 46A8 8 0 0 0 58 54'),
+  radio: (k) => T(k, 'M24 18H76V82H24Z') + T(k, 'M50 26V74') + T(k, 'M50 36Q38 34 34 42M50 46Q36 44 32 52M50 56Q38 54 34 62M50 36Q62 34 66 42M50 46Q64 44 68 52M50 56Q62 54 66 62'),
+  sagefemme: (k) => C(k, 47, 22, 7) + T(k, 'M43 30C38 38 40 44 42 48C30 54 32 70 44 72V84M51 30C57 42 57 60 53 84') + T(k, 'M44 52Q50 60 46 66'),
+  lunettes: (k) => C(k, 32, 54, 13) + C(k, 68, 54, 13) + T(k, 'M45 52Q50 46 55 52M19 52L12 40M81 52L88 40'),
+  patte: (k) => T(k, 'M50 58C38 58 30 70 34 78C38 84 46 80 50 80C54 80 62 84 66 78C70 70 62 58 50 58Z') + C(k, 30, 46, 6) + C(k, 42, 34, 6) + C(k, 58, 34, 6) + C(k, 70, 46, 6),
+  bouclier: (k) => T(k, 'M50 16L78 26V48C78 66 66 78 50 84C34 78 22 66 22 48V26Z') + T(k, 'M38 50L47 59L63 41'),
+  maison: (k) => T(k, 'M16 48L50 20L84 48') + T(k, 'M26 40V80H74V40') + T(k, 'M42 80V60H58V80') + T(k, 'M64 28V16H72V34'),
+  avion: (k) => T(k, 'M18 56L82 30L70 72L52 58L46 74L42 54Z') + T(k, 'M42 54L82 30'),
+  toque: (k) => T(k, 'M12 40L50 24L88 40L50 56Z') + T(k, 'M28 47V64C28 70 72 70 72 64V47') + T(k, 'M88 40V60'),
+  mains: (k) => T(k, 'M50 38C44 28 30 30 32 42C34 52 50 60 50 60C50 60 66 52 68 42C70 30 56 28 50 38Z') + T(k, 'M14 70L30 62H50L58 68H40M58 68L78 58C84 56 86 62 82 66L62 80H30L14 80'),
+  compas: (k) => P(k, 50, 20, 4) + T(k, 'M50 24L32 82M50 24L68 82') + T(k, 'M36 62Q50 70 64 62') + T(k, 'M50 14V18'),
+  gateau: (k) => T(k, 'M22 80H78V58H22Z') + T(k, 'M28 58V44H72V58') + T(k, 'M22 66Q31 72 40 66T58 66T78 66') + T(k, 'M50 44V32') + T(k, 'M50 32C46 28 48 22 50 20C52 22 54 28 50 32'),
+  burger: (k) => T(k, 'M22 46C22 28 78 28 78 46Z') + T(k, 'M20 54H80') + T(k, 'M22 62Q31 58 40 62T58 62T78 62') + T(k, 'M24 70H76V74C76 78 24 78 24 74Z'),
+  cle: (k) => C(k, 32, 40, 14) + T(k, 'M42 50L76 84M62 70L70 62M70 78L78 70') + P(k, 32, 40, 4),
+  cartons: (k) => T(k, 'M14 82H86') + T(k, 'M18 82V56H46V82M54 82V56H82V82M34 56V30H62V56') + T(k, 'M28 56V64M64 56V64M44 30V38'),
+  livres: (k) => T(k, 'M20 80H80M24 80V30H36V80M40 80V22H52V80M56 80L66 30L78 33L68 80') + T(k, 'M24 40H36M40 32H52'),
+  fleur: (k) => T(k, 'M50 52C37 48 35 31 40 22L46 31L50 20L54 31L60 22C65 31 63 48 50 52Z') + T(k, 'M50 52V84') + T(k, 'M50 72Q62 60 72 63Q63 75 50 74') + T(k, 'M50 66Q40 58 32 61Q39 70 50 68'),
+  photo: (k) => T(k, 'M16 34H34L40 26H60L66 34H84V76H16Z') + C(k, 50, 54, 13) + C(k, 50, 54, 6) + P(k, 76, 42, 2.5),
+};
+/* motif de chaque sous-métier : [famille de la logothèque, index] ou un nouveau dessin */
+const MOTIF = {
+  'medecin-generaliste':['medical',9], 'dentiste':['medical',2], 'cardiologue':['medical',3], 'pediatre':['medical',5], 'gynecologue':'gyneco', 'ophtalmologue':['medical',4],
+  'dermatologue':'dermato', 'orl':'oreille', 'kinesitherapeute':['medical',6], 'psychiatre':'psy', 'laboratoire':['medical',7], 'radiologie':'radio', 'pharmacie':['medical',8],
+  'infirmier':'seringue', 'sage-femme':'sagefemme', 'clinique':'clinique', 'opticien':'lunettes', 'veterinaire':'patte',
+  'avocat':['avocat',0], 'notaire':['avocat',2], 'huissier':['avocat',4], 'conseil-juridique':['avocat',5],
+  'expert-comptable':['conseil',1], 'assurance':'bouclier', 'immobilier':'maison', 'agence-voyage':'avion', 'formation':'toque', 'association':'mains', 'bureau-etudes':'compas',
+  'restaurant':['restaurant',0], 'cafe':['restaurant',3], 'patisserie':'gateau', 'traiteur':['restaurant',2], 'fast-food':'burger', 'hotel':'cle',
+  'alimentation':['commerce',3], 'boutique':['commerce',0], 'bijouterie':['commerce',5], 'grossiste':'cartons', 'librairie':'livres', 'fleuriste':'fleur',
+  'services-informatiques':['informatique',0], 'agence-web':['informatique',1], 'telephonie':['informatique',7], 'photographe':'photo',
+};
+function motif(sm, x, y, s, col, w=4){ const m = MOTIF[sm], k = {s:col, w};
+  const g = Array.isArray(m) ? PICTOS_LOGO[m[0]][m[1] % PICTOS_LOGO[m[0]].length][1](k) : NOUVEAUX[m](k);
+  return `<svg x="${r2(x)}" y="${r2(y)}" width="${r2(s)}" height="${r2(s)}" viewBox="12 12 76 76" overflow="visible">${g}</svg>`; }
+
+/* ---------- textes ---------- */
+const LG = {[F.cor]:.43, [F.cin]:.66, [F.dm]:.5, [F.bask]:.58, [F.pf]:.52, [F.mont]:.6};
+const aj = (t, s, ff, ls, max, caps) => (max && t && String(t).length * (s*(LG[ff]||.56)*(caps?1.18:1) + (ls||0)) > max) ? max : undefined;
+const anc = (al) => al === 'c' ? 'middle' : al === 'd' ? 'end' : null;
+const nom = (f, x, y, al, o) => { const t = o.caps ? (f.nom||'').toUpperCase() : f.nom, s = o.s || 4.4, ff = o.ff || F.cor;
+  return tc(x, y, t, s, {ff, w:o.w || 600, it:o.it, anchor:anc(al), fill:o.fill, ls:o.ls||0, max:aj(t, s, ff, o.ls, o.max, o.caps || ff === F.cin)}); };
+const fonc = (f, x, y, al, o) => { const t = (f.fonction||'').toUpperCase(), s = o.s || 1.8, ls = o.ls ?? .55;
+  const mx = aj(t, s, F.mont, ls, o.max, true); return tc(x, y, t, s, {ff:F.mont, w:500, anchor:anc(al), fill:o.fill, ls: mx ? 0 : ls, max:mx}); };
+const lignes = (f, x, y, al, o) => (o.cles || ['tel','email','site','adresse']).filter(k => f[k]).map((k, i) => tc(x, y + i*(o.pas || 3.6), f[k], o.s || 1.9, {ff:F.mont, anchor:anc(al), fill:o.fill || GRIS, max:aj(f[k], o.s || 1.9, F.mont, 0, o.max)})).join('');
+const L1 = (f) => [f.tel, f.email].filter(Boolean).join('   ·   '), L2 = (f) => [f.site, f.adresse].filter(Boolean).join('   ·   ');
+const deux = (f, x, y, al, o) => tc(x, y, L1(f), 1.9, {ff:F.mont, anchor:anc(al), fill:o.fill || GRIS, max:aj(L1(f), 1.9, F.mont, 0, o.max)}) + tc(x, y + (o.pas || 3.4), L2(f), 1.85, {ff:F.mont, anchor:anc(al), fill:o.fill2 || o.fill || GRIS2, max:aj(L2(f), 1.85, F.mont, 0, o.max)});
+const filet = (x1, y1, x2, y2, col, e=.2) => `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" stroke="${col}" stroke-width="${e}"/>`;
+const losange = (cx, cy, r, col) => `<polygon points="${r2(cx)},${r2(cy-r)} ${r2(cx+r)},${r2(cy)} ${r2(cx)},${r2(cy+r)} ${r2(cx-r)},${r2(cy)}" fill="${col}"/>`;
+const sep = (cx, cy, l, col) => filet(cx - l/2, cy, cx - 1.6, cy, col) + losange(cx, cy, .7, col) + filet(cx + 1.6, cy, cx + l/2, cy, col);
+/* le logo du client s'il en a un ; sinon rien (le motif du métier tient lieu d'emblème) */
+const LOGO = (f, x, y, s, c, sombre) => f.logo ? logo(f, x, y, s, c, sombre ? c : undefined) : '';
+
+/* ---------- 24 mises en page ; m = miroir (true = composition inversée gauche/droite) ----------
+   o = {sm, c, a, g (dorure), ff (police du nom)} */
+const MX = (m, x, w=0) => m ? W - x - w : x;           // position miroir d'un élément de largeur w
+const AL = (m, al) => m ? (al === 'g' ? 'd' : al === 'd' ? 'g' : al) : al;
+const MISES = [
+  {id:'medaillon', sym:true, d:(f, o) => `<circle cx="${X}" cy="13.5" r="8.4" fill="none" stroke="${o.g}" stroke-width=".4"/><circle cx="${X}" cy="13.5" r="7.4" fill="none" stroke="${o.g}" stroke-width=".12"/>` + motif(o.sm, X-4.6, 8.9, 9.2, o.c, 4.4)
+    + nom(f, X, 29.4, 'c', {s:4.4, ff:o.ff, fill:o.c, max:68}) + fonc(f, X, 33.4, 'c', {fill:fonce(o.a,.15), max:64}) + sep(X, 36.4, 16, o.g) + deux(f, X, 44.4, 'c', {max:70})},
+  {id:'filigrane', d:(f, o, m) => { const cl = uid('cl'); return `<defs><clipPath id="${cl}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cl})" opacity=".16">${motif(o.sm, MX(m, W-30, 38), 18, 38, o.c, 2.2)}</g>`
+    + LOGO(f, MX(m, 6, 8), 6, 8, o.c) + nom(f, MX(m, 6), 24, AL(m,'g'), {s:4.8, ff:o.ff, fill:o.c, max:52}) + fonc(f, MX(m, 6), 28.2, AL(m,'g'), {fill:fonce(o.a,.15), max:52})
+    + filet(MX(m, 6), 31.6, MX(m, 20), 31.6, o.g, .35) + lignes(f, MX(m, 6), 37.4, AL(m,'g'), {max:48, pas:3.4, s:1.85}); }},
+  {id:'panneau', d:(f, o, m) => `<rect x="${MX(m, W-28, 28)}" width="28" height="${H}" fill="${o.c}"/>` + filet(MX(m, W-28.7), 0, MX(m, W-28.7), H, o.g, .5)
+    + motif(o.sm, MX(m, W-21, 14), H/2-11, 14, o.a, 3.6) + LOGO(f, MX(m, W-18, 8), H-14, 8, o.c, true)
+    + nom(f, MX(m, 6), 18, AL(m,'g'), {s:4.4, ff:o.ff, fill:o.c, max:47}) + fonc(f, MX(m, 6), 22.2, AL(m,'g'), {fill:fonce(o.a,.15), max:47}) + lignes(f, MX(m, 6), 32.5, AL(m,'g'), {max:47, pas:3.6})},
+  {id:'nuit', d:(f, o, m) => `<rect width="${W}" height="${H}" fill="${o.c}"/><rect x="3.6" y="3.6" width="${W-7.2}" height="${H-7.2}" fill="none" stroke="${o.g}" stroke-width=".22"/>`
+    + motif(o.sm, MX(m, 9, 18), H/2-9, 18, o.a, 3.4) + filet(MX(m, 32), 13, MX(m, 32), H-13, o.g, .25)
+    + nom(f, MX(m, 36), 22, AL(m,'g'), {s:4.4, ff:o.ff, fill:'#fff', max:42}) + fonc(f, MX(m, 36), 26.2, AL(m,'g'), {fill:clair(o.a,.25), max:42}) + lignes(f, MX(m, 36), 33, AL(m,'g'), {fill:'#ffffffd6', max:42, pas:3.4, s:1.8})},
+  {id:'arche', d:(f, o, m) => `<path d="M${MX(m, 7)} ${H-8}V21A9.5 9.5 0 0 1 ${MX(m, 26)} 21V${H-8}Z" fill="none" stroke="${o.g}" stroke-width=".35"/>` + motif(o.sm, MX(m, 10.5, 12), 25, 12, o.c, 3.8)
+    + nom(f, MX(m, 32), 20.5, AL(m,'g'), {s:4.4, ff:o.ff, fill:o.c, max:47}) + fonc(f, MX(m, 32), 24.6, AL(m,'g'), {fill:fonce(o.a,.15), max:47}) + lignes(f, MX(m, 32), 32.8, AL(m,'g'), {max:47, pas:3.5, s:1.85})},
+  {id:'capitales', sym:true, d:(f, o) => motif(o.sm, X-4.5, 6.5, 9, o.a, 3.6) + nom(f, X, 25.6, 'c', {caps:true, s:3.7, ls:.7, ff:F.cin, fill:o.c, max:72}) + filet(X-12, 29.4, X+12, 29.4, o.g, .35)
+    + fonc(f, X, 33.6, 'c', {fill:fonce(o.a,.15), ls:.9, max:66}) + tc(X, H-8.6, L1(f), 1.8, {ff:F.mont, anchor:'middle', fill:GRIS, ls:.25, max:aj(L1(f), 1.8, F.mont, .25, 72)}) + tc(X, H-5.4, L2(f), 1.75, {ff:F.mont, anchor:'middle', fill:GRIS2, ls:.25, max:aj(L2(f), 1.75, F.mont, .25, 72)})},
+  {id:'bandeau', d:(f, o, m) => `<rect width="${W}" height="11" fill="${o.c}"/>` + filet(0, 11.6, W, 11.6, o.g, .4) + motif(o.sm, MX(m, 6, 7), 2, 7, o.a, 4)
+    + tc(MX(m, 15), 7.2, (f.societe||'').toUpperCase(), 2, {ff:F.mont, w:600, anchor:anc(AL(m,'g')), fill:clair(o.a,.3), ls:.8, max:aj((f.societe||'').toUpperCase(), 2, F.mont, .8, 62, true)})
+    + nom(f, MX(m, 6), 23, AL(m,'g'), {s:4.6, ff:o.ff, fill:o.c, max:60}) + fonc(f, MX(m, 6), 27.2, AL(m,'g'), {fill:fonce(o.a,.15), max:60}) + LOGO(f, MX(m, W-15, 9), 16, 9, o.c)
+    + deux(f, MX(m, 6), 41, AL(m,'g'), {max:73, pas:3.6})},
+  {id:'losange', d:(f, o, m) => { const cx = MX(m, 16); return `<polygon points="${cx},${H/2-13} ${cx+13},${H/2} ${cx},${H/2+13} ${cx-13},${H/2}" fill="none" stroke="${o.g}" stroke-width=".4"/>` + motif(o.sm, cx-6, H/2-6, 12, o.c, 3.8)
+    + filet(MX(m, 33), 12, MX(m, 33), H-12, o.g, .22) + nom(f, MX(m, 37), 21, AL(m,'g'), {s:4.3, ff:o.ff, fill:o.c, max:42}) + fonc(f, MX(m, 37), 25.2, AL(m,'g'), {fill:fonce(o.a,.15), max:42})
+    + lignes(f, MX(m, 37), 32.5, AL(m,'g'), {max:42, pas:3.5, s:1.8}); }},
+  {id:'cadre_motif', sym:true, d:(f, o) => `<path d="M${X-7} 4.5H4.5V${H-4.5}H${W-4.5}V4.5H${X+7}" fill="none" stroke="${o.g}" stroke-width=".3"/><path d="M${X-7} 5.7H5.7V${H-5.7}H${W-5.7}V5.7H${X+7}" fill="none" stroke="${o.g}" stroke-width=".1"/>`
+    + motif(o.sm, X-4.5, 0.6, 9, o.c, 4) + nom(f, X, 22.5, 'c', {s:4.5, ff:o.ff, fill:o.c, max:64}) + fonc(f, X, 26.8, 'c', {fill:fonce(o.a,.15), max:62}) + deux(f, X, 39.5, 'c', {max:66, pas:3.6})},
+  {id:'geant', d:(f, o, m) => { const cl = uid('cl'); return `<defs><clipPath id="${cl}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cl})">${motif(o.sm, MX(m, -14, 46), 5, 46, o.g, 1.6)}</g>`
+    + nom(f, MX(m, 38), 19, AL(m,'g'), {s:4.4, ff:o.ff, fill:o.c, max:41}) + fonc(f, MX(m, 38), 23.2, AL(m,'g'), {fill:fonce(o.a,.15), max:41}) + lignes(f, MX(m, 38), 31.5, AL(m,'g'), {max:41, pas:3.5, s:1.8}); }},
+  {id:'frise', sym:true, d:(f, o) => { let s = ''; for (let i = 0; i < 9; i++) s += motif(o.sm, 6 + i*8.6, H-10.5, 5.4, i % 2 ? o.c : o.g, 4.6);
+    return s + filet(6, H-12.8, W-6, H-12.8, o.g, .2) + nom(f, X, 16, 'c', {s:4.6, ff:o.ff, fill:o.c, max:70}) + fonc(f, X, 20.4, 'c', {fill:fonce(o.a,.15), max:66}) + deux(f, X, 30.5, 'c', {max:70}); }},
+  {id:'coin_sombre', d:(f, o, m) => `<circle cx="${MX(m, 0)}" cy="0" r="22" fill="${o.c}"/><circle cx="${MX(m, 0)}" cy="0" r="24.2" fill="none" stroke="${o.g}" stroke-width=".35"/>`
+    + motif(o.sm, MX(m, 3.5, 11), 3.5, 11, o.a, 3.6) + nom(f, MX(m, W-6), 26, AL(m,'d'), {s:4.6, ff:o.ff, fill:o.c, max:54}) + fonc(f, MX(m, W-6), 30.2, AL(m,'d'), {fill:fonce(o.a,.15), max:54})
+    + lignes(f, MX(m, W-6), 37.8, AL(m,'d'), {max:52, pas:3.4, s:1.8})},
+  {id:'embleme', d:(f, o, m) => motif(o.sm, MX(m, 6, 11), 9, 11, o.c, 3.6) + nom(f, MX(m, 20), 14.6, AL(m,'g'), {s:4.4, ff:o.ff, fill:o.c, max:58}) + fonc(f, MX(m, 20), 18.8, AL(m,'g'), {fill:fonce(o.a,.15), max:58})
+    + filet(6, 34, W-6, 34, o.c, .3) + filet(6, 35.1, W-6, 35.1, o.g, .15) + lignes(f, MX(m, 6), 41.5, AL(m,'g'), {cles:['tel','email'], max:36, pas:3.5, s:1.85}) + lignes(f, MX(m, W-6), 41.5, AL(m,'d'), {cles:['site','adresse'], max:36, pas:3.5, s:1.85})},
+  {id:'ivoire', sym:true, d:(f, o) => `<rect width="${W}" height="${H}" fill="${clair(o.a,.9)}"/><rect x="10" y="12.5" width="${W-20}" height="19" fill="#fff" stroke="${o.g}" stroke-width=".3"/>` + motif(o.sm, X-3.5, 3.6, 7, o.c, 4.2)
+    + nom(f, X, 21.8, 'c', {s:4.3, ff:o.ff, fill:o.c, max:60}) + fonc(f, X, 26.2, 'c', {fill:fonce(o.a,.15), max:58}) + deux(f, X, 41, 'c', {max:72, pas:3.5})},
+  {id:'colonne', d:(f, o, m) => `<rect x="${MX(m, 0, 13)}" width="13" height="${H}" fill="${o.c}"/>` + filet(MX(m, 13.6), 0, MX(m, 13.6), H, o.g, .5) + motif(o.sm, MX(m, 2.5, 8), 7, 8, o.a, 4)
+    + nom(f, MX(m, 20), 21, AL(m,'g'), {s:4.6, ff:o.ff, fill:o.c, max:58}) + fonc(f, MX(m, 20), 25.2, AL(m,'g'), {fill:fonce(o.a,.15), max:58}) + LOGO(f, MX(m, W-15, 9), 7, 9, o.c)
+    + lignes(f, MX(m, 20), 33.5, AL(m,'g'), {max:58, pas:3.5, s:1.85})},
+  {id:'lune', d:(f, o, m) => { const cl = uid('cl'); return `<defs><clipPath id="${cl}"><rect width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#${cl})"><circle cx="${MX(m, W-6)}" cy="${H+2}" r="23" fill="${o.c}"/><circle cx="${MX(m, W-6)}" cy="${H+2}" r="25.3" fill="none" stroke="${o.g}" stroke-width=".35"/></g>`
+    + motif(o.sm, MX(m, W-22, 12), H-17, 12, o.a, 3.6) + nom(f, MX(m, 6), 15, AL(m,'g'), {s:4.6, ff:o.ff, fill:o.c, max:60}) + fonc(f, MX(m, 6), 19.2, AL(m,'g'), {fill:fonce(o.a,.15), max:60})
+    + lignes(f, MX(m, 6), 30, AL(m,'g'), {max:44, pas:3.6, s:1.85}); }},
+  {id:'lettrine', d:(f, o, m) => motif(o.sm, MX(m, 4, 24), H/2-12, 24, o.g, 2.4) + filet(MX(m, 31), 13, MX(m, 31), H-13, o.g, .2)
+    + nom(f, MX(m, 35), 21, AL(m,'g'), {s:4.4, ff:o.ff, fill:o.c, max:44}) + fonc(f, MX(m, 35), 25.2, AL(m,'g'), {fill:fonce(o.a,.15), max:44}) + lignes(f, MX(m, 35), 32.5, AL(m,'g'), {max:44, pas:3.4, s:1.8})},
+  {id:'tete_sombre', sym:true, d:(f, o) => `<rect width="${W}" height="29" fill="${o.c}"/>` + filet(0, 29.6, W, 29.6, o.g, .55) + motif(o.sm, X-4.5, 4.5, 9, o.a, 3.8)
+    + nom(f, X, 20.5, 'c', {s:4.4, ff:o.ff, fill:'#fff', max:70}) + fonc(f, X, 24.8, 'c', {fill:clair(o.a,.25), max:66}) + deux(f, X, 40.5, 'c', {max:72, pas:3.7})},
+  {id:'sceau_registre', d:(f, o, m) => { const cx = MX(m, 16); const lab = {tel:'T', email:'E', site:'W', adresse:'A'};
+    return `<circle cx="${cx}" cy="${H/2}" r="10.5" fill="${o.c}"/><circle cx="${cx}" cy="${H/2}" r="11.9" fill="none" stroke="${o.g}" stroke-width=".25"/>` + motif(o.sm, cx-6, H/2-6, 12, o.a, 3.6)
+      + nom(f, MX(m, 32), 18, AL(m,'g'), {s:4.3, ff:o.ff, fill:o.c, max:47}) + fonc(f, MX(m, 32), 22.2, AL(m,'g'), {fill:fonce(o.a,.15), max:47})
+      + ['tel','email','site','adresse'].filter(k => f[k]).map((k, i) => tc(MX(m, 32), 30 + i*3.7, lab[k], 1.6, {ff:F.cin, w:600, anchor:anc(AL(m,'g')), fill:o.g}) + tc(MX(m, 35.4), 30 + i*3.7, f[k], 1.85, {ff:F.mont, anchor:anc(AL(m,'g')), fill:GRIS, max:aj(f[k], 1.85, F.mont, 0, 43)})).join(''); }},
+  {id:'ecusson', d:(f, o, m) => { const x = MX(m, 7, 18), y = 10, w = 18, h = 22, p = `M${x} ${y}H${x+w}V${y+h*0.55}Q${x+w} ${y+h*0.85} ${x+w/2} ${y+h}Q${x} ${y+h*0.85} ${x} ${y+h*0.55}Z`;
+    return `<path d="${p}" fill="${o.c}"/><path d="${p}" fill="none" stroke="${o.g}" stroke-width=".3" transform="translate(${x+w/2} ${y+h/2}) scale(.86) translate(${-(x+w/2)} ${-(y+h/2)})"/>` + motif(o.sm, x+3.5, y+3.5, 11, o.a, 3.8)
+      + nom(f, MX(m, 31), 18.5, AL(m,'g'), {s:4.3, ff:o.ff, fill:o.c, max:48}) + fonc(f, MX(m, 31), 22.7, AL(m,'g'), {fill:fonce(o.a,.15), max:48}) + lignes(f, MX(m, 31), 32, AL(m,'g'), {max:48, pas:3.6, s:1.85}) + filet(7, H-7, W-7, H-7, o.g, .15); }},
+  {id:'fenetre', d:(f, o, m) => `<rect x="${MX(m, W-27, 20)}" y="7" width="20" height="20" fill="${o.c}"/><rect x="${MX(m, W-29.5, 20)}" y="9.5" width="20" height="20" fill="none" stroke="${o.g}" stroke-width=".3"/>` + motif(o.sm, MX(m, W-22.5, 11), 11.5, 11, o.a, 3.8)
+    + nom(f, MX(m, 6), 17.5, AL(m,'g'), {s:4.4, ff:o.ff, fill:o.c, max:46}) + fonc(f, MX(m, 6), 21.7, AL(m,'g'), {fill:fonce(o.a,.15), max:46}) + lignes(f, MX(m, 6), 35, AL(m,'g'), {max:72, pas:3.5, s:1.85})},
+  {id:'filigrane_centre', sym:true, d:(f, o) => `<g opacity=".06">${motif(o.sm, X-21, H/2-21, 42, o.c, 1.8)}</g>` + LOGO(f, X-4, 5, 8, o.c) + nom(f, X, 22.5, 'c', {s:5, ff:o.ff, fill:o.c, max:70}) + fonc(f, X, 27, 'c', {fill:fonce(o.a,.15), max:66})
+    + sep(X, 31, 20, o.g) + deux(f, X, 40, 'c', {max:72, pas:3.6})},
+  {id:'diagonale', d:(f, o, m) => `<polygon points="${m ? `${W},0 ${W-26},0 ${W},26` : `0,0 26,0 0,26`}" fill="${o.c}"/>` + `<line x1="${MX(m, 29)}" y1="0" x2="${MX(m, 0)}" y2="29" stroke="${o.g}" stroke-width=".35"/>` + motif(o.sm, MX(m, 3.5, 9), 3.5, 9, o.a, 4)
+    + nom(f, MX(m, W-6), 27, AL(m,'d'), {s:4.6, ff:o.ff, fill:o.c, max:58}) + fonc(f, MX(m, W-6), 31.2, AL(m,'d'), {fill:fonce(o.a,.15), max:58}) + lignes(f, MX(m, W-6), 38.6, AL(m,'d'), {max:58, pas:3.3, s:1.8})},
+  {id:'plinthe', sym:true, d:(f, o) => `<rect y="${H-11}" width="${W}" height="11" fill="${o.c}"/>` + filet(0, H-11.6, W, H-11.6, o.g, .35) + motif(o.sm, X-5, 6, 10, o.c, 3.8)
+    + nom(f, X, 25.5, 'c', {s:4.8, ff:o.ff, fill:o.c, max:70}) + fonc(f, X, 30.2, 'c', {fill:fonce(o.a,.15), max:66}) + deux(f, X, H-6.4, 'c', {fill:'#ffffffe0', fill2:'#ffffffa8', max:73, pas:3.2})},
+];
+/* familles de mise en page (pour le classement du studio) */
+const FAM_MISE = {medaillon:'Médaillons', filigrane:'Filigranes', panneau:'Panneaux', nuit:'Fonds profonds', arche:'Arches', capitales:'Typographiques', bandeau:'Bandeaux', losange:'Médaillons', cadre_motif:'Cadres',
+  geant:'Filigranes', frise:'Frises', coin_sombre:'Coins', embleme:'Typographiques', ivoire:'Cadres', colonne:'Panneaux', lune:'Coins', lettrine:'Typographiques', tete_sombre:'Fonds profonds',
+  sceau_registre:'Médaillons', ecusson:'Médaillons', fenetre:'Panneaux', filigrane_centre:'Filigranes', diagonale:'Coins', plinthe:'Bandeaux'};
+/* palettes premium par famille [foncé, accent doré] */
+const PAL = {
+  medical:[['#0E3B43','#B8955A'],['#1D3557','#C9A45C'],['#123B33','#B39A5B'],['#14213D','#D4AF7A']],
+  avocat:[['#5A1A26','#C2A060'],['#0F1E33','#B8955A'],['#161616','#B08D57'],['#123B33','#B39A5B']],
+  conseil:[['#0F1E33','#B8955A'],['#2B3440','#B87333'],['#123B33','#B39A5B'],['#3D1F3A','#C2A060']],
+  restaurant:[['#5A1A26','#C2A060'],['#2F3A1F','#B39A5B'],['#161616','#B87333'],['#3B2416','#C9A45C']],
+  commerce:[['#161616','#C2A060'],['#3D1F3A','#B76E79'],['#0F1E33','#B8955A'],['#123B33','#B39A5B']],
+  informatique:[['#111827','#B87333'],['#0F1E33','#9AA5B1'],['#1F2937','#C2A060'],['#1E1B4B','#A3A9C9']],
+};
+const POL = [F.cor, F.pf, F.dm, F.bask, F.cor, F.pf];
+/* les 10 mises en page d'un sous-métier : sélection tournante pour varier d'un sous-métier à l'autre */
+function plan(indexSM){
+  const out = []; let k = (indexSM * 7) % MISES.length;
+  while (out.length < 10) { const M = MISES[k % MISES.length]; const m = M.sym ? false : ((indexSM*31 + (k % MISES.length)*17 + Math.floor(indexSM/3)) % 7) % 2 === 1; out.push({mise:M.id, miroir:m}); k += 5; }
+  return out;
+}
+function dessiner(spec, f, c, a, sm, ff){
+  const M = MISES.find(x => x.id === spec.mise), g = or(a);
+  return `<defs>${g.defs}</defs><rect width="${W}" height="${H}" fill="#fff"/>` + M.d(f, {sm, c, a, g:g.url, ff:ff || F.cor}, !!spec.miroir);
+}
+window.MOTEUR_METIERS = {MISES, MOTIF, PAL, POL, FAM_MISE, plan, dessiner, motif};
+})();
+
+const NC_DATA = {"L1":[["nu+pile",0,"avocat","078"],["bande_h_logo+split",2,"medical","103"],["bande_b_coords+ligne",3,"medical","009"],["bande_g_logo+pile",4,"medical","075"],["bande_d_logo+pile",5,"medical","101"],["echarpe+pile",6,"btp","158"],["coin_plie+pile",7,"medical","014"],["escalier+centre",0,"btp","043"],["demi_soleil+split",1,"medical","029"],["pilule_logo+centre",2,"medical","050"],["cadre_l+haut_bas",3,"avocat","077"],["hexa_logo+pile",5,"medical","210"],["vague_g+pile",6,"medical","114"],["points_d+pile",7,"medical","078"],["double_bande+haut_bas",0,"medical","068"],["ruban+centre",1,"avocat","044"],["arc_coin+pile",2,"medical","075"],["barres_v+pile",3,"conseil","012"],["cercles_d+haut_bas",4,"medical","040"],["bande_texte_v+pile",5,"avocat","085"],["chevron_g+centre",6,"conseil","075"],["fenetre+pile",7,"conseil","080"],["ligne_mediane+haut_bas",0,"avocat","076"],["nu+haut_bas",1,"avocat","004"],["bande_h_logo+ligne",3,"medical","002"],["echarpe+icones",4,"conseil","088"],["coin_plie+droite",5,"conseil","066"],["demi_soleil+ligne",6,"restaurant","097"],["cadre_l+centre",7,"avocat","069"],["mosaique+droite",0,"informatique","014"],["points_d+haut_bas",1,"informatique","076"],["double_bande+centre",2,"avocat","029"],["arc_coin+icones",4,"medical","075"],["barres_v+haut_bas",5,"avocat","037"],["cercles_d+centre",6,"medical","050"],["bande_texte_v+haut_bas",7,"medical","085"],["nu+centre",0,"conseil","071"],["coin_plie+icones",2,"avocat","066"],["cadre_l+split",3,"btp","008"],["points_d+centre",4,"medical","078"],["double_bande+split",5,"restaurant","059"],["barres_v+centre",6,"btp","010"],["cercles_d+nom_bas",7,"medical","040"],["bande_texte_v+droite",0,"beaute","085"],["cadre_l+ligne",3,"medical","008"],["barres_v+droite",4,"avocat","200"],["nu+split",5,"avocat","192"],["barres_v+nom_bas",7,"medical","085"],["nu+nom_bas",0,"avocat","037"],["nu+ligne",2,"conseil","002"]],"L2":[["P01","008"],["P02","109"],["P04","077"],["P05","081"],["P06","007"],["P07","063"],["P09","172"],["P10","071"],["P11","101"],["P12","086"],["P13","073"],["P14","061"],["P15","063"],["P16","071"],["P17","011"],["P18","210"],["P20","111"],["P21","068"],["P22","072"],["P23","080"],["P24","108"],["P25","016"],["P26","081"],["P28","063"],["P30","002"],["P31","096"],["P32","071"],["P33","090"],["P34","109"],["P35","090"],["P36","092"],["P37","086"],["P38","074"],["P39","111"],["P40","207"],["P42","172"],["P44","071"],["P47","210"],["P48","092"],["P49","080"],["P50","074"],["P51","012"],["P53","172"],["P54","091"],["P55","069"],["P56","002"],["P57","172"],["P58","029"],["P59","021"],["P60","108"]],"L3":[["compo:soleil_coupe+pile",0,"medical","014"],["compo:lune_bas+pile",1,"avocat","029"],["compo:demi_soleil+centre_court",2,"conseil","029"],["compo:diagonale+pile",3,"restaurant","079"],["compo:grand_triangle+pile",4,"beaute","172"],["compo:coin_concentrique+pile",0,"btp","070"],["compo:arcs_coin+haut_bas",1,"commerce","076"],["compo:confettis+centre",2,"auto","069"],["compo:trois_cercles+haut_bas",3,"transport","040"],["compo:frise_haut+haut_bas",4,"informatique","014"],["compo:decoupe+deux_lignes",0,"agriculture","079"],["compo:bande_evidee+deux_lignes",1,"medical","030"],["compo:pilule_nom+coords_bas",2,"avocat","105"],["compo:demis_faces+centre",3,"conseil","042"],["compo:losange_coupe+haut_bas",4,"restaurant","040"],["compo:points_coin+haut_bas_court",0,"beaute","033"],["compo:barres+centre",1,"btp","158"],["compo:zigzag+pile_court",2,"commerce","015"],["compo:cercle_partage+pile",3,"auto","200"],["compo:triangles_opposes+centre",4,"transport","069"],["compo:disque_logo+centre_sans_logo",0,"informatique","203"],["compo:pixels+deux_lignes",1,"agriculture","066"],["compo:cercles_croissants+nom_bas",2,"medical","014"],["compo:grand_anneau+pile",3,"avocat","172"],["compo:quart_bas+haut_court2",4,"conseil","005"],["compo:carres_decales+deux_lignes",0,"restaurant","024"],["compo:demi_suspendu+nom_bas",1,"beaute","014"],["compo:pyramide+droite",2,"btp","029"],["compo:festons+haut_bas",3,"commerce","032"],["compo:socle_festonne+coords_socle",4,"auto","106"],["compo:equerres+haut_bas",0,"transport","069"],["compo:eventail+droite",1,"informatique","102"],["compo:panneau_cercles+droite",2,"agriculture","101"],["compo:damier+haut_bas",3,"medical","032"],["compo:anneaux+haut_bas_court",4,"avocat","076"],["compo:triangle_haut+centre_sans_logo2",0,"conseil","203"],["compo:bande_mediane+autour_bande",1,"restaurant","082"],["compo:colonne_formes+haut_bas",2,"beaute","037"],["compo:coins_ronds+centre",3,"btp","069"],["compo:vague_bas+haut_bas_court",4,"commerce","009"],["compo:losanges_grille+haut_bas",0,"auto","076"],["compo:bandes_obliques+pile_etroit",1,"transport","172"],["droite+pastilles+droite",2,"informatique","069"],["gauche+bauhaus+pile",3,"agriculture","003"],["coin+pastilles+haut_bas",4,"medical","034"],["coin+bauhaus+droite",0,"avocat","024"],["coin+bauhaus+nom_bas",1,"conseil","034"],["coin+bauhaus+icones",2,"restaurant","034"],["coin_bas+pastilles+pile",3,"beaute","029"],["coin_bas+arches+haut_bas",4,"btp","009"],["coin_bas+bauhaus+centre",0,"commerce","075"],["coin_bas+bauhaus+nom_bas",1,"auto","209"],["coin_bas+bauhaus+icones",2,"transport","209"],["liseré_d+losanges+pile",3,"informatique","172"],["liseré_d+bauhaus+haut_bas",4,"agriculture","040"],["liseré_d+bauhaus+droite",0,"medical","030"],["liseré_d+bauhaus+nom_bas",1,"avocat","040"],["liseré_d+arches+icones",2,"conseil","040"],["liseré_g+bauhaus+pile",3,"restaurant","085"],["liseré_g+bauhaus+nom_bas",4,"beaute","085"],["liseré_g+bauhaus+icones",0,"btp","085"],["deux_coins+bauhaus+pile",1,"commerce","069"],["deux_coins+bauhaus+droite",2,"auto","069"],["equerre+bauhaus+haut_bas",3,"transport","039"],["equerre+bauhaus+centre",4,"informatique","029"],["colonne+bauhaus+split",0,"agriculture","061"],["compo:coin_concentrique+haut_bas",1,"medical","070"],["compo:arcs_coin+deux_lignes",2,"avocat","005"],["compo:trois_cercles+centre",3,"conseil","050"],["compo:frise_haut+centre",4,"restaurant","021"],["compo:bande_evidee+droite",0,"beaute","030"],["compo:demis_faces+haut_bas",1,"btp","040"],["compo:losange_coupe+centre",2,"commerce","050"],["compo:barres+droite",3,"auto","069"],["compo:zigzag+haut_bas_court",4,"informatique","035"],["compo:triangles_opposes+icones",0,"medical","069"],["compo:pixels+haut_bas",1,"avocat","066"],["compo:cercles_croissants+haut_bas",2,"conseil","086"],["compo:grand_anneau+haut_bas",3,"restaurant","040"],["compo:pyramide+deux_lignes",4,"beaute","029"],["compo:festons+deux_lignes",0,"btp","042"],["compo:eventail+deux_lignes",1,"commerce","075"],["compo:damier+deux_lignes",2,"medical","042"],["compo:anneaux+centre_court",3,"avocat","013"],["compo:colonne_formes+deux_lignes",4,"conseil","006"],["compo:vague_bas+centre_court",0,"restaurant","009"],["compo:losanges_grille+droite",1,"beaute","134"],["compo:coin_concentrique+centre",2,"btp","070"],["compo:trois_cercles+nom_bas",3,"commerce","040"],["compo:demis_faces+nom_bas",4,"medical","032"],["compo:losange_coupe+droite",0,"avocat","064"],["compo:zigzag+centre_court",1,"conseil","015"],["compo:pixels+droite",2,"restaurant","066"],["compo:festons+centre",3,"medical","042"],["compo:vague_bas+pile_court",4,"conseil","019"],["compo:losange_coupe+nom_bas",0,"restaurant","040"],["compo:grand_anneau+droite",1,"medical","069"],["compo:festons+nom_bas",2,"conseil","042"],["compo:grand_anneau+nom_bas",3,"medical","040"],["compo:colonne_formes+droite",4,"medical","134"]],"L4":[["medecin-generaliste","medaillon",0,0,"medical","192",0],["medecin-generaliste","capitales",0,1,"medical","071",1],["medecin-generaliste","frise",0,2,"medical","075",2],["medecin-generaliste","lune",1,3,"medical","065",3],["medecin-generaliste","fenetre",0,4,"medical","080",0],["medecin-generaliste","filigrane",1,5,"medical","134",1],["medecin-generaliste","bandeau",0,0,"medical","002",2],["medecin-generaliste","coin_sombre",1,1,"medical","086",3],["medecin-generaliste","lettrine",0,2,"medical","007",0],["medecin-generaliste","filigrane_centre",0,3,"medical","002",1],["dentiste","losange",1,1,"medical","051",1],["dentiste","embleme",0,2,"medical","209",2],["dentiste","tete_sombre",0,3,"medical","103",3],["dentiste","diagonale",0,4,"medical","022",0],["dentiste","nuit",1,5,"medical","063",1],["dentiste","cadre_motif",0,0,"medical","164",2],["dentiste","ivoire",0,1,"medical","071",3],["dentiste","sceau_registre",1,2,"medical","095",0],["dentiste","plinthe",0,3,"medical","029",1],["dentiste","arche",1,4,"medical","092",2],["cardiologue","colonne",0,2,"medical","085",2],["cardiologue","ecusson",0,3,"medical","111",3],["cardiologue","medaillon",0,4,"medical","192",0],["cardiologue","capitales",0,5,"medical","071",1],["cardiologue","frise",0,0,"medical","075",2],["cardiologue","lune",0,1,"medical","088",3],["cardiologue","fenetre",1,2,"medical","111",0],["cardiologue","filigrane",0,3,"medical","172",1],["cardiologue","bandeau",1,4,"medical","002",2],["cardiologue","coin_sombre",0,5,"medical","070",3],["pediatre","filigrane_centre",0,3,"medical","002",3],["pediatre","panneau",0,4,"medical","090",0],["pediatre","losange",1,5,"medical","051",1],["pediatre","embleme",0,0,"medical","209",2],["pediatre","tete_sombre",0,1,"medical","103",3],["pediatre","diagonale",0,2,"medical","022",0],["pediatre","nuit",1,3,"medical","063",1],["pediatre","cadre_motif",0,4,"medical","175",2],["pediatre","ivoire",0,5,"medical","164",3],["pediatre","sceau_registre",1,0,"medical","095",0],["gynecologue","arche",0,4,"medical","111",0],["gynecologue","geant",1,5,"medical","020",1],["gynecologue","colonne",0,0,"medical","085",2],["gynecologue","ecusson",0,1,"medical","111",3],["gynecologue","medaillon",0,2,"medical","192",0],["gynecologue","capitales",0,3,"medical","071",1],["gynecologue","frise",0,4,"medical","075",2],["gynecologue","lune",0,5,"medical","088",3],["gynecologue","fenetre",1,0,"medical","111",0],["gynecologue","filigrane",0,1,"medical","172",1],["ophtalmologue","coin_sombre",0,5,"medical","070",1],["ophtalmologue","lettrine",1,0,"medical","051",2],["ophtalmologue","filigrane_centre",0,1,"medical","002",3],["ophtalmologue","panneau",1,2,"medical","003",0],["ophtalmologue","losange",0,3,"medical","111",1],["ophtalmologue","embleme",1,4,"medical","209",2],["ophtalmologue","tete_sombre",0,5,"medical","103",3],["ophtalmologue","diagonale",1,0,"medical","011",0],["ophtalmologue","nuit",0,1,"medical","063",1],["ophtalmologue","cadre_motif",0,2,"medical","175",2],["dermatologue","sceau_registre",0,0,"medical","111",2],["dermatologue","plinthe",0,1,"medical","029",3],["dermatologue","arche",0,2,"medical","111",0],["dermatologue","geant",1,3,"medical","020",1],["dermatologue","colonne",0,4,"medical","085",2],["dermatologue","ecusson",0,5,"medical","111",3],["dermatologue","medaillon",0,0,"medical","192",0],["dermatologue","capitales",0,1,"medical","071",1],["dermatologue","frise",0,2,"medical","075",2],["dermatologue","lune",0,3,"medical","088",3],["orl","filigrane",1,1,"medical","134",3],["orl","bandeau",0,2,"medical","002",0],["orl","coin_sombre",0,3,"medical","070",1],["orl","lettrine",1,4,"medical","051",2],["orl","filigrane_centre",0,5,"medical","002",3],["orl","panneau",1,0,"medical","003",0],["orl","losange",0,1,"medical","007",1],["orl","embleme",1,2,"medical","209",2],["orl","tete_sombre",0,3,"medical","103",3],["orl","diagonale",1,4,"medical","011",0],["kinesitherapeute","cadre_motif",0,2,"medical","175",0],["kinesitherapeute","ivoire",0,3,"medical","164",1],["kinesitherapeute","sceau_registre",1,4,"medical","095",2],["kinesitherapeute","plinthe",0,5,"medical","029",3],["kinesitherapeute","arche",1,0,"medical","064",0],["kinesitherapeute","geant",0,1,"medical","010",1],["kinesitherapeute","colonne",1,2,"medical","020",2],["kinesitherapeute","ecusson",0,3,"medical","111",3],["kinesitherapeute","medaillon",0,4,"medical","192",0],["kinesitherapeute","capitales",0,5,"medical","164",1],["psychiatre","lune",1,3,"medical","065",1],["psychiatre","fenetre",0,4,"medical","080",2],["psychiatre","filigrane",1,5,"medical","134",3],["psychiatre","bandeau",0,0,"medical","002",0],["psychiatre","coin_sombre",0,1,"medical","070",1],["psychiatre","lettrine",1,2,"medical","051",2],["psychiatre","filigrane_centre",0,3,"medical","002",3],["psychiatre","panneau",1,4,"medical","003",0],["psychiatre","losange",0,5,"medical","111",1],["psychiatre","embleme",1,0,"medical","209",2],["laboratoire","diagonale",1,4,"medical","011",2],["laboratoire","nuit",0,5,"medical","063",3],["laboratoire","cadre_motif",0,0,"medical","164",0],["laboratoire","ivoire",0,1,"medical","164",1],["laboratoire","sceau_registre",1,2,"medical","095",2],["laboratoire","plinthe",0,3,"medical","029",3],["laboratoire","arche",1,4,"medical","064",0],["laboratoire","geant",0,5,"medical","010",1],["laboratoire","colonne",1,0,"medical","020",2],["laboratoire","ecusson",0,1,"medical","111",3],["radiologie","capitales",0,5,"medical","071",3],["radiologie","frise",0,0,"medical","075",0],["radiologie","lune",0,1,"medical","088",1],["radiologie","fenetre",1,2,"medical","111",2],["radiologie","filigrane",0,3,"medical","172",3],["radiologie","bandeau",1,4,"medical","002",0],["radiologie","coin_sombre",0,5,"medical","070",1],["radiologie","lettrine",0,0,"medical","111",2],["radiologie","filigrane_centre",0,1,"medical","002",3],["radiologie","panneau",0,2,"medical","090",0],["pharmacie","embleme",0,0,"medical","209",0],["pharmacie","tete_sombre",0,1,"medical","103",1],["pharmacie","diagonale",1,2,"medical","011",2],["pharmacie","nuit",0,3,"medical","063",3],["pharmacie","cadre_motif",0,4,"medical","175",0],["pharmacie","ivoire",0,5,"medical","071",1],["pharmacie","sceau_registre",1,0,"medical","095",2],["pharmacie","plinthe",0,1,"medical","029",3],["pharmacie","arche",1,2,"medical","092",0],["pharmacie","geant",0,3,"medical","010",1],["infirmier","ecusson",0,1,"medical","111",1],["infirmier","medaillon",0,2,"medical","001",2],["infirmier","capitales",0,3,"medical","071",3],["infirmier","frise",0,4,"medical","075",0],["infirmier","lune",0,5,"medical","088",1],["infirmier","fenetre",1,0,"medical","111",2],["infirmier","filigrane",0,1,"medical","172",3],["infirmier","bandeau",1,2,"medical","002",0],["infirmier","coin_sombre",0,3,"medical","070",1],["infirmier","lettrine",0,4,"medical","111",2],["sage-femme","panneau",1,2,"medical","003",2],["sage-femme","losange",0,3,"medical","111",3],["sage-femme","embleme",1,4,"medical","209",0],["sage-femme","tete_sombre",0,5,"medical","103",1],["sage-femme","diagonale",0,0,"medical","022",2],["sage-femme","nuit",0,1,"medical","063",3],["sage-femme","cadre_motif",0,2,"medical","164",0],["sage-femme","ivoire",0,3,"medical","164",1],["sage-femme","sceau_registre",0,4,"medical","111",2],["sage-femme","plinthe",0,5,"medical","029",3],["clinique","geant",0,3,"medical","010",3],["clinique","colonne",1,4,"medical","020",0],["clinique","ecusson",0,5,"medical","111",1],["clinique","medaillon",0,0,"medical","192",2],["clinique","capitales",0,1,"medical","071",3],["clinique","frise",0,2,"medical","075",0],["clinique","lune",0,3,"medical","088",1],["clinique","fenetre",1,4,"medical","111",2],["clinique","filigrane",0,5,"medical","172",3],["clinique","bandeau",1,0,"medical","002",0],["opticien","lettrine",1,4,"medical","051",0],["opticien","filigrane_centre",0,5,"medical","002",1],["opticien","panneau",1,0,"medical","003",2],["opticien","losange",0,1,"medical","111",3],["opticien","embleme",1,2,"medical","209",0],["opticien","tete_sombre",0,3,"medical","103",1],["opticien","diagonale",0,4,"medical","022",2],["opticien","nuit",0,5,"medical","063",3],["opticien","cadre_motif",0,0,"medical","008",0],["opticien","ivoire",0,1,"medical","071",1],["veterinaire","plinthe",0,5,"medical","029",1],["veterinaire","arche",1,0,"medical","064",2],["veterinaire","geant",0,1,"medical","010",3],["veterinaire","colonne",0,2,"medical","085",0],["veterinaire","ecusson",1,3,"medical","080",1],["veterinaire","medaillon",0,4,"medical","192",2],["veterinaire","capitales",0,5,"medical","071",3],["veterinaire","frise",0,0,"medical","075",0],["veterinaire","lune",1,1,"medical","065",1],["veterinaire","fenetre",0,2,"medical","080",2],["avocat","bandeau",1,0,"avocat","002",0],["avocat","coin_sombre",0,1,"avocat","070",1],["avocat","lettrine",1,2,"avocat","051",2],["avocat","filigrane_centre",0,3,"avocat","002",3],["avocat","panneau",1,4,"avocat","003",0],["avocat","losange",0,5,"avocat","111",1],["avocat","embleme",1,0,"avocat","209",2],["avocat","tete_sombre",0,1,"avocat","103",3],["avocat","diagonale",0,2,"avocat","022",0],["avocat","nuit",0,3,"avocat","063",1],["notaire","ivoire",0,1,"avocat","071",1],["notaire","sceau_registre",1,2,"avocat","095",2],["notaire","plinthe",0,3,"avocat","029",3],["notaire","arche",1,4,"avocat","092",0],["notaire","geant",0,5,"avocat","010",1],["notaire","colonne",0,0,"avocat","085",2],["notaire","ecusson",1,1,"avocat","080",3],["notaire","medaillon",0,2,"avocat","001",0],["notaire","capitales",0,3,"avocat","071",1],["notaire","frise",0,4,"avocat","075",2],["huissier","fenetre",0,2,"avocat","080",2],["huissier","filigrane",0,3,"avocat","172",3],["huissier","bandeau",0,4,"avocat","002",0],["huissier","coin_sombre",1,5,"avocat","086",1],["huissier","lettrine",0,0,"avocat","007",2],["huissier","filigrane_centre",0,1,"avocat","002",3],["huissier","panneau",0,2,"avocat","090",0],["huissier","losange",1,3,"avocat","051",1],["huissier","embleme",0,4,"avocat","209",2],["huissier","tete_sombre",0,5,"avocat","103",3],["conseil-juridique","nuit",0,3,"avocat","063",3],["conseil-juridique","cadre_motif",0,4,"avocat","175",0],["conseil-juridique","ivoire",0,5,"avocat","175",1],["conseil-juridique","sceau_registre",1,0,"avocat","095",2],["conseil-juridique","plinthe",0,1,"avocat","029",3],["conseil-juridique","arche",1,2,"avocat","064",0],["conseil-juridique","geant",0,3,"avocat","010",1],["conseil-juridique","colonne",0,4,"avocat","085",2],["conseil-juridique","ecusson",1,5,"avocat","080",3],["conseil-juridique","medaillon",0,0,"avocat","192",0],["expert-comptable","frise",0,0,"conseil","075",0],["expert-comptable","lune",0,1,"conseil","088",1],["expert-comptable","fenetre",0,2,"conseil","080",2],["expert-comptable","filigrane",0,3,"conseil","172",3],["expert-comptable","bandeau",0,4,"conseil","002",0],["expert-comptable","coin_sombre",1,5,"conseil","086",1],["expert-comptable","lettrine",0,0,"conseil","007",2],["expert-comptable","filigrane_centre",0,1,"conseil","002",3],["expert-comptable","panneau",0,2,"conseil","090",0],["expert-comptable","losange",1,3,"conseil","051",1],["assurance","tete_sombre",0,1,"conseil","103",1],["assurance","diagonale",0,2,"conseil","022",2],["assurance","nuit",1,3,"conseil","063",3],["assurance","cadre_motif",0,4,"conseil","002",0],["assurance","ivoire",0,5,"conseil","175",1],["assurance","sceau_registre",0,0,"conseil","111",2],["assurance","plinthe",0,1,"conseil","029",3],["assurance","arche",0,2,"conseil","111",0],["assurance","geant",1,3,"conseil","092",1],["assurance","colonne",0,4,"conseil","085",2],["immobilier","medaillon",0,2,"conseil","192",2],["immobilier","capitales",0,3,"conseil","071",3],["immobilier","frise",0,4,"conseil","075",0],["immobilier","lune",0,5,"conseil","088",1],["immobilier","fenetre",0,0,"conseil","080",2],["immobilier","filigrane",0,1,"conseil","172",3],["immobilier","bandeau",0,2,"conseil","002",0],["immobilier","coin_sombre",1,3,"conseil","086",1],["immobilier","lettrine",0,4,"conseil","007",2],["immobilier","filigrane_centre",0,5,"conseil","002",3],["agence-voyage","losange",0,3,"conseil","111",3],["agence-voyage","embleme",0,4,"conseil","209",0],["agence-voyage","tete_sombre",0,5,"conseil","103",1],["agence-voyage","diagonale",0,0,"conseil","022",2],["agence-voyage","nuit",1,1,"conseil","063",3],["agence-voyage","cadre_motif",0,2,"conseil","175",0],["agence-voyage","ivoire",0,3,"conseil","175",1],["agence-voyage","sceau_registre",0,4,"conseil","111",2],["agence-voyage","plinthe",0,5,"conseil","029",3],["agence-voyage","arche",0,0,"conseil","111",0],["formation","colonne",0,4,"conseil","085",0],["formation","ecusson",1,5,"conseil","080",1],["formation","medaillon",0,0,"conseil","192",2],["formation","capitales",0,1,"conseil","071",3],["formation","frise",0,2,"conseil","075",0],["formation","lune",1,3,"conseil","065",1],["formation","fenetre",0,4,"conseil","080",2],["formation","filigrane",1,5,"conseil","134",3],["formation","bandeau",0,0,"conseil","002",0],["formation","coin_sombre",0,1,"conseil","070",1],["association","filigrane_centre",0,5,"conseil","002",1],["association","panneau",1,0,"conseil","003",2],["association","losange",0,1,"conseil","111",3],["association","embleme",0,2,"conseil","209",0],["association","tete_sombre",0,3,"conseil","103",1],["association","diagonale",0,4,"conseil","022",2],["association","nuit",1,5,"conseil","063",3],["association","cadre_motif",0,0,"conseil","175",0],["association","ivoire",0,1,"conseil","071",1],["association","sceau_registre",0,2,"conseil","111",2],["bureau-etudes","arche",0,0,"conseil","074",2],["bureau-etudes","geant",1,1,"conseil","020",3],["bureau-etudes","colonne",0,2,"conseil","085",0],["bureau-etudes","ecusson",1,3,"conseil","080",1],["bureau-etudes","medaillon",0,4,"conseil","001",2],["bureau-etudes","capitales",0,5,"conseil","071",3],["bureau-etudes","frise",0,0,"conseil","075",0],["bureau-etudes","lune",1,1,"conseil","065",1],["bureau-etudes","fenetre",0,2,"conseil","080",2],["bureau-etudes","filigrane",1,3,"conseil","134",3],["restaurant","coin_sombre",1,0,"restaurant","086",0],["restaurant","lettrine",0,1,"restaurant","111",1],["restaurant","filigrane_centre",0,2,"restaurant","002",2],["restaurant","panneau",0,3,"restaurant","090",3],["restaurant","losange",1,4,"restaurant","051",0],["restaurant","embleme",0,5,"restaurant","209",1],["restaurant","tete_sombre",0,0,"restaurant","103",2],["restaurant","diagonale",1,1,"restaurant","011",3],["restaurant","nuit",0,2,"restaurant","063",0],["restaurant","cadre_motif",0,3,"restaurant","008",1],["cafe","sceau_registre",0,1,"restaurant","111",1],["cafe","plinthe",0,2,"restaurant","029",2],["cafe","arche",0,3,"restaurant","111",3],["cafe","geant",1,4,"restaurant","092",0],["cafe","colonne",0,5,"restaurant","085",1],["cafe","ecusson",1,0,"restaurant","080",2],["cafe","medaillon",0,1,"restaurant","001",3],["cafe","capitales",0,2,"restaurant","071",0],["cafe","frise",0,3,"restaurant","075",1],["cafe","lune",1,4,"restaurant","065",2],["patisserie","filigrane",1,2,"restaurant","134",2],["patisserie","bandeau",0,3,"restaurant","002",3],["patisserie","coin_sombre",1,4,"restaurant","086",0],["patisserie","lettrine",0,5,"restaurant","111",1],["patisserie","filigrane_centre",0,0,"restaurant","002",2],["patisserie","panneau",0,1,"restaurant","090",3],["patisserie","losange",1,2,"restaurant","051",0],["patisserie","embleme",0,3,"restaurant","209",1],["patisserie","tete_sombre",0,4,"restaurant","103",2],["patisserie","diagonale",1,5,"restaurant","011",3],["traiteur","cadre_motif",0,3,"restaurant","175",3],["traiteur","ivoire",0,4,"restaurant","071",0],["traiteur","sceau_registre",0,5,"restaurant","111",1],["traiteur","plinthe",0,0,"restaurant","029",2],["traiteur","arche",0,1,"restaurant","111",3],["traiteur","geant",0,2,"restaurant","010",0],["traiteur","colonne",1,3,"restaurant","020",1],["traiteur","ecusson",0,4,"restaurant","111",2],["traiteur","medaillon",0,5,"restaurant","192",3],["traiteur","capitales",0,0,"restaurant","071",0],["fast-food","lune",1,4,"restaurant","065",0],["fast-food","fenetre",0,5,"restaurant","080",1],["fast-food","filigrane",1,0,"restaurant","134",2],["fast-food","bandeau",0,1,"restaurant","002",3],["fast-food","coin_sombre",1,2,"restaurant","086",0],["fast-food","lettrine",0,3,"restaurant","007",1],["fast-food","filigrane_centre",0,4,"restaurant","002",2],["fast-food","panneau",0,5,"restaurant","090",3],["fast-food","losange",1,0,"restaurant","051",0],["fast-food","embleme",0,1,"restaurant","209",1],["hotel","diagonale",0,5,"restaurant","022",1],["hotel","nuit",1,0,"restaurant","063",2],["hotel","cadre_motif",0,1,"restaurant","071",3],["hotel","ivoire",0,2,"restaurant","071",0],["hotel","sceau_registre",0,3,"restaurant","111",1],["hotel","plinthe",0,4,"restaurant","029",2],["hotel","arche",0,5,"restaurant","074",3],["hotel","geant",0,0,"restaurant","010",0],["hotel","colonne",1,1,"restaurant","020",1],["hotel","ecusson",0,2,"restaurant","111",2],["alimentation","capitales",0,0,"commerce","071",0],["alimentation","frise",0,1,"commerce","075",1],["alimentation","lune",0,2,"commerce","088",2],["alimentation","fenetre",1,3,"commerce","111",3],["alimentation","filigrane",0,4,"commerce","172",0],["alimentation","bandeau",1,5,"commerce","002",1],["alimentation","coin_sombre",0,0,"commerce","070",2],["alimentation","lettrine",1,1,"commerce","051",3],["alimentation","filigrane_centre",0,2,"commerce","002",0],["alimentation","panneau",1,3,"commerce","003",1],["boutique","embleme",0,1,"commerce","209",1],["boutique","tete_sombre",0,2,"commerce","103",2],["boutique","diagonale",0,3,"commerce","022",3],["boutique","nuit",1,4,"commerce","063",0],["boutique","cadre_motif",0,5,"commerce","175",1],["boutique","ivoire",0,0,"commerce","164",2],["boutique","sceau_registre",0,1,"commerce","111",3],["boutique","plinthe",0,2,"commerce","029",0],["boutique","arche",0,3,"commerce","111",1],["boutique","geant",0,4,"commerce","010",2],["bijouterie","ecusson",1,2,"commerce","080",2],["bijouterie","medaillon",0,3,"commerce","192",3],["bijouterie","capitales",0,4,"commerce","071",0],["bijouterie","frise",0,5,"commerce","075",1],["bijouterie","lune",0,0,"commerce","088",2],["bijouterie","fenetre",1,1,"commerce","111",3],["bijouterie","filigrane",0,2,"commerce","172",0],["bijouterie","bandeau",1,3,"commerce","002",1],["bijouterie","coin_sombre",0,4,"commerce","070",2],["bijouterie","lettrine",1,5,"commerce","064",3],["grossiste","panneau",0,3,"commerce","090",3],["grossiste","losange",0,4,"commerce","111",0],["grossiste","embleme",1,5,"commerce","141",1],["grossiste","tete_sombre",0,0,"commerce","103",2],["grossiste","diagonale",1,1,"commerce","011",3],["grossiste","nuit",0,2,"commerce","063",0],["grossiste","cadre_motif",0,3,"commerce","175",1],["grossiste","ivoire",0,4,"commerce","071",2],["grossiste","sceau_registre",1,5,"commerce","095",3],["grossiste","plinthe",0,0,"commerce","029",0],["librairie","geant",1,4,"commerce","020",0],["librairie","colonne",0,5,"commerce","085",1],["librairie","ecusson",1,0,"commerce","080",2],["librairie","medaillon",0,1,"commerce","192",3],["librairie","capitales",0,2,"commerce","071",0],["librairie","frise",0,3,"commerce","075",1],["librairie","lune",0,4,"commerce","088",2],["librairie","fenetre",1,5,"commerce","111",3],["librairie","filigrane",0,0,"commerce","172",0],["librairie","bandeau",1,1,"commerce","002",1],["fleuriste","lettrine",0,5,"commerce","111",1],["fleuriste","filigrane_centre",0,0,"commerce","002",2],["fleuriste","panneau",0,1,"commerce","090",3],["fleuriste","losange",0,2,"commerce","111",0],["fleuriste","embleme",1,3,"commerce","209",1],["fleuriste","tete_sombre",0,4,"commerce","103",2],["fleuriste","diagonale",1,5,"commerce","011",3],["fleuriste","nuit",0,0,"commerce","063",0],["fleuriste","cadre_motif",0,1,"commerce","164",1],["fleuriste","ivoire",0,2,"commerce","164",2],["services-informatiques","plinthe",0,0,"informatique","029",0],["services-informatiques","arche",1,1,"informatique","064",1],["services-informatiques","geant",0,2,"informatique","010",2],["services-informatiques","colonne",1,3,"informatique","020",3],["services-informatiques","ecusson",0,4,"informatique","111",0],["services-informatiques","medaillon",0,5,"informatique","192",1],["services-informatiques","capitales",0,0,"informatique","071",2],["services-informatiques","frise",0,1,"informatique","075",3],["services-informatiques","lune",0,2,"informatique","088",0],["services-informatiques","fenetre",0,3,"informatique","080",1],["agence-web","bandeau",0,1,"informatique","002",1],["agence-web","coin_sombre",1,2,"informatique","086",2],["agence-web","lettrine",0,3,"informatique","111",3],["agence-web","filigrane_centre",0,4,"informatique","002",0],["agence-web","panneau",0,5,"informatique","090",1],["agence-web","losange",0,0,"informatique","111",2],["agence-web","embleme",1,1,"informatique","209",3],["agence-web","tete_sombre",0,2,"informatique","103",0],["agence-web","diagonale",1,3,"informatique","011",1],["agence-web","nuit",0,4,"informatique","063",2],["telephonie","ivoire",0,2,"informatique","164",2],["telephonie","sceau_registre",1,3,"informatique","095",3],["telephonie","plinthe",0,4,"informatique","029",0],["telephonie","arche",1,5,"informatique","064",1],["telephonie","geant",0,0,"informatique","010",2],["telephonie","colonne",1,1,"informatique","020",3],["telephonie","ecusson",0,2,"informatique","111",0],["telephonie","medaillon",0,3,"informatique","192",1],["telephonie","capitales",0,4,"informatique","071",2],["telephonie","frise",0,5,"informatique","075",3],["photographe","fenetre",1,3,"informatique","111",3],["photographe","filigrane",0,4,"informatique","172",0],["photographe","bandeau",1,5,"informatique","002",1],["photographe","coin_sombre",0,0,"informatique","070",2],["photographe","lettrine",1,1,"informatique","051",3],["photographe","filigrane_centre",0,2,"informatique","002",0],["photographe","panneau",1,3,"informatique","003",1],["photographe","losange",0,4,"informatique","111",2],["photographe","embleme",0,5,"informatique","209",3],["photographe","tete_sombre",0,0,"informatique","103",0]]};
+const NC_SM = {"medecin-generaliste":"Médecin généraliste","dentiste":"Dentiste","cardiologue":"Cardiologue","pediatre":"Pédiatre","gynecologue":"Gynécologue","ophtalmologue":"Ophtalmologue","dermatologue":"Dermatologue","orl":"ORL","kinesitherapeute":"Kinésithérapeute","psychiatre":"Psychiatre, psychologue","laboratoire":"Laboratoire d’analyses","radiologie":"Radiologie, IRM, scanner","pharmacie":"Pharmacie","infirmier":"Infirmier, soins","sage-femme":"Sage-femme","clinique":"Clinique","opticien":"Opticien","veterinaire":"Vétérinaire","avocat":"Avocat","notaire":"Notaire","huissier":"Huissier de justice","conseil-juridique":"Conseil juridique","expert-comptable":"Expert-comptable","assurance":"Assurance","immobilier":"Agence immobilière","agence-voyage":"Agence de voyages","formation":"École, formation","association":"Association","bureau-etudes":"Bureau d’études, consultant","transport-marchandises":"Transport de marchandises","transit":"Transitaire, logistique","taxi-louage":"Taxi, louage","demenagement":"Déménagement","livraison":"Livraison, coursier","entreprise-batiment":"Entreprise de bâtiment","architecte":"Architecte","electricien":"Électricien","plombier":"Plombier","menuiserie":"Menuiserie, aluminium","peinture-decoration":"Peinture, décoration","materiaux":"Matériaux, quincaillerie","restaurant":"Restaurant","cafe":"Café, salon de thé","patisserie":"Pâtisserie, boulangerie","traiteur":"Traiteur, événements","fast-food":"Fast-food, pizzeria","hotel":"Hôtel","alimentation":"Alimentation générale","boutique":"Boutique de vêtements","bijouterie":"Bijouterie","grossiste":"Grossiste, distribution","librairie":"Librairie, papeterie","fleuriste":"Fleuriste","garage-mecanique":"Mécanique auto","carrosserie":"Carrosserie, peinture auto","pieces-auto":"Pièces auto, pneus","location-voiture":"Location de voitures","auto-ecole":"Auto-école","lavage-auto":"Lavage auto","coiffure":"Salon de coiffure","esthetique":"Institut de beauté, spa","parfumerie":"Parfumerie, cosmétiques","salle-sport":"Salle de sport, bien-être","services-informatiques":"Services informatiques","agence-web":"Agence web, communication","telephonie":"Téléphonie, multiservices","photographe":"Photographe, vidéaste","exploitation-agricole":"Exploitation agricole","huilerie":"Huilerie, huile d’olive","dattes":"Dattes, produits du terroir","elevage":"Élevage","pepiniere":"Pépinière, jardinage","apiculture":"Apiculture, miel"};
+
+const NC_POL1 = [PF, MS, POLICES.cormorant, POLICES.lora, POLICES.raleway, POLICES.poppins, POLICES.baskerville, POLICES.josefin];
+const NC_PAL2 = [['#0F1E33','#B8955A'],['#5A1A26','#C2A060'],['#123B33','#B39A5B'],['#161616','#B87333']];
+function ncTourne(hex, deg, l){ const h = parseInt(hex.slice(1), 16); let r = (h>>16&255)/255, g = (h>>8&255)/255, b = (h&255)/255;
+  const mx = Math.max(r,g,b), mn = Math.min(r,g,b), L = (mx+mn)/2, d = mx-mn; let H = 0, S = d ? d/(1-Math.abs(2*L-1)) : 0;
+  if (d) H = mx === r ? ((g-b)/d)%6 : mx === g ? (b-r)/d+2 : (r-g)/d+4; H = ((H*60 + deg) % 360 + 360) % 360; const L2 = Math.min(.82, Math.max(.25, L + (l||0)));
+  const C = (1-Math.abs(2*L2-1))*S, X = C*(1-Math.abs((H/60)%2-1)), m0 = L2-C/2, [a1,b1,c1] = H<60?[C,X,0]:H<120?[X,C,0]:H<180?[0,C,X]:H<240?[0,X,C]:H<300?[X,0,C]:[C,0,X];
+  return '#' + [a1,b1,c1].map(v => Math.round((v+m0)*255).toString(16).padStart(2,'0')).join(''); }
+function versoNouveau(d){
+  return (f, c, a) => { const W = CW, H = CH, sm = d.specialites && d.specialites[0], g = 'vn' + d.nom.replace(/\W/g, '');
+    const embleme = f.logo ? logo(f, W/2 - 8, H/2 - 14, 16, c, c) : sm ? MOTEUR_METIERS.motif(sm, W/2 - 8, H/2 - 14, 16, a, 3.6) : monogramme(f, W/2, H/2 - 6, 8, a, {initiales:true});
+    return `<rect width="${W}" height="${H}" fill="${c}"/><rect x="3.5" y="3.5" width="${W-7}" height="${H-7}" fill="none" stroke="${a}" stroke-width=".25"/>` + embleme
+      + tc(W/2, H/2 + 10, (f.societe || '').toUpperCase(), 2.6, {ff:d.style === 'geo' ? POLICES.montserrat : POLICES.cormorant, w:600, anchor:'middle', fill:'#fff', ls:.8, max:66})
+      + tc(W/2, H/2 + 14.5, f.site || f.email || '', 1.9, {anchor:'middle', fill:melange(a, '#ffffff', .25), max:66}); };
+}
+const NOUVELLES_CARTES = (() => {
+  const L = [], combos1 = Object.fromEntries(MOTEUR.combinaisons().map(x => [x.id, x])), combosG = Object.fromEntries(MOTEUR_GEO.combinaisons().map(x => [x.id, x]));
+  NC_DATA.L1.forEach(([id, p, met, ass], i) => L.push({nom:'Formes ' + (i+1), style:'formes', metiers:[met], assortiDe:ass, recto:(f, c, a) => MOTEUR.dessiner(combos1[id], f, c, a, NC_POL1[p])}));
+  NC_DATA.L2.forEach(([id, ass], i) => { const t = MOTEUR_PREMIUM.T.find(x => x.id === id), [c0, a0] = NC_PAL2[i % 4];
+    L.push({nom:'Premium ' + (i+1), style:'luxe', metiers:t.metiers, teinte:c0 + '|' + a0, assortiDe:ass, recto:(f, c, a) => t.dessin(f, c, a)}); });
+  NC_DATA.L3.forEach(([id, st, met, ass], i) => { const pals = MOTEUR_GEO.PALETTES[met], pal0 = pals[(i + 1) % pals.length];
+    L.push({nom:'Géométrie ' + (i+1), style:'geo', metiers:[met], teinte:pal0[0] + '|' + pal0[1], assortiDe:ass,
+      recto:(f, c, a) => { const pal = (c === pal0[0] && a === pal0[1]) ? pal0 : [c, a, ncTourne(a, 38, .06), ncTourne(c, -42, .18)];
+        return MOTEUR_GEO.dessiner(combosG[id], f, pal, {...MOTEUR_GEO.STYLES[st], acc:melange(c, '#000000', .05)}); }}); });
+  const vus = {};
+  NC_DATA.L4.forEach(([sm, mise, mir, p, fam, ass, q]) => { const k = (vus[sm] = (vus[sm] || 0) + 1), [c0, a0] = MOTEUR_METIERS.PAL[fam][q];
+    L.push({nom:(NC_SM[sm] || sm) + ' ' + k, style:'identite', metiers:[fam], specialites:[sm], teinte:c0 + '|' + a0, assortiDe:ass,
+      recto:(f, c, a) => MOTEUR_METIERS.dessiner({mise, miroir:!!mir}, f, c, a, sm, MOTEUR_METIERS.POL[p])}); });
+  return L.map(d => ({...d, nouveau:true, verso: d.verso || versoNouveau(d)}));
+})();
+CARTES.push(...NOUVELLES_CARTES.map((d, i) => ({...d, id:'c' + String(CARTES.length + i + 1).padStart(3, '0')})));
+const ENTETES = CARTES.filter(d => !d.nouveau).map((d, i) => {
   let cfg;
   if (d.style === 'moderne') { const k = i - 10, mi = Math.floor(k/10), de = k % 10; const D = DECORS_A4[de], Mi = MISES_A4[mi]; cfg = {...Mi, ...D, pied: D.pied || Mi.pied}; }
   else cfg = (SPEC_ENTETE[d.style] || {})[d.nom] || {tete:'gauche', pied:'ligne'};
@@ -3058,7 +4155,7 @@ function vignetteLogo(src, teinte){
   const {id, compo} = lireLogoBase(src), [c, a] = f.teinte.split('|'), d = logoBase(id, 'seul', f, c, a || c);
   return d ? noeud(d) : el('span',{}, '✓');
 }
-function teinteDe(design){ if (design.style === 'eco') return ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; const m = METIERS[metier !== 'tous' ? metier : design.metiers[0]]; return PRODUITS[produit].duo ? m.duo : m.couleur; }
+function teinteDe(design){ if (design.teinte && produit === 'cartes') return design.teinte; if (design.style === 'eco') return ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; const m = METIERS[metier !== 'tous' ? metier : design.metiers[0]]; return PRODUITS[produit].duo ? m.duo : m.couleur; }
 const fondPastille = (v) => v.includes('|') ? `linear-gradient(135deg, ${v.split('|')[0]} 50%, ${v.split('|')[1]} 50%)` : v;
 function galerie(){
   const filtre = metier !== 'tous' && !tousProduits, utiles = filtre ? produitsUtiles(metier) : Object.keys(PRODUITS);
@@ -3079,7 +4176,8 @@ function galerie(){
   if (!docsM.includes(doc) || !docChoisi) doc = docsM[0];   // le document du métier d'abord, tant que le client n'en a pas choisi un
   $('#docs').replaceChildren(...docsM.map(k => el('button',{type:'button','aria-pressed':String(k===doc), onclick:()=>{ doc=k; docChoisi=true; galerie(); }}, DOCS[k])));
   const P = PRODUITS[produit];
-  const designs = [...P.designs].filter(d => !P.styles || style==='tous' || d.style===style).sort((a,b) => (metier!=='tous' && b.metiers.includes(metier)) - (metier!=='tous' && a.metiers.includes(metier)));
+  const pert = (d) => (specialite && d.specialites && d.specialites.includes(specialite) ? 2 : 0) + (metier!=='tous' && d.metiers.includes(metier) ? 1 : 0);
+  const designs = [...P.designs].filter(d => !P.styles || style==='tous' || d.style===style).sort((a,b) => pert(b) - pert(a));
   const visibles = P.styles ? designs.slice(0, affiches) : designs;
   const tuiles = visibles.map(d => {
     const base = teinteDe(d);
@@ -3110,7 +4208,7 @@ const MEDICAL = ['ordonnances','certificats','fiches'];
 const trioDe = (prod, met) => TRIO.filter(k => (!MEDICAL.includes(k) || MEDICAL.includes(prod) || met === 'medical') && (k === prod || !PERTINENCE.familles[met] || produitsUtiles(met).includes(k)));
 const NOMS_COURTS = {cartes:'Carte de visite', entetes:'En-tête de lettre', enveloppes:'Enveloppe', chemises:'Chemise à rabat', blocs:'Bloc-notes', ordonnances:'Ordonnance', certificats:'Certificat', fiches:'Fiche patient'};
 const numDe = (d) => d.id.slice(1);
-function assorti(k, d){ if (d.bilingue) return null; return PRODUITS[k].designs.find(x => numDe(x) === numDe(d) && !x.bilingue) || null; }
+function assorti(k, d){ if (d.bilingue) return null; const n = (k !== 'cartes' && d.assortiDe) || numDe(d); return PRODUITS[k].designs.find(x => numDe(x) === n && !x.bilingue) || null; }
 const PACK = {prix:455, q:1000};   // Pack identité : 1 000 cartes + 1 000 en-têtes + 1 000 enveloppes
 function totalCommande(prod, e){
   const L = [];
