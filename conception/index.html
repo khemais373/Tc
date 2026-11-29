@@ -479,6 +479,16 @@ h1,h2,h3{letter-spacing:-.02em}
 #sens .btn-sens.h i{width:17px;height:11px}
 #sens .btn-sens.v i{width:11px;height:17px}
 #sens .btn-sens small{opacity:.6;font-size:.78em}
+.faces button{display:inline-flex;align-items:center;gap:8px}
+.faces button i{display:inline-block;border:1.6px solid currentColor;border-radius:2px}
+.faces .sens-h i{width:16px;height:10px}.faces .sens-v i{width:10px;height:16px}
+.fiche-produit{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0 4px}
+.fiche-produit .fp-tete b{font-size:1.05rem}.fiche-produit .fp-tete p{margin:4px 0 12px;color:var(--ink2)}
+.fiche-produit dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0;font-size:.93rem}
+.fiche-produit dt{color:var(--ink3)}.fiche-produit dd{margin:0;color:var(--ink);unicode-bidi:plaintext}
+.fiche-produit .fp-pied{margin:12px 0 0;font-size:.82rem;color:var(--ink3)}
+.fiche-produit.compact{margin:12px 0 0;padding:14px 16px;border-radius:14px}
+@media(max-width:560px){.fiche-produit dl{grid-template-columns:1fr;gap:0}.fiche-produit dd{margin:0 0 8px}}
 </style>
 <link rel="alternate" hreflang="fr" href="https://techniccompo.tn/conception/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/conception/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/conception/">
 <link rel="stylesheet" href="/commun/site.css">
@@ -514,6 +524,7 @@ h1,h2,h3{letter-spacing:-.02em}
     <div class="rappel" id="rappel" hidden></div>
     <div class="etape-titre"><span>01</span><h2>Le produit</h2></div>
     <div class="produits" id="produits" data-aide="Choisissez le produit : carte, en-tête, ordonnance…" data-aide-etape="1"></div>
+    <div id="ficheProduit" aria-live="polite"></div>
     <p class="trio-info" id="trioInfo">Chaque modèle numéroté existe en <b>carte de visite</b>, <b>en-tête de lettre</b>, <b>enveloppe</b>, <b>chemise à rabat</b>, <b>bloc-notes</b> et, pour les médecins, <b>ordonnance</b>, <b>certificat médical</b> et <b>fiche patient</b> : même design, mêmes couleurs.</p>
     <div class="etape-titre"><span>02</span><h2>Votre métier, votre style</h2></div>
     <div class="filtres">
@@ -563,7 +574,7 @@ h1,h2,h3{letter-spacing:-.02em}
 <div class="studio" id="studio" role="dialog" aria-modal="true" aria-labelledby="studioTitre" data-aide-groupe="studio">
   <div class="barre-h"><div class="wrap"><button type="button" id="fermerStudio">← Modèles</button><b id="studioTitre"></b><span class="sp"></span><button type="button" id="studioCoeur" class="coeur-studio"></button></div></div>
   <div class="wrap atelier">
-    <div class="scene-col"><div class="scene" id="scene" data-aide="L’aperçu change pendant que vous tapez. Touchez-le pour ajouter votre logo" data-aide-etape="1"></div><div class="faces" id="faces"></div><p class="note" id="astuceLogo" style="text-align:center">Touchez l’aperçu pour ajouter votre logo</p><div class="trio" id="trio"></div><div class="autres" id="autres" aria-label="Autres designs"></div></div>
+    <div class="scene-col"><div class="scene" id="scene" data-aide="L’aperçu change pendant que vous tapez. Touchez-le pour ajouter votre logo" data-aide-etape="1"></div><div class="faces" id="faces"></div><p class="note" id="astuceLogo" style="text-align:center">Touchez l’aperçu pour ajouter votre logo</p><div class="trio" id="trio"></div><div class="autres" id="autres" aria-label="Autres designs"></div><div id="ficheStudio"></div></div>
     <div class="panneau" id="panneau"></div>
   </div>
 </div>
@@ -4301,6 +4312,44 @@ function dessinBrut(prod, design, e, face){
 const enSvg = (d, w) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${d.W} ${d.H}"${w?` width="${d.W*w}" height="${d.H*w}"`:''}>${d.svg}</svg>`;
 function noeud(d){ const b = document.createElement('div'); b.innerHTML = enSvg(d); return b.firstChild; }
 
+/* ============ Fiche de chaque produit : ce que le client reçoit, affiché dès qu'il choisit le produit ============ */
+const FICHES_PRODUIT = {
+  cartes:{usage:'La carte que vous donnez à vos clients et à vos patients.', l:[['Format','8,5 × 5,5 cm, en horizontal ou en vertical'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso (ou recto seul)'],['Finition','Pelliculage mat ou brillant compris'],['Quantité','À partir de 1 000 cartes']]},
+  entetes:{usage:'Le papier à lettre de vos courriers, factures et comptes rendus.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Quantité','À partir de 1 000 feuilles']]},
+  enveloppes:{usage:'L’enveloppe assortie à votre papier à lettre.', l:[['Format','11 × 22 cm (DL), pour une feuille A4 pliée en 3'],['Papier','Enveloppe blanche 80 g, déjà fabriquée'],['Impression','Recto ; rien n’est imprimé au bord'],['Quantité','À partir de 1 000']]},
+  chemises:{usage:'La chemise qui range et présente vos documents, devis ou dossiers.', l:[['Format','A4 : 22 × 32 cm fermée, avec rabat intérieur'],['Papier','Carton 300 g'],['Impression','Quadri sur la face et le dos ; intérieur et rabat non imprimés'],['Finition','Pelliculage mat ou brillant, découpe, pliage et collage compris'],['Quantité','À partir de 1 000 chemises']]},
+  ordonnances:{usage:'Vos ordonnances en français et en arabe, à votre nom.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Finition','Blocs de 100 feuilles collés en tête'],['Quantité','Par 1 000 (10 blocs)']]},
+  certificats:{usage:'Vos certificats médicaux en français et en arabe, avec le texte prêt à remplir.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Finition','Blocs de 100 feuilles collés en tête'],['Quantité','Par 1 000 (10 blocs)']]},
+  fiches:{usage:'Le dossier de suivi de chaque patient : la fiche se range dans votre classeur.', l:[['Format','44 × 31 cm ouverte, pliée en 22 × 31 cm'],['Pages','4 pages : face, dos et un grand tableau Date / Observations à l’intérieur'],['Papier','Couché mat 350 g (rainé et plié) ou 170 g (plié)'],['Impression','1 couleur ; quadri sur devis'],['Quantité','Par 500']]},
+  blocs:{usage:'Le bloc de prise de notes à votre nom, pour le bureau ou à offrir.', l:[['Format','A4, A5 ou A6'],['Pages','50 ou 100 feuilles par bloc, avec lignes, pointillés ou page libre'],['Papier','Offset blanc 80 g, carton gris au dos'],['Impression','1 couleur ou quadri'],['Finition','Collé en tête'],['Quantité','À partir de 50 blocs']]},
+  carnets:{usage:'Factures, bons de livraison, reçus… en plusieurs exemplaires, sans carbone.', l:[['Format','A4, A5 ou A6'],['Pages','2 feuillets (50 liasses), 3 ou 4 feuillets (25 liasses) par carnet'],['Papier','Autocopiant : original blanc, copies jaune, bleue, verte selon le nombre de feuillets'],['Impression','En-tête en couleur ; intérieur en noir possible (−10 %)'],['Finition','Numérotés, perforés, agrafés'],['Quantité','À partir de 50 carnets']]},
+  pochettes:{usage:'La pochette qui protège les films, CD et comptes rendus de vos patients.', l:[['Formats','22,9 × 32,4 · 25 × 35 · 30 × 40 cm, ou pochette patient A3 en carton'],['Papier','Pochette blanche déjà fabriquée'],['Impression','Recto ; rien n’est imprimé au bord'],['Quantité','Par 1 000 (pochette A3 : par 500)']]},
+  bandes:{usage:'La bande « désinfecté » posée sur l’abattant des toilettes de vos chambres.', l:[['Format','30 × 5 cm'],['Papier','Offset blanc 80 g'],['Impression','1 couleur'],['Quantité','À partir de 1 000 bandes']]},
+  portecartes:{usage:'L’étui de la carte-clé remis au client à l’arrivée, avec le numéro de chambre.', l:[['Format','18 × 6 cm ouvert, plié en 9 × 6 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto'],['Finition','Rainé et plié'],['Quantité','À partir de 500']]},
+  accroches:{usage:'« Ne pas déranger » d’un côté, « Chambre à faire » de l’autre.', l:[['Format','9 × 22 cm, découpé pour la poignée'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Découpe à la forme (forme facturée une fois, sur devis)'],['Quantité','À partir de 250']]},
+  tombola:{usage:'Vos carnets de billets de tombola, avec souche.', l:[['Format','Billet 9 × 25 cm (souche + billet)'],['Pages','50 billets par carnet'],['Papier','Offset blanc 80 g, carton au dos'],['Impression','Quadri recto'],['Finition','Numérotés, perforés, agrafés'],['Quantité','À partir de 20 carnets']]},
+  chevalets:{usage:'Le chevalet posé sur la table : vos clients scannent le QR code et lisent le menu.', l:[['Format','10 × 14 cm par face (10 × 31 cm à plat)'],['Papier','Couché mat 350 g'],['Impression','Quadri, avec le QR code de votre menu en ligne'],['Finition','Pelliculé mat, rainé, livré à plat prêt à monter'],['Quantité','À partir de 50']]},
+  minimenus:{usage:'Un petit menu plié : le QR code à l’intérieur ouvre votre carte en ligne.', l:[['Format','A6 plié (21 × 14,8 cm ouvert)'],['Papier','Couché mat 350 g'],['Impression','Extérieur quadri, intérieur 1 couleur avec le QR code'],['Finition','Pelliculé mat, rainé et plié'],['Quantité','À partir de 50']]},
+  sets:{usage:'Le set de table en papier, à votre image.', l:[['Format','A3 · 29,7 × 42 cm'],['Papier','Offset blanc 80 g'],['Impression','Quadri ou 1 couleur'],['Quantité','À partir de 1 000']]},
+  menus:{usage:'Votre carte, solide et lavable, pour la salle.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Pelliculé mat sur les 2 faces'],['Quantité','À partir de 50']]},
+  depliants:{usage:'Le dépliant qui présente votre activité, vos services ou votre menu à emporter.', l:[['Format','A4 plié en 3 volets (environ 10 × 21 cm fermé)'],['Pages','6 faces imprimées'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Finition','Pliage compris'],['Quantité','À partir de 500']]},
+  flyers:{usage:'Le flyer à distribuer ou à laisser sur le comptoir.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Quantité','À partir de 1 000']]},
+  affiches:{usage:'L’affiche pour votre vitrine, une promotion ou un événement.', l:[['Format','A3 · 29,7 × 42 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto'],['Quantité','À partir de 50']]},
+  etiquettes:{usage:'L’étiquette de vos bouteilles, pots, boîtes ou caisses.', l:[['Format','10 × 7 cm'],['Papier','Papier adhésif brillant'],['Impression','Quadri'],['Finition','Coupées à l’unité'],['Quantité','À partir de 500']]},
+  autocollants:{usage:'Le petit autocollant « prochaine vidange » ou « dépannage » laissé chez le client.', l:[['Format','6 × 4 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 500']]},
+  etiqcles:{usage:'L’étiquette accrochée aux clés des véhicules confiés à l’atelier.', l:[['Format','5 × 9 cm, percée'],['Papier','Bristol 300 g'],['Impression','1 couleur'],['Finition','Numérotées et percées'],['Quantité','À partir de 500']]},
+  colis:{usage:'L’étiquette d’expédition : expéditeur, destinataire, n° de suivi.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 1 000']]},
+  boncadeaux:{usage:'Le bon cadeau à offrir, numéroté pour le suivi.', l:[['Format','21 × 10 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Numérotés'],['Quantité','À partir de 100']]},
+  garanties:{usage:'Le certificat de garantie remis avec le produit vendu.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto'],['Finition','Numérotés'],['Quantité','À partir de 250']]},
+  attestations:{usage:'Attestations de formation, diplômes, certificats de participation.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto ; le nom se remplit à la main ou à l’imprimante'],['Quantité','À partir de 50']]},
+};
+function ficheProduit(k, compact){
+  const F = FICHES_PRODUIT[k], P = PRODUITS[k]; if (!F) return null;
+  return el('div',{class:'fiche-produit' + (compact ? ' compact' : '')},
+    compact ? null : el('div',{class:'fp-tete'}, el('b',{}, P.nom), el('p',{}, F.usage)),
+    el('dl',{}, ...F.l.flatMap(([t, v]) => [el('dt',{}, t), el('dd',{}, v)])),
+    el('p',{class:'fp-pied'}, 'Prix HT selon la quantité, affiché à l’étape « Quantité » ; livraison 20 DT en plus.'));
+}
 /* ============ Galerie ============ */
 let produit = 'cartes', metier = 'tous', doc = 'facture', style = 'tous', affiches = 24, sens = 'h';   // sens : cartes horizontales (h) ou verticales (v)
 // Favoris : gardés sur l'appareil du client (produit:id)
@@ -4348,6 +4397,7 @@ function galerie(){
   $('#metiers').replaceChildren(...Object.entries(METIERS).map(([k,x]) => {
     const pic = el('span',{class:'pic', style:'background:'+(k==='tous'?'#E4E1D8':x.couleur)}); if (x.picto) pic.innerHTML = pictoSvg(x.picto, x.couleur); else pic.textContent = '★';
     return el('button',{type:'button','aria-pressed':String(k===metier), onclick:()=>{ metier=k; specialite=null; tousProduits=false; galerie(); }}, pic, x.nom); }));
+  $('#ficheProduit').replaceChildren(ficheProduit(produit) || '');
   $('#blocDocs').hidden = produit !== 'carnets';
   $('#blocSens').hidden = produit !== 'cartes';
   $('#sens').replaceChildren(...[['h','Horizontales','8,5 × 5,5'],['v','Verticales','5,5 × 8,5']].map(([k, l, d]) => el('button',{type:'button', class:'btn-sens '+k, 'aria-pressed':String(k===sens), onclick:()=>{ sens=k; galerie(); }}, el('i',{}), el('span',{}, l), el('small',{}, d + ' cm'))));
@@ -4454,7 +4504,10 @@ function ouvrirStudio(design, couleur, met){
         onclick:()=>{ if (k === prod) return; produit = k; ouvrirStudio(d, e.couleur, e.metier); }}, mini, NOMS_COURTS[k]);
     })));
   };
-  const rendreFaces = () => faces.replaceChildren(...[].map(x => el('button',{type:'button','aria-pressed':String(face===x), onclick:()=>{ face=x; rendreFaces(); rendu(); }}, x==='recto'?'Recto':'Verso')));
+  $('#ficheStudio').replaceChildren(ficheProduit(prod, true) || '');
+  let boxSens = null;   // choix du sens dans l'étape « Sens », tenu à jour quand on bascule sous l'aperçu
+  const rendreFaces = () => faces.replaceChildren(...(prod === 'cartes' ? [['h','Horizontale'],['v','Verticale']] : []).map(([x, l]) => el('button',{type:'button', class:'sens-'+x, 'aria-pressed':String((e.sens || 'h')===x), 'data-aide': x === 'v' ? 'Voir la carte en vertical (5,5 × 8,5 cm)' : 'Voir la carte en horizontal (8,5 × 5,5 cm)',
+    onclick:()=>{ if (e.sens === x) return; e.sens = x; sens = x; face = 'recto'; rendreFaces(); rendu(); majEtapes(); if (boxSens) [...boxSens.children].forEach((b, i) => b.setAttribute('aria-pressed', String(['h','v'][i] === x))); }}, el('i',{}), l)));
   const choixPolice = (liste, cle) => { const box = el('div',{class:'choix polices'}); const r = () => box.replaceChildren(...liste.map(([k,l]) => el('button',{type:'button', 'aria-pressed':String(ECO[cle]===k), style:'font-family:'+POLICES[k],
       onclick:()=>{ ECO[cle] = k; r(); sauverMemo(); rendu(); rendreAutres(); majEtapes(); }}, cle === 'ar' ? 'الياسمين' : l, el('small',{style:'font-family:inherit'}, cle === 'ar' ? l : 'Aa 123')))); r(); return box; };
   window.rerendreStudio = () => { rendu(); rendreAutres(); };
@@ -4548,7 +4601,7 @@ function ouvrirStudio(design, couleur, met){
   };
   const etapes = [
     {t:'Design', resume:()=> e.design.nom, corps:()=>[ el('div',{class:'choix'}, memeStyle().map(d => el('button',{type:'button','aria-pressed':String(d===e.design), onclick:(ev)=>{ e.design=d; ev.currentTarget.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b===ev.currentTarget))); face='recto'; rendreFaces(); rendu(); rendreAutres(); majEtapes(); }}, d.nom))) ]},
-    ...(prod === 'cartes' ? [{t:'Sens', resume:()=> e.sens === 'v' ? 'Verticale' : 'Horizontale', corps:()=>[ choix([['h','Horizontale','8,5 × 5,5 cm'],['v','Verticale','5,5 × 8,5 cm']], 'sens', () => { sens = e.sens; face = 'recto'; rendreFaces(); }) ]}] : []),
+    ...(prod === 'cartes' ? [{t:'Sens', resume:()=> e.sens === 'v' ? 'Verticale' : 'Horizontale', corps:()=>[ boxSens = choix([['h','Horizontale','8,5 × 5,5 cm'],['v','Verticale','5,5 × 8,5 cm']], 'sens', () => { sens = e.sens; face = 'recto'; rendreFaces(); }) ]}] : []),
     ...(prod === 'blocs' ? [{t:'Format et impression', resume:()=> e.fmtBloc + ' · ' + REGLES[e.regle] + ' · ' + e.feuilles + ' feuilles · ' + (e.encre === 'mono' ? '1 couleur' : 'quadri'), corps:()=>[
       choix([['A4','A4','21 × 29,7 cm'],['A5','A5','14,8 × 21 cm'],['A6','A6','10,5 × 14,8 cm']], 'fmtBloc', () => { rendreQte(); rendreExtras(); }),
       el('div',{style:'height:10px'}), choix([['lignes','Lignes','Pour les notes'],['pointilles','Pointillés','Plus discret'],['blanc','Sans lignes','Page libre, pour une lettre']], 'regle'),
