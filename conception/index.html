@@ -458,6 +458,7 @@ h1,h2,h3{letter-spacing:-.02em}
   .studio{scroll-padding-bottom:96px;scroll-padding-top:70px}
 }
 .langue{text-decoration:none}
+.produits .tous-produits{border-style:dashed!important;background:transparent!important}
 </style>
 <link rel="alternate" hreflang="fr" href="https://techniccompo.tn/conception/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/conception/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/conception/">
 <link rel="stylesheet" href="/commun/site.css">
@@ -467,7 +468,7 @@ h1,h2,h3{letter-spacing:-.02em}
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/"><span class="badge">TC</span><span>Technic <em>Compo</em></span></a>
-    <nav class="liens" aria-label="Pages du site"><a href="/medical/">Médical</a><a href="/societes/">Sociétés</a><a href="/tarifs/">Tarifs</a><a href="/conception/" aria-current="page">Design studio</a></nav>
+    <nav class="liens" aria-label="Pages du site"><a href="/medical/">Médical</a><a href="/tarifs/">Tarifs</a><a href="/conception/" aria-current="page">Design studio</a></nav>
     <span class="outils-tete"><button type="button" class="btn-loupe" data-ouvrir-recherche aria-label="Rechercher votre métier" data-aide="Trouvez les imprimés de votre métier (touche /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><a class="langue" data-langue href="/ar/conception/" lang="ar" data-aide="Version arabe — النسخة العربية">ع</a></span>
     <a class="btn btn-ink petit" href="#designer" data-aide="Notre designer crée ou refait votre logo et vos imprimés, avec proposition et prix par e-mail">Parler au designer</a>
   </div>
@@ -532,7 +533,7 @@ h1,h2,h3{letter-spacing:-.02em}
   <div class="wrap pied-in">
     <div><a class="logo clair" href="/"><span class="badge">TC</span><span>Technic <em>Compo</em></span></a><p>Imprimerie offset · Bab Jedid, Tunis</p></div>
     <div><b>Contact</b><a href="mailto:hello@techniccompo.tn">hello@techniccompo.tn</a><span>Coin Sidi Abdeljalil et Bkira, Bab Jedid, Tunis 1008</span></div>
-    <div><b>Pages</b><a href="/">Accueil</a><a href="/conception/">Design studio</a><a href="/medical/">Imprimés médicaux</a><a href="/societes/">Sociétés</a><a href="/tarifs/">Tarifs</a></div>
+    <div><b>Pages</b><a href="/">Accueil</a><a href="/conception/">Design studio</a><a href="/medical/">Imprimés médicaux</a><a href="/tarifs/">Tarifs</a></div>
   </div>
   <div class="wrap pied-bas">Prix HT · FODEC 1 % et TVA 19 % en sus · BAT avant impression</div>
   <div class="cmyk" aria-hidden="true"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
@@ -2326,8 +2327,13 @@ const facesDe = (P, e) => typeof P.faces === 'function' ? P.faces(e) : P.faces;
 
 /* ============ 10 designs de carnets : en-tête + pied, le corps dépend du document ============ */
 const FMT = {A6:[105,148], A5:[148,210], A4:[210,297]};
-const DOCS = {facture:'Facture', bl:'Bon de livraison', bc:'Bon de commande', devis:'Devis', recu:'Reçu', mission:'Ordre de mission'};
-const TITRES = {bl:'BON DE LIVRAISON', bc:'BON DE COMMANDE', facture:'FACTURE', devis:'DEVIS', recu:'REÇU', mission:'ORDRE DE MISSION'};
+/* PERTINENCE:debut */ const PERTINENCE = {"familles":{"medical":{"p":["ordonnances","certificats","cartes","entetes","enveloppes","fiches","blocs","chemises","carnets"],"c":["recu","devis","facture","bc"]},"transport":{"p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["bl","facture","mission","recu","devis"]},"btp":{"p":["cartes","entetes","enveloppes","chemises","carnets","blocs"],"c":["devis","facture","bl","bc","intervention","recu"]},"restaurant":{"p":["carnets","cartes","blocs","entetes","enveloppes","chemises"],"c":["salle","facture","recu","bl","devis","bc"]},"commerce":{"p":["carnets","cartes","entetes","enveloppes","blocs","chemises"],"c":["facture","bl","bc","recu","devis"]},"auto":{"p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["reparation","devis","facture","recu","bl","bc"]},"beaute":{"p":["cartes","blocs","entetes","enveloppes","carnets"],"c":["recu","facture"]},"conseil":{"p":["cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["facture","recu","devis"]},"informatique":{"p":["cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["intervention","devis","facture","bl","recu"]},"avocat":{"p":["entetes","cartes","enveloppes","chemises","blocs","carnets"],"c":["recu","facture","devis"]},"agriculture":{"p":["cartes","entetes","enveloppes","carnets"],"c":["bl","facture","recu","bc","devis"]}},"specialites":{"medecin-generaliste":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","blocs","chemises","carnets"],"c":["recu"]},"dentiste":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["recu","devis"]},"cardiologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","carnets"],"c":["recu"]},"pediatre":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","blocs","carnets"],"c":["recu"]},"gynecologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","carnets"],"c":["recu"]},"ophtalmologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"dermatologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"orl":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"kinesitherapeute":{"f":"medical","p":["fiches","cartes","entetes","enveloppes","blocs","carnets"],"c":["recu"]},"psychiatre":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"laboratoire":{"f":"medical","p":["entetes","enveloppes","cartes","chemises","blocs","carnets"],"c":["recu","facture"]},"radiologie":{"f":"medical","p":["entetes","enveloppes","cartes","carnets"],"c":["recu","facture"]},"pharmacie":{"f":"medical","p":["cartes","entetes","enveloppes","blocs","carnets"],"c":["facture","bc","recu"]},"infirmier":{"f":"medical","p":["fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"sage-femme":{"f":"medical","p":["fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"clinique":{"f":"medical","p":["entetes","enveloppes","ordonnances","certificats","fiches","chemises","cartes","blocs","carnets"],"c":["facture","recu","bc"]},"opticien":{"f":"medical","p":["cartes","entetes","enveloppes","blocs","carnets"],"c":["facture","devis","bc","recu"]},"veterinaire":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu","facture"]},"avocat":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"notaire":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"huissier":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","carnets"],"c":["recu","facture"]},"conseil-juridique":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["facture","devis"]},"expert-comptable":{"f":"conseil","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["facture","recu"]},"assurance":{"f":"conseil","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu"]},"immobilier":{"f":"conseil","p":["cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["recu"]},"agence-voyage":{"f":"conseil","p":["cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["facture","devis","recu"]},"formation":{"f":"conseil","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"association":{"f":"conseil","p":["entetes","enveloppes","cartes","blocs","carnets"],"c":["recu"]},"bureau-etudes":{"f":"conseil","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["devis","facture"]},"transport-marchandises":{"f":"transport","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["bl","facture","mission","recu"]},"transit":{"f":"transport","p":["carnets","entetes","enveloppes","chemises","cartes"],"c":["bl","facture","devis"]},"taxi-louage":{"f":"transport","p":["carnets","cartes"],"c":["recu"]},"demenagement":{"f":"transport","p":["carnets","cartes","entetes","enveloppes"],"c":["devis","facture","bl","recu"]},"livraison":{"f":"transport","p":["carnets","cartes","entetes","enveloppes"],"c":["bl","recu","facture"]},"entreprise-batiment":{"f":"btp","p":["carnets","entetes","enveloppes","chemises","cartes","blocs"],"c":["devis","facture","bl","bc","intervention"]},"architecte":{"f":"btp","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["facture","devis"]},"electricien":{"f":"btp","p":["carnets","cartes","entetes","enveloppes"],"c":["intervention","devis","facture"]},"plombier":{"f":"btp","p":["carnets","cartes","entetes","enveloppes"],"c":["intervention","devis","facture"]},"menuiserie":{"f":"btp","p":["carnets","cartes","entetes","enveloppes"],"c":["devis","facture","bl"]},"peinture-decoration":{"f":"btp","p":["carnets","cartes","entetes","enveloppes"],"c":["devis","facture","intervention"]},"materiaux":{"f":"btp","p":["carnets","cartes","entetes","enveloppes","blocs"],"c":["bl","facture","bc","devis","recu"]},"restaurant":{"f":"restaurant","p":["carnets","cartes","blocs","entetes","enveloppes"],"c":["salle","facture","recu"]},"cafe":{"f":"restaurant","p":["carnets","cartes","blocs"],"c":["salle","recu"]},"patisserie":{"f":"restaurant","p":["carnets","cartes","blocs","entetes"],"c":["facture","bl","recu"]},"traiteur":{"f":"restaurant","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["devis","facture","recu"]},"fast-food":{"f":"restaurant","p":["carnets","cartes"],"c":["salle","recu"]},"hotel":{"f":"restaurant","p":["entetes","enveloppes","cartes","blocs","chemises","carnets"],"c":["facture","recu","bc"]},"alimentation":{"f":"commerce","p":["carnets","cartes"],"c":["facture","bl","bc","recu"]},"boutique":{"f":"commerce","p":["cartes","carnets","blocs"],"c":["facture","recu"]},"bijouterie":{"f":"commerce","p":["cartes","carnets","entetes","enveloppes"],"c":["facture","recu"]},"grossiste":{"f":"commerce","p":["carnets","entetes","enveloppes","cartes","chemises"],"c":["facture","bl","bc","devis","recu"]},"librairie":{"f":"commerce","p":["carnets","cartes","blocs","entetes"],"c":["facture","bl","bc","recu"]},"fleuriste":{"f":"commerce","p":["cartes","carnets"],"c":["facture","recu"]},"garage-mecanique":{"f":"auto","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["reparation","devis","facture","recu"]},"carrosserie":{"f":"auto","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["reparation","devis","facture"]},"pieces-auto":{"f":"auto","p":["carnets","cartes","entetes","enveloppes"],"c":["facture","bl","bc","devis","recu"]},"location-voiture":{"f":"auto","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["recu","facture"]},"auto-ecole":{"f":"auto","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["recu"]},"lavage-auto":{"f":"auto","p":["cartes","carnets"],"c":["recu"]},"coiffure":{"f":"beaute","p":["cartes","carnets","blocs"],"c":["recu"]},"esthetique":{"f":"beaute","p":["cartes","carnets","blocs","entetes"],"c":["recu"]},"parfumerie":{"f":"beaute","p":["cartes","carnets","blocs"],"c":["facture","recu"]},"salle-sport":{"f":"beaute","p":["cartes","carnets","entetes","enveloppes"],"c":["recu"]},"services-informatiques":{"f":"informatique","p":["entetes","enveloppes","cartes","chemises","carnets","blocs"],"c":["intervention","devis","facture","bl"]},"agence-web":{"f":"informatique","p":["entetes","enveloppes","cartes","chemises","blocs","carnets"],"c":["devis","facture"]},"telephonie":{"f":"informatique","p":["cartes","carnets"],"c":["intervention","facture","recu"]},"photographe":{"f":"informatique","p":["cartes","entetes","enveloppes","chemises","carnets"],"c":["devis","facture","recu"]},"exploitation-agricole":{"f":"agriculture","p":["carnets","cartes","entetes","enveloppes"],"c":["bl","facture","recu"]},"huilerie":{"f":"agriculture","p":["carnets","cartes","entetes","enveloppes"],"c":["recu","bl","facture"]},"dattes":{"f":"agriculture","p":["carnets","cartes","entetes","enveloppes"],"c":["bl","facture","bc"]},"elevage":{"f":"agriculture","p":["carnets","cartes"],"c":["bl","facture","recu"]},"pepiniere":{"f":"agriculture","p":["carnets","cartes"],"c":["facture","devis","bl","recu"]},"apiculture":{"f":"agriculture","p":["cartes","carnets"],"c":["facture","recu"]}}}; /* PERTINENCE:fin */
+let specialite = null, tousProduits = false, docChoisi = false;
+/* Produits et documents utiles au métier choisi (tout reste accessible par « Tous les produits ») */
+const produitsUtiles = (met) => { const S = specialite && PERTINENCE.specialites[specialite]; if (S && S.f === met) return S.p; const F = PERTINENCE.familles[met]; return F ? F.p : Object.keys(PRODUITS); };
+const docsUtiles = (met) => { const S = specialite && PERTINENCE.specialites[specialite]; if (S && S.f === met && S.c.length) return S.c; const F = PERTINENCE.familles[met]; return F && F.c.length ? F.c : Object.keys(DOCS); };
+const DOCS = {facture:'Facture', bl:'Bon de livraison', bc:'Bon de commande', devis:'Devis', recu:'Reçu', mission:'Ordre de mission', reparation:'Ordre de réparation', intervention:'Bon d’intervention', salle:'Bon de commande en salle'};
+const TITRES = {bl:'BON DE LIVRAISON', bc:'BON DE COMMANDE', facture:'FACTURE', devis:'DEVIS', recu:'REÇU', mission:'ORDRE DE MISSION', reparation:'ORDRE DE RÉPARATION', intervention:'BON D’INTERVENTION', salle:'BON DE COMMANDE'};
 /* Chaque design reçoit g = {W,H,k,m,f,c,type,num} et renvoie {s, bas (début du corps), x (marge gauche du corps), pied (hauteur réservée en bas), serif} */
 const infos = (g, x, y, o={}) => { const {k,f} = g, a = o.anchor, fill = o.fill || '#444', max = o.max || g.W*0.5;
   return txt(x, y, f.activite, 3*k, {fill, anchor:a, max}) + txt(x, y+3.9*k, f.adresse, 2.8*k, {fill, anchor:a, max}) + txt(x, y+7.8*k, [f.tel, f.email].filter(Boolean).join(' · '), 2.8*k, {fill, anchor:a, max:max*1.1}) + txt(x, y+11.5*k, f.mf ? 'MF : '+f.mf : '', 2.6*k, {fill: o.fill || '#666', anchor:a}); };
@@ -2403,15 +2409,31 @@ function carnetSvg(design, type, fmt, f, c, num) {
   let y = e.bas + 7*k;
   if (!e.sansDate) s += txt(xg, y, 'Date : ........ / ........ / ............', 3*k, {serif:ser});
   else y -= 3*k;
-  if (type !== 'recu' && type !== 'mission') { y += 6*k; s += txt(xg, y, (type==='bc'?'Fournisseur':'Client')+' : ..................................................................', 3*k, {max:x2-xg, serif:ser}); }
+  if (type === 'salle') { y += 6*k; s += txt(xg, y, 'Table n° : ...........    Couverts : ...........    Serveur : .........................', 3*k, {serif:ser}); }
+  else if (type !== 'recu' && type !== 'mission') { y += 6*k; s += txt(xg, y, (type==='bc'?'Fournisseur':'Client')+' : ..................................................................', 3*k, {max:x2-xg, serif:ser}); }
+  if (type === 'reparation') {
+    y += 6*k; s += txt(xg, y, 'Véhicule : ...............................    Immatriculation : .........................', 3*k, {serif:ser});
+    y += 6*k; s += txt(xg, y, 'Kilométrage : ....................    Sortie prévue le : ...... / ...... / ..........', 3*k, {serif:ser});
+    y += 6*k; s += txt(xg, y, 'Travaux demandés : .......................................................................', 3*k, {serif:ser});
+    y += 6*k; s += txt(xg, y, '........................................................................................................', 3*k, {serif:ser});
+  }
+  if (type === 'intervention') {
+    y += 6*k; s += txt(xg, y, 'Adresse d’intervention : .................................................................', 3*k, {serif:ser});
+    y += 6*k; s += txt(xg, y, 'Arrivée : ..........    Départ : ..........    Intervenant : ...........................', 3*k, {serif:ser});
+    y += 6*k; s += txt(xg, y, 'Travaux effectués : ......................................................................', 3*k, {serif:ser});
+    y += 6*k; s += txt(xg, y, '........................................................................................................', 3*k, {serif:ser});
+  }
   if (type === 'devis') s += txt(x2, y, 'Validité : 30 jours', 2.8*k, {anchor:'end', fill:'#444'});
   y += 5*k;
   const basCorps = H - m - (e.pied || 0) - 16*k;
-  if (['bl','bc','facture','devis'].includes(type)) {
+  if (['bl','bc','facture','devis','reparation','intervention','salle'].includes(type)) {
     const cols = type==='bl' ? [['Réf.',0.15],['Désignation',0.6],['Quantité',0.25]]
+               : type==='salle' ? [['Qté',0.13],['Désignation',0.65],['Prix',0.22]]
+               : type==='reparation' ? [['Pièces et main-d’œuvre',0.52],['Qté',0.12],['P.U.',0.18],['Total',0.18]]
+               : type==='intervention' ? [['Fournitures',0.52],['Qté',0.12],['P.U.',0.18],['Total',0.18]]
                : type==='bc' ? [['Réf.',0.13],['Désignation',0.47],['Qté',0.12],['P.U.',0.14],['Total',0.14]]
                : [['Désignation',0.52],['Qté',0.12],['P.U. HT',0.18],['Total HT',0.18]];
-    const fin = (type==='facture'||type==='devis') ? basCorps - 24*k : basCorps;
+    const fin = (type==='facture'||type==='devis') ? basCorps - 24*k : ['reparation','intervention','salle'].includes(type) ? basCorps - 8*k : basCorps;
     const leger = e.tableau === 'leger';
     s += `<rect x="${xg}" y="${y}" width="${x2-xg}" height="${7*k}" fill="${c}" fill-opacity="${leger?0.07:0.9}"/>`;
     s += `<rect x="${xg}" y="${y}" width="${x2-xg}" height="${fin-y}" fill="none" stroke="${c}" stroke-width="${0.35*k}"/>`;
@@ -2423,6 +2445,7 @@ function carnetSvg(design, type, fmt, f, c, num) {
       ['Total HT','FODEC 1 %','TVA 19 %','Timbre','Total TTC'].forEach((t,i)=>{ const yy = fin + 4.5*k*(i+1); s += txt(bx, yy, t, 2.8*k, {bold:i===4}) + txt(x2, yy, '..............', 2.8*k, {anchor:'end'}); });
       s += txt(xg, fin+6*k, 'Arrêté'+(type==='devis'?' le présent devis':' la présente facture')+' à la somme de :', 2.6*k, {fill:'#444', max:bx-xg-3*k}) + txt(xg, fin+11*k, '..................................................', 2.6*k, {fill:'#444', max:bx-xg-3*k});
     }
+    if (['reparation','intervention','salle'].includes(type)) s += txt(x2, fin+5.5*k, (type==='reparation' ? 'Total estimé : ' : 'Total : ') + '..........................', 3*k, {bold:true, anchor:'end'});
   } else {
     const L = type === 'recu'
       ? ['Reçu de M. / Mme : ..........................................................................','La somme de : ...................................................................................','............................................................................................................','En règlement de : ...........................................................................','Mode de paiement :   □ Espèces    □ Chèque    □ Virement']
@@ -2431,7 +2454,7 @@ function carnetSvg(design, type, fmt, f, c, num) {
     if (type === 'recu') s += `<rect x="${x2-42*k}" y="${y+52*k}" width="${42*k}" height="${10*k}" rx="${1*k}" fill="none" stroke="${c}" stroke-width="${0.45*k}"/>` + txt(x2-40*k, y+58.5*k, 'Montant :', 3.1*k, {bold:true, fill:c});
   }
   const yS = H - m - (e.pied || 0) - 5*k;
-  s += txt(xg, yS, type==='bc' ? 'Signature et cachet' : (type==='mission' ? 'Signature du responsable' : 'Signature du client'), 2.8*k, {fill:'#444', serif:ser});
+  s += txt(xg, yS, type==='bc' ? 'Signature et cachet' : type==='mission' ? 'Signature du responsable' : type==='reparation' ? 'Bon pour accord, signature du client' : type==='salle' ? 'Merci de votre visite' : 'Signature du client', 2.8*k, {fill:'#444', serif:ser});
   s += txt(x2, yS, 'Cachet de la société', 2.8*k, {fill:'#444', anchor:'end', serif:ser});
   return {W, H, svg:s};
 }
@@ -2757,16 +2780,23 @@ function vignetteLogo(src, teinte){
 function teinteDe(design){ if (design.style === 'eco') return ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; const m = METIERS[metier !== 'tous' ? metier : design.metiers[0]]; return PRODUITS[produit].duo ? m.duo : m.couleur; }
 const fondPastille = (v) => v.includes('|') ? `linear-gradient(135deg, ${v.split('|')[0]} 50%, ${v.split('|')[1]} 50%)` : v;
 function galerie(){
-  $('#produits').replaceChildren(...Object.entries(PRODUITS).map(([k,p]) => { const b = el('button',{type:'button','aria-pressed':String(k===produit), onclick:()=>{ produit=k; style='tous'; affiches=24; galerie(); }}); b.innerHTML = p.icone; b.append(el('span',{}, el('b',{}, p.nom), el('small',{}, p.designs.length + ' modèles'))); return b; }));
+  const filtre = metier !== 'tous' && !tousProduits, utiles = filtre ? produitsUtiles(metier) : Object.keys(PRODUITS);
+  if (filtre && !utiles.includes(produit)) { produit = utiles[0]; style = 'tous'; }
+  const listeP = Object.entries(PRODUITS).filter(([k]) => utiles.includes(k)).sort((a, b) => filtre ? utiles.indexOf(a[0]) - utiles.indexOf(b[0]) : 0);
+  $('#produits').replaceChildren(...listeP.map(([k,p]) => { const b = el('button',{type:'button','aria-pressed':String(k===produit), onclick:()=>{ produit=k; style='tous'; affiches=24; galerie(); }}); b.innerHTML = p.icone; b.append(el('span',{}, el('b',{}, p.nom), el('small',{}, p.designs.length + ' modèles'))); return b; }),
+    ...(metier !== 'tous' ? [el('button',{type:'button', class:'tous-produits', 'aria-pressed':String(tousProduits), 'data-aide': tousProduits ? 'Revenir aux imprimés utiles à votre métier' : 'Afficher aussi les imprimés des autres métiers', onclick:()=>{ tousProduits = !tousProduits; galerie(); }},
+      el('span',{}, el('b',{}, tousProduits ? 'Mon métier' : 'Tous les produits'), el('small',{}, tousProduits ? 'Les imprimés utiles' : (Object.keys(PRODUITS).length - utiles.length) + ' autres')))] : []));
   $('#metiers').replaceChildren(...Object.entries(METIERS).map(([k,x]) => {
     const pic = el('span',{class:'pic', style:'background:'+(k==='tous'?'#E4E1D8':x.couleur)}); if (x.picto) pic.innerHTML = pictoSvg(x.picto, x.couleur); else pic.textContent = '★';
-    return el('button',{type:'button','aria-pressed':String(k===metier), onclick:()=>{ metier=k; galerie(); }}, pic, x.nom); }));
+    return el('button',{type:'button','aria-pressed':String(k===metier), onclick:()=>{ metier=k; specialite=null; tousProduits=false; galerie(); }}, pic, x.nom); }));
   $('#blocDocs').hidden = produit !== 'carnets';
   const PP = PRODUITS[produit];
   $('#trioInfo').hidden = !TRIO.includes(produit);
   $('#blocStyles').hidden = !PP.styles;
   if (PP.styles) $('#styles').replaceChildren(...Object.entries(PP.styles).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, l+' · '+(k==='tous'?PP.designs.length:PP.designs.filter(d=>d.style===k).length))));
-  $('#docs').replaceChildren(...Object.entries(DOCS).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===doc), onclick:()=>{ doc=k; galerie(); }}, l)));
+  const docsM = metier !== 'tous' && !tousProduits ? docsUtiles(metier) : Object.keys(DOCS);
+  if (!docsM.includes(doc) || !docChoisi) doc = docsM[0];   // le document du métier d'abord, tant que le client n'en a pas choisi un
+  $('#docs').replaceChildren(...docsM.map(k => el('button',{type:'button','aria-pressed':String(k===doc), onclick:()=>{ doc=k; docChoisi=true; galerie(); }}, DOCS[k])));
   const P = PRODUITS[produit];
   const designs = [...P.designs].filter(d => !P.styles || style==='tous' || d.style===style).sort((a,b) => (metier!=='tous' && b.metiers.includes(metier)) - (metier!=='tous' && a.metiers.includes(metier)));
   const visibles = P.styles ? designs.slice(0, affiches) : designs;
@@ -2796,7 +2826,7 @@ function galerie(){
 /* ============ Identité assortie : carte, en-tête, enveloppe du même numéro ============ */
 const TRIO = ['cartes','entetes','enveloppes','chemises','blocs','ordonnances','certificats','fiches'];
 const MEDICAL = ['ordonnances','certificats','fiches'];
-const trioDe = (prod, met) => TRIO.filter(k => !MEDICAL.includes(k) || MEDICAL.includes(prod) || met === 'medical');
+const trioDe = (prod, met) => TRIO.filter(k => (!MEDICAL.includes(k) || MEDICAL.includes(prod) || met === 'medical') && (k === prod || !PERTINENCE.familles[met] || produitsUtiles(met).includes(k)));
 const NOMS_COURTS = {cartes:'Carte de visite', entetes:'En-tête de lettre', enveloppes:'Enveloppe', chemises:'Chemise à rabat', blocs:'Bloc-notes', ordonnances:'Ordonnance', certificats:'Certificat', fiches:'Fiche patient'};
 const numDe = (d) => d.id.slice(1);
 function assorti(k, d){ if (d.bilingue) return null; return PRODUITS[k].designs.find(x => numDe(x) === numDe(d) && !x.bilingue) || null; }
@@ -2963,7 +2993,7 @@ function ouvrirStudio(design, couleur, met){
       el('div',{style:'height:10px'}), choix([['mat','Pelliculage mat'],['brillant','Pelliculage brillant']], 'pellic', () => { rendreQte(); rendreExtras(); }),
       el('p',{class:'note'}, 'Format A4 : fermée 22 × 32 cm. Carton 300 g, impression quadri, pelliculage compris, découpe, pliage et collage compris. Seuls la face et le dos sont imprimés, l\'intérieur et le rabat restent blancs.')]}] : []),
     ...(prod === 'carnets' ? [{t:'Document', resume:()=> DOCS[e.doc]+' · '+e.format+' · '+e.plis+' feuillets', corps:()=>[
-      choix(Object.entries(DOCS).map(([v,l]) => [v,l]), 'doc'),
+      choix((tousProduits ? Object.keys(DOCS) : docsUtiles(e.metier)).concat(docsUtiles(e.metier).includes(e.doc) || tousProduits ? [] : [e.doc]).map(v => [v, DOCS[v]]), 'doc'),
       el('div',{style:'height:10px'}), choix([['A5','A5'],['A4','A4'],['A6','A6']], 'format', rendreQte),
       el('div',{style:'height:10px'}), choix([['2','2 feuillets'],['3','3 feuillets'],['4','4 feuillets']], 'plis', rendreQte),
       el('label',{class:'champ', style:'margin-top:10px'}, el('span',{},'N° de départ'), el('input',{inputmode:'numeric', placeholder:'0001', value:e.numero, oninput:(ev)=>{ e.numero=ev.target.value; rendu(); }}))]}] : []),
@@ -3371,6 +3401,9 @@ function vitrine(){
   const q = new URLSearchParams(location.search), pr = q.get('produit'), me = q.get('metier'), st = q.get('style'), mo = (q.get('modele') || '').replace(/\D/g, '');
   if (pr && PRODUITS[pr]) produit = pr;
   if (me && METIERS[me]) metier = me;
+  const sp = q.get('specialite'), dc = q.get('doc');
+  if (sp && PERTINENCE.specialites[sp]) specialite = sp;
+  if (dc && DOCS[dc]) { doc = dc; docChoisi = true; }
   if (st && PRODUITS[produit].styles && PRODUITS[produit].styles[st]) style = st;
   /* Depuis une page métier : activité et fonction pré-remplies (sans écraser ce que le client a déjà tapé) */
   let rempli = false;

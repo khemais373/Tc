@@ -616,6 +616,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
 .espaces-h h2{font-family:'Unbounded',sans-serif;font-size:clamp(22px,3.4vw,30px);font-weight:600;letter-spacing:-.03em;margin:0}
 .espaces-h p{color:var(--ink3);font-size:14.5px;margin:0}
 .espaces-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+@media(min-width:1100px){.espaces-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .esp{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
 .esp:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(18,21,26,.10)}
 .esp img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--paper2)}
@@ -728,7 +729,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
 <li><a href="#espaces">فضاءاتنا</a></li>
 <li><a href="#produits">المنتوجات</a></li>
 <li><a href="#realisations">إنجازاتنا</a></li>
-<li><a href="/ar/scandar/">Scandar</a></li>
+<li><a href="https://scandar.tn/" rel="noopener" target="_blank">Scandar</a></li>
 <li><a href="/ar/tarifs/">الأسعار</a></li>
 <li><a href="#contact">اتصل بنا</a></li>
 <li><a class="nstudio" data-aide="صمّم مطبوعاتك على الخط، والأسعار معروضة" href="/ar/conception/"><i aria-hidden="true"></i>استوديو التصميم</a></li>
@@ -747,12 +748,10 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
 <a href="#espaces">فضاءاتنا</a>
 <a href="/ar/medical/?espace=labo">المخابر</a>
 <a href="/ar/medical/?espace=img">التصوير الطبي</a>
-<a href="/ar/societes/">الشركات</a>
 <a href="#produits">المنتوجات</a>
 <a href="#realisations">إنجازاتنا</a>
 <a href="#connecte">الطباعة المتصلة</a>
 <a href="https://scandar.tn/" rel="noopener" target="_blank">Scandar</a>
-<a href="/ar/scandar/commander/">Scandar للنزل</a>
 <a href="#dashboard">الإحصائيات</a>
 <a href="#estimer">قدّر السعر</a>
 <a href="/ar/tarifs/">الأسعار</a>
@@ -862,15 +861,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
 <span class="esp-go">افتح المتجر ←</span>
 </div>
 </a>
-<a class="esp reveal" href="/ar/societes/">
-<img alt="ملف بلسان بالألوان الأربعة مع فتحة لبطاقة الزيارة" decoding="async" height="406" loading="lazy" src="/images/p-chemise-rabat.webp" width="467"/>
-<div class="esp-b">
-<div class="esp-t"><i style="background:var(--teal)"></i>الشركات</div>
-<div class="esp-d">رؤوس رسائل، بطاقات، ظروف، ملفات بلسان. عرض سعر مباشر.</div>
-<span class="esp-go">افتح الكتالوج ←</span>
-</div>
-</a>
-<a class="esp reveal" href="/ar/scandar/">
+<a class="esp reveal" href="https://scandar.tn/" rel="noopener" target="_blank">
 <img alt="حامل مطبوع بكود QR على طاولة مطعم" decoding="async" height="406" loading="lazy" src="/images/p-qr-situation.webp" width="468"/>
 <div class="esp-b">
 <div class="esp-t"><i style="background:var(--cyan)"></i>Scandar</div>
@@ -1047,7 +1038,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
 <h3><span class="t">Scandar</span> — أكواد QR الديناميكية متاعك، بعشر لغات.</h3>
 <p>كل وسيط تطبعه تكنيك كومبو يمكن ربطه بـ Scandar، منصتنا للروابط وأكواد QR متعددة اللغات. قوائم، ملفات شخصية، كتالوجات: حرفاؤك يمسحون الكود، فتظهر الصفحة بلغتهم — وأنت تعدّل كل شيء عن بعد، دون إعادة الطباعة.</p>
 <div class="lang-chips"><span>FR</span><span>EN</span><span>AR</span><span>DE</span><span>IT</span><span>ES</span><span>RU</span><span>PL</span><span>CZ</span><span>NL</span></div>
-<div class="sc-ctas"><a class="btn btn-teal" href="/ar/scandar/" rel="noopener" target="_blank">اكتشف scandar.tn <span class="ar">↗</span></a> <a class="btn btn-line" href="#envoyer-demande" style="border-color:var(--nline);color:var(--nink)">اطبع بكود Scandar</a></div>
+<div class="sc-ctas"><a class="btn btn-teal" href="https://scandar.tn/" rel="noopener" target="_blank">اكتشف scandar.tn <span class="ar">↗</span></a> <a class="btn btn-line" href="#envoyer-demande" style="border-color:var(--nline);color:var(--nink)">اطبع بكود Scandar</a></div>
 </div>
 <img alt="حامل طاولة مطبوع بكود QR وأعلام، في استقبال نزل" decoding="async" height="370" loading="lazy" src="/images/c-qr-dix-langues.webp" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);border:1px solid var(--nline);margin-bottom:16px" width="349"/>
 <div aria-hidden="true" class="browser">
@@ -1211,7 +1202,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
 </div>
 <div class="fcols">
 <div class="fcol"><h4>المنتوجات</h4><ul><li><a href="#estimer">دفاتر بنسخ</a></li><li><a href="/ar/medical/" rel="noopener" target="_blank">المطبوعات الطبية</a></li><li><a href="#connecte">المطبوعات المتصلة</a></li><li><a href="/ar/tarifs/">كل أسعارنا</a><a href="#produits">بطاقات الزيارة</a></li></ul></div>
-<div class="fcol"><h4>متصل</h4><ul><li><a href="#connecte">مجموعة QR الديناميكي</a></li><li><a href="/ar/scandar/" rel="noopener" target="_blank">Scandar — QR متعدد اللغات ↗</a></li><li><a href="#dashboard">الإحصائيات والمسحات</a></li><li><a href="#estimer">قدّر السعر</a></li></ul></div>
+<div class="fcol"><h4>متصل</h4><ul><li><a href="#connecte">مجموعة QR الديناميكي</a></li><li><a href="https://scandar.tn/" rel="noopener" target="_blank">Scandar — QR متعدد اللغات ↗</a></li><li><a href="#dashboard">الإحصائيات والمسحات</a></li><li><a href="#estimer">قدّر السعر</a></li></ul></div>
 <div class="fcol"><h4>اتصل بنا</h4><ul><li><a href="tel:+21624678721">+216 24 678 721</a></li><li><a href="tel:+21621730367">+216 21 730 367</a></li><li><a href="mailto:hello@techniccompo.tn">hello@techniccompo.tn</a></li><li><a href="#envoyer-demande">اطلب عرض سعر</a></li></ul></div>
 </div>
 </div>
