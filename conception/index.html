@@ -503,6 +503,69 @@ h1,h2,h3{letter-spacing:-.02em}
 .fiche-studio>summary b::after{content:' · détail';font-weight:400;color:var(--teal);font-size:.8rem}
 .fiche-studio[open]>summary b::after{content:''}.fiche-studio[open]>summary span{display:none}
 .fiche-studio .fiche-produit{border:0;margin:0;padding:0 16px 14px;border-radius:0}
+
+/* ---- Galerie : métier d'abord, produits du métier, outils du modèle (29/11/2026) ---- */
+.defile{position:relative;margin:0 -4px}
+.puces-metiers,.puces-produits{display:flex;flex-wrap:wrap;gap:8px;padding:4px}
+.puces-metiers button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line2);background:transparent;border-radius:100px;padding:6px 15px 6px 6px;font:inherit;font-size:.9rem;font-weight:500;color:var(--ink);cursor:pointer;transition:border-color 160ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.puces-metiers button .pic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px}
+.puces-metiers button .pic svg{width:16px;height:16px}
+.puces-metiers button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.puce-produit{display:inline-flex;align-items:center;gap:10px;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px 8px 8px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;transition:border-color 160ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.puce-produit svg{flex:none;width:34px;height:34px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:2px}
+.puce-produit span{display:flex;flex-direction:column;min-width:0}
+.puce-produit b{font-weight:600;font-size:.9rem;line-height:1.2;white-space:nowrap}
+.puce-produit small{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--ink3);margin-top:2px;text-transform:uppercase;white-space:nowrap}
+.puce-produit[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--teal)}
+.puce-produit.tous-produits{border-style:dashed;background:transparent;padding-left:14px}
+.puce-produit.tous-produits[aria-pressed=true]{box-shadow:none;border-color:var(--ink2)}
+.puces-metiers button:active,.puce-produit:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.puces-metiers button:hover,.puce-produit:hover{border-color:var(--ink2)}}
+.fiche-galerie{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:16px 0 0}
+.fiche-galerie>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;gap:3px}
+.fiche-galerie>summary::-webkit-details-marker{display:none}
+.fiche-galerie .fg-nom{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fiche-galerie .fg-nom b{font-size:1rem}.fiche-galerie .fg-nom span{color:var(--ink2);font-size:.92rem}
+.fiche-galerie .fg-resume{color:var(--ink3);font-size:.86rem}
+.fiche-galerie .fg-plus{color:var(--teal-dk);font-size:.82rem;font-weight:600}
+.fiche-galerie[open] .fg-resume,.fiche-galerie[open] .fg-plus{display:none}
+.fiche-galerie .fiche-produit{border:0;margin:0;padding:0 18px 16px;background:transparent}
+.outils-galerie{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.deroulant{position:relative}
+.deroulant>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line2);border-radius:100px;padding:8px 14px;cursor:pointer;font-size:.9rem;background:var(--card);user-select:none}
+.deroulant>summary::-webkit-details-marker{display:none}
+.deroulant>summary small{color:var(--ink3);font-size:.8rem}
+.deroulant>summary::after{content:'';width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.deroulant[open]>summary{border-color:var(--ink)}
+.deroulant[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.deroulant .liste{position:absolute;z-index:15;top:calc(100% + 6px);inset-inline-start:0;min-width:240px;max-height:min(60vh,420px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -20px rgba(18,21,26,.45);transform-origin:top left}
+@starting-style{.deroulant[open] .liste{opacity:0;transform:scale(.97) translateY(-4px)}}
+.deroulant .liste{transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1)}
+.deroulant .liste button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;border:0;background:transparent;border-radius:9px;padding:10px 12px;font:inherit;font-size:.92rem;color:var(--ink);cursor:pointer;text-align:left}
+.deroulant .liste button small{font-family:var(--mono);font-size:.72rem;color:var(--ink3)}
+.deroulant .liste button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.deroulant .liste button[aria-pressed=true] small{color:var(--paper)}
+@media (hover:hover) and (pointer:fine){.deroulant .liste button:hover{background:var(--paper)}.deroulant .liste button[aria-pressed=true]:hover{background:var(--ink)}}
+.btn-favoris{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line2);border-radius:100px;padding:8px 14px;font:inherit;font-size:.9rem;background:var(--card);color:var(--ink);cursor:pointer}
+.btn-favoris svg{width:15px;height:15px;fill:none;stroke:#EC008C;stroke-width:1.8}
+.btn-favoris[aria-pressed=true]{border-color:#EC008C;background:#FDE9F3}.btn-favoris[aria-pressed=true] svg{fill:#EC008C}
+.seg #sens{display:inline-flex;border:1.5px solid var(--line2);border-radius:100px;padding:3px;background:var(--card)}
+.seg #sens button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;border-radius:100px;padding:6px 12px;font:inherit;font-size:.88rem;color:var(--ink2);cursor:pointer}
+.seg #sens button i{display:inline-block;border:1.6px solid currentColor;border-radius:2px}
+.seg #sens .h i{width:15px;height:10px}.seg #sens .v i{width:10px;height:15px}
+.seg #sens button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:700px){
+  .defile{margin:0 -18px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+  .defile::-webkit-scrollbar{display:none}
+  .puces-metiers,.puces-produits{flex-wrap:nowrap;width:max-content;padding:4px 18px}
+  .puces-metiers button{padding:5px 13px 5px 5px;font-size:.86rem}
+  .puce-produit{padding:7px 12px 7px 7px}.puce-produit svg{width:30px;height:30px}
+  .catalogue .etape-titre{margin:26px 0 10px;padding-top:16px}
+  .trio-info{display:none}
+  .outils-galerie{gap:6px}
+  .deroulant>summary,.btn-favoris{padding:7px 12px;font-size:.86rem}
+  .deroulant .liste{position:fixed;left:12px;right:12px;top:auto;bottom:12px;min-width:0;max-height:60vh;border-radius:18px;padding:8px;transform-origin:bottom center;box-shadow:0 0 0 100vmax rgba(18,21,26,.38);z-index:40}
+  .deroulant .liste button{padding:13px 14px;font-size:.95rem}
+}
 </style>
 <link rel="alternate" hreflang="fr" href="https://techniccompo.tn/conception/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/conception/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/conception/">
 <link rel="stylesheet" href="/commun/site.css">
@@ -536,18 +599,19 @@ h1,h2,h3{letter-spacing:-.02em}
 
   <div class="wrap catalogue" id="catalogue">
     <div class="rappel" id="rappel" hidden></div>
-    <div class="etape-titre"><span>01</span><h2>Le produit</h2></div>
-    <div class="produits" id="produits" data-aide="Choisissez le produit : carte, en-tête, ordonnance…" data-aide-etape="1"></div>
+    <div class="etape-titre"><span>01</span><h2>Votre métier</h2><p>Les produits, les modèles et les textes d’exemple s’adaptent à votre activité.</p></div>
+    <div class="defile" data-aide="Votre métier : les modèles et les exemples s’adaptent" data-aide-etape="2"><div class="puces-metiers" id="metiers"></div></div>
+    <div class="etape-titre"><span>02</span><h2>Le produit</h2><p id="produitsInfo"></p></div>
+    <div class="defile"><div class="puces-produits" id="produits" data-aide="Choisissez le produit : carte, en-tête, ordonnance…" data-aide-etape="1"></div></div>
     <div id="ficheProduit" aria-live="polite"></div>
     <p class="trio-info" id="trioInfo">Chaque modèle numéroté existe en <b>carte de visite</b>, <b>en-tête de lettre</b>, <b>enveloppe</b>, <b>chemise à rabat</b>, <b>bloc-notes</b> et, pour les médecins, <b>ordonnance</b>, <b>certificat médical</b> et <b>fiche patient</b> : même design, mêmes couleurs.</p>
-    <div class="etape-titre"><span>02</span><h2>Votre métier, votre style</h2></div>
-    <div class="filtres">
-      <div data-aide="Votre métier : les modèles et les exemples s’adaptent" data-aide-etape="2"><p class="etiquette">Métier</p><div class="rangee" id="metiers"></div></div>
-      <div id="blocSens" hidden><p class="etiquette">Sens de la carte</p><div class="rangee docs" id="sens"></div></div>
-      <div id="blocStyles"><p class="etiquette">Style</p><div class="rangee docs" id="styles"></div></div>
-      <div id="blocDocs"><p class="etiquette">Document</p><div class="rangee docs" id="docs"></div></div>
-    </div>
     <div class="etape-titre"><span>03</span><h2>Le modèle</h2><p>Touchez un modèle pour le personnaliser. Les pastilles changent la couleur.</p></div>
+    <div class="outils-galerie" id="outilsGalerie">
+      <details class="deroulant" id="blocStyles"><summary><small>Style</small><b id="styleChoisi">Tous</b></summary><div class="liste" id="styles"></div></details>
+      <button type="button" class="btn-favoris" id="favBtn" data-aide="Les modèles que vous avez marqués d’un cœur"></button>
+      <details class="deroulant" id="blocDocs" hidden><summary><small>Document</small><b id="docChoisi">Facture</b></summary><div class="liste" id="docs"></div></details>
+      <div class="seg" id="blocSens" hidden><div id="sens" role="group" aria-label="Sens de la carte"></div></div>
+    </div>
     <div class="grille" id="grille" data-aide="Touchez un modèle pour l’ouvrir et le personnaliser" data-aide-etape="3"></div>
     <div style="text-align:center;margin:28px 0 0"><button type="button" class="btn btn-line" id="plus" hidden></button></div>
 
@@ -4358,6 +4422,11 @@ const FICHES_PRODUIT = {
   garanties:{usage:'Le certificat de garantie remis avec le produit vendu.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto'],['Finition','Numérotés'],['Quantité','À partir de 250']]},
   attestations:{usage:'Attestations de formation, diplômes, certificats de participation.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto ; le nom se remplit à la main ou à l’imprimante'],['Quantité','À partir de 50']]},
 };
+function ficheProduitGalerie(k){
+  const F = FICHES_PRODUIT[k], P = PRODUITS[k]; if (!F) return null;
+  const d = el('details',{class:'fiche-galerie'}, el('summary',{}, el('span',{class:'fg-nom'}, el('b',{}, P.nom), el('span',{}, F.usage)), el('span',{class:'fg-resume'}, F.l.slice(0, 3).map(x => x[1]).join(' · ')), el('span',{class:'fg-plus'}, 'Détail du produit')), ficheProduit(k, true));
+  if (matchMedia('(min-width:701px)').matches) d.open = true; return d;
+}
 function ficheProduit(k, compact){
   const F = FICHES_PRODUIT[k], P = PRODUITS[k]; if (!F) return null;
   return el('div',{class:'fiche-produit' + (compact ? ' compact' : '')},
@@ -4402,37 +4471,54 @@ function vignetteLogo(src, teinte){
 }
 function teinteDe(design){ if (design.teinte && produit === 'cartes') return design.teinte; if (design.style === 'eco') return ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; const m = METIERS[metier !== 'tous' ? metier : design.metiers[0]]; return PRODUITS[produit].duo ? m.duo : m.couleur; }
 const fondPastille = (v) => v.includes('|') ? `linear-gradient(135deg, ${v.split('|')[0]} 50%, ${v.split('|')[1]} 50%)` : v;
+const POPULAIRES = ['cartes','entetes','enveloppes','carnets','ordonnances','flyers','blocs','chemises'];   // quand aucun métier n'est choisi
+const fermerDeroulants = (sauf) => document.querySelectorAll('details.deroulant[open]').forEach(d => { if (d !== sauf) d.open = false; });
+document.addEventListener('click', (ev) => { if (!ev.target.closest('details.deroulant')) fermerDeroulants(); });
+document.addEventListener('toggle', (ev) => { if (ev.target.matches && ev.target.matches('details.deroulant') && ev.target.open) fermerDeroulants(ev.target); }, true);
 function galerie(){
-  const filtre = metier !== 'tous' && !tousProduits, utiles = filtre ? produitsUtiles(metier) : Object.keys(PRODUITS);
-  if (filtre && !utiles.includes(produit)) { produit = utiles[0]; style = 'tous'; }
-  const listeP = Object.entries(PRODUITS).filter(([k]) => utiles.includes(k)).sort((a, b) => filtre ? utiles.indexOf(a[0]) - utiles.indexOf(b[0]) : 0);
-  $('#produits').replaceChildren(...listeP.map(([k,p]) => { const b = el('button',{type:'button','aria-pressed':String(k===produit), onclick:()=>{ produit=k; style='tous'; affiches=24; galerie(); }}); b.innerHTML = p.icone; b.append(el('span',{}, el('b',{}, p.nom), el('small',{}, p.designs.length + ' modèles'))); return b; }),
-    ...(metier !== 'tous' ? [el('button',{type:'button', class:'tous-produits', 'aria-pressed':String(tousProduits), 'data-aide': tousProduits ? 'Revenir aux imprimés utiles à votre métier' : 'Afficher aussi les imprimés des autres métiers', onclick:()=>{ tousProduits = !tousProduits; galerie(); }},
-      el('span',{}, el('b',{}, tousProduits ? 'Mon métier' : 'Tous les produits'), el('small',{}, tousProduits ? 'Les imprimés utiles' : (Object.keys(PRODUITS).length - utiles.length) + ' autres')))] : []));
+  const filtre = !tousProduits, utiles = metier !== 'tous' ? produitsUtiles(metier) : POPULAIRES;
+  if (filtre && !utiles.includes(produit)) produit = utiles[0], style = 'tous';
+  const court = utiles.slice(0, 8); if (!court.includes(produit)) court[7] = produit;   // 8 produits au plus : le reste derrière « Voir les … produits »
+  const liste = filtre ? court : Object.keys(PRODUITS);
+  const listeP = Object.entries(PRODUITS).filter(([k]) => liste.includes(k)).sort((a, b) => filtre ? utiles.indexOf(a[0]) - utiles.indexOf(b[0]) : 0);
+  const autres = Object.keys(PRODUITS).length - court.length;
+  $('#produits').replaceChildren(...listeP.map(([k,p]) => { const b = el('button',{type:'button', class:'puce-produit', 'aria-pressed':String(k===produit), onclick:()=>{ produit=k; style='tous'; affiches=24; galerie(); }}); b.innerHTML = p.icone; b.append(el('span',{}, el('b',{}, p.nom), el('small',{}, p.designs.length + ' modèles'))); return b; }),
+    el('button',{type:'button', class:'puce-produit tous-produits', 'aria-pressed':String(tousProduits), onclick:()=>{ tousProduits = !tousProduits; galerie(); }},
+      el('span',{}, el('b',{}, tousProduits ? (metier !== 'tous' ? 'Mon métier' : 'Les plus demandés') : 'Voir les ' + Object.keys(PRODUITS).length + ' produits'), el('small',{}, tousProduits ? 'Moins de choix' : '+ ' + autres + ' autres'))));
+  $('#produitsInfo').textContent = tousProduits ? 'Tous nos produits.' : metier !== 'tous' ? 'Les imprimés utiles à votre métier.' : 'Les plus demandés. Choisissez votre métier pour voir les vôtres.';
   $('#metiers').replaceChildren(...Object.entries(METIERS).map(([k,x]) => {
     const pic = el('span',{class:'pic', style:'background:'+(k==='tous'?'#E4E1D8':x.couleur)}); if (x.picto) pic.innerHTML = pictoSvg(x.picto, x.couleur); else pic.textContent = '★';
-    return el('button',{type:'button','aria-pressed':String(k===metier), onclick:()=>{ metier=k; specialite=null; tousProduits=false; galerie(); }}, pic, x.nom); }));
-  $('#ficheProduit').replaceChildren(ficheProduit(produit) || '');
+    return el('button',{type:'button','aria-pressed':String(k===metier), onclick:(ev)=>{ metier=k; specialite=null; tousProduits=false; galerie(); }}, pic, x.nom); }));
+  // la puce choisie reste visible dans les rangées qui défilent (téléphone), en français comme en arabe
+  const centrer = (sel, milieu) => { const a = $(sel + ' [aria-pressed=true]'); if (!a) return; const r = $(sel).parentNode; if (r.scrollWidth <= r.clientWidth + 2) return;
+    const ra = a.getBoundingClientRect(), rr = r.getBoundingClientRect(); const dx = milieu ? (ra.left + ra.width/2) - (rr.left + rr.width/2) : (ra.left < rr.left + 16 ? ra.left - rr.left - 16 : ra.right > rr.right - 16 ? ra.right - rr.right + 16 : 0);
+    if (Math.abs(dx) > 2) r.scrollBy({left:dx, behavior:'smooth'}); };
+  requestAnimationFrame(() => { centrer('#metiers', true); centrer('#produits', false); });
+  $('#ficheProduit').replaceChildren(ficheProduitGalerie(produit) || '');
   $('#blocDocs').hidden = produit !== 'carnets';
   $('#blocSens').hidden = produit !== 'cartes';
-  $('#sens').replaceChildren(...[['h','Horizontales','8,5 × 5,5'],['v','Verticales','5,5 × 8,5']].map(([k, l, d]) => el('button',{type:'button', class:'btn-sens '+k, 'aria-pressed':String(k===sens), onclick:()=>{ sens=k; galerie(); }}, el('i',{}), el('span',{}, l), el('small',{}, d + ' cm'))));
+  $('#sens').replaceChildren(...[['h','Horizontales'],['v','Verticales']].map(([k, l]) => el('button',{type:'button', class:'btn-sens '+k, 'aria-pressed':String(k===sens), onclick:()=>{ sens=k; galerie(); }}, el('i',{}), el('span',{}, l))));
   const PP = PRODUITS[produit];
   $('#trioInfo').hidden = !TRIO.includes(produit);
   if (style !== 'tous' && style !== 'favoris' && !(PP.styles && PP.styles[style])) style = 'tous';
   const nFav = PP.designs.filter(d => estFavori(produit, d)).length;
-  $('#blocStyles').hidden = false;
-  $('#styles').replaceChildren(...Object.entries(PP.styles || {tous:'Tous'}).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, l+' · '+(k==='tous'?PP.designs.length:PP.designs.filter(d=>d.style===k).length))),
-    (() => { const b = el('button',{type:'button', class:'btn-favoris', 'aria-pressed':String(style==='favoris'), 'data-aide':'Les modèles que vous avez marqués d’un cœur', onclick:()=>{ style='favoris'; affiches=24; galerie(); }}); b.innerHTML = COEUR; b.append(el('span',{}, 'Favoris · ' + nFav)); return b; })());
+  const stylesP = PP.styles || {tous:'Tous'};
+  $('#blocStyles').hidden = !PP.styles; $('#blocStyles').open = false;
+  $('#styleChoisi').textContent = style === 'favoris' ? 'Favoris' : (stylesP[style] || 'Tous');
+  $('#styles').replaceChildren(...Object.entries(stylesP).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, el('span',{}, l), el('small',{}, String(k==='tous'?PP.designs.length:PP.designs.filter(d=>d.style===k).length)))));
+  const fb = $('#favBtn'); fb.setAttribute('aria-pressed', String(style==='favoris')); fb.innerHTML = COEUR; fb.append(el('span',{}, 'Favoris · ' + nFav));
+  fb.onclick = () => { style = style === 'favoris' ? 'tous' : 'favoris'; affiches=24; galerie(); };
   const docsM = metier !== 'tous' && !tousProduits ? docsUtiles(metier) : Object.keys(DOCS);
   if (!docsM.includes(doc) || !docChoisi) doc = docsM[0];   // le document du métier d'abord, tant que le client n'en a pas choisi un
-  $('#docs').replaceChildren(...docsM.map(k => el('button',{type:'button','aria-pressed':String(k===doc), onclick:()=>{ doc=k; docChoisi=true; galerie(); }}, DOCS[k])));
+  $('#docChoisi').textContent = DOCS[doc]; $('#blocDocs').open = false;
+  $('#docs').replaceChildren(...docsM.map(k => el('button',{type:'button','aria-pressed':String(k===doc), onclick:()=>{ doc=k; docChoisi=true; galerie(); }}, el('span',{}, DOCS[k]))));
   const P = PRODUITS[produit];
   const pert = (d) => (specialite && d.specialites && d.specialites.includes(specialite) ? 2 : 0) + (metier!=='tous' && d.metiers.includes(metier) ? 1 : 0);
   const designs = [...P.designs].filter(d => style==='favoris' ? estFavori(produit, d) : (!P.styles || style==='tous' || d.style===style)).sort((a,b) => pert(b) - pert(a));
   const visibles = P.styles ? designs.slice(0, affiches) : designs;
   const coeurTuile = (d) => { const on = estFavori(produit, d); const b = el('button',{type:'button', class:'coeur'+(on?' on':''), 'aria-pressed':String(on), 'aria-label': on ? 'Retirer des favoris' : 'Ajouter aux favoris', title: on ? 'Retirer des favoris' : 'Ajouter aux favoris',
     onclick:(ev)=>{ ev.stopPropagation(); const now = basculerFavori(produit, d); if (style === 'favoris' && !now) { galerie(); return; } b.classList.toggle('on', now); b.setAttribute('aria-pressed', String(now)); b.setAttribute('aria-label', now ? 'Retirer des favoris' : 'Ajouter aux favoris'); b.title = b.getAttribute('aria-label');
-      const f = $('#styles .btn-favoris span'); if (f) f.textContent = 'Favoris · ' + PRODUITS[produit].designs.filter(x => estFavori(produit, x)).length; }}); b.innerHTML = COEUR; return b; };
+      const f = $('#favBtn span'); if (f) f.textContent = 'Favoris · ' + PRODUITS[produit].designs.filter(x => estFavori(produit, x)).length; }}); b.innerHTML = COEUR; return b; };
   const tuiles = visibles.map(d => {
     const base = teinteDe(d);
     const teintes = [base, ...(d.style === 'eco' ? ECO_COULEURS.map(x => x+'|'+x) : P.duo?DUOS:COULEURS).filter(c=>c!==base)].slice(0,4);
