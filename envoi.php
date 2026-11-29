@@ -49,13 +49,18 @@ function veut_json() {
   $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
   return strpos($accept, 'text/html') === false;   // fetch() n'annonce pas text/html
 }
+/* Version arabe du site : réponse et mail client en arabe */
+function client_arabe() {
+  return (($_POST['langue'] ?? '') === 'ar') || strpos($_SERVER['HTTP_REFERER'] ?? '', '/ar/') !== false;
+}
 function reponse($ok, $code = 200) {
   if (veut_json()) {
     http_response_code($ok ? 200 : $code);
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode(['ok' => $ok]);
   } else {
-    header('Location: ' . ($ok ? '/merci/' : '/?erreur=envoi'), true, 303);
+    $p = client_arabe() ? '/ar' : '';
+    header('Location: ' . ($ok ? $p . '/merci/' : $p . '/?erreur=envoi'), true, 303);
   }
   exit;
 }
@@ -197,6 +202,8 @@ foreach ($_FILES as $cle_champ => $champ) {
 }
 if ($total > MAX_FICHIERS) $texte .= "\n(Certains fichiers dépassaient 10 Mo et n'ont pas été joints.)\n";
 
+if (client_arabe()) $texte .= "\nLangue du client : arabe (commande passée sur la version arabe du site).\n";
+
 /* Mail à Technic Compo */
 $email_client = filter_var($_POST['email'] ?? $_POST['replyto'] ?? '', FILTER_VALIDATE_EMAIL);
 $ok = mail_multipart($destinataire, $sujet, $texte, $fichiers, 'Site Technic Compo', $email_client ?: '');
@@ -216,7 +223,23 @@ if ($ok && $studio_commande && $email_client) {
        . "Coin Sidi Abdeljalil et Bkira, Bab Jedid, Tunis 1008\n"
        . "Tél. 24 678 721 / 21 730 367\n"
        . "hello@techniccompo.tn · techniccompo.tn\n";
-  mail_multipart($email_client, "Votre conception Technic Compo — devis $num", $msg, $pour_client, 'Technic Compo', EXPEDITEUR);
+  if (client_arabe()) {
+    $msg = "مرحباً " . propre($_POST['nom'] ?? '') . "،\n\n"
+         . "شكراً على طلبيتك عبر استوديو التصميم لتكنيك كومبو.\n\n"
+         . "تجد في المرفقات:\n"
+         . "- معاينة تصميمك (بعلامة مائية، للمراجعة فقط)؛\n"
+         . "- عرض السعر رقم $num" . (!empty($_POST['total_ttc']) ? " (المجموع " . propre($_POST['total_ttc']) . " د.ت باعتبار الأداءات)" : '') . ".\n\n"
+         . "مصادقتك تعتبر نسخة إثبات (BAT). سيتصل بك مكتبنا التجاري لتأكيدها معك: لا شيء يُطبع قبل هذا الاتصال.\n"
+         . "تحب تصحح شيئاً؟ رد ببساطة على هذا البريد.\n\n"
+         . "مع أطيب التحيات،\n\n"
+         . "تكنيك كومبو — مطبعة أوفست\n"
+         . "زاوية سيدي عبد الجليل وبقيرة، باب الجديد، تونس 1008\n"
+         . "الهاتف: 24 678 721 / 21 730 367\n"
+         . "hello@techniccompo.tn · techniccompo.tn\n";
+    mail_multipart($email_client, "تصميمك مع تكنيك كومبو — عرض السعر $num", $msg, $pour_client, 'Technic Compo', EXPEDITEUR);
+  } else {
+    mail_multipart($email_client, "Votre conception Technic Compo — devis $num", $msg, $pour_client, 'Technic Compo', EXPEDITEUR);
+  }
 }
 if ($nom_form === 'conception' && veut_json()) json_sortie(['ok' => (bool)$ok, 'numero' => $_POST['numero'] ?? null], $ok ? 200 : 500);
 reponse($ok, 500);
