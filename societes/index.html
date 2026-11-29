@@ -312,10 +312,10 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
       <div class="s">Imprimer mille ou cinq mille, la préparation est la même — et vous la payez
         à chaque commande. Groupez votre année en une seule fois : jusqu'à 25 % de moins,
         et vous n'y pensez plus.</div></div></div>
-    <div class="rem"><div class="b">−12 à<br>−15 %</div>
+    <div class="rem"><div class="b">−17 à<br>−21 %</div>
       <div><div class="t">Une identité, une seule commande</div>
       <div class="s">En-tête, cartes, enveloppes : même logo, même couleur, même série.
-        Ensemble, c'est 12 à 15 % de moins — et les trois se ressemblent vraiment.</div></div></div>
+        Ensemble, c'est 17 à 21 % de moins — et les trois se ressemblent vraiment.</div></div></div>
   </div>
 
   <!-- PACKS -->
@@ -577,10 +577,10 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 
 <script>
 /* ═══════════ TARIFS HT UNITAIRES ═══════════ */
-const ENTETE={1:{1000:.150,2000:.135,3000:.130,5000:.125},
-              2:{1000:.200,2000:.180,3000:.175,5000:.170},
+const ENTETE={1:{1000:.210,2000:.189,3000:.182,5000:.175},   // même grille que le studio (29/11/2026)
+              2:{1000:.210,2000:.189,3000:.182,5000:.175},
               4:{1000:.330,2000:.300,3000:.285,5000:.275}};
-const CARTE ={44:{1000:.168,2000:.147,3000:.140,5000:.133}};
+const CARTE ={44:{1000:.168,2000:.1545,3000:428/3000,5000:.133}};   // 168 / 309 / 428 / 665
 const ENVP  ={sf:{1000:.200,2000:.185,3000:.180,5000:.150},
               af:{1000:.215,2000:.200,3000:.195,5000:.165}};
 const CHEM  ={4:{1000:2.500,2000:2.300,3000:2.200}};
@@ -595,9 +595,9 @@ const KPRIX ={"A5":{"f":{"2":{"100":4,"200":3.69,"300":3.499,"500":3.446,"1000":
 const KCOEF ={100:1,200:1,300:1,500:1,1000:1,2000:1};   // quantités proposées
 const USAGES=[{v:"Bon de livraison"},{v:"Bon de commande"},{v:"Facture"},{v:"Reçu"},{v:"Ordre de mission"},{v:"Autre imprimé"}];
 const PACKS=[
- {n:"Pack Démarrage",d:["1 000 en-têtes A4, 1 couleur","1 000 cartes de visite quadri R/V","1 000 enveloppes 11 × 22"],ref:518,p:455},
- {n:"Pack Société",  d:["2 000 en-têtes A4, 2 couleurs","2 000 cartes de visite quadri R/V","2 000 enveloppes à fenêtre"],ref:1054,p:905},
- {n:"Pack Complet",  d:["3 000 en-têtes A4, 2 couleurs","2 000 cartes quadri recto-verso","3 000 enveloppes à fenêtre"],ref:1404,p:1195}
+ {n:"Pack Démarrage",d:["1 000 en-têtes A4, 1 couleur","1 000 cartes de visite quadri R/V","1 000 enveloppes 11 × 22"],ref:578,p:455},
+ {n:"Pack Société",  d:["2 000 en-têtes A4, 2 couleurs","2 000 cartes de visite quadri R/V","2 000 enveloppes à fenêtre"],ref:1087,p:905},
+ {n:"Pack Complet",  d:["3 000 en-têtes A4, 2 couleurs","2 000 cartes quadri recto-verso","3 000 enveloppes à fenêtre"],ref:1440,p:1195}
 ];
 const REM1 = 0;   // remise de première commande supprimée le 29/11/2026 (marge minimum 25 %)
 
