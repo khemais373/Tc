@@ -142,5 +142,5 @@ function verso(type, d, f, c, a) {
     + `<rect x="3.5" y="3.5" width="${W-7}" height="${H-7}" fill="none" stroke="${dor.url}" stroke-width=".3"/>` + emb(S, f, X-9, 25, 18, true)
     + soc(f, X, 55, 'c', {ff:S.ff, s:2.6, fill:S.surC, max:LU-4}) + tc(X, 60, f.site || f.email || '', 1.8, {anchor:'middle', fill:S.surC2, max:LU-4});
 }
-window.MOTEUR_VERTICAL = {W, H, MISES, recto, verso, miseDe, identite};
+window.MOTEUR_VERTICAL = {W, H, MISES, recto, verso, miseDe, identite, habillage, decoupe, charge};
 })();

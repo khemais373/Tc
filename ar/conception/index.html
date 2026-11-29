@@ -3421,7 +3421,7 @@ function verso(type, d, f, c, a) {
     + `<rect x="3.5" y="3.5" width="${W-7}" height="${H-7}" fill="none" stroke="${dor.url}" stroke-width=".3"/>` + emb(S, f, X-9, 25, 18, true)
     + soc(f, X, 55, 'c', {ff:S.ff, s:2.6, fill:S.surC, max:LU-4}) + tc(X, 60, f.site || f.email || '', 1.8, {anchor:'middle', fill:S.surC2, max:LU-4});
 }
-window.MOTEUR_VERTICAL = {W, H, MISES, recto, verso, miseDe, identite};
+window.MOTEUR_VERTICAL = {W, H, MISES, recto, verso, miseDe, identite, habillage, decoupe, charge};
 })();
 
 const ENTETES = CARTES.filter(d => !d.nouveau).map((d, i) => {
@@ -3430,6 +3430,72 @@ const ENTETES = CARTES.filter(d => !d.nouveau).map((d, i) => {
   else cfg = (SPEC_ENTETE[d.style] || {})[d.nom] || {tete:'gauche', pied:'ligne'};
   return {id:'e'+d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, cfg, page:pageEntete(cfg)};
 });
+/* Déclinaison des nouveaux styles de cartes (c220–c869) sur les imprimés de leur métier.
+   Chaque style reçoit un « cfg » d'en-tête, comme les 219 modèles d'origine : décor (orn), zone réservée,
+   position du nom (tete), pied et police. Tous les imprimés (en-tête, enveloppe, ordonnance, certificat,
+   fiche, bloc, chemise, pochette, dépliant, flyer, affiche, étiquette, garantie, bon cadeau…) se dessinent
+   à partir de ce cfg : ils reprennent la couleur, la police, la matière (tuiles, dorure, motif du métier,
+   formes) et l'emblème de la carte.
+   Un style n'est décliné que sur les produits de son métier (DECLINES : métiers déjà faits). */
+(function(){
+const DECLINES = ['medical'];
+/* produits de chaque métier (mêmes listes que PERTINENCE.familles, définie plus bas dans la page) ; jamais de carnets : ils ont leurs propres modèles */
+const PRODUITS_METIER = {medical:['ordonnances','certificats','entetes','enveloppes','fiches','blocs','chemises','depliants','pochettes','etiquettes','flyers','affiches','garanties','boncadeaux']};
+const r2 = (v) => +(+v).toFixed(2);
+let n = 0; const uid = (p) => p + 'dc' + (++n);
+const CLE_POLICE = (fam) => Object.keys(POLICES).find(k => POLICES[k] === fam) || 'montserrat';
+/* la mise en page verticale de la carte donne le décor des imprimés : même famille de forme */
+const DECOR_DE = {tete:'bandeau', demi:'bandeau', fenetre:'bandeau', pied:'pied', lettrine:'pied', colonne:'colonne', filigrane:'colonne', colonne_d:'colonne_d',
+  cadre:'cadre', nuit:'cadre', medaillon:'coin', diagonale:'coin', coin:'coin', pastille:'coin', arche:'coin_bas', bandes:'bandes'};
+function filet(x1, y1, x2, y2, col, e) { return `<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" stroke="${col}" stroke-width="${e}"/>`; }
+function orDe(a, Z) { const g = uid('or'); return {url:`url(#${g})`, defs:`<defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${r2(Z.W)}" y2="${r2(Z.H)}"><stop offset="0" stop-color="${melange(a,'#000000',.22)}"/><stop offset=".38" stop-color="${melange(a,'#ffffff',.42)}"/><stop offset=".62" stop-color="${a}"/><stop offset="1" stop-color="${melange(a,'#000000',.28)}"/></linearGradient></defs>`}; }
+/* décors : dessinés pour n'importe quel format Z = {W, H, M} (A4, A5 réduit, enveloppe, chemise, dépliant…) */
+const DECORS = {
+  bandeau:{zone:(Z) => ({h:Math.min(26, Z.H*0.09) - 4}), d:(S, Z, g) => { const h = Math.min(26, Z.H*0.09); return MOTEUR_VERTICAL.habillage(S, 0, 0, Z.W, h) + filet(0, h + 0.8, Z.W, h + 0.8, g, 0.6); }},
+  pied:{zone:(Z) => ({b:Math.min(18, Z.H*0.06)}), d:(S, Z, g) => { const h = Math.min(18, Z.H*0.06); return MOTEUR_VERTICAL.habillage(S, 0, Z.H - h, Z.W, h) + filet(0, Z.H - h - 0.8, Z.W, Z.H - h - 0.8, g, 0.6); }},
+  colonne:{zone:(Z) => ({g:Math.min(14, Z.W*0.07)}), d:(S, Z, g) => { const w = Math.min(14, Z.W*0.07); return MOTEUR_VERTICAL.habillage(S, 0, 0, w, Z.H) + filet(w + 0.8, 0, w + 0.8, Z.H, g, 0.6); }},
+  colonne_d:{zone:(Z) => ({d:Math.min(14, Z.W*0.07) + 2}), d:(S, Z, g) => { const w = Math.min(14, Z.W*0.07); return MOTEUR_VERTICAL.habillage(S, Z.W - w, 0, w, Z.H) + filet(Z.W - w - 0.8, 0, Z.W - w - 0.8, Z.H, g, 0.6); }},
+  cadre:{zone:() => ({h:3, b:4, g:3, d:3}), d:(S, Z, g) => { const m = 6, k = Math.min(12, Z.W*0.06, Z.H*0.06);
+    return `<rect x="${m}" y="${m}" width="${r2(Z.W-2*m)}" height="${r2(Z.H-2*m)}" fill="none" stroke="${S.c}" stroke-width="0.5"/><rect x="${m+1.6}" y="${m+1.6}" width="${r2(Z.W-2*m-3.2)}" height="${r2(Z.H-2*m-3.2)}" fill="none" stroke="${g}" stroke-width="0.3"/>`
+      + [[m, m], [Z.W-m-k, m], [m, Z.H-m-k], [Z.W-m-k, Z.H-m-k]].map(([x, y]) => MOTEUR_VERTICAL.habillage(S, x, y, k, k)).join(''); }},
+  coin:{zone:(Z) => ({d:Math.min(Z.W, Z.H)*0.17}), d:(S, Z, g) => { const R = Math.min(Z.W, Z.H)*0.22;
+    return MOTEUR_VERTICAL.decoupe(S, `<circle cx="${r2(Z.W)}" cy="0" r="${r2(R)}"/>`, Z.W - R, 0, R, R) + `<circle cx="${r2(Z.W)}" cy="0" r="${r2(R + 2.2)}" fill="none" stroke="${g}" stroke-width="0.5"/>`; }},
+  coin_bas:{zone:(Z) => ({b:Math.min(Z.W, Z.H)*0.17}), d:(S, Z, g) => { const R = Math.min(Z.W, Z.H)*0.22;
+    return MOTEUR_VERTICAL.decoupe(S, `<circle cx="0" cy="${r2(Z.H)}" r="${r2(R)}"/>`, 0, Z.H - R, R, R) + `<circle cx="0" cy="${r2(Z.H)}" r="${r2(R + 2.2)}" fill="none" stroke="${g}" stroke-width="0.5"/>`; }},
+  bandes:{zone:() => ({h:3, b:7}), d:(S, Z, g) => { const h = Math.min(7, Z.H*0.025);
+    return MOTEUR_VERTICAL.habillage(S, 0, 0, Z.W, h) + MOTEUR_VERTICAL.habillage(S, 0, Z.H - h, Z.W, h) + filet(0, h + 0.7, Z.W, h + 0.7, g, 0.5) + filet(0, Z.H - h - 0.7, Z.W, Z.H - h - 0.7, g, 0.5); }},
+};
+/* la tête (nom et logo) se place à l'opposé du décor */
+const TETES = {bandeau:['gauche','centre'], pied:['gauche','centre','droite'], colonne:['gauche'], colonne_d:['gauche'], cadre:['centre','gauche'], coin:['gauche'], coin_bas:['gauche','droite','centre'], bandes:['centre','gauche','droite']};
+function cfgNouveau(d) {
+  const num = parseInt(d.id.slice(1), 10), cle = DECOR_DE[MOTEUR_VERTICAL.miseDe(d).id] || 'bandeau', D = DECORS[cle], T = TETES[cle];
+  const S0 = MOTEUR_VERTICAL.identite(d, '#000000', '#000000');
+  return {
+    tete:T[num % T.length], pied: num % 2 ? 'colonnes' : 'ligne', ff:CLE_POLICE(S0.ff), maj:['luxe','identite'].includes(d.style), decor:cle,
+    get zone() { return D.zone({W:210, H:297}); },
+    orn:(c, a, f, Z) => {
+      const S = MOTEUR_VERTICAL.identite(d, c, a), dor = ['or','motif'].includes(S.hab) ? orDe(a, Z) : null, g = dor ? dor.url : a;
+      /* enveloppe : rien en bas (adresse du destinataire) ; les décors du bas deviennent un liseré en haut */
+      const bas = ['pied','coin_bas','bandes'].includes(cle);
+      let s = (dor ? dor.defs : '') + (Z.env && bas ? MOTEUR_VERTICAL.habillage(S, 0, 0, Z.W, 5) + filet(0, 5.8, Z.W, 5.8, g, 0.5) : D.d(S, Z, g));
+      /* emblème du sous-métier en filigrane, en bas, du côté libre */
+      if (S.sm && !Z.env && Z.W >= 60 && Z.H >= 60 && cle !== 'pied' && cle !== 'coin_bas' && cle !== 'bandes') { const t = Math.min(Z.W, Z.H)*0.42;
+        s += `<g opacity=".06">${MOTEUR_METIERS.motif(S.sm, Z.W - t - Z.W*0.04, Z.H - t - Z.H*0.05, t, c, 1.4)}</g>`; }
+      return s;
+    }};
+}
+function produitsDe(d) {
+  const ps = new Set();
+  d.metiers.filter(m => DECLINES.includes(m)).forEach(m => (PRODUITS_METIER[m] || []).forEach(k => ps.add(k)));
+  return [...ps];
+}
+window.DECLINAISONS = {DECLINES, cfgNouveau, produitsDe};
+})();
+
+/* les nouveaux styles déclinés rejoignent les en-têtes : tous les imprimés de leur métier en dérivent */
+ENTETES.push(...CARTES.filter(d => d.nouveau).map(d => ({d, ps:DECLINAISONS.produitsDe(d)})).filter(x => x.ps.length).map(({d, ps}) => { const cfg = DECLINAISONS.cfgNouveau(d);
+  return {id:'e'+d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, cfg, page:pageEntete(cfg), nouveau:true, produits:ps, specialites:d.specialites}; }));
+const pourProduit = (k) => (d) => !d.nouveau || d.produits.includes(k);   // un style nouveau n'existe que sur les produits de son métier
 
 /* ============ Enveloppes 11 × 22 cm : 20 designs, polices variées, dont 10 bilingues français / arabe ============
    Impression dans le haut de l'enveloppe, à 10 mm des bords ; le bas reste libre pour l'adresse du destinataire. */
@@ -3452,7 +3518,7 @@ function blocAr(f, c, a, x, y, o={}) {
 const EK = 0.45;
 function enveloppeAssortie(cfg) {
   return (f, c, a) => {
-    const id = uid(), Z = {W:(EW-2*EM)/EK, H:(EH-2*EM)/EK, M:PM};
+    const id = uid(), Z = {W:(EW-2*EM)/EK, H:(EH-2*EM)/EK, M:PM, env:true};   // env : le bas de l'enveloppe reste libre pour l'adresse
     let s = fondEnv() + `<defs><clipPath id="${id}"><rect x="${EM}" y="${EM}" width="${EW-2*EM}" height="${EH-2*EM}"/></clipPath></defs>`;
     if (cfg.orn && !cfg.envSans) s += `<g clip-path="url(#${id})"><g transform="translate(${EM} ${EM}) scale(${EK})">${cfg.orn(c, a, f, Z)}</g></g>`;
     const z = {h:0, g:0, d:0, ...(cfg.zone||{})}, ff = POLICES[cfg.ff] || MS, aT = lisible(a);
@@ -3483,7 +3549,7 @@ const ENV_BI = [
   {nom:'Bilingue Almarai', ff:'poppins', ffa:'almarai', d:(f,c,a) => `<rect x="${EM}" y="${EM}" width="${EW-2*EM}" height="30" rx="2" fill="${c}" fill-opacity=".05"/><rect x="${EM}" y="${EM+30}" width="${EW-2*EM}" height="0.5" fill="${c}"/>` + logo(f, EW/2-8, EM+3, 16, c) + blocFr(f, c, a, EM+4, EM+8, {ff:'poppins', w:600, max:80}) + blocAr(f, c, a, EW-EM-4, EM+8, {ffa:'almarai', max:80})},
 ];
 const ENVELOPPES = [
-  ...ENTETES.map(d => ({id:'v'+d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, env:enveloppeAssortie(d.cfg)})),
+  ...ENTETES.filter(pourProduit('enveloppes')).map(d => ({id:'v'+d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, specialites:d.specialites, env:enveloppeAssortie(d.cfg)})),
   ...ENV_BI.map((d,i) => ({id:'v'+String(301+i), nom:d.nom, style:'bilingue', bilingue:true, metiers:[['conseil','commerce','transport'],['medical','beaute','agriculture'],['btp','auto','informatique'],['restaurant','beaute','conseil']][i%4], env:(f,c,a) => fondEnv() + d.d(f,c,a)})),
 ];
 
@@ -3519,7 +3585,7 @@ function faceChemise(cfg, face, fmt, fondCouleur) {
     return k === 1 ? s : `<g transform="scale(${k})">${s}</g>`;
   };
 }
-const CHEMISES = ENTETES.filter(d => d.style !== 'eco').map(d => ({id:'h'+d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, cfg:d.cfg}));
+const CHEMISES = ENTETES.filter(d => d.style !== 'eco').filter(pourProduit('chemises')).map(d => ({id:'h'+d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, specialites:d.specialites, cfg:d.cfg}));
 const PRIX_CHEMISES_A4 = {1000:2500, 2000:4600, 3000:6600};   // A4, pelliculage mat ou brillant compris
 
 /* ============ Ordonnances A5 bilingues : même identité que la carte, l'en-tête, l'enveloppe et la chemise ============
@@ -3603,7 +3669,7 @@ function pageOrdonnance(cfg, doc) {
   };
 }
 const ORDO_FIX = {'Angle':{zone:{d:0}, piedD:62}, 'Ondes':{zone:{b:26}}};   // décors du bas qui gêneraient le pied en A5
-const ORDONNANCES = ENTETES.map(d => { const cfg = {...d.cfg, ...(ORDO_FIX[d.nom] || {})}; return {id:'o'+d.id.slice(1), nom:d.nom, style:d.style, metiers:['medical', ...d.metiers.filter(m => m !== 'medical')], cfg, page:pageOrdonnance(cfg, 'ordonnance')}; });
+const ORDONNANCES = ENTETES.filter(pourProduit('ordonnances')).map(d => { const cfg = {...d.cfg, ...(ORDO_FIX[d.nom] || {})}; return {id:'o'+d.id.slice(1), nom:d.nom, style:d.style, metiers:['medical', ...d.metiers.filter(m => m !== 'medical')], specialites:d.specialites, cfg, page:pageOrdonnance(cfg, 'ordonnance')}; });
 const CERTIFICATS = ORDONNANCES.map(d => ({...d, id:'k'+d.id.slice(1), page:pageOrdonnance(d.cfg, 'certificat')}));
 const PRIX_ORDO_1C = {1000:70, 2000:129, 3000:179};   // tarif de la page médicale (ordonnances et certificats, hors packs), 1 couleur
 const PRIX_ORDO_4C = {1000:127, 2000:170, 3000:215};  // quadri : 4 passages, 25 % de marge minimum (audit du 29/11/2026)
@@ -3686,7 +3752,7 @@ function pageBloc(cfg, fmt) {
   };
 }
 const PRIX_BLOCS = {'A4':{50:{'mono':{50:220.0,100:410.0,200:780.0,500:1900.0},'quadri':{50:330.0,100:580.0,200:1060.0,500:2550.0}},100:{'mono':{50:340.0,100:660.0,200:1280.0,500:3150.0},'quadri':{50:510.0,100:940.0,200:1780.0,500:4350.0}}},'A5':{50:{'mono':{50:140.0,100:250.0,200:460.0,500:1100.0},'quadri':{50:225.0,100:360.0,200:640.0,500:1450.0}},100:{'mono':{50:205.0,100:380.0,200:740.0,500:1800.0},'quadri':{50:320.0,100:550.0,200:1020.0,500:2400.0}}},'A6':{50:{'mono':{50:100.0,100:170.0,200:300.0,500:750.0},'quadri':{50:170.0,100:250.0,200:420.0,500:950.0}},100:{'mono':{50:135.0,100:240.0,200:460.0,500:1100.0},'quadri':{50:220.0,100:360.0,200:620.0,500:1450.0}}}};   // HT, coût de revient + 35 % (papier 65x89 au prorata, carton gris, encollage, assemblage), calculé le 24/11/2026
-const BLOCS = ENTETES.map(d => ({id:'b'+d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, cfg:d.cfg, pages:{A4:pageBloc(d.cfg, 'A4'), A5:pageBloc(d.cfg, 'A5'), A6:pageBloc(d.cfg, 'A6')}}));
+const BLOCS = ENTETES.filter(pourProduit('blocs')).map(d => ({id:'b'+d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, specialites:d.specialites, cfg:d.cfg, pages:{A4:pageBloc(d.cfg, 'A4'), A5:pageBloc(d.cfg, 'A5'), A6:pageBloc(d.cfg, 'A6')}}));
 const fmtBloc = (e) => BLOC_FMT[e.fmtBloc] ? e.fmtBloc : 'A5';
 const facesDe = (P, e) => typeof P.faces === 'function' ? P.faces(e) : P.faces;
 
@@ -4066,7 +4132,7 @@ function dessinImp(prod, design, e, face, f){
   return {W, H, svg: mono ? monochrome(svg, c) : svg};
 }
 /* Catalogue : format réel, prix HT par quantité (calculés à l'outil de devis, coût × 1,35, rabais plafonné à 25 %), options du studio */
-const IMP_DESIGNS = (lettre) => ENTETES.filter(d => d.style !== 'eco').map(d => ({id:lettre + d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, cfg:d.cfg}));
+const IMP_DESIGNS = (lettre, k) => ENTETES.filter(d => d.style !== 'eco').filter(pourProduit(k)).map(d => ({id:lettre + d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, specialites:d.specialites, cfg:d.cfg}));
 const STYLES_IMP = Object.fromEntries(Object.entries(STYLES).filter(([k]) => k !== 'eco'));
 const grille = (o) => ({quantites:() => Object.keys(o).map(Number), prix:(e, q) => o[q] ?? null});
 const IMPS = {
@@ -4142,7 +4208,7 @@ const IMPS = {
 const iconeImp = (W, H, coul) => { const k = 30 / Math.max(W, H), w = W*k, h = H*k, x = 22 - w/2, y = 22 - h/2;
   return `<svg viewBox="0 0 44 44"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="${x + w*0.14}" y="${y + h*0.14}" width="${Math.min(w, h)*0.28}" height="${Math.min(w, h)*0.28}" rx="1" fill="${coul}"/><rect x="${x + w*0.14}" y="${y + h*0.62}" width="${w*0.72}" height="1.4" fill="#9AA0A8"/></svg>`; };
 const IMP_PRODUITS = Object.fromEntries(Object.entries(IMPS).map(([k, I]) => { const F = I.format({});
-  return [k, {nom:I.nom, unite:I.unite, parUnite:' / ' + I.unite.replace(/s$/, '').replace(/x$/, ''), designs:IMP_DESIGNS(I.lettre), duo:true, styles:STYLES_IMP, principal:I.principal || 'societe', champs:I.champs,
+  return [k, {nom:I.nom, unite:I.unite, parUnite:' / ' + I.unite.replace(/s$/, '').replace(/x$/, ''), designs:IMP_DESIGNS(I.lettre, k), duo:true, styles:STYLES_IMP, principal:I.principal || 'societe', champs:I.champs,
     ar:I.ar, bilingue:I.bilingue, faces:I.faces, legendes:I.legendes, fabrique:I.fabrique, numerote:I.numerote, quantites:I.quantites, prix:I.prix, note:I.note, imp:true,
     quoi:(e) => I.quoi(e) + ` · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`, icone:iconeImp(F.W, F.H, k === 'pochettes' ? '#0B7F71' : '#0BA894')}]; }));
 
@@ -4544,7 +4610,9 @@ const MEDICAL = ['ordonnances','certificats','fiches'];
 const trioDe = (prod, met) => TRIO.filter(k => (!MEDICAL.includes(k) || MEDICAL.includes(prod) || met === 'medical') && (k === prod || !PERTINENCE.familles[met] || produitsUtiles(met).includes(k)));
 const NOMS_COURTS = {cartes:'Carte de visite', entetes:'En-tête de lettre', enveloppes:'Enveloppe', chemises:'Chemise à rabat', blocs:'Bloc-notes', ordonnances:'Ordonnance', certificats:'Certificat', fiches:'Fiche patient'};
 const numDe = (d) => d.id.slice(1);
-function assorti(k, d){ if (d.bilingue) return null; const n = (k !== 'cartes' && d.assortiDe) || numDe(d); return PRODUITS[k].designs.find(x => numDe(x) === n && !x.bilingue) || null; }
+function assorti(k, d){ if (d.bilingue) return null; const L = PRODUITS[k].designs, propre = L.find(x => numDe(x) === numDe(d) && !x.bilingue);
+  if (propre) return propre;   // le style a sa propre déclinaison sur ce produit
+  const n = (k !== 'cartes' && d.assortiDe) || numDe(d); return L.find(x => numDe(x) === n && !x.bilingue) || null; }
 const PACK = {prix:455, q:1000};   // Pack identité : 1 000 cartes + 1 000 en-têtes + 1 000 enveloppes
 function totalCommande(prod, e){
   const L = [];
