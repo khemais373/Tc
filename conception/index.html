@@ -2327,7 +2327,7 @@ const facesDe = (P, e) => typeof P.faces === 'function' ? P.faces(e) : P.faces;
 
 /* ============ 10 designs de carnets : en-tête + pied, le corps dépend du document ============ */
 const FMT = {A6:[105,148], A5:[148,210], A4:[210,297]};
-/* PERTINENCE:debut */ const PERTINENCE = {"familles":{"medical":{"p":["ordonnances","certificats","cartes","entetes","enveloppes","fiches","blocs","chemises","carnets"],"c":["recu","devis","facture","bc"]},"transport":{"p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["bl","facture","mission","recu","devis"]},"btp":{"p":["cartes","entetes","enveloppes","chemises","carnets","blocs"],"c":["devis","facture","bl","bc","intervention","recu"]},"restaurant":{"p":["carnets","cartes","blocs","entetes","enveloppes","chemises"],"c":["salle","facture","recu","bl","devis","bc"]},"commerce":{"p":["carnets","cartes","entetes","enveloppes","blocs","chemises"],"c":["facture","bl","bc","recu","devis"]},"auto":{"p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["reparation","devis","facture","recu","bl","bc"]},"beaute":{"p":["cartes","blocs","entetes","enveloppes","carnets"],"c":["recu","facture"]},"conseil":{"p":["cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["facture","recu","devis"]},"informatique":{"p":["cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["intervention","devis","facture","bl","recu"]},"avocat":{"p":["entetes","cartes","enveloppes","chemises","blocs","carnets"],"c":["recu","facture","devis"]},"agriculture":{"p":["cartes","entetes","enveloppes","carnets"],"c":["bl","facture","recu","bc","devis"]}},"specialites":{"medecin-generaliste":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","blocs","chemises","carnets"],"c":["recu"]},"dentiste":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["recu","devis"]},"cardiologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","carnets"],"c":["recu"]},"pediatre":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","blocs","carnets"],"c":["recu"]},"gynecologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","carnets"],"c":["recu"]},"ophtalmologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"dermatologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"orl":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"kinesitherapeute":{"f":"medical","p":["fiches","cartes","entetes","enveloppes","blocs","carnets"],"c":["recu"]},"psychiatre":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"laboratoire":{"f":"medical","p":["entetes","enveloppes","cartes","chemises","blocs","carnets"],"c":["recu","facture"]},"radiologie":{"f":"medical","p":["entetes","enveloppes","cartes","carnets"],"c":["recu","facture"]},"pharmacie":{"f":"medical","p":["cartes","entetes","enveloppes","blocs","carnets"],"c":["facture","bc","recu"]},"infirmier":{"f":"medical","p":["fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"sage-femme":{"f":"medical","p":["fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"clinique":{"f":"medical","p":["entetes","enveloppes","ordonnances","certificats","fiches","chemises","cartes","blocs","carnets"],"c":["facture","recu","bc"]},"opticien":{"f":"medical","p":["cartes","entetes","enveloppes","blocs","carnets"],"c":["facture","devis","bc","recu"]},"veterinaire":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu","facture"]},"avocat":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"notaire":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"huissier":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","carnets"],"c":["recu","facture"]},"conseil-juridique":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["facture","devis"]},"expert-comptable":{"f":"conseil","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["facture","recu"]},"assurance":{"f":"conseil","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu"]},"immobilier":{"f":"conseil","p":["cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["recu"]},"agence-voyage":{"f":"conseil","p":["cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["facture","devis","recu"]},"formation":{"f":"conseil","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"association":{"f":"conseil","p":["entetes","enveloppes","cartes","blocs","carnets"],"c":["recu"]},"bureau-etudes":{"f":"conseil","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["devis","facture"]},"transport-marchandises":{"f":"transport","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["bl","facture","mission","recu"]},"transit":{"f":"transport","p":["carnets","entetes","enveloppes","chemises","cartes"],"c":["bl","facture","devis"]},"taxi-louage":{"f":"transport","p":["carnets","cartes"],"c":["recu"]},"demenagement":{"f":"transport","p":["carnets","cartes","entetes","enveloppes"],"c":["devis","facture","bl","recu"]},"livraison":{"f":"transport","p":["carnets","cartes","entetes","enveloppes"],"c":["bl","recu","facture"]},"entreprise-batiment":{"f":"btp","p":["carnets","entetes","enveloppes","chemises","cartes","blocs"],"c":["devis","facture","bl","bc","intervention"]},"architecte":{"f":"btp","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["facture","devis"]},"electricien":{"f":"btp","p":["carnets","cartes","entetes","enveloppes"],"c":["intervention","devis","facture"]},"plombier":{"f":"btp","p":["carnets","cartes","entetes","enveloppes"],"c":["intervention","devis","facture"]},"menuiserie":{"f":"btp","p":["carnets","cartes","entetes","enveloppes"],"c":["devis","facture","bl"]},"peinture-decoration":{"f":"btp","p":["carnets","cartes","entetes","enveloppes"],"c":["devis","facture","intervention"]},"materiaux":{"f":"btp","p":["carnets","cartes","entetes","enveloppes","blocs"],"c":["bl","facture","bc","devis","recu"]},"restaurant":{"f":"restaurant","p":["carnets","cartes","blocs","entetes","enveloppes"],"c":["salle","facture","recu"]},"cafe":{"f":"restaurant","p":["carnets","cartes","blocs"],"c":["salle","recu"]},"patisserie":{"f":"restaurant","p":["carnets","cartes","blocs","entetes"],"c":["facture","bl","recu"]},"traiteur":{"f":"restaurant","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["devis","facture","recu"]},"fast-food":{"f":"restaurant","p":["carnets","cartes"],"c":["salle","recu"]},"hotel":{"f":"restaurant","p":["entetes","enveloppes","cartes","blocs","chemises","carnets"],"c":["facture","recu","bc"]},"alimentation":{"f":"commerce","p":["carnets","cartes"],"c":["facture","bl","bc","recu"]},"boutique":{"f":"commerce","p":["cartes","carnets","blocs"],"c":["facture","recu"]},"bijouterie":{"f":"commerce","p":["cartes","carnets","entetes","enveloppes"],"c":["facture","recu"]},"grossiste":{"f":"commerce","p":["carnets","entetes","enveloppes","cartes","chemises"],"c":["facture","bl","bc","devis","recu"]},"librairie":{"f":"commerce","p":["carnets","cartes","blocs","entetes"],"c":["facture","bl","bc","recu"]},"fleuriste":{"f":"commerce","p":["cartes","carnets"],"c":["facture","recu"]},"garage-mecanique":{"f":"auto","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["reparation","devis","facture","recu"]},"carrosserie":{"f":"auto","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["reparation","devis","facture"]},"pieces-auto":{"f":"auto","p":["carnets","cartes","entetes","enveloppes"],"c":["facture","bl","bc","devis","recu"]},"location-voiture":{"f":"auto","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["recu","facture"]},"auto-ecole":{"f":"auto","p":["carnets","cartes","entetes","enveloppes","chemises"],"c":["recu"]},"lavage-auto":{"f":"auto","p":["cartes","carnets"],"c":["recu"]},"coiffure":{"f":"beaute","p":["cartes","carnets","blocs"],"c":["recu"]},"esthetique":{"f":"beaute","p":["cartes","carnets","blocs","entetes"],"c":["recu"]},"parfumerie":{"f":"beaute","p":["cartes","carnets","blocs"],"c":["facture","recu"]},"salle-sport":{"f":"beaute","p":["cartes","carnets","entetes","enveloppes"],"c":["recu"]},"services-informatiques":{"f":"informatique","p":["entetes","enveloppes","cartes","chemises","carnets","blocs"],"c":["intervention","devis","facture","bl"]},"agence-web":{"f":"informatique","p":["entetes","enveloppes","cartes","chemises","blocs","carnets"],"c":["devis","facture"]},"telephonie":{"f":"informatique","p":["cartes","carnets"],"c":["intervention","facture","recu"]},"photographe":{"f":"informatique","p":["cartes","entetes","enveloppes","chemises","carnets"],"c":["devis","facture","recu"]},"exploitation-agricole":{"f":"agriculture","p":["carnets","cartes","entetes","enveloppes"],"c":["bl","facture","recu"]},"huilerie":{"f":"agriculture","p":["carnets","cartes","entetes","enveloppes"],"c":["recu","bl","facture"]},"dattes":{"f":"agriculture","p":["carnets","cartes","entetes","enveloppes"],"c":["bl","facture","bc"]},"elevage":{"f":"agriculture","p":["carnets","cartes"],"c":["bl","facture","recu"]},"pepiniere":{"f":"agriculture","p":["carnets","cartes"],"c":["facture","devis","bl","recu"]},"apiculture":{"f":"agriculture","p":["cartes","carnets"],"c":["facture","recu"]}}}; /* PERTINENCE:fin */
+/* PERTINENCE:debut */ const PERTINENCE = {"familles":{"medical":{"p":["ordonnances","certificats","cartes","entetes","enveloppes","fiches","blocs","chemises","carnets","depliants","pochettes","etiquettes","flyers","affiches","garanties","boncadeaux"],"c":["recu","devis","facture","bc"]},"transport":{"p":["carnets","cartes","entetes","enveloppes","chemises","colis","depliants","flyers","affiches"],"c":["bl","facture","mission","recu","devis"]},"btp":{"p":["cartes","entetes","enveloppes","chemises","carnets","blocs","flyers","depliants","autocollants","affiches"],"c":["devis","facture","bl","bc","intervention","recu"]},"restaurant":{"p":["carnets","cartes","blocs","entetes","enveloppes","menus","depliants","flyers","chevalets","sets","minimenus","boncadeaux","etiquettes","chemises","bandes","portecartes","accroches","tombola"],"c":["salle","facture","recu","bl","devis","bc"]},"commerce":{"p":["carnets","cartes","entetes","enveloppes","blocs","flyers","affiches","etiquettes","boncadeaux","garanties","colis","depliants","chemises"],"c":["facture","bl","bc","recu","devis"]},"auto":{"p":["carnets","cartes","entetes","enveloppes","chemises","flyers","autocollants","etiqcles","garanties","depliants","attestations","affiches"],"c":["reparation","devis","facture","recu","bl","bc"]},"beaute":{"p":["cartes","blocs","entetes","enveloppes","carnets","boncadeaux","flyers","depliants","etiquettes","affiches"],"c":["recu","facture"]},"conseil":{"p":["cartes","entetes","enveloppes","chemises","blocs","carnets","depliants","flyers","affiches","attestations"],"c":["facture","recu","devis"]},"informatique":{"p":["cartes","entetes","enveloppes","chemises","blocs","carnets","depliants","flyers","garanties","autocollants","affiches","boncadeaux"],"c":["intervention","devis","facture","bl","recu"]},"avocat":{"p":["entetes","cartes","enveloppes","chemises","blocs","carnets"],"c":["recu","facture","devis"]},"agriculture":{"p":["cartes","entetes","enveloppes","carnets","etiquettes","flyers","depliants","colis"],"c":["bl","facture","recu","bc","devis"]}},"specialites":{"medecin-generaliste":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","blocs","chemises","carnets"],"c":["recu"]},"dentiste":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","blocs","carnets"],"c":["recu","devis"]},"cardiologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","carnets"],"c":["recu"]},"pediatre":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","blocs","carnets"],"c":["recu"]},"gynecologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","chemises","carnets"],"c":["recu"]},"ophtalmologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"dermatologue":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"orl":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"kinesitherapeute":{"f":"medical","p":["fiches","cartes","depliants","entetes","enveloppes","blocs","carnets"],"c":["recu"]},"psychiatre":{"f":"medical","p":["ordonnances","certificats","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"laboratoire":{"f":"medical","p":["entetes","enveloppes","depliants","cartes","chemises","blocs","carnets"],"c":["recu","facture"]},"radiologie":{"f":"medical","p":["pochettes","depliants","entetes","enveloppes","cartes","carnets"],"c":["recu","facture"]},"pharmacie":{"f":"medical","p":["cartes","entetes","etiquettes","flyers","enveloppes","blocs","carnets"],"c":["facture","bc","recu"]},"infirmier":{"f":"medical","p":["fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"sage-femme":{"f":"medical","p":["fiches","cartes","entetes","enveloppes","carnets"],"c":["recu"]},"clinique":{"f":"medical","p":["entetes","enveloppes","pochettes","depliants","affiches","ordonnances","certificats","fiches","chemises","cartes","blocs","carnets"],"c":["facture","recu","bc"]},"opticien":{"f":"medical","p":["cartes","entetes","garanties","flyers","boncadeaux","enveloppes","blocs","carnets"],"c":["facture","devis","bc","recu"]},"veterinaire":{"f":"medical","p":["ordonnances","certificats","etiquettes","fiches","cartes","entetes","enveloppes","carnets"],"c":["recu","facture"]},"avocat":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"notaire":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"huissier":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","carnets"],"c":["recu","facture"]},"conseil-juridique":{"f":"avocat","p":["entetes","enveloppes","chemises","cartes","blocs","carnets"],"c":["facture","devis"]},"expert-comptable":{"f":"conseil","p":["entetes","enveloppes","depliants","chemises","cartes","blocs","carnets"],"c":["facture","recu"]},"assurance":{"f":"conseil","p":["entetes","enveloppes","depliants","flyers","chemises","cartes","blocs","carnets"],"c":["recu"]},"immobilier":{"f":"conseil","p":["cartes","entetes","affiches","depliants","flyers","enveloppes","chemises","blocs","carnets"],"c":["recu"]},"agence-voyage":{"f":"conseil","p":["cartes","entetes","depliants","flyers","affiches","enveloppes","chemises","blocs","carnets"],"c":["facture","devis","recu"]},"formation":{"f":"conseil","p":["entetes","enveloppes","attestations","depliants","flyers","affiches","chemises","cartes","blocs","carnets"],"c":["recu","facture"]},"association":{"f":"conseil","p":["entetes","enveloppes","affiches","flyers","attestations","cartes","blocs","carnets"],"c":["recu"]},"bureau-etudes":{"f":"conseil","p":["entetes","enveloppes","depliants","chemises","cartes","blocs","carnets"],"c":["devis","facture"]},"transport-marchandises":{"f":"transport","p":["carnets","cartes","colis","depliants","entetes","enveloppes","chemises"],"c":["bl","facture","mission","recu"]},"transit":{"f":"transport","p":["carnets","entetes","colis","depliants","enveloppes","chemises","cartes"],"c":["bl","facture","devis"]},"taxi-louage":{"f":"transport","p":["carnets","cartes"],"c":["recu"]},"demenagement":{"f":"transport","p":["carnets","cartes","flyers","colis","affiches","entetes","enveloppes"],"c":["devis","facture","bl","recu"]},"livraison":{"f":"transport","p":["carnets","cartes","colis","flyers","entetes","enveloppes"],"c":["bl","recu","facture"]},"entreprise-batiment":{"f":"btp","p":["carnets","entetes","depliants","enveloppes","chemises","cartes","blocs"],"c":["devis","facture","bl","bc","intervention"]},"architecte":{"f":"btp","p":["entetes","enveloppes","depliants","chemises","cartes","blocs","carnets"],"c":["facture","devis"]},"electricien":{"f":"btp","p":["carnets","cartes","autocollants","flyers","entetes","enveloppes"],"c":["intervention","devis","facture"]},"plombier":{"f":"btp","p":["carnets","cartes","autocollants","flyers","entetes","enveloppes"],"c":["intervention","devis","facture"]},"menuiserie":{"f":"btp","p":["carnets","cartes","flyers","depliants","entetes","enveloppes"],"c":["devis","facture","bl"]},"peinture-decoration":{"f":"btp","p":["carnets","cartes","flyers","entetes","enveloppes"],"c":["devis","facture","intervention"]},"materiaux":{"f":"btp","p":["carnets","cartes","flyers","depliants","affiches","entetes","enveloppes","blocs"],"c":["bl","facture","bc","devis","recu"]},"restaurant":{"f":"restaurant","p":["carnets","cartes","menus","chevalets","minimenus","sets","depliants","flyers","boncadeaux","blocs","entetes","enveloppes"],"c":["salle","facture","recu"]},"cafe":{"f":"restaurant","p":["carnets","cartes","menus","chevalets","minimenus","sets","flyers","blocs"],"c":["salle","recu"]},"patisserie":{"f":"restaurant","p":["carnets","cartes","etiquettes","depliants","flyers","blocs","entetes"],"c":["facture","bl","recu"]},"traiteur":{"f":"restaurant","p":["carnets","cartes","depliants","menus","flyers","etiquettes","entetes","enveloppes","chemises"],"c":["devis","facture","recu"]},"fast-food":{"f":"restaurant","p":["carnets","cartes","chevalets","depliants","sets","flyers","menus"],"c":["salle","recu"]},"hotel":{"f":"restaurant","p":["entetes","enveloppes","bandes","portecartes","accroches","tombola","chevalets","minimenus","menus","sets","depliants","boncadeaux","cartes","blocs","chemises","carnets"],"c":["facture","recu","bc"]},"alimentation":{"f":"commerce","p":["carnets","cartes","flyers","affiches","etiquettes"],"c":["facture","bl","bc","recu"]},"boutique":{"f":"commerce","p":["cartes","carnets","boncadeaux","flyers","affiches","blocs"],"c":["facture","recu"]},"bijouterie":{"f":"commerce","p":["cartes","carnets","garanties","boncadeaux","flyers","entetes","enveloppes"],"c":["facture","recu"]},"grossiste":{"f":"commerce","p":["carnets","entetes","colis","depliants","flyers","enveloppes","cartes","chemises"],"c":["facture","bl","bc","devis","recu"]},"librairie":{"f":"commerce","p":["carnets","cartes","flyers","affiches","etiquettes","blocs","entetes"],"c":["facture","bl","bc","recu"]},"fleuriste":{"f":"commerce","p":["cartes","carnets","boncadeaux","flyers","etiquettes"],"c":["facture","recu"]},"garage-mecanique":{"f":"auto","p":["carnets","cartes","autocollants","etiqcles","flyers","entetes","enveloppes","chemises"],"c":["reparation","devis","facture","recu"]},"carrosserie":{"f":"auto","p":["carnets","cartes","etiqcles","flyers","entetes","enveloppes","chemises"],"c":["reparation","devis","facture"]},"pieces-auto":{"f":"auto","p":["carnets","cartes","garanties","autocollants","flyers","entetes","enveloppes"],"c":["facture","bl","bc","devis","recu"]},"location-voiture":{"f":"auto","p":["carnets","cartes","flyers","depliants","entetes","enveloppes","chemises"],"c":["recu","facture"]},"auto-ecole":{"f":"auto","p":["carnets","cartes","attestations","flyers","affiches","entetes","enveloppes","chemises"],"c":["recu"]},"lavage-auto":{"f":"auto","p":["cartes","carnets","flyers"],"c":["recu"]},"coiffure":{"f":"beaute","p":["cartes","carnets","boncadeaux","flyers","blocs"],"c":["recu"]},"esthetique":{"f":"beaute","p":["cartes","carnets","boncadeaux","depliants","blocs","entetes"],"c":["recu"]},"parfumerie":{"f":"beaute","p":["cartes","carnets","boncadeaux","etiquettes","flyers","blocs"],"c":["facture","recu"]},"salle-sport":{"f":"beaute","p":["cartes","carnets","flyers","affiches","depliants","entetes","enveloppes"],"c":["recu"]},"services-informatiques":{"f":"informatique","p":["entetes","enveloppes","garanties","autocollants","depliants","cartes","chemises","carnets","blocs"],"c":["intervention","devis","facture","bl"]},"agence-web":{"f":"informatique","p":["entetes","enveloppes","depliants","flyers","cartes","chemises","blocs","carnets"],"c":["devis","facture"]},"telephonie":{"f":"informatique","p":["cartes","carnets","garanties","flyers","affiches"],"c":["intervention","facture","recu"]},"photographe":{"f":"informatique","p":["cartes","entetes","boncadeaux","depliants","flyers","enveloppes","chemises","carnets"],"c":["devis","facture","recu"]},"exploitation-agricole":{"f":"agriculture","p":["carnets","cartes","etiquettes","entetes","enveloppes"],"c":["bl","facture","recu"]},"huilerie":{"f":"agriculture","p":["carnets","cartes","etiquettes","depliants","flyers","entetes","enveloppes"],"c":["recu","bl","facture"]},"dattes":{"f":"agriculture","p":["carnets","cartes","etiquettes","colis","entetes","enveloppes"],"c":["bl","facture","bc"]},"elevage":{"f":"agriculture","p":["carnets","cartes"],"c":["bl","facture","recu"]},"pepiniere":{"f":"agriculture","p":["carnets","cartes","etiquettes","flyers"],"c":["facture","devis","bl","recu"]},"apiculture":{"f":"agriculture","p":["cartes","carnets","etiquettes","flyers"],"c":["facture","recu"]}}}; /* PERTINENCE:fin */
 let specialite = null, tousProduits = false, docChoisi = false;
 /* Produits et documents utiles au métier choisi (tout reste accessible par « Tous les produits ») */
 const produitsUtiles = (met) => { const S = specialite && PERTINENCE.specialites[specialite]; if (S && S.f === met) return S.p; const F = PERTINENCE.familles[met]; return F ? F.p : Object.keys(PRODUITS); };
@@ -2512,6 +2512,275 @@ const PRODUITS = {
     quoi:(e) => `Carnets ${DOCS[e.doc]} ${e.format}, ${e.plis} feuillets, numérotés perforés${e.numero?' dès n° '+e.numero:''} · design « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="12" y="5" width="24" height="32" rx="2" fill="#F4E28A"/><rect x="10" y="7" width="24" height="32" rx="2" fill="#9CC8F0"/><rect x="8" y="9" width="24" height="32" rx="2" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="11" y="13" width="18" height="3.6" rx="1" fill="#0BA894"/><rect x="11" y="20" width="18" height="1.4" fill="#9AA0A8"/><rect x="11" y="24" width="18" height="1.4" fill="#9AA0A8"/><rect x="11" y="28" width="18" height="1.4" fill="#9AA0A8"/></svg>'},
 };
+/* ============ Imprimés de métier (hôtel, restauration, commerce, santé…) : même identité que l'en-tête du même numéro ============
+   Chaque dessin est fait sur une page « virtuelle » : 210 de large pour un format en hauteur, 148 de haut pour un format en largeur,
+   puis réduit au format réel. Les décors des en-têtes (cfg.orn) s'adaptent ainsi à tous les formats. */
+const IMP_AR = (cfg) => POLICES[AR_DE[cfg.ff] || 'cairo'] || POLICES.cairo;
+const arI = (x, y, t, size, cfg, o={}) => txtAr(x, y, t, size, {...o, ff:IMP_AR(cfg)});
+/* Texte sur plusieurs lignes (coupure approximative au nombre de caractères) */
+function paragraphe(x, y, w, texte, size, o={}){
+  const n = Math.max(6, Math.floor(w / (size * (o.w >= 600 ? 0.6 : 0.53)))), L = [];
+  String(texte || '').split('\n').forEach(par => { let l = ''; par.split(/\s+/).filter(Boolean).forEach(m => { if ((l + ' ' + m).trim().length > n && l) { L.push(l); l = m; } else l = (l + ' ' + m).trim(); }); L.push(l); });
+  const lignesMax = o.lignes ? L.slice(0, o.lignes) : L, pas = size * (o.interligne || 1.42);
+  const svg = lignesMax.map((l, i) => tc(o.anchor === 'middle' ? x + w/2 : o.anchor === 'end' ? x + w : x, y + i*pas, l, size, {ff:o.ff, w:o.w, fill:o.fill || '#333', anchor:o.anchor, max:w})).join('');
+  return {svg, y: y + lignesMax.length * pas};
+}
+/* Panneau : décor de l'en-tête (facultatif) + identité en tête ; renvoie le svg, la ligne sous l'en-tête et les marges */
+function identite(f, c, a, cfg, Z, o={}){
+  const z = {h:0, g:0, d:0, b:0, ...(o.decor === false ? {} : (cfg.zone || {}))}, M = o.M ?? PM, x0 = M + z.g, x1 = Z.W - M - z.d;
+  const ff = POLICES[cfg.ff] || MS, aT = lisible(a), s = o.s || 1, nom = cfg.maj ? maj(f.societe) : f.societe;
+  let svg = o.decor === false || !cfg.orn ? '' : cfg.orn(c, a, f, {W:Z.W, H:Z.H, M});
+  const bande = o.decor !== false && cfg.tete === 'bande' && cfg.bande;
+  const t = o.centre ? 'centre' : bande ? 'bande' : (cfg.tete === 'droite' ? 'droite' : cfg.tete === 'centre' ? 'centre' : 'gauche');
+  const y0 = Math.max(o.y0 ?? ((cfg.y0 || 16) + z.h), o.decor !== false && cfg.bande && t !== 'bande' ? cfg.bande + 6 : 0);   // sous le bandeau du modèle
+  let bas;
+  if (t === 'bande') { const yy = cfg.bande/2; svg += logo(f, x0, yy - 9*s, 18*s, c, c) + tc(x0 + 23*s, yy + 0.5*s, nom, 6*s, {ff, w:700, fill:'#fff', max:x1-x0-25*s}) + tc(x0 + 23*s, yy + 5.8*s, f.activite, 3*s, {fill:'#ffffffcc', max:x1-x0-25*s}); bas = cfg.bande + 6; }
+  else if (t === 'centre') { const mid = (x0 + x1)/2; svg += logo(f, mid - 11*s, y0, 22*s, c) + tc(mid, y0 + 31*s, nom, 6.4*s, {ff, w:700, fill:c, anchor:'middle', max:x1-x0, ls:cfg.maj ? 0.8 : 0}) + tc(mid, y0 + 37*s, f.activite, 3.1*s, {anchor:'middle', fill:aT, max:x1-x0}); bas = y0 + 41*s; }
+  else if (t === 'droite') { svg += logo(f, x1 - 20*s, y0, 20*s, c) + tc(x0, y0 + 8.5*s, nom, 6.4*s, {ff, w:700, fill:c, max:x1-x0-25*s}) + tc(x0, y0 + 14.2*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-25*s}); bas = y0 + 24*s; }
+  else { svg += logo(f, x0, y0, 20*s, c) + tc(x0 + 25*s, y0 + 8.5*s, nom, 6.2*s, {ff, w:700, fill:c, max:x1-x0-27*s}) + tc(x0 + 25*s, y0 + 14.2*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-27*s}); bas = y0 + 24*s; }
+  return {svg, bas, x0, x1, ff, aT};
+}
+/* Pied : bande de couleur du modèle si elle existe, sinon filet + coordonnées */
+function piedImp(f, c, a, cfg, Z, x0, x1, o={}){
+  const s = o.s || 1, quoi = (o.quoi || ['adresse','tel','email','site']).map(k => f[k]).filter(Boolean).join('   ·   ');
+  if (o.decor !== false && cfg.pied === 'bande' && cfg.piedH) return {svg: tc(Z.W/2, Z.H - cfg.piedH/2 + 1.2*s, quoi, 2.7*s, {anchor:'middle', fill:'#fff', max:Z.W - 2*PM}), haut: Z.H - cfg.piedH - 4};
+  const yb = Z.H - (o.bas ?? 12) - (o.decor === false ? 0 : (cfg.zone && cfg.zone.b) || 0);
+  return {svg: `<rect x="${x0}" y="${yb - 7*s}" width="${x1 - x0}" height="${0.3*s}" fill="${cfg.filet || c}"/>` + tc((x0 + x1)/2, yb - 2*s, quoi, 2.6*s, {anchor:'middle', fill:'#555', max:x1 - x0}), haut: yb - 10*s};
+}
+/* Ligne à remplir à la main : libellé français, pointillés, libellé arabe */
+function ligneRemplir(x0, x1, y, fr, ar, cfg, c, s=1){
+  const lf = fr ? fr.length * 3.2*s*0.56 + 3*s : 0, la = ar ? ar.length * 3.2*s*0.5 + 3*s : 0;
+  return tc(x0, y, fr, 3.2*s, {w:600, fill:c}) + `<line x1="${x0 + lf}" y1="${y + 0.8*s}" x2="${x1 - la}" y2="${y + 0.8*s}" stroke="${c}" stroke-opacity=".55" stroke-width="${0.35*s}" stroke-dasharray="${0.6*s} ${0.9*s}"/>` + (ar ? arI(x1, y, ar, 3.2*s, cfg, {bold:true, fill:c}) : '');
+}
+const repere = (svg) => `<g class="repere">${svg}</g>`;              // vu à l'écran, jamais imprimé (découpe, pli, perforation)
+const numeroImp = (svg) => `<g class="numero">${svg}</g>`;           // posé par le numéroteur : sur l'aperçu, pas sur les plaques
+const pliV = (x, H) => repere(`<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="#9AA0A8" stroke-width="0.35" stroke-dasharray="2 1.6"/>`);
+const pliH = (y, W) => repere(`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#9AA0A8" stroke-width="0.35" stroke-dasharray="2 1.6"/>`);
+const panneau = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+const tourne = (W, H, inner) => `<g transform="rotate(180 ${W/2} ${H/2})">${inner}</g>`;
+/* Menu : « # Titre » ou « Titre : » = rubrique ; « Plat - 12 DT » ou « Plat ; 12 » = plat et prix */
+function carteMenu(texte, x0, x1, y0, yMax, c, a, ff){
+  const L = String(texte || '').split('\n').map(l => l.trim()).filter(Boolean); let y = y0, svg = '', col = 0;
+  const larg = x1 - x0, deux = L.length > 18, w = deux ? (larg - 10)/2 : larg;
+  for (const l of L) {
+    const xa = x0 + col*(w + 10), titre = /^#/.test(l) || /:\s*$/.test(l);
+    const pasL = titre ? 13 : 8;
+    if (y + pasL > yMax) { if (deux && col === 0) { col = 1; y = y0; } else break; }
+    const xb = x0 + col*(w + 10);
+    if (titre) { svg += tc(xb, y + 7, l.replace(/^#\s*/, '').replace(/:\s*$/, ''), 6, {ff, w:700, fill:c, max:w}) + `<rect x="${xb}" y="${y + 9.5}" width="16" height="0.7" fill="${a}"/>`; y += 15; }
+    else { const m = l.match(/^(.*?)\s*[-;–|]\s*([\d.,]+\s*(DT|TND|د\.?ت)?)\s*$/); const nom = m ? m[1] : l, prix = m ? m[2] : '';
+      svg += tc(xb, y + 5, nom, 4.4, {fill:'#222', max:w - (prix ? 24 : 0)}) + (prix ? tc(xb + w, y + 5, prix, 4.4, {w:700, fill:c, anchor:'end'}) : ''); y += pasL; }
+  }
+  return svg;
+}
+const DEF_CARTE = 'Entrées :\nSalade méchouia - 9 DT\nBrik à l’œuf - 6 DT\nChorba frik - 7 DT\nPlats :\nCouscous au poisson - 28 DT\nOjja merguez - 16 DT\nGrillade mixte - 32 DT\nDesserts :\nAssida zgougou - 8 DT\nSalade de fruits - 7 DT\nBoissons :\nCitronnade - 5 DT\nThé à la menthe - 3 DT';
+const DEF_TEXTE = 'Qui sommes-nous\nUne équipe à votre service depuis plus de dix ans, avec le sens du détail et des prix justes.\n\nNos services\nConseil, devis rapide et suivi personnalisé de chaque client.\n\nPourquoi nous choisir\nDes délais tenus, un travail soigné et une équipe qui répond au téléphone.';
+Object.assign(COMMUN, {slogan:'Bienvenue chez nous', texte:DEF_TEXTE, carte:DEF_CARTE, evenement:'Grande tombola', tirage:'Tirage le 31 décembre à 22 h', prix_billet:'5 DT', lots:'1er lot : un séjour pour deux · 2e lot : un dîner', produit_nom:'Huile d’olive extra vierge', contenance:'1 litre', valeur:'100 DT', titre_doc:'Attestation de formation', conditions:'Valable 6 mois, non remboursable, non échangeable contre de l’argent.'});
+Object.assign(CHAMPS, {slogan:'Titre ou accroche', texte:'Votre texte (un titre puis le paragraphe, une ligne vide entre deux parties)', carte:'Votre carte : « Rubrique : » puis « Plat - prix », une ligne par plat',
+  evenement:'Nom de l’événement', tirage:'Date du tirage', prix_billet:'Prix du billet', lots:'Lots à gagner', produit_nom:'Nom du produit', contenance:'Poids ou contenance', valeur:'Valeur du bon', titre_doc:'Titre du document', conditions:'Conditions'});
+const CHAMPS_LONGS = ['texte', 'carte', 'lots', 'conditions'];
+
+/* ---- Les dessins, produit par produit (dimensions réelles en mm, dessin sur la page virtuelle) ---- */
+const FMT_POCHETTE = {'229':{W:229, H:324, nom:'22,9 × 32,4 cm', d:'Compte rendu à plat'}, '250':{W:250, H:350, nom:'25 × 35 cm', d:'Films et CD'}, '300':{W:300, H:400, nom:'30 × 40 cm', d:'Grands films IRM'}, 'A3':{W:297, H:420, nom:'A3 (29,7 × 42 cm)', d:'Pochette patient, carton rigide'}};
+const fmtPochette = (e) => FMT_POCHETTE[e.format] ? e.format : '250';
+const DESSINS_IMP = {
+  pochettes:(f, c, a, cfg, e) => { const F = FMT_POCHETTE[fmtPochette(e)], Z = {W:210, H:210*F.H/F.W};
+    const I = identite(f, c, a, cfg, Z, {decor:false, M:20, y0:22}), p = piedImp(f, c, a, cfg, Z, I.x0, I.x1, {decor:false, bas:20});
+    const ar = f.societe_ar ? arI(I.x1, I.bas + 14, f.societe_ar, 5.2, cfg, {bold:true, fill:c, max:90}) + arI(I.x1, I.bas + 21, f.activite_ar, 3.2, cfg, {fill:I.aT, max:90}) : '';
+    const y = Z.H*0.54, lig = [['Patient','المريض(ة)'],['Examen','الفحص'],['Date','التاريخ'],['Médecin','الطبيب(ة)']].map(([fr, arb], i) => ligneRemplir(I.x0, I.x1, y + i*16, fr + ' :', arb, cfg, c, 1.3)).join('');
+    return {Z, svg: I.svg + ar + `<rect x="${I.x0}" y="${I.bas + 4}" width="${I.x1 - I.x0}" height="0.5" fill="${a}"/>` + lig + p.svg}; },
+  bandes:(f, c, a, cfg) => { const Z = {W:888, H:148}, ff = POLICES[cfg.ff] || MS;
+    return {Z, svg: logo(f, 40, 34, 80, c) + tc(140, 66, cfg.maj ? maj(f.societe) : f.societe, 16, {ff, w:700, fill:c, max:230}) + tc(140, 90, f.activite, 9, {fill:c, max:230})
+      + `<rect x="398" y="30" width="1.4" height="88" fill="${c}"/>` + tc(594, 74, 'DÉSINFECTÉ', 34, {ff, w:700, fill:c, anchor:'middle', ls:3, max:340}) + tc(594, 104, 'SANITIZED  ·  DESINFIZIERT  ·  DISINFETTATO', 9.5, {fill:c, anchor:'middle', max:340})
+      + `<rect x="790" y="30" width="1.4" height="88" fill="${c}"/>` + arI(840, 86, 'معقّم', 30, cfg, {bold:true, fill:c, anchor:'middle'})}; },
+  portecartes:(f, c, a, cfg) => { const Z = {W:444, H:148}, P = {W:222, H:148}, ff = POLICES[cfg.ff] || MS;
+    const dos = identite(f, c, a, cfg, P, {decor:false, y0:18}), pd = piedImp(f, c, a, cfg, P, dos.x0, dos.x1, {decor:false, quoi:['tel','email','site']});
+    const verso = dos.svg + tc(P.W/2, 80, 'Bon séjour', 11, {ff, w:600, fill:c, anchor:'middle'}) + tc(P.W/2, 92, 'Enjoy your stay', 5, {fill:dos.aT, anchor:'middle'}) + arI(P.W/2, 106, 'إقامة طيبة', 7, cfg, {bold:true, fill:c, anchor:'middle'}) + pd.svg;
+    const I = identite(f, c, a, cfg, P, {centre:true, y0:18});
+    const face = I.svg + tc(P.W/2, I.bas + 16, 'VOTRE CHAMBRE  ·  YOUR ROOM', 4.4, {w:700, ls:1, fill:I.aT, anchor:'middle'}) + arI(P.W/2, I.bas + 26, 'غرفتكم', 6, cfg, {bold:true, fill:c, anchor:'middle'})
+      + `<rect x="${P.W/2 - 38}" y="${I.bas + 31}" width="76" height="20" rx="3" fill="none" stroke="${c}" stroke-width="0.8"/>` + tc(P.W/2 - 32, I.bas + 44, 'N°', 6, {w:700, fill:c});
+    return {Z, svg: panneau(0, 0, verso) + panneau(222, 0, face) + pliV(222, 148)}; },
+  accroches:(f, c, a, cfg, e, face) => { const Z = {W:210, H:513}, ff = POLICES[cfg.ff] || MS, ver = face === 'verso';
+    const trou = repere(`<circle cx="105" cy="78" r="40" fill="#fff" stroke="#9AA0A8" stroke-width="0.6" stroke-dasharray="3 2"/><path d="M137 54L196 0" stroke="#9AA0A8" stroke-width="0.6" stroke-dasharray="3 2"/>`);
+    const fondC = ver ? '' : `<rect width="210" height="513" fill="${c}"/><rect y="470" width="210" height="43" fill="${a}"/>`, tx = ver ? c : '#fff';
+    const [l1, l2, en, arb] = ver ? ['CHAMBRE', 'À FAIRE', 'Please make up the room', 'الرجاء تنظيف الغرفة'] : ['NE PAS', 'DÉRANGER', 'Do not disturb', 'الرجاء عدم الإزعاج'];
+    const deco = ver && cfg.orn ? cfg.orn(c, a, f, {W:210, H:513, M:PM}) : '';
+    return {Z, svg: fondC + deco + trou + tc(105, 196, l1, 26, {ff, w:700, fill:tx, anchor:'middle', ls:2, max:180}) + tc(105, 228, l2, 26, {ff, w:700, fill:tx, anchor:'middle', ls:2, max:180})
+      + `<rect x="80" y="244" width="50" height="1.2" fill="${ver ? a : '#fff'}"/>` + tc(105, 270, en, 11, {fill:tx, anchor:'middle', max:180}) + arI(105, 300, arb, 15, cfg, {bold:true, fill:tx, anchor:'middle', max:180})
+      + logo(f, 87, 370, 36, c, ver ? null : c) + tc(105, 428, cfg.maj ? maj(f.societe) : f.societe, 11, {ff, w:700, fill:tx, anchor:'middle', max:180}) + tc(105, 442, f.activite, 6, {fill: ver ? '#555' : '#ffffffcc', anchor:'middle', max:180})}; },
+  tombola:(f, c, a, cfg, e) => { const Z = {W:411, H:148}, ff = POLICES[cfg.ff] || MS, num = String(e.numero || '0001').padStart(4, '0');
+    const souche = tc(12, 24, 'SOUCHE', 6, {w:700, ls:1, fill:c}) + numeroImp(txt(98, 24, 'N° ' + num, 7, {bold:true, anchor:'end', fill:'#C0392B'})) + tc(12, 38, f.evenement, 5, {fill:'#444', max:86})
+      + ['Nom', 'Téléphone', 'Chambre ou adresse'].map((k, i) => tc(12, 66 + i*22, k, 4.4, {w:600, fill:c}) + `<line x1="12" y1="${76 + i*22}" x2="98" y2="${76 + i*22}" stroke="#9AA0A8" stroke-width="0.4" stroke-dasharray="1 1.4"/>`).join('');
+    const B = {W:301, H:148}, I = identite(f, c, a, cfg, B, {s:0.9});
+    const billet = I.svg + tc(I.x0, I.bas + 22, maj(f.evenement || 'Tombola'), 17, {ff, w:700, fill:c, max:I.x1 - I.x0 - 40}) + tc(I.x0, I.bas + 33, f.tirage, 6, {fill:I.aT, max:I.x1 - I.x0})
+      + paragraphe(I.x0, I.bas + 45, I.x1 - I.x0 - 70, f.lots, 4.6, {fill:'#444', lignes:3}).svg
+      + `<rect x="${I.x1 - 60}" y="${B.H - 44}" width="60" height="24" rx="3" fill="${c}"/>` + tc(I.x1 - 30, B.H - 28, f.prix_billet, 9, {w:700, fill:'#fff', anchor:'middle', max:54})
+      + numeroImp(txt(I.x1, B.H - 50, 'N° ' + num, 8, {bold:true, anchor:'end', fill:'#C0392B'})) + arI(I.x0 + 120, B.H - 22, 'حظ سعيد', 7, cfg, {bold:true, fill:c, anchor:'start'});
+    return {Z, svg: souche + panneau(110, 0, billet) + pliV(110, 148)}; },
+  chevalets:(f, c, a, cfg) => { const Z = {W:210, H:651}, P = {W:210, H:294}, ff = POLICES[cfg.ff] || MS;
+    const face = () => { const I = identite(f, c, a, cfg, P, {centre:true, s:0.9}), q = 104;
+      return I.svg + tc(105, I.bas + 16, 'Scannez notre menu', 11, {ff, w:700, fill:c, anchor:'middle', max:170}) + tc(105, I.bas + 26, 'Scan for our menu  ·  Scannen Sie unser Menü', 5, {fill:I.aT, anchor:'middle', max:170})
+        + `<rect x="${105 - q/2 - 6}" y="${I.bas + 34}" width="${q + 12}" height="${q + 12}" rx="6" fill="#fff" stroke="${c}" stroke-width="1"/>` + qrFactice(105 - q/2, I.bas + 40, q, '#16181D')
+        + arI(105, I.bas + q + 62, 'امسح الرمز لمشاهدة القائمة', 7.5, cfg, {bold:true, fill:c, anchor:'middle', max:170}); };
+    return {Z, svg: tourne(210, 294, face()) + panneau(0, 294, face()) + `<rect y="588" width="210" height="63" fill="#fff"/>` + pliH(294, 210) + pliH(588, 210)}; },
+  minimenus:(f, c, a, cfg, e, face) => { const Z = {W:210, H:148}, P = {W:105, H:148}, ff = POLICES[cfg.ff] || MS;
+    if (face === 'verso') { const q = 62;
+      return {Z, svg: tc(52.5, 60, 'Bienvenue', 10, {ff, w:600, fill:c, anchor:'middle'}) + tc(52.5, 72, 'Welcome  ·  Willkommen', 4.2, {fill:c, anchor:'middle'}) + arI(52.5, 86, 'مرحبا بكم', 7, cfg, {bold:true, fill:c, anchor:'middle'})
+        + tc(157.5, 26, 'Scannez pour voir le menu', 5.4, {w:700, fill:c, anchor:'middle', max:90}) + tc(157.5, 33, 'Scan to see the menu', 3.6, {fill:c, anchor:'middle'})
+        + qrFactice(157.5 - q/2, 40, q, c) + arI(157.5, 116, 'امسح الرمز لمشاهدة القائمة', 4.6, cfg, {bold:true, fill:c, anchor:'middle', max:90}) + pliV(105, 148)}; }
+    const I = identite(f, c, a, cfg, P, {centre:true, s:0.8, M:12}), d = identite(f, c, a, cfg, P, {decor:false, centre:true, s:0.6, M:12, y0:30});
+    const couv = I.svg + tc(52.5, I.bas + 26, 'MENU', 16, {ff, w:700, fill:c, anchor:'middle', ls:3}) + arI(52.5, I.bas + 40, 'قائمة الطعام', 7, cfg, {bold:true, fill:I.aT, anchor:'middle'});
+    const dos = d.svg + paragraphe(14, 92, 77, [f.adresse, f.tel, f.email, f.site].filter(Boolean).join('\n'), 3.4, {anchor:'middle', fill:'#555'}).svg + tc(52.5, 132, 'Merci de votre visite', 4.2, {ff, w:600, fill:c, anchor:'middle'});
+    return {Z, svg: panneau(0, 0, dos) + panneau(105, 0, couv) + pliV(105, 148)}; },
+  sets:(f, c, a, cfg) => { const Z = {W:209.3, H:148}, ff = POLICES[cfg.ff] || MS, I = identite(f, c, a, cfg, Z, {centre:true, s:0.8, y0:10}), p = piedImp(f, c, a, cfg, Z, I.x0, I.x1, {s:0.8, bas:8});
+    return {Z, svg: I.svg + tc(Z.W/2, I.bas + 14, f.slogan, 9, {ff, w:600, fill:c, anchor:'middle', max:150})
+      + tc(Z.W/2, p.haut - 2, 'Bon appétit  ·  Enjoy your meal', 4, {fill:I.aT, anchor:'middle'}) + arI(Z.W/2, p.haut - 9, 'شهية طيبة', 5, cfg, {bold:true, fill:c, anchor:'middle'}) + p.svg}; },
+  menus:(f, c, a, cfg, e, face) => { const Z = {W:210, H:297}, ff = POLICES[cfg.ff] || MS;
+    if (face === 'verso') { const I = identite(f, c, a, cfg, Z, {s:0.8}), p = piedImp(f, c, a, cfg, Z, I.x0, I.x1, {s:0.9});
+      return {Z, svg: I.svg + carteMenu(f.carte, I.x0, I.x1, I.bas + 10, p.haut - 4, c, a, ff) + p.svg}; }
+    const I = identite(f, c, a, cfg, Z, {centre:true, s:1.6, y0:70});
+    return {Z, svg: I.svg + tc(105, I.bas + 40, 'MENU', 30, {ff, w:700, fill:c, anchor:'middle', ls:6}) + arI(105, I.bas + 60, 'قائمة الطعام', 12, cfg, {bold:true, fill:I.aT, anchor:'middle'}) + tc(105, 270, [f.tel, f.adresse].filter(Boolean).join('   ·   '), 3.4, {fill:'#555', anchor:'middle', max:170})}; },
+  depliants:(f, c, a, cfg, e, face) => { const Z = {W:209.3, H:148}, P = {W:69.8, H:148}, ff = POLICES[cfg.ff] || MS;
+    const parts = String(f.texte || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => { const [t, ...r] = x.split('\n'); return {t, r:r.join(' ')}; });
+    const col = (q, M=8) => { let y = 20, s = ''; q.forEach(({t, r}) => { s += tc(M, y, t, 5, {ff, w:700, fill:c, max:P.W - 2*M}) + `<rect x="${M}" y="${y + 2.5}" width="10" height="0.6" fill="${a}"/>`; const pa = paragraphe(M, y + 10, P.W - 2*M, r, 3.3, {fill:'#333'}); s += pa.svg; y = pa.y + 8; }); return s; };
+    if (face === 'verso') return {Z, svg: [0, 1, 2].map(i => panneau(i*P.W, 0, col(parts.filter((_, k) => k % 3 === i)))).join('') + pliV(P.W, 148) + pliV(2*P.W, 148)};
+    const I = identite(f, c, a, cfg, P, {centre:true, s:0.62, M:8}), d = identite(f, c, a, cfg, P, {decor:false, centre:true, s:0.5, M:8, y0:24});
+    const couv = I.svg + paragraphe(I.x0, I.bas + 16, I.x1 - I.x0, f.slogan, 6.4, {ff, w:700, fill:c, anchor:'middle'}).svg;
+    const dos = d.svg + paragraphe(8, 86, P.W - 16, [f.adresse, f.tel, f.email, f.site].filter(Boolean).join('\n'), 3, {anchor:'middle', fill:'#555'}).svg;
+    return {Z, svg: panneau(0, 0, col(parts.slice(0, 1))) + panneau(P.W, 0, dos) + panneau(2*P.W, 0, couv) + pliV(P.W, 148) + pliV(2*P.W, 148)}; },
+  flyers:(f, c, a, cfg, e, face) => { const Z = {W:210, H:297.9}, ff = POLICES[cfg.ff] || MS, I = identite(f, c, a, cfg, Z), p = piedImp(f, c, a, cfg, Z, I.x0, I.x1);
+    if (face === 'verso') { let y = I.bas + 16, s = ''; String(f.texte || '').split(/\n\s*\n/).filter(x => x.trim()).forEach(x => { const [t, ...r] = x.trim().split('\n'); s += tc(I.x0, y, t, 7, {ff, w:700, fill:c, max:I.x1 - I.x0}); const pa = paragraphe(I.x0, y + 11, I.x1 - I.x0, r.join(' '), 4.6, {fill:'#333'}); s += pa.svg; y = pa.y + 10; });
+      return {Z, svg: I.svg + s + p.svg}; }
+    const t = paragraphe(I.x0, I.bas + 40, I.x1 - I.x0, f.slogan, 15, {ff, w:700, fill:c});
+    return {Z, svg: I.svg + t.svg + `<rect x="${I.x0}" y="${t.y}" width="24" height="1.6" fill="${a}"/>` + paragraphe(I.x0, t.y + 16, I.x1 - I.x0, String(f.texte || '').split(/\n\s*\n/)[0].split('\n').slice(1).join(' '), 5.2, {fill:'#333', lignes:6}).svg + p.svg}; },
+  affiches:(f, c, a, cfg) => { const Z = {W:210, H:297}, ff = POLICES[cfg.ff] || MS, I = identite(f, c, a, cfg, Z), p = piedImp(f, c, a, cfg, Z, I.x0, I.x1);
+    const t = paragraphe(I.x0, I.bas + 50, I.x1 - I.x0, f.slogan, 20, {ff, w:700, fill:c});
+    return {Z, svg: I.svg + t.svg + `<rect x="${I.x0}" y="${t.y - 4}" width="30" height="2" fill="${a}"/>` + paragraphe(I.x0, t.y + 14, I.x1 - I.x0, String(f.texte || '').split(/\n\s*\n/)[0].split('\n').slice(1).join(' '), 6, {fill:'#333', lignes:6}).svg + p.svg}; },
+  etiquettes:(f, c, a, cfg) => { const Z = {W:211, H:148}, ff = POLICES[cfg.ff] || MS, I = identite(f, c, a, cfg, Z, {s:1.1});
+    const t = paragraphe(I.x0, I.bas + 22, I.x1 - I.x0, f.produit_nom, 13, {ff, w:700, fill:c, lignes:2});
+    return {Z, svg: I.svg + t.svg + tc(I.x0, t.y + 6, f.contenance, 9, {w:600, fill:I.aT}) + tc(I.x0, Z.H - 14, [f.adresse, f.tel].filter(Boolean).join('   ·   '), 4.2, {fill:'#555', max:I.x1 - I.x0})}; },
+  autocollants:(f, c, a, cfg, e) => { const Z = {W:222, H:148}, ff = POLICES[cfg.ff] || MS, dep = e.modele === 'depannage';
+    const tete = logo(f, 14, 12, 30, c) + tc(52, 26, cfg.maj ? maj(f.societe) : f.societe, 10, {ff, w:700, fill:c, max:156}) + tc(52, 38, f.activite, 6, {fill:c, max:156}) + `<rect x="14" y="50" width="194" height="1" fill="${c}"/>`;
+    if (dep) return {Z, svg: tete + tc(111, 78, 'DÉPANNAGE  7 j / 7', 13, {w:700, fill:c, anchor:'middle', max:194}) + tc(111, 112, f.tel, 22, {w:700, fill:c, anchor:'middle', max:194}) + arI(111, 134, 'للتدخل السريع', 9, cfg, {bold:true, fill:c, anchor:'middle'})};
+    return {Z, svg: tete + tc(111, 74, 'PROCHAINE VIDANGE', 13, {w:700, fill:c, anchor:'middle', max:194}) + ligneRemplir(14, 208, 100, 'Le', '', cfg, c, 2.4) + ligneRemplir(14, 208, 126, 'À', 'km', cfg, c, 2.4) + tc(111, 142, f.tel, 6.4, {w:600, fill:c, anchor:'middle'})}; },
+  etiqcles:(f, c, a, cfg, e) => { const Z = {W:210, H:378}, ff = POLICES[cfg.ff] || MS, num = String(e.numero || '0001').padStart(4, '0');
+    return {Z, svg: repere(`<circle cx="105" cy="34" r="14" fill="#fff" stroke="#9AA0A8" stroke-width="1" stroke-dasharray="3 2"/>`) + logo(f, 75, 66, 60, c) + tc(105, 156, cfg.maj ? maj(f.societe) : f.societe, 15, {ff, w:700, fill:c, anchor:'middle', max:180})
+      + numeroImp(txt(105, 206, 'N° ' + num, 26, {bold:true, anchor:'middle', fill:'#C0392B'})) + ['Véhicule', 'Immatriculation', 'Date'].map((k, i) => ligneRemplir(16, 194, 252 + i*36, k, '', cfg, c, 3)).join('')}; },
+  colis:(f, c, a, cfg) => { const Z = {W:210, H:296}, I = identite(f, c, a, cfg, Z, {decor:false, M:14, y0:14});
+    const exp = tc(I.x0, I.bas + 4, 'EXPÉDITEUR', 4, {w:700, ls:1, fill:c}) + paragraphe(I.x0, I.bas + 12, I.x1 - I.x0, [f.adresse, f.tel].filter(Boolean).join('   ·   '), 3.8, {fill:'#333'}).svg;
+    const y = I.bas + 30;
+    return {Z, svg: I.svg + exp + `<rect x="${I.x0}" y="${y}" width="${I.x1 - I.x0}" height="140" rx="4" fill="none" stroke="${c}" stroke-width="1.2"/>` + tc(I.x0 + 8, y + 14, 'DESTINATAIRE', 6, {w:700, ls:1, fill:c}) + arI(I.x1 - 8, y + 14, 'المرسل إليه', 6, cfg, {bold:true, fill:c})
+      + ['Nom', 'Adresse', '', 'Ville', 'Téléphone'].map((k, i) => ligneRemplir(I.x0 + 8, I.x1 - 8, y + 36 + i*22, k, '', cfg, c, 1.4)).join('')
+      + ligneRemplir(I.x0, I.x1, y + 166, 'N° de suivi', '', cfg, c, 1.4) + ligneRemplir(I.x0, (I.x0 + I.x1)/2 - 6, y + 190, 'Poids', '', cfg, c, 1.4) + ligneRemplir((I.x0 + I.x1)/2 + 6, I.x1, y + 190, 'Date', '', cfg, c, 1.4)}; },
+  boncadeaux:(f, c, a, cfg, e, face) => { const Z = {W:310.8, H:148}, ff = POLICES[cfg.ff] || MS, num = String(e.numero || '0001').padStart(4, '0');
+    if (face === 'verso') { const I = identite(f, c, a, cfg, Z, {decor:false, s:0.9});
+      return {Z, svg: I.svg + numeroImp(txt(I.x1, Z.H - 24, 'N° ' + num, 7, {bold:true, anchor:'end', fill:'#C0392B'})) + ligneRemplir(I.x0, I.x1, I.bas + 14, 'Offert à', 'إلى', cfg, c, 1.4) + ligneRemplir(I.x0, I.x1, I.bas + 32, 'De la part de', 'من', cfg, c, 1.4)
+        + ligneRemplir(I.x0, I.x1, I.bas + 50, 'Valable jusqu’au', 'صالح إلى غاية', cfg, c, 1.4) + paragraphe(I.x0, I.bas + 66, I.x1 - I.x0, f.conditions, 3.6, {fill:'#666', lignes:2}).svg + piedImp(f, c, a, cfg, Z, I.x0, I.x1, {decor:false, bas:8}).svg}; }
+    const I = identite(f, c, a, cfg, Z, {s:0.9});
+    return {Z, svg: I.svg + tc(I.x0, I.bas + 30, 'BON CADEAU', 24, {ff, w:700, fill:c, ls:2, max:I.x1 - I.x0}) + arI(I.x1, I.bas + 62, 'قسيمة هدية', 13, cfg, {bold:true, fill:I.aT, max:80})
+      + `<rect x="${I.x0}" y="${I.bas + 40}" width="30" height="1.6" fill="${a}"/>` + tc(I.x0, I.bas + 62, 'Valeur', 7, {w:600, fill:I.aT}) + tc(I.x0 + 34, I.bas + 62, f.valeur, 14, {ff, w:700, fill:c})}; },
+  garanties:(f, c, a, cfg, e) => { const Z = {W:210, H:296}, ff = POLICES[cfg.ff] || MS, I = identite(f, c, a, cfg, Z), p = piedImp(f, c, a, cfg, Z, I.x0, I.x1), num = String(e.numero || '0001').padStart(4, '0');
+    const y = I.bas + 22;
+    return {Z, svg: I.svg + tc(105, y, 'CERTIFICAT DE GARANTIE', 10, {ff, w:700, fill:c, anchor:'middle', ls:1, max:I.x1 - I.x0}) + arI(105, y + 13, 'شهادة ضمان', 8, cfg, {bold:true, fill:I.aT, anchor:'middle'})
+      + numeroImp(txt(I.x1, y + 26, 'N° ' + num, 6, {bold:true, anchor:'end', fill:'#C0392B'}))
+      + [['Client', 'الحريف'], ['Produit', 'المنتوج'], ['Marque et modèle', 'العلامة'], ['N° de série', 'الرقم التسلسلي'], ['Date d’achat', 'تاريخ الشراء'], ['Durée de garantie', 'مدة الضمان']].map(([fr, arb], i) => ligneRemplir(I.x0, I.x1, y + 40 + i*15, fr, arb, cfg, c, 1.1)).join('')
+      + `<rect x="${I.x1 - 62}" y="${y + 132}" width="62" height="34" rx="3" fill="none" stroke="#9AA0A8" stroke-width="0.5" stroke-dasharray="2 1.5"/>` + tc(I.x1 - 31, y + 140, 'Cachet et signature', 3.4, {fill:'#777', anchor:'middle'}) + p.svg}; },
+  attestations:(f, c, a, cfg) => { const Z = {W:209.3, H:148}, ff = POLICES[cfg.ff] || MS, I = identite(f, c, a, cfg, Z, {centre:true, s:0.7, y0:10});
+    const y = I.bas + 14, m = (I.x0 + I.x1)/2;
+    return {Z, svg: I.svg + tc(m, y, maj(f.titre_doc), 11, {ff, w:700, fill:c, anchor:'middle', ls:1.2, max:I.x1 - I.x0}) + `<rect x="${m - 12}" y="${y + 4}" width="24" height="0.8" fill="${a}"/>`
+      + tc(m, y + 16, 'est décernée à', 4, {fill:'#555', anchor:'middle'}) + `<line x1="${m - 55}" y1="${y + 30}" x2="${m + 55}" y2="${y + 30}" stroke="#9AA0A8" stroke-width="0.35" stroke-dasharray="0.8 1.2"/>`
+      + ligneRemplir(I.x0 + 20, I.x1 - 20, y + 44, 'Pour', '', cfg, c, 1.1) + ligneRemplir(I.x0 + 20, m - 6, y + 58, 'Fait à', '', cfg, c, 1.1) + ligneRemplir(m + 6, I.x1 - 20, y + 58, 'Le', '', cfg, c, 1.1)
+      + tc(I.x1 - 20, y + 72, 'Signature', 3.6, {fill:'#777', anchor:'end'})}; },
+};
+/* Dessin d'un imprimé de métier au format réel */
+function dessinImp(prod, design, e, face, f){
+  const I = IMPS[prod], [c0, a0] = String(e.couleur || '#1B3A8A|#C9A45C').split('|'), mono = I.mono || e.encre === 'mono', c = c0, a = mono ? c0 : (a0 || c0);
+  const {W, H} = I.format(e), r = DESSINS_IMP[prod](f, c, a, design.cfg || {}, e, face || I.faces?.[0] || 'recto');
+  const k = W / r.Z.W, svg = `<rect width="${W}" height="${H}" fill="#fff"/><g transform="scale(${k})">${r.svg}</g>`;
+  return {W, H, svg: mono ? monochrome(svg, c) : svg};
+}
+/* Catalogue : format réel, prix HT par quantité (calculés à l'outil de devis, coût × 1,35, rabais plafonné à 25 %), options du studio */
+const IMP_DESIGNS = (lettre) => ENTETES.filter(d => d.style !== 'eco').map(d => ({id:lettre + d.id.slice(1), nom:d.nom, style:d.style, metiers:d.metiers, cfg:d.cfg}));
+const STYLES_IMP = Object.fromEntries(Object.entries(STYLES).filter(([k]) => k !== 'eco'));
+const grille = (o) => ({quantites:() => Object.keys(o).map(Number), prix:(e, q) => o[q] ?? null});
+const IMPS = {
+  pochettes:{nom:'Pochettes d’imagerie', unite:'pochettes', lettre:'P', fabrique:true, bilingue:true, ar:['societe_ar','activite_ar'], champs:['societe','activite','adresse','tel','email','site'],
+    format:(e) => FMT_POCHETTE[fmtPochette(e)], defauts:{format:'250'},
+    options:[{cle:'format', titre:'Format', choix:Object.entries(FMT_POCHETTE).map(([k, F]) => [k, F.nom, F.d])}],
+    quantites:(e) => fmtPochette(e) === 'A3' ? [500,1000,2000] : [1000,2000,3000],
+    prix:(e, q) => ({'229':{1000:350,2000:644,3000:892}, '250':{1000:380,2000:699,3000:969}, '300':{1000:450,2000:828,3000:1148}, 'A3':{500:260,1000:478,2000:884}})[fmtPochette(e)][q] ?? null,
+    note:(e) => fmtPochette(e) === 'A3' ? 'Pochette patient A3 en carton rigide, imprimée au recto.' : 'Pochette blanche déjà fabriquée, imprimée au recto ; rien n’est imprimé au bord.',
+    quoi:(e) => `Pochettes ${FMT_POCHETTE[fmtPochette(e)].nom}, impression recto`},
+  bandes:{nom:'Bandes de toilette', unite:'bandes', lettre:'W', mono:true, champs:['societe','activite'],
+    format:() => ({W:300, H:50}), ...grille({1000:150, 2000:300, 5000:750, 10000:1500}),
+    note:() => 'Bande « désinfecté » pour abattant de WC, 30 × 5 cm, offset 80 g, 1 couleur.', quoi:() => 'Bandes de toilette 30 × 5 cm, offset 80 g, 1 couleur'},
+  portecartes:{nom:'Porte-cartes clés', unite:'porte-cartes', lettre:'K', champs:['societe','activite','tel','email','site'],
+    format:() => ({W:180, H:60}), ...grille({500:153, 1000:230, 2000:460, 5000:1150}),
+    note:() => 'Étui pour la carte-clé de la chambre : 18 × 6 cm ouvert, plié en 9 × 6 cm, couché mat 350 g, quadri, rainé et plié.', quoi:() => 'Porte-cartes clés 18 × 6 cm ouvert (9 × 6 plié), couché mat 350 g, quadri recto'},
+  accroches:{nom:'Accroche-portes', unite:'accroche-portes', lettre:'D', faces:['recto','verso'], legendes:{recto:'Ne pas déranger', verso:'Chambre à faire'}, champs:['societe','activite'],
+    format:() => ({W:90, H:220}), ...grille({250:204.25, 500:306.5, 1000:613, 2000:1226}),
+    note:() => '9 × 22 cm, couché mat 350 g, quadri recto-verso, découpé pour la poignée. La forme de découpe est facturée une seule fois en plus, sur devis.',
+    quoi:() => 'Accroche-portes 9 × 22 cm « Ne pas déranger / Chambre à faire », couché mat 350 g, quadri recto-verso, découpés'},
+  tombola:{nom:'Carnets de tombola', unite:'carnets', lettre:'T', numerote:true, champs:['societe','activite','evenement','tirage','lots','prix_billet'],
+    format:() => ({W:250, H:90}), ...grille({20:159.44, 50:298.95, 100:597.9, 200:1195.8}),
+    note:() => 'Carnets de 50 billets 9 × 25 cm (souche + billet), offset 80 g, quadri recto, numérotés et perforés, agrafés avec carton au dos.',
+    quoi:(e) => `Carnets de tombola de 50 billets 9 × 25 cm, quadri recto, numérotés${e.numero ? ' dès n° ' + e.numero : ''} et perforés`},
+  chevalets:{nom:'Chevalets QR code', unite:'chevalets', lettre:'Q', champs:['societe','activite'],
+    format:() => ({W:100, H:310}), ...grille({50:116.95, 100:175.5, 250:438.75, 500:877.5}),
+    note:() => 'Chevalet de table 10 × 14 cm par face (10 × 31 cm à plat), couché mat 350 g, quadri, pelliculé mat, rainé, livré à plat. Notre équipe pose le QR code de votre menu en ligne (Scandar, abonnement à part).',
+    quoi:() => 'Chevalets QR code 10 × 14 cm par face, couché mat 350 g, quadri, pelliculés mat, rainés'},
+  minimenus:{nom:'Mini-menus QR code', unite:'mini-menus', lettre:'N', faces:['recto','verso'], legendes:{recto:'Extérieur', verso:'Intérieur'}, champs:['societe','activite','adresse','tel','email','site'],
+    format:() => ({W:210, H:148}), ...grille({50:137.25, 100:205.9, 250:514.75, 500:1029.5}),
+    note:() => 'A6 plié (21 × 14,8 cm ouvert), couché mat 350 g, couverture quadri pelliculée mat, QR code imprimé à l’intérieur. Notre équipe pose le QR code de votre menu en ligne (Scandar, abonnement à part).',
+    quoi:() => 'Mini-menus QR code A6 pliés, couché mat 350 g, extérieur quadri pelliculé mat, intérieur 1 couleur'},
+  sets:{nom:'Sets de table', unite:'sets', lettre:'S', champs:['societe','activite','slogan','adresse','tel','site'], defauts:{encre:'quadri'},
+    format:() => ({W:420, H:297}), options:[{cle:'encre', titre:'Impression', choix:[['quadri','Quadri','Toutes les couleurs du modèle'],['mono','1 couleur','La couleur principale seule']]}],
+    quantites:() => [1000,2000,5000,10000], prix:(e, q) => (e.encre === 'mono' ? {1000:110, 2000:192, 5000:440, 10000:850} : {1000:210, 2000:336, 5000:790, 10000:1580})[q] ?? null,
+    note:(e) => 'Set de table papier A3 (29,7 × 42 cm), offset 80 g, ' + (e.encre === 'mono' ? '1 couleur.' : 'quadri.'), quoi:(e) => `Sets de table A3, offset 80 g, ${e.encre === 'mono' ? '1 couleur' : 'quadri'}`},
+  menus:{nom:'Menus A4', unite:'menus', lettre:'M', faces:['recto','verso'], legendes:{recto:'Couverture', verso:'Votre carte'}, champs:['societe','activite','carte','adresse','tel','email'],
+    format:() => ({W:210, H:297}), ...grille({50:218.15, 100:327.3, 250:818.25, 500:1636.5}),
+    note:() => 'Carte menu A4 recto-verso, couché mat 350 g, quadri, pelliculée mat sur les 2 faces.', quoi:() => 'Menus A4 recto-verso, couché mat 350 g, quadri, pelliculés mat 2 faces'},
+  depliants:{nom:'Dépliants 3 volets', unite:'dépliants', lettre:'V', faces:['recto','verso'], legendes:{recto:'Extérieur', verso:'Intérieur'}, champs:['societe','activite','slogan','texte','adresse','tel','email','site'],
+    format:() => ({W:297, H:210}), ...grille({500:276.5, 1000:415, 2000:830, 5000:2075}),
+    note:() => 'A4 plié en 3 volets, couché mat 170 g, quadri recto-verso, pliage compris.', quoi:() => 'Dépliants A4 3 volets, couché mat 170 g, quadri recto-verso, pliés'},
+  flyers:{nom:'Flyers A5', unite:'flyers', lettre:'F', faces:['recto','verso'], champs:['societe','activite','slogan','texte','adresse','tel','email','site'],
+    format:() => ({W:148, H:210}), ...grille({1000:244, 2000:366, 5000:915, 10000:1830}),
+    note:() => 'A5 recto-verso, couché mat 170 g, quadri.', quoi:() => 'Flyers A5 recto-verso, couché mat 170 g, quadri'},
+  affiches:{nom:'Affiches A3', unite:'affiches', lettre:'A', champs:['societe','activite','slogan','texte','adresse','tel','email','site'],
+    format:() => ({W:297, H:420}), ...grille({50:96.35, 100:144.6, 250:361.5, 500:723}),
+    note:() => 'A3 (29,7 × 42 cm), couché mat 170 g, quadri recto.', quoi:() => 'Affiches A3, couché mat 170 g, quadri recto'},
+  etiquettes:{nom:'Étiquettes produit', unite:'étiquettes', lettre:'E', champs:['produit_nom','contenance','societe','activite','adresse','tel'], principal:'produit_nom',
+    format:() => ({W:100, H:70}), ...grille({500:100.5, 1000:151, 2000:302, 5000:755}),
+    note:() => 'Autocollant 10 × 7 cm, papier adhésif brillant, quadri, coupé à l’unité.', quoi:() => 'Étiquettes autocollantes 10 × 7 cm, adhésif brillant, quadri'},
+  autocollants:{nom:'Petits autocollants', unite:'autocollants', lettre:'R', mono:true, champs:['societe','activite','tel'], defauts:{modele:'vidange'},
+    format:() => ({W:60, H:40}), options:[{cle:'modele', titre:'Modèle', choix:[['vidange','Rappel de vidange','Pour le pare-brise'],['depannage','Dépannage','Votre numéro sur le tableau électrique ou le chauffe-eau']]}],
+    ...grille({500:35, 1000:53, 2000:106, 5000:265}),
+    note:() => 'Autocollant 6 × 4 cm, adhésif brillant, 1 couleur.', quoi:(e) => `Autocollants 6 × 4 cm « ${e.modele === 'depannage' ? 'Dépannage' : 'Prochaine vidange'} », adhésif brillant, 1 couleur`},
+  etiqcles:{nom:'Étiquettes porte-clés', unite:'étiquettes', lettre:'C', mono:true, numerote:true, champs:['societe','activite'],
+    format:() => ({W:50, H:90}), ...grille({500:60, 1000:90, 2000:180, 5000:450}),
+    note:() => 'Étiquette 5 × 9 cm pour les clés des véhicules, bristol 300 g, 1 couleur, numérotée et percée.', quoi:(e) => `Étiquettes porte-clés 5 × 9 cm, bristol 300 g, 1 couleur, numérotées${e.numero ? ' dès n° ' + e.numero : ''}, percées`},
+  colis:{nom:'Étiquettes colis', unite:'étiquettes', lettre:'L', mono:true, champs:['societe','activite','adresse','tel'],
+    format:() => ({W:105, H:148}), ...grille({1000:79, 2000:132, 5000:300}),
+    note:() => 'Étiquette d’expédition A6 (10,5 × 14,8 cm), adhésif brillant, 1 couleur.', quoi:() => 'Étiquettes colis A6, adhésif brillant, 1 couleur'},
+  boncadeaux:{nom:'Bons cadeaux', unite:'bons', lettre:'B', numerote:true, faces:['recto','verso'], champs:['societe','activite','valeur','conditions','adresse','tel','site'],
+    format:() => ({W:210, H:100}), ...grille({100:178.1, 250:334, 500:668, 1000:1336}),
+    note:() => '21 × 10 cm, couché mat 350 g, quadri recto-verso, numérotés.', quoi:(e) => `Bons cadeaux 21 × 10 cm, couché mat 350 g, quadri recto-verso, numérotés${e.numero ? ' dès n° ' + e.numero : ''}`},
+  garanties:{nom:'Certificats de garantie', unite:'certificats', lettre:'G', numerote:true, champs:['societe','activite','adresse','tel','email','site'],
+    format:() => ({W:105, H:148}), ...grille({250:105.5, 500:158.5, 1000:317, 2000:634}),
+    note:() => 'A6 (10,5 × 14,8 cm), bristol 250 g, quadri recto, numérotés.', quoi:(e) => `Certificats de garantie A6, bristol 250 g, quadri recto, numérotés${e.numero ? ' dès n° ' + e.numero : ''}`},
+  attestations:{nom:'Attestations A4', unite:'attestations', lettre:'J', champs:['titre_doc','societe','activite'], principal:'titre_doc',
+    format:() => ({W:297, H:210}), ...grille({50:92.6, 100:138.9, 250:347.25, 500:694.5}),
+    note:() => 'A4, bristol 250 g, quadri recto ; le nom se remplit à la main ou à l’imprimante.', quoi:(e) => `Attestations A4 « ${(e.champs.titre_doc || COMMUN.titre_doc).trim()} », bristol 250 g, quadri recto`},
+};
+/* Petite icône du produit, dessinée à partir de son format */
+const iconeImp = (W, H, coul) => { const k = 30 / Math.max(W, H), w = W*k, h = H*k, x = 22 - w/2, y = 22 - h/2;
+  return `<svg viewBox="0 0 44 44"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="${x + w*0.14}" y="${y + h*0.14}" width="${Math.min(w, h)*0.28}" height="${Math.min(w, h)*0.28}" rx="1" fill="${coul}"/><rect x="${x + w*0.14}" y="${y + h*0.62}" width="${w*0.72}" height="1.4" fill="#9AA0A8"/></svg>`; };
+const IMP_PRODUITS = Object.fromEntries(Object.entries(IMPS).map(([k, I]) => { const F = I.format({});
+  return [k, {nom:I.nom, unite:I.unite, parUnite:' / ' + I.unite.replace(/s$/, '').replace(/x$/, ''), designs:IMP_DESIGNS(I.lettre), duo:true, styles:STYLES_IMP, principal:I.principal || 'societe', champs:I.champs,
+    ar:I.ar, bilingue:I.bilingue, faces:I.faces, legendes:I.legendes, fabrique:I.fabrique, numerote:I.numerote, quantites:I.quantites, prix:I.prix, note:I.note, imp:true,
+    quoi:(e) => I.quoi(e) + ` · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`, icone:iconeImp(F.W, F.H, k === 'pochettes' ? '#0B7F71' : '#0BA894')}]; }));
+
+Object.assign(PRODUITS, IMP_PRODUITS);
 const nomPolice = (k, L) => (L.find(x => x[0] === k) || [k, k])[1];
 const NOTE_ECO = {
   cartes:(e) => 'Pack médical éco : couché 350 g, 1 couleur, sans pelliculage. ' + (e.verso === 'blanc' ? 'Recto seul.' : 'Recto-verso.'),
@@ -2736,6 +3005,7 @@ function dessin(prod, design, e, face){
 function dessinBrut(prod, design, e, face){
   const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo);
   f.teinte = e.couleur;
+  if (IMPS[prod]) return dessinImp(prod, design, e, face, f);
   if (prod === 'cartes') { const [c,a] = e.couleur.split('|'); return {W:CW, H:CH, svg: `<rect width="${CW}" height="${CH}" fill="#fff"/>` + (face === 'verso' ? VERSOS[e.verso].dessin(f, c, a, design) : design.recto(f, c, a))}; }
   if (prod === 'entetes') { const [c,a] = e.couleur.split('|'); return {W:PW, H:PH, svg: design.page(f, c, a)}; }
   if (prod === 'chemises') { const [c,a] = e.couleur.split('|'), F = FMT_CHEMISE[e.format] || FMT_CHEMISE.A4; return {W:F.W, H:F.H, svg: faceChemise(design.cfg, (!face || face === 'recto') ? 'couverture' : face, F.nom, e.fond !== 'blanc')(f, c, a)}; }
@@ -2858,6 +3128,7 @@ function ouvrirStudio(design, couleur, met){
   if (MEDICAL.includes(prod)) e.encre = 'quadri';
   if (design.style === 'eco') { e.encre = 'mono'; if (!e.couleur.includes('|') || !ECO_COULEURS.includes(e.couleur.split('|')[0])) e.couleur = ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; if (prod === 'cartes') e.verso = 'blanc'; }
   if (prod === 'blocs') { e.fmtBloc = 'A5'; e.regle = 'lignes'; e.feuilles = 50; e.encre = 'quadri'; }
+  if (P.imp) Object.assign(e, IMPS[prod].defauts || {});
   if (prod === 'fiches') { e.papier = 350; e.cols = memo.cols || (memo.cols = COLS_FICHE.map(k => ({...k}))); }
   if (TRIO.includes(prod)) trioDe(prod, met).filter(k => k !== prod).forEach(k => { if (assorti(k, design)) { const qs = PRODUITS[k].quantites({...e}); e.extras[k] = {actif:false, q: qs.includes(1000) ? 1000 : qs[1] || qs[0]}; } });
   let face = 'recto', ouvert = 0;
@@ -2865,7 +3136,7 @@ function ouvrirStudio(design, couleur, met){
   const titre = () => $('#studioTitre').textContent = P.nom + ' · ' + e.design.nom + (prod==='carnets' ? ' · ' + DOCS[e.doc] : '');
   const rendu = () => {
     champsArEnv.hidden = !(P.ar && (e.design.bilingue || P.bilingue)); scene.classList.toggle('sans-logo', !e.logo); $('#astuceLogo').hidden = !!e.logo; scene.title = e.logo ? '' : 'Cliquez pour ajouter votre logo';
-    if (P.faces) scene.replaceChildren(el('div',{class:'faces3'}, ...facesDe(P, e).map(x => el('figure',{class:x==='interieur'?'large':''}, noeud(dessin(prod, e.design, e, x)), el('figcaption',{}, (prod === 'fiches' ? {couverture:'Page 1 · face', dos:'Page 4 · dos', interieur:'Pages 2 et 3 · intérieur'} : {couverture:'Face', dos:'Dos'})[x])))));
+    if (P.faces) scene.replaceChildren(el('div',{class:'faces3'}, ...facesDe(P, e).map(x => { const d = dessin(prod, e.design, e, x); return el('figure',{class:x==='interieur' || d.W > d.H*1.25 ? 'large' : ''}, noeud(d), el('figcaption',{}, (P.legendes || (prod === 'fiches' ? {couverture:'Page 1 · face', dos:'Page 4 · dos', interieur:'Pages 2 et 3 · intérieur'} : {couverture:'Face', dos:'Dos', recto:'Recto', verso:'Verso'}))[x])); })));
     else if (prod === 'cartes') scene.replaceChildren(el('div',{class:'duo'}, ...['recto','verso'].map(x => el('figure',{}, noeud(dessin(prod, e.design, e, x)), el('figcaption',{}, x==='recto'?'Recto':'Verso')))));
     else { const d = dessin(prod, e.design, e, face), n = noeud(d);
       if (d.H > d.W) { n.style.width = 'auto'; n.style.height = window.innerWidth < 960 ? '30vh' : 'min(64vh, 820px)'; }
@@ -2903,7 +3174,9 @@ function ouvrirStudio(design, couleur, met){
   const teintes = el('div',{class:'teintes'});
   const rendreTeintes = () => teintes.replaceChildren(...(estEco(e) ? ECO_COULEURS.map(x => x+'|'+x) : P.duo?DUOS:COULEURS).map(v => el('button',{type:'button', 'aria-label':'Couleur', 'aria-pressed':String(e.couleur===v), style:'background:'+fondPastille(v), onclick:()=>{ e.couleur=v; rendreTeintes(); rendu(); rendreAutres(); }})));
   rendreTeintes();
-  const champ = (c, attrs={}) => el('label',{class:'champ'+(c==='adresse'||c==='adresse_ar'?' large':'')}, el('span',{}, CHAMPS[c]), el('input',{value:e.champs[c] ?? '', placeholder: textes(e.metier, {}, null)[c] || '', ...attrs, oninput:(ev)=>{ e.champs[c] = ev.target.value; rendu(); majEtapes(); }}));
+  const champ = (c, attrs={}) => { const long = CHAMPS_LONGS.includes(c), z = el(long ? 'textarea' : 'input',{value: long ? null : (e.champs[c] ?? ''), rows: long ? (c === 'carte' ? 10 : 5) : null, placeholder: textes(e.metier, {}, null)[c] || '', ...attrs, oninput:(ev)=>{ e.champs[c] = ev.target.value; rendu(); majEtapes(); }});
+    if (long) z.value = e.champs[c] ?? '';
+    return el('label',{class:'champ'+(c==='adresse'||c==='adresse_ar'||long?' large':'')}, el('span',{}, CHAMPS[c]), z); };
   const vg = el('div',{class:'vg'}, e.logo ? vignetteLogo(e.logo, e.couleur) : '＋');
   const inputLogo = el('input',{type:'file', accept:'image/*', 'aria-label':'Ajouter mon logo', onchange:(ev)=>{ const fi = ev.target.files[0]; if (!fi) return; const r = new FileReader();
       r.onload = () => { e.logo = memo.logo = r.result; memo.logoFichier = fi; sauverMemo(); rendreBase(); preparerMasque(r.result).then(() => { rendu(); rendreAutres(); }); vg.replaceChildren(el('img',{src:r.result, alt:''})); txtLogo.textContent = 'Changer mon logo'; rendu(); rendreAutres(); }; r.readAsDataURL(fi); }});
@@ -2997,6 +3270,10 @@ function ouvrirStudio(design, couleur, met){
       el('div',{style:'height:10px'}), choix([['A5','A5'],['A4','A4'],['A6','A6']], 'format', rendreQte),
       el('div',{style:'height:10px'}), choix([['2','2 feuillets'],['3','3 feuillets'],['4','4 feuillets']], 'plis', rendreQte),
       el('label',{class:'champ', style:'margin-top:10px'}, el('span',{},'N° de départ'), el('input',{inputmode:'numeric', placeholder:'0001', value:e.numero, oninput:(ev)=>{ e.numero=ev.target.value; rendu(); }}))]}] : []),
+    ...(P.imp && (IMPS[prod].options || P.numerote) ? [{t:'Format et options', resume:()=> [...(IMPS[prod].options || []).map(o => ((o.choix.find(x => x[0] === e[o.cle]) || [])[1] || '')), P.numerote && e.numero ? 'dès n° ' + e.numero : ''].filter(Boolean).join(' · '), corps:()=>[
+      ...(IMPS[prod].options || []).flatMap((o, i) => [i ? el('div',{style:'height:10px'}) : null, el('p',{class:'etiquette'}, o.titre), choix(o.choix, o.cle, () => { rendreQte(); rendreExtras(); })]),
+      P.numerote ? el('label',{class:'champ', style:'margin-top:10px'}, el('span',{},'N° de départ'), el('input',{inputmode:'numeric', placeholder:'0001', value:e.numero, oninput:(ev)=>{ e.numero = ev.target.value.replace(/\D/g, '').slice(0, 6); rendu(); majEtapes(); }})) : null,
+      el('p',{class:'note'}, P.note(e))]}] : []),
     {t:'Couleur', resume:()=> estEco(e) ? '1 encre' : '', pastille:true, corps:()=>[teintes, estEco(e) ? el('p',{class:'note'}, 'Pack médical éco : tout le modèle, logo compris, est imprimé dans cette seule encre, en aplat.') : null]},
     ...(estEco(e) ? [{t:'Police', resume:()=> nomPolice(ECO.fr, ECO_FR) + ' · ' + nomPolice(ECO.ar, ECO_AR), corps:()=>[
       el('p',{class:'etiquette'}, 'Français'), choixPolice(ECO_FR, 'fr'), el('p',{class:'etiquette'}, 'Arabe'), choixPolice(ECO_AR, 'ar'),
@@ -3129,7 +3406,8 @@ const MMPT = 72 / 25.4;
 const NOM_FACE = {recto:'recto', verso:'verso', couverture:'page 1 (face)', interieur:'pages 2 et 3 (intérieur)', dos:'page 4 (dos)'};
 
 /* Ce qui sera imprimé : sans le cadre « VOTRE LOGO ICI » quand le client n'a pas mis de logo */
-const pourImpression = (d) => ({...d, svg: d.svg.replace(/<g class="emplacement-logo">[\s\S]*?<\/g>/g, '')});
+const pourImpression = (d) => ({...d, svg: d.svg.replace(/<g class="emplacement-logo">[\s\S]*?<\/g>/g, '').replace(/<g class="repere">[\s\S]*?<\/g>/g, '')});
+const pourPlaques = (d) => ({...d, svg: d.svg.replace(/<g class="numero">[\s\S]*?<\/g>/g, '')});   // les numéros sont posés par le numéroteur
 /* Faces imprimées d'un produit */
 function facesImprimees(prod, e){
   const P = PRODUITS[prod];
@@ -3139,9 +3417,9 @@ function facesImprimees(prod, e){
 }
 /* PDF de production d'un produit : format fini + 3 mm de fond perdu + traits de coupe, une page par face */
 async function pdfProduction(prod, design, e, numero, q){
-  const P = PRODUITS[prod], pages = [], env = prod === 'enveloppes', M = 13;
+  const P = PRODUITS[prod], pages = [], env = prod === 'enveloppes' || !!P.fabrique, M = 13;
   for (const fc of facesImprimees(prod, e)) {
-    const d = pourImpression(dessin(prod, design, e, fc)), dpi = Math.round((Math.max(d.W, d.H) < 100 ? 600 : 300) * (q.echelle || 1));
+    const d = pourPlaques(pourImpression(dessin(prod, design, e, fc))), dpi = Math.round((Math.max(d.W, d.H) < 100 ? 600 : 300) * (q.echelle || 1));
     const bpx = Math.round(FONDPERDU / 25.4 * dpi), cv = avecFondPerdu(await enCanvas(d, dpi), bpx, !env);
     const jpeg = await jpegOctets(cv, q.jpeg);
     const W = d.W, H = d.H, pw = (W + 2*M) * MMPT, ph = (H + 2*M) * MMPT;
@@ -3151,7 +3429,7 @@ async function pdfProduction(prod, design, e, numero, q){
       ops += `${(x + sx*b).toFixed(2)} ${y.toFixed(2)} m ${(x + sx*(b+L)).toFixed(2)} ${y.toFixed(2)} l S\n`;
       ops += `${x.toFixed(2)} ${(y + sy*b).toFixed(2)} m ${x.toFixed(2)} ${(y + sy*(b+L)).toFixed(2)} l S\n`;
     }
-    const lib = `TECHNIC COMPO  ·  ${numero}  ·  ${P.nom} ${design.id}  ·  ${fc ? (NOM_FACE[fc] || fc) : 'recto'}  ·  ${String(W).replace('.', ',')} × ${String(H).replace('.', ',')} mm  ·  ${env ? 'sans fond perdu (enveloppe fabriquée)' : 'fond perdu 3 mm'}  ·  ${dpi} dpi`;
+    const lib = `TECHNIC COMPO  ·  ${numero}  ·  ${P.nom} ${design.id}  ·  ${fc ? (NOM_FACE[fc] || fc) : 'recto'}  ·  ${String(W).replace('.', ',')} × ${String(H).replace('.', ',')} mm  ·  ${env ? 'sans fond perdu (déjà fabriqué)' : 'fond perdu 3 mm'}${P.numerote ? '  ·  numéros au numéroteur' : ''}  ·  ${dpi} dpi`;
     ops += `BT /F1 ${W < 120 ? 4.2 : 5.5} Tf 0 g ${(4*MMPT).toFixed(2)} ${(ph - 2.6*MMPT).toFixed(2)} Td (${pdfTxt(lib)}) Tj ET\n`;
     pages.push({w:pw, h:ph, trim:[x0, y0, x1, y1], bleed:[x0-b, y0-b, x1+b, y1+b], ops,
       images:[{jpeg, px:cv.width, py:cv.height, x:x0-b, y:y0-b, w:(W + 2*FONDPERDU)*MMPT, h:(H + 2*FONDPERDU)*MMPT}]});
