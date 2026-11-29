@@ -3438,9 +3438,20 @@ const ENTETES = CARTES.filter(d => !d.nouveau).map((d, i) => {
    formes) et l'emblème de la carte.
    Un style n'est décliné que sur les produits de son métier (DECLINES : métiers déjà faits). */
 (function(){
-const DECLINES = ['medical'];
+const DECLINES = ["medical", "transport", "btp", "restaurant", "commerce", "auto", "beaute", "conseil", "informatique", "avocat", "agriculture"];
 /* produits de chaque métier (mêmes listes que PERTINENCE.familles, définie plus bas dans la page) ; jamais de carnets : ils ont leurs propres modèles */
-const PRODUITS_METIER = {medical:['ordonnances','certificats','entetes','enveloppes','fiches','blocs','chemises','depliants','pochettes','etiquettes','flyers','affiches','garanties','boncadeaux']};
+const PRODUITS_METIER = {
+  medical:["ordonnances", "certificats", "entetes", "enveloppes", "fiches", "blocs", "chemises", "depliants", "pochettes", "etiquettes", "flyers", "affiches", "garanties", "boncadeaux"],
+  transport:["entetes", "enveloppes", "chemises", "colis", "depliants", "flyers", "affiches"],
+  btp:["entetes", "enveloppes", "chemises", "blocs", "flyers", "depliants", "autocollants", "affiches"],
+  restaurant:["blocs", "entetes", "enveloppes", "menus", "depliants", "flyers", "chevalets", "sets", "minimenus", "boncadeaux", "etiquettes", "chemises", "bandes", "portecartes", "accroches", "tombola"],
+  commerce:["entetes", "enveloppes", "blocs", "flyers", "affiches", "etiquettes", "boncadeaux", "garanties", "colis", "depliants", "chemises"],
+  auto:["entetes", "enveloppes", "chemises", "flyers", "autocollants", "etiqcles", "garanties", "depliants", "attestations", "affiches"],
+  beaute:["blocs", "entetes", "enveloppes", "boncadeaux", "flyers", "depliants", "etiquettes", "affiches"],
+  conseil:["entetes", "enveloppes", "chemises", "blocs", "depliants", "flyers", "affiches", "attestations"],
+  informatique:["entetes", "enveloppes", "chemises", "blocs", "depliants", "flyers", "garanties", "autocollants", "affiches", "boncadeaux"],
+  avocat:["entetes", "enveloppes", "chemises", "blocs"],
+  agriculture:["entetes", "enveloppes", "etiquettes", "flyers", "depliants", "colis"]};
 const r2 = (v) => +(+v).toFixed(2);
 let n = 0; const uid = (p) => p + 'dc' + (++n);
 const CLE_POLICE = (fam) => Object.keys(POLICES).find(k => POLICES[k] === fam) || 'montserrat';
