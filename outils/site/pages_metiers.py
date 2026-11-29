@@ -3,7 +3,7 @@ python3 outils/site/pages_metiers.py"""
 import os, sys, json, subprocess, html, urllib.parse
 ici = os.path.dirname(os.path.abspath(__file__)); racine = os.path.normpath(os.path.join(ici, '..', '..'))
 sys.path.insert(0, ici)
-from metiers_data import FAMILLES, SPECIALITES, PRODUITS
+from metiers_data import FAMILLES, SPECIALITES, PRODUITS, DOCS_CARNETS, AUTRES_AR
 
 SITE = 'https://techniccompo.tn'
 from PIL import Image as _Im
@@ -22,9 +22,11 @@ def prix_txt(p, ar):
     if ar: return f'ابتداءً من {v.replace(".", ",").replace(" ", chr(160))} د.ت · {qte_ar}'
     return f'Dès {v.replace(".", ",")} DT HT · {qte}'
 
-def lien_studio(ar, famille, prod, spe=None):
+def lien_studio(ar, famille, prod, spe=None, doc=None):
     q = {'metier': famille, 'produit': prod}
+    if doc: q['doc'] = doc
     if spe:
+        q['specialite'] = spe['slug']
         q.update(activite=spe['activite'], fonction=spe['fonction'], activite_ar=spe['activite_ar'], fonction_ar=spe['fonction_ar'])
     return ('/ar' if ar else '') + '/conception/?' + urllib.parse.urlencode(q)
 
@@ -94,6 +96,7 @@ h1,h2,h3{font-family:'Unbounded','IBM Plex Sans Arabic',sans-serif;letter-spacin
 .autres-prod a{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:.9rem;min-width:200px}
 .autres-prod a small{color:var(--ink3);font-size:.8rem}
 @media (hover:hover) and (pointer:fine){.autres-prod a:hover{border-color:var(--ink)}}
+.aussi{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.aussi li{padding:8px 13px;border-radius:100px;background:var(--paper2);font-size:.86rem}
 .eco{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px;padding:18px 20px;border-radius:16px;background:var(--ink);color:#fff}
 .eco p{max-width:62ch;font-size:.95rem}.eco b{color:#7FE3D3}
 /* Étapes */
@@ -253,21 +256,29 @@ def page_metier(ar, cle, spe, svgs):
     intro = F['intro_ar'] if ar else F['intro']
     if spe and not est_famille:
         intro = (f'كل مطبوعات {spe["ar"]}: ' if ar else f'Tous les imprimés pour {spe["fr"][0].lower() + spe["fr"][1:]} : ') + intro[0].lower() + intro[1:] if not ar else f'كل مطبوعات {spe["ar"]}. ' + intro
-    prods = F['produits']; principal = prods[0]
-    lien = lambda pr: lien_studio(ar, cle, pr, spe)
+    source = spe if spe and not est_famille else F
+    prods = source['produits']; docs = source['carnets']; principal = prods[0]
+    doc0 = docs[0] if docs else None
+    lien = lambda pr, d=None: lien_studio(ar, cle, pr, spe if spe and not est_famille else None, d or (doc0 if pr == 'carnets' else None))
+    nom_prod = lambda pr: (PRODUITS[pr][1] if ar else PRODUITS[pr][0]) + ((' — ' + (DOCS_CARNETS[doc0][1] if ar else DOCS_CARNETS[doc0][0])) if pr == 'carnets' and doc0 else '')
     picto = svgs[('s', spe['slug']) if spe else ('f', cle)]
     # éventail : 2 premiers aperçus
-    imgs = [f'/images/metiers/{F["slug"]}-{pr}.webp' for pr in prods[:4]]
+    imgs = [f'/images/metiers/{F["slug"]}-{pr}' + (f'-{doc0}' if pr == 'carnets' and doc0 else '') + '.webp' for pr in prods[:4]]
     alt = lambda pr: (f'{PRODUITS[pr][1]} — نموذج {F["ar"]}' if ar else f'{PRODUITS[pr][0]} — modèle {F["fr"]}')
     eventail = f'''<div class="eventail" aria-hidden="true"><figure class="f1"><img src="{imgs[1]}" alt="" width="{taille(imgs[1])[0]}" height="{taille(imgs[1])[1]}" fetchpriority="high"></figure><figure class="f2"><img src="{imgs[0]}" alt="" width="{taille(imgs[0])[0]}" height="{taille(imgs[0])[1]}"></figure></div>'''
     cartes = ''.join(f'''<article class="prod"><div class="prod-img"><img src="{im}" alt="{E(alt(pr))}" loading="lazy" width="{taille(im)[0]}" height="{taille(im)[1]}"></div>
-      <div class="prod-tx"><b>{PRODUITS[pr][1] if ar else PRODUITS[pr][0]}</b><span class="prix">{prix_txt(pr, ar)}</span>
+      <div class="prod-tx"><b>{nom_prod(pr)}</b><span class="prix">{prix_txt(pr, ar)}</span>
       <a class="btn btn-ligne btn-petit" href="{E(lien(pr))}" data-aide="{E('يفتح هذا المطبوع في الاستوديو، معبأً بمهنتك' if ar else 'Ouvre ce produit dans le studio, déjà rempli pour votre métier')}">{T['personnaliser']}</a></div></article>''' for pr, im in zip(prods[:4], imgs))
-    autres = ''.join(f'<a href="{E(lien(pr))}"><b>{PRODUITS[pr][1] if ar else PRODUITS[pr][0]}</b><small>{prix_txt(pr, ar)}</small></a>' for pr in prods[4:])
-    eco = f'<div class="eco"><p>{T["eco_p"]}</p><a class="btn btn-teal btn-petit" href="{p}/conception/?metier=medical&amp;produit=ordonnances&amp;style=eco">{T["eco_b"]}</a></div>' if cle == 'medical' else ''
+    autres = ''.join(f'<a href="{E(lien(pr))}"><b>{nom_prod(pr)}</b><small>{prix_txt(pr, ar)}</small></a>' for pr in prods[4:])
+    # autres documents de carnet utiles à ce métier
+    autres += ''.join(f'<a href="{E(lien("carnets", d))}"><b>{PRODUITS["carnets"][1] if ar else PRODUITS["carnets"][0]} — {DOCS_CARNETS[d][1] if ar else DOCS_CARNETS[d][0]}</b><small>{prix_txt("carnets", ar)}</small></a>' for d in docs[1:]) if 'carnets' in prods else ''
+    liste_autres = source.get('autres') or ([a for s in SPECIALITES if s['famille'] == cle for a in s['autres']] if est_famille else [])
+    liste_autres = list(dict.fromkeys(liste_autres))[:6]
+    aussi = ''.join(f'<li>{E(AUTRES_AR[a] if ar else a)}</li>' for a in liste_autres)
+    eco = f'<div class="eco"><p>{T["eco_p"]}</p><a class="btn btn-teal btn-petit" href="{p}/conception/?metier=medical&amp;produit=ordonnances&amp;style=eco">{T["eco_b"]}</a></div>' if 'ordonnances' in prods else ''
     etapes = ''.join(f'<li><b>{a}</b><p>{b}</p></li>' for a, b in T['etapes'])
     logos = ''.join(f'<span>{svgs[("l", cle, i)]}</span>' for i in range(8))
-    Q = faq(ar, nom, cle)
+    Q = faq(ar, nom, cle if 'ordonnances' in prods else 'autre')
     faq_html = ''.join(f'<details{" open" if i == 0 else ""}><summary>{E(q)}</summary><p>{E(r)}</p></details>' for i, (q, r) in enumerate(Q))
     sp_fam = [s for s in SPECIALITES if s['famille'] == cle]
     puces = ''.join(f'<a href="{p}/metier/{s["slug"] if s["slug"] != F["slug"] else F["slug"]}/"{" aria-current=\"page\"" if spe and s["slug"] == spe["slug"] else ""}>{s["ar"] if ar else s["fr"]}</a>' for s in sp_fam)
@@ -295,6 +306,7 @@ def page_metier(ar, cle, spe, svgs):
     <div class="tete-bloc"><div><h2>{T['pack']}</h2><p class="sous">{T['pack_sous']}</p></div></div>
     <div class="produits" data-aide="{E('كل بطاقة تفتح المطبوع في الاستوديو مع السعر' if ar else 'Chaque carte ouvre le produit dans le studio, avec son prix')}" data-aide-etape="2">{cartes}</div>
     {f'<h3 style="font-size:1rem;margin-top:28px">{T["autres"]}</h3><div class="autres-prod">{autres}</div>' if autres else ''}
+    {f'<h3 style="font-size:1rem;margin-top:28px">{"وأيضاً عند تكنيك كومبو" if ar else "Aussi chez Technic Compo"}</h3><ul class="aussi">{aussi}</ul><p class="sous" style="font-size:.88rem">{"اطلبها في عرض السعر أو من مصممنا." if ar else "À demander dans le devis ou à notre designer."}</p>' if aussi else ''}
     {eco}
   </section>
   <section class="bloc"><h2 style="margin-bottom:24px">{T['comment']}</h2><ol class="etapes">{etapes}</ol></section>

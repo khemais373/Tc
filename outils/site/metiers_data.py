@@ -175,3 +175,138 @@ PRODUITS = {  # nom, nom AR, prix dès (HT), quantité de référence
  'fiches': ('Fiches patients','ملفات المرضى',312.5,'500 fiches','500 ملف'),
  'carnets': ('Carnets autocopiants','دفاتر بنسخ',None,'devis selon format','حسب المقاس'),
 }
+
+# ======================= Imprimés utiles par métier (29/11/2026) =======================
+# Pour chaque spécialité : produits du studio (par ordre d'importance), documents de carnet adaptés,
+# et autres imprimés Technic Compo à proposer (hors studio).
+# Codes produits : cartes, entetes, enveloppes, chemises, blocs, ordonnances, certificats, fiches, carnets
+# Codes carnets : facture, bl (bon de livraison), bc (bon de commande fournisseur), devis, recu, mission (ordre de mission),
+#                 reparation (ordre de réparation), intervention (bon d'intervention), salle (bon de commande en salle)
+SOIN = ['ordonnances', 'certificats', 'fiches']
+BUREAU = ['entetes', 'enveloppes', 'cartes', 'chemises', 'blocs']
+P = lambda produits, carnets='', autres='': dict(produits=produits.split(), carnets=carnets.split(), autres=[a.strip() for a in autres.split(';') if a.strip()])
+IMPRIMES = {
+ # Santé : ordonnances, certificats et fiches seulement pour ceux qui consultent et signent
+ 'medecin-generaliste': P('ordonnances certificats fiches cartes entetes enveloppes blocs chemises', 'recu', 'Sous-main calendrier ; Cartes de rendez-vous (verso de la carte)'),
+ 'dentiste': P('ordonnances certificats fiches cartes entetes enveloppes chemises blocs', 'recu devis', 'Cartes de rendez-vous (verso de la carte) ; Sous-main calendrier'),
+ 'cardiologue': P('ordonnances certificats fiches cartes entetes enveloppes chemises', 'recu', 'Chemises pour comptes rendus d’examens ; Sous-main calendrier'),
+ 'pediatre': P('ordonnances certificats fiches cartes entetes enveloppes blocs', 'recu', 'Carnets de vaccination (sur devis) ; Sous-main calendrier'),
+ 'gynecologue': P('ordonnances certificats fiches cartes entetes enveloppes chemises', 'recu', 'Sous-main calendrier'),
+ 'ophtalmologue': P('ordonnances certificats fiches cartes entetes enveloppes', 'recu', 'Sous-main calendrier'),
+ 'dermatologue': P('ordonnances certificats fiches cartes entetes enveloppes', 'recu', 'Sous-main calendrier'),
+ 'orl': P('ordonnances certificats fiches cartes entetes enveloppes', 'recu', 'Sous-main calendrier'),
+ 'kinesitherapeute': P('fiches cartes entetes enveloppes blocs', 'recu', 'Cartes de rendez-vous (verso de la carte)'),
+ 'psychiatre': P('ordonnances certificats fiches cartes entetes enveloppes', 'recu', 'Ordonnances : pour le psychiatre seulement (le psychologue ne prescrit pas)'),
+ 'laboratoire': P('entetes enveloppes cartes chemises blocs', 'recu facture', 'Pack laboratoire : en-têtes et enveloppes à fenêtre pour les résultats'),
+ 'radiologie': P('entetes enveloppes cartes', 'recu facture', 'Pochettes d’imagerie 25 × 35, 30 × 40 et 22,9 × 32,4'),
+ 'pharmacie': P('cartes entetes enveloppes blocs', 'facture bc recu', ''),
+ 'infirmier': P('fiches cartes entetes enveloppes', 'recu', 'Fiches de suivi des soins'),
+ 'sage-femme': P('fiches cartes entetes enveloppes', 'recu', ''),
+ 'clinique': P('entetes enveloppes ordonnances certificats fiches chemises cartes blocs', 'facture recu bc', 'Pochettes d’imagerie ; Dépliants de présentation ; Registres'),
+ 'opticien': P('cartes entetes enveloppes blocs', 'facture devis bc recu', ''),
+ 'veterinaire': P('ordonnances certificats fiches cartes entetes enveloppes', 'recu facture', 'Fiches de suivi de l’animal'),
+ # Avocat et justice : papeterie de cabinet, jamais d'ordonnance
+ 'avocat': P('entetes enveloppes chemises cartes blocs', 'recu facture', 'Registres'),
+ 'notaire': P('entetes enveloppes chemises cartes blocs', 'recu facture', 'Registres'),
+ 'huissier': P('entetes enveloppes chemises cartes', 'recu facture', 'Registres'),
+ 'conseil-juridique': P('entetes enveloppes chemises cartes blocs', 'facture devis', ''),
+ # Bureau et conseil
+ 'expert-comptable': P('entetes enveloppes chemises cartes blocs', 'facture recu', ''),
+ 'assurance': P('entetes enveloppes chemises cartes blocs', 'recu', 'Dépliants'),
+ 'immobilier': P('cartes entetes enveloppes chemises blocs', 'recu', 'Dépliants ; Affiches de vitrine'),
+ 'agence-voyage': P('cartes entetes enveloppes chemises blocs', 'facture devis recu', 'Dépliants ; Pochettes de voyage (chemises à rabat)'),
+ 'formation': P('entetes enveloppes chemises cartes blocs', 'recu facture', 'Dépliants ; Attestations (sur devis)'),
+ 'association': P('entetes enveloppes cartes blocs', 'recu', 'Dépliants ; Affiches'),
+ 'bureau-etudes': P('entetes enveloppes chemises cartes blocs', 'devis facture', ''),
+ # Transport
+ 'transport-marchandises': P('carnets cartes entetes enveloppes chemises', 'bl facture mission recu', ''),
+ 'transit': P('carnets entetes enveloppes chemises cartes', 'bl facture devis', ''),
+ 'taxi-louage': P('carnets cartes', 'recu', ''),
+ 'demenagement': P('carnets cartes entetes enveloppes', 'devis facture bl recu', 'Dépliants'),
+ 'livraison': P('carnets cartes entetes enveloppes', 'bl recu facture', ''),
+ # BTP
+ 'entreprise-batiment': P('carnets entetes enveloppes chemises cartes blocs', 'devis facture bl bc intervention', ''),
+ 'architecte': P('entetes enveloppes chemises cartes blocs', 'facture devis', ''),
+ 'electricien': P('carnets cartes entetes enveloppes', 'intervention devis facture', ''),
+ 'plombier': P('carnets cartes entetes enveloppes', 'intervention devis facture', ''),
+ 'menuiserie': P('carnets cartes entetes enveloppes', 'devis facture bl', ''),
+ 'peinture-decoration': P('carnets cartes entetes enveloppes', 'devis facture intervention', ''),
+ 'materiaux': P('carnets cartes entetes enveloppes blocs', 'bl facture bc devis recu', ''),
+ # Restauration
+ 'restaurant': P('carnets cartes blocs entetes enveloppes', 'salle facture recu', 'Menu par QR code (Scandar) ; Stickers et chevalets QR ; Sous-verres QR'),
+ 'cafe': P('carnets cartes blocs', 'salle recu', 'Menu par QR code (Scandar) ; Stickers et chevalets QR ; Sous-verres QR'),
+ 'patisserie': P('carnets cartes blocs entetes', 'facture bl recu', ''),
+ 'traiteur': P('carnets cartes entetes enveloppes chemises', 'devis facture recu', 'Dépliants et menus'),
+ 'fast-food': P('carnets cartes', 'salle recu', 'Menu par QR code (Scandar) ; Stickers QR'),
+ 'hotel': P('entetes enveloppes cartes blocs chemises carnets', 'facture recu bc', 'Chevalets et stickers QR Scandar (chambres, réception) ; Pochettes d’accueil (chemises à rabat)'),
+ # Commerce
+ 'alimentation': P('carnets cartes', 'facture bl bc recu', ''),
+ 'boutique': P('cartes carnets blocs', 'facture recu', 'Stickers QR de vitrine'),
+ 'bijouterie': P('cartes carnets entetes enveloppes', 'facture recu', 'Certificats de garantie (sur devis)'),
+ 'grossiste': P('carnets entetes enveloppes cartes chemises', 'facture bl bc devis recu', ''),
+ 'librairie': P('carnets cartes blocs entetes', 'facture bl bc recu', ''),
+ 'fleuriste': P('cartes carnets', 'facture recu', ''),
+ # Garage et auto
+ 'garage-mecanique': P('carnets cartes entetes enveloppes chemises', 'reparation devis facture recu', ''),
+ 'carrosserie': P('carnets cartes entetes enveloppes chemises', 'reparation devis facture', ''),
+ 'pieces-auto': P('carnets cartes entetes enveloppes', 'facture bl bc devis recu', ''),
+ 'location-voiture': P('carnets cartes entetes enveloppes chemises', 'recu facture', 'Contrats de location (sur devis)'),
+ 'auto-ecole': P('carnets cartes entetes enveloppes chemises', 'recu', ''),
+ 'lavage-auto': P('cartes carnets', 'recu', 'Cartes de fidélité (verso de la carte)'),
+ # Beauté
+ 'coiffure': P('cartes carnets blocs', 'recu', 'Cartes de rendez-vous ou de fidélité (verso de la carte) ; Stickers QR'),
+ 'esthetique': P('cartes carnets blocs entetes', 'recu', 'Cartes de rendez-vous (verso de la carte)'),
+ 'parfumerie': P('cartes carnets blocs', 'facture recu', ''),
+ 'salle-sport': P('cartes carnets entetes enveloppes', 'recu', 'Cartes d’abonnement (verso de la carte)'),
+ # Informatique et communication
+ 'services-informatiques': P('entetes enveloppes cartes chemises carnets blocs', 'intervention devis facture bl', ''),
+ 'agence-web': P('entetes enveloppes cartes chemises blocs', 'devis facture', ''),
+ 'telephonie': P('cartes carnets', 'intervention facture recu', ''),
+ 'photographe': P('cartes entetes enveloppes chemises carnets', 'devis facture recu', ''),
+ # Agriculture
+ 'exploitation-agricole': P('carnets cartes entetes enveloppes', 'bl facture recu', ''),
+ 'huilerie': P('carnets cartes entetes enveloppes', 'recu bl facture', ''),
+ 'dattes': P('carnets cartes entetes enveloppes', 'bl facture bc', ''),
+ 'elevage': P('carnets cartes', 'bl facture recu', ''),
+ 'pepiniere': P('carnets cartes', 'facture devis bl recu', ''),
+ 'apiculture': P('cartes carnets', 'facture recu', ''),
+}
+DOCS_CARNETS = {'facture': ('Facture', 'فاتورة'), 'bl': ('Bon de livraison', 'وصل تسليم'), 'bc': ('Bon de commande', 'وصل طلب'), 'devis': ('Devis', 'عرض سعر'),
+                'recu': ('Reçu', 'وصل'), 'mission': ('Ordre de mission', 'أمر بمهمة'), 'reparation': ('Ordre de réparation', 'أمر بالتصليح'),
+                'intervention': ('Bon d’intervention', 'وصل تدخل'), 'salle': ('Bon de commande en salle', 'وصل طلب في القاعة')}
+
+def _union(listes):
+    vus = []
+    for l in listes:
+        for x in l:
+            if x not in vus: vus.append(x)
+    return vus
+for _i in IMPRIMES.values():
+    if _i['carnets'] and 'carnets' not in _i['produits']: _i['produits'].append('carnets')   # documents de carnet → produit « carnets »
+for _s in SPECIALITES:
+    _i = IMPRIMES[_s['slug']]; _s['produits'] = _i['produits']; _s['carnets'] = _i['carnets']; _s['autres'] = _i['autres']
+for _k, _f in FAMILLES.items():
+    _sp = [s for s in SPECIALITES if s['famille'] == _k]
+    # ordre : par nombre de spécialités qui en ont besoin, puis par rang moyen
+    _tous = _union(s['produits'] for s in _sp)
+    # ordre d'origine de la famille (ordonnances d'abord pour la santé…), puis ce qui manque, par fréquence
+    _rest = sorted([p for p in _tous if p not in _f['produits']], key=lambda p: -sum(p in s['produits'] for s in _sp))
+    _f['produits'] = [p for p in _f['produits'] if p in _tous] + _rest
+    _f['carnets'] = _union(s['carnets'] for s in _sp)
+assert set(IMPRIMES) == {s['slug'] for s in SPECIALITES}, set(IMPRIMES) ^ {s['slug'] for s in SPECIALITES}
+
+AUTRES_AR = {
+ 'Affiches': 'معلقات', 'Affiches de vitrine': 'معلقات للواجهة', 'Attestations (sur devis)': 'شهائد (بعرض سعر)', 'Carnets de vaccination (sur devis)': 'دفاتر التلاقيح (بعرض سعر)',
+ 'Cartes de fidélité (verso de la carte)': 'بطاقات وفاء (ظهر البطاقة)', 'Cartes de rendez-vous (verso de la carte)': 'بطاقات مواعيد (ظهر البطاقة)',
+ 'Cartes de rendez-vous ou de fidélité (verso de la carte)': 'بطاقات مواعيد أو وفاء (ظهر البطاقة)', 'Cartes d’abonnement (verso de la carte)': 'بطاقات اشتراك (ظهر البطاقة)',
+ 'Certificats de garantie (sur devis)': 'شهائد ضمان (بعرض سعر)', 'Chemises pour comptes rendus d’examens': 'ملفات لتقارير الفحوصات',
+ 'Chevalets et stickers QR Scandar (chambres, réception)': 'حوامل وملصقات QR من Scandar (الغرف، الاستقبال)', 'Contrats de location (sur devis)': 'عقود كراء (بعرض سعر)',
+ 'Dépliants': 'مطويات', 'Dépliants de présentation': 'مطويات تعريفية', 'Dépliants et menus': 'مطويات وقوائم', 'Fiches de suivi de l’animal': 'بطاقات متابعة الحيوان',
+ 'Fiches de suivi des soins': 'بطاقات متابعة العلاج', 'Menu par QR code (Scandar)': 'قائمة بكود QR (Scandar)',
+ 'Ordonnances : pour le psychiatre seulement (le psychologue ne prescrit pas)': 'الوصفات: للطبيب النفسي فقط (المختص النفسي لا يصف الأدوية)',
+ 'Pack laboratoire : en-têtes et enveloppes à fenêtre pour les résultats': 'باقة المخبر: رؤوس رسائل وظروف بنافذة للنتائج', 'Pochettes de voyage (chemises à rabat)': 'حافظات السفر (ملفات بلسان)',
+ 'Pochettes d’accueil (chemises à rabat)': 'حافظات الاستقبال (ملفات بلسان)', 'Pochettes d’imagerie': 'حافظات التصوير الطبي',
+ 'Pochettes d’imagerie 25 × 35, 30 × 40 et 22,9 × 32,4': 'حافظات التصوير الطبي 25 × 35 و30 × 40 و22,9 × 32,4', 'Registres': 'سجلات', 'Sous-main calendrier': 'لوحة مكتب برزنامة',
+ 'Sous-verres QR': 'قواعد كؤوس QR', 'Stickers QR': 'ملصقات QR', 'Stickers QR de vitrine': 'ملصقات QR للواجهة', 'Stickers et chevalets QR': 'ملصقات وحوامل QR',
+}
+assert {a for i in IMPRIMES.values() for a in i['autres']} <= set(AUTRES_AR), {a for i in IMPRIMES.values() for a in i['autres']} - set(AUTRES_AR)

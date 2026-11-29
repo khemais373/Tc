@@ -621,6 +621,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
 .espaces-h h2{font-family:'Unbounded',sans-serif;font-size:clamp(22px,3.4vw,30px);font-weight:600;letter-spacing:-.03em;margin:0}
 .espaces-h p{color:var(--ink3);font-size:14.5px;margin:0}
 .espaces-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+@media(min-width:1100px){.espaces-g{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .esp{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .35s cubic-bezier(.23,1,.32,1),box-shadow .35s}
 .esp:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(18,21,26,.10)}
 .esp img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--paper2)}
@@ -737,7 +738,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
     <li><a href="#espaces">Nos espaces</a></li>
     <li><a href="#produits">Produits</a></li>
     <li><a href="#realisations">Réalisations</a></li>
-    <li><a href="/scandar/">Scandar</a></li>
+    <li><a href="https://scandar.tn/" target="_blank" rel="noopener">Scandar</a></li>
     <li><a href="/tarifs/">Tarifs</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="/conception/" class="nstudio" data-aide="Créez vos imprimés en ligne, prix affichés"><i aria-hidden="true"></i>Design studio</a></li>
@@ -757,12 +758,10 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
   <a href="#espaces">Nos espaces</a>
   <a href="/medical/?espace=labo">Laboratoires</a>
   <a href="/medical/?espace=img">Imagerie</a>
-  <a href="/societes/">Sociétés</a>
   <a href="#produits">Produits</a>
   <a href="#realisations">Réalisations</a>
   <a href="#connecte">Impression connectée</a>
   <a href="https://scandar.tn/" target="_blank" rel="noopener">Scandar</a>
-  <a href="/scandar/commander/">Scandar Hôtel</a>
   <a href="#dashboard">Statistiques</a>
   <a href="#estimer">Estimer un prix</a>
   <a href="/tarifs/">Tarifs</a>
@@ -880,15 +879,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
           <span class="esp-go">Ouvrir la boutique →</span>
         </div>
       </a>
-      <a class="esp reveal" href="/societes/">
-        <img src="images/p-chemise-rabat.webp" width="467" height="406" loading="lazy" decoding="async" alt="Chemise à rabat quadrichromie avec fente porte-carte">
-        <div class="esp-b">
-          <div class="esp-t"><i style="background:var(--teal)"></i>Sociétés</div>
-          <div class="esp-d">En-têtes, cartes, enveloppes, chemises à rabat. Devis chiffré en direct.</div>
-          <span class="esp-go">Ouvrir le catalogue →</span>
-        </div>
-      </a>
-      <a class="esp reveal" href="/scandar/">
+      <a class="esp reveal" href="https://scandar.tn/" target="_blank" rel="noopener">
         <img src="images/p-qr-situation.webp" width="468" height="406" loading="lazy" decoding="async" alt="Chevalet imprimé avec QR code posé sur une table de restaurant">
         <div class="esp-b">
           <div class="esp-t"><i style="background:var(--cyan)"></i>Scandar</div>
@@ -1077,7 +1068,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
         <p>Chaque support imprimé par Technic Compo peut être relié à Scandar, notre plateforme de liens et QR codes multilingues. Menus, profils, catalogues : vos clients scannent, la page s'affiche dans leur langue — et vous modifiez tout à distance, sans réimprimer.</p>
         <div class="lang-chips"><span>FR</span><span>EN</span><span>AR</span><span>DE</span><span>IT</span><span>ES</span><span>RU</span><span>PL</span><span>CZ</span><span>NL</span></div>
         <div class="sc-ctas">
-          <a href="/scandar/" target="_blank" rel="noopener" class="btn btn-teal">Découvrir scandar.tn <span class="ar">↗</span></a>
+          <a href="https://scandar.tn/" target="_blank" rel="noopener" class="btn btn-teal">Découvrir scandar.tn <span class="ar">↗</span></a>
           <a href="#envoyer-demande" class="btn btn-line" style="border-color:var(--nline);color:var(--nink)">Imprimer avec un QR Scandar</a>
         </div>
       </div>
@@ -1253,7 +1244,7 @@ a:focus-visible,button:focus-visible,.chip:focus-visible,input:focus-visible,sel
       </div>
       <div class="fcols">
         <div class="fcol"><h4>Produits</h4><ul><li><a href="#estimer">Carnets autocopiants</a></li><li><a href="/medical/" target="_blank" rel="noopener">Imprimés médicaux</a></li><li><a href="#connecte">Imprimés connectés</a></li><li><a href="/tarifs/">Tous nos tarifs</a><a href="#produits">Cartes de visite</a></li></ul></div>
-        <div class="fcol"><h4>Connecté</h4><ul><li><a href="#connecte">Gamme QR dynamique</a></li><li><a href="/scandar/" target="_blank" rel="noopener">Scandar — QR multilingue ↗</a></li><li><a href="#dashboard">Statistiques &amp; scans</a></li><li><a href="#estimer">Estimer un prix</a></li></ul></div>
+        <div class="fcol"><h4>Connecté</h4><ul><li><a href="#connecte">Gamme QR dynamique</a></li><li><a href="https://scandar.tn/" target="_blank" rel="noopener">Scandar — QR multilingue ↗</a></li><li><a href="#dashboard">Statistiques &amp; scans</a></li><li><a href="#estimer">Estimer un prix</a></li></ul></div>
         <div class="fcol"><h4>Contact</h4><ul><li><a href="tel:+21624678721">+216 24 678 721</a></li><li><a href="tel:+21621730367">+216 21 730 367</a></li><li><a href="mailto:hello@techniccompo.tn">hello@techniccompo.tn</a></li><li><a href="#envoyer-demande">Demander un devis</a></li></ul></div>
       </div>
     </div>
