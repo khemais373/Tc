@@ -2979,8 +2979,11 @@ const T = (k, d) => `<path d="${d}" fill="none" stroke="${k.s}" stroke-width="${
 const C = (k, cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${k.s}" stroke-width="${k.w}"/>`;
 const P = (k, cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${k.s}"/>`;
 const NOUVEAUX = {
+  ourson: (k) => T(k, 'M37 31A7 7 0 1 1 41 23M63 31A7 7 0 1 0 59 23') + C(k, 50, 38, 14) + P(k, 44, 35, 1.8) + P(k, 56, 35, 1.8) + C(k, 50, 43, 4) + P(k, 50, 41.5, 1.3) + T(k, 'M38 51C31 56 30 68 34 74H66C70 68 69 56 62 51') + T(k, 'M37 59L28 56M63 59L72 56') + T(k, 'M36 74C34 80 44 82 46 76M64 74C66 80 56 82 54 76'),
+  hygie: (k) => T(k, 'M30 34H70C70 46 61 54 50 54C39 54 30 46 30 34Z') + T(k, 'M50 54V74M38 80H62M42 74H58') + T(k, 'M42 72C58 70 58 65 46 63C38 61 40 58 52 57C64 56 73 48 71 34C70 27 64 24 60 27') + P(k, 59, 28, 2.4),
+  berceau: (k) => C(k, 50, 31, 8) + T(k, 'M40 42Q50 38 60 42Q64 60 50 70Q36 60 40 42Z') + T(k, 'M42 50Q50 55 58 49') + T(k, 'M22 56C28 72 40 80 50 80C60 80 72 72 78 56M22 56L30 52M78 56L70 52'),
   seringue: (k) => T(k, 'M30 70L62 38M56 32L68 44M52 36L64 48M40 60L46 66M34 54L40 60M62 38L74 26M70 22L78 30M30 70L22 78'),
-  clinique: (k) => T(k, 'M22 80V34L50 22L78 34V80Z') + T(k, 'M14 80H86') + T(k, 'M50 40V60M40 50H60') + T(k, 'M42 80V68H58V80'),
+  clinique: (k) => T(k, 'M38 82V22H62V82M18 82V42H38M62 42H82V82M12 82H88') + T(k, 'M50 28V40M44 34H56') + T(k, 'M44 82V70A6 6 0 0 1 56 70V82') + T(k, 'M24 50H32M24 60H32M24 70H32M68 50H76M68 60H76M68 70H76M44 50H56M44 58H56'),
   gyneco: (k) => C(k, 50, 38, 16) + T(k, 'M50 54V82M40 70H60') + T(k, 'M44 36Q50 30 56 36'),
   dermato: (k) => T(k, 'M50 18C50 18 30 42 30 56A20 20 0 0 0 70 56C70 42 50 18 50 18Z') + T(k, 'M38 58Q44 52 50 58T62 58') + T(k, 'M40 66Q46 61 52 66T62 66'),
   oreille: (k) => T(k, 'M36 40A16 18 0 1 1 66 48C66 58 56 60 56 70A10 10 0 0 1 38 74') + T(k, 'M44 44A8 8 0 0 1 58 46C58 52 52 54 50 58'),
@@ -3005,9 +3008,9 @@ const NOUVEAUX = {
 };
 /* motif de chaque sous-métier : [famille de la logothèque, index] ou un nouveau dessin */
 const MOTIF = {
-  'medecin-generaliste':['medical',9], 'dentiste':['medical',2], 'cardiologue':['medical',3], 'pediatre':['medical',5], 'gynecologue':'gyneco', 'ophtalmologue':['medical',4],
-  'dermatologue':'dermato', 'orl':'oreille', 'kinesitherapeute':['medical',6], 'psychiatre':'psy', 'laboratoire':['medical',7], 'radiologie':'radio', 'pharmacie':['medical',8],
-  'infirmier':'seringue', 'sage-femme':'sagefemme', 'clinique':'clinique', 'opticien':'lunettes', 'veterinaire':'patte',
+  'medecin-generaliste':['medical',9], 'dentiste':['medical',2], 'cardiologue':['medical',3], 'pediatre':'ourson', 'gynecologue':'gyneco', 'ophtalmologue':['medical',4],
+  'dermatologue':'dermato', 'orl':'oreille', 'kinesitherapeute':['medical',6], 'psychiatre':'psy', 'laboratoire':['medical',7], 'radiologie':'radio', 'pharmacie':'hygie',
+  'infirmier':'seringue', 'sage-femme':'berceau', 'clinique':'clinique', 'opticien':'lunettes', 'veterinaire':'patte',
   'avocat':['avocat',0], 'notaire':['avocat',2], 'huissier':['avocat',4], 'conseil-juridique':['avocat',5],
   'expert-comptable':['conseil',1], 'assurance':'bouclier', 'immobilier':'maison', 'agence-voyage':'avion', 'formation':'toque', 'association':'mains', 'bureau-etudes':'compas',
   'restaurant':['restaurant',0], 'cafe':['restaurant',3], 'patisserie':'gateau', 'traiteur':['restaurant',2], 'fast-food':'burger', 'hotel':'cle',
