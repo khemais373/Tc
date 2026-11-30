@@ -1,0 +1,352 @@
+[
+ {
+  "id": "T001",
+  "moteur": "nu+pile",
+  "famille": "Épurés",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T002",
+  "moteur": "bande_h_logo+split",
+  "famille": "Bandes",
+  "metier": "Santé",
+  "exemple": "Biologiste"
+ },
+ {
+  "id": "T003",
+  "moteur": "bande_b_coords+ligne",
+  "famille": "Bandes",
+  "metier": "Santé",
+  "exemple": "Médecin généraliste"
+ },
+ {
+  "id": "T004",
+  "moteur": "bande_g_logo+pile",
+  "famille": "Bandes",
+  "metier": "Santé",
+  "exemple": "Chirurgien-dentiste"
+ },
+ {
+  "id": "T005",
+  "moteur": "bande_d_logo+pile",
+  "famille": "Bandes",
+  "metier": "Santé",
+  "exemple": "Ophtalmologiste"
+ },
+ {
+  "id": "T006",
+  "moteur": "echarpe+pile",
+  "famille": "Diagonales",
+  "metier": "BTP",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T007",
+  "moteur": "coin_plie+pile",
+  "famille": "Coins",
+  "metier": "Santé",
+  "exemple": "Chirurgien-dentiste"
+ },
+ {
+  "id": "T008",
+  "moteur": "escalier+centre",
+  "famille": "Formes",
+  "metier": "BTP",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T009",
+  "moteur": "demi_soleil+split",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Pédiatre"
+ },
+ {
+  "id": "T010",
+  "moteur": "pilule_logo+centre",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Pharmacienne"
+ },
+ {
+  "id": "T011",
+  "moteur": "cadre_l+haut_bas",
+  "famille": "Cadres",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T012",
+  "moteur": "hexa_logo+pile",
+  "famille": "Formes",
+  "metier": "Santé",
+  "exemple": "Biologiste"
+ },
+ {
+  "id": "T013",
+  "moteur": "vague_g+pile",
+  "famille": "Vagues",
+  "metier": "Santé",
+  "exemple": "Kinésithérapeute"
+ },
+ {
+  "id": "T014",
+  "moteur": "points_d+pile",
+  "famille": "Motifs",
+  "metier": "Santé",
+  "exemple": "Biologiste"
+ },
+ {
+  "id": "T015",
+  "moteur": "double_bande+haut_bas",
+  "famille": "Bandes",
+  "metier": "Santé",
+  "exemple": "Médecin généraliste"
+ },
+ {
+  "id": "T016",
+  "moteur": "ruban+centre",
+  "famille": "Motifs",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T017",
+  "moteur": "arc_coin+pile",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Chirurgien-dentiste"
+ },
+ {
+  "id": "T018",
+  "moteur": "barres_v+pile",
+  "famille": "Motifs",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T019",
+  "moteur": "cercles_d+haut_bas",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Pédiatre"
+ },
+ {
+  "id": "T020",
+  "moteur": "bande_texte_v+pile",
+  "famille": "Bandes",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T021",
+  "moteur": "chevron_g+centre",
+  "famille": "Diagonales",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T022",
+  "moteur": "fenetre+pile",
+  "famille": "Cadres",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T023",
+  "moteur": "ligne_mediane+haut_bas",
+  "famille": "Épurés",
+  "metier": "Juridique",
+  "exemple": "Avocat près la Cour de cassation"
+ },
+ {
+  "id": "T024",
+  "moteur": "nu+haut_bas",
+  "famille": "Épurés",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T025",
+  "moteur": "bande_h_logo+ligne",
+  "famille": "Bandes",
+  "metier": "Santé",
+  "exemple": "Pharmacienne"
+ },
+ {
+  "id": "T026",
+  "moteur": "echarpe+icones",
+  "famille": "Diagonales",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T027",
+  "moteur": "coin_plie+droite",
+  "famille": "Coins",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T028",
+  "moteur": "demi_soleil+ligne",
+  "famille": "Cercles",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T029",
+  "moteur": "cadre_l+centre",
+  "famille": "Cadres",
+  "metier": "Juridique",
+  "exemple": "Avocat près la Cour de cassation"
+ },
+ {
+  "id": "T030",
+  "moteur": "mosaique+droite",
+  "famille": "Formes",
+  "metier": "Informatique",
+  "exemple": "Développeur"
+ },
+ {
+  "id": "T031",
+  "moteur": "points_d+haut_bas",
+  "famille": "Motifs",
+  "metier": "Informatique",
+  "exemple": "Développeur"
+ },
+ {
+  "id": "T032",
+  "moteur": "double_bande+centre",
+  "famille": "Bandes",
+  "metier": "Juridique",
+  "exemple": "Huissier de justice"
+ },
+ {
+  "id": "T033",
+  "moteur": "arc_coin+icones",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Ophtalmologiste"
+ },
+ {
+  "id": "T034",
+  "moteur": "barres_v+haut_bas",
+  "famille": "Motifs",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T035",
+  "moteur": "cercles_d+centre",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Kinésithérapeute"
+ },
+ {
+  "id": "T036",
+  "moteur": "bande_texte_v+haut_bas",
+  "famille": "Bandes",
+  "metier": "Santé",
+  "exemple": "Pédiatre"
+ },
+ {
+  "id": "T037",
+  "moteur": "nu+centre",
+  "famille": "Épurés",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T038",
+  "moteur": "coin_plie+icones",
+  "famille": "Coins",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T039",
+  "moteur": "cadre_l+split",
+  "famille": "Cadres",
+  "metier": "BTP",
+  "exemple": "Architecte"
+ },
+ {
+  "id": "T040",
+  "moteur": "points_d+centre",
+  "famille": "Motifs",
+  "metier": "Santé",
+  "exemple": "Pharmacienne"
+ },
+ {
+  "id": "T041",
+  "moteur": "double_bande+split",
+  "famille": "Bandes",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T042",
+  "moteur": "barres_v+centre",
+  "famille": "Motifs",
+  "metier": "BTP",
+  "exemple": "Architecte"
+ },
+ {
+  "id": "T043",
+  "moteur": "cercles_d+nom_bas",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Pédiatre"
+ },
+ {
+  "id": "T044",
+  "moteur": "bande_texte_v+droite",
+  "famille": "Bandes",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T045",
+  "moteur": "cadre_l+ligne",
+  "famille": "Cadres",
+  "metier": "Santé",
+  "exemple": "Cardiologue"
+ },
+ {
+  "id": "T046",
+  "moteur": "barres_v+droite",
+  "famille": "Motifs",
+  "metier": "Juridique",
+  "exemple": "Huissier de justice"
+ },
+ {
+  "id": "T047",
+  "moteur": "nu+split",
+  "famille": "Épurés",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T048",
+  "moteur": "barres_v+nom_bas",
+  "famille": "Motifs",
+  "metier": "Santé",
+  "exemple": "Kinésithérapeute"
+ },
+ {
+  "id": "T049",
+  "moteur": "nu+nom_bas",
+  "famille": "Épurés",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T050",
+  "moteur": "nu+ligne",
+  "famille": "Épurés",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ }
+]

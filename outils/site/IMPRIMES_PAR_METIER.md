@@ -11,28 +11,28 @@ Dans le studio, le bouton « Tous les produits » donne toujours accès au catal
 
 ## Santé
 
-Imprimés de la famille : Ordonnances, Certificats médicaux, Cartes de visite, En-têtes de lettre, Enveloppes, Fiches patients, Blocs-notes, Chemises à rabat, Carnets autocopiants, Dépliants 3 volets, Pochettes d’imagerie, Étiquettes produit, Flyers A5, Affiches A3, Certificats de garantie, Bons cadeaux.
+Imprimés de la famille : Ordonnances, Certificats médicaux, Cartes de visite, En-têtes de lettre, Enveloppes, Fiches patients pliées 22 × 31, Blocs-notes, Chemises à rabat, Carnets autocopiants, Dépliants 3 volets, Pochettes d’imagerie, Étiquettes produit, Flyers A5, Affiches A3, Certificats de garantie, Bons cadeaux.
 
 | Métier | Imprimés conseillés | Carnets autocopiants | Aussi chez Technic Compo |
 |---|---|---|---|
-| Médecin généraliste | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes, Blocs-notes, Chemises à rabat | Reçu | Sous-main calendrier ; Cartes de rendez-vous (verso de la carte) |
-| Dentiste | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes, Chemises à rabat, Blocs-notes | Reçu, devis | Cartes de rendez-vous (verso de la carte) ; Sous-main calendrier |
-| Cardiologue | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes, Chemises à rabat | Reçu | Chemises pour comptes rendus d’examens ; Sous-main calendrier |
-| Pédiatre | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes, Blocs-notes | Reçu | Carnets de vaccination (sur devis) ; Sous-main calendrier |
-| Gynécologue | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes, Chemises à rabat | Reçu | Sous-main calendrier |
-| Ophtalmologue | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Sous-main calendrier |
-| Dermatologue | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Sous-main calendrier |
-| ORL | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Sous-main calendrier |
-| Kinésithérapeute | Fiches patients, Cartes de visite, Dépliants 3 volets, En-têtes de lettre, Enveloppes, Blocs-notes | Reçu | Cartes de rendez-vous (verso de la carte) |
-| Psychiatre, psychologue | Ordonnances, Certificats médicaux, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Ordonnances : pour le psychiatre seulement (le psychologue ne prescrit pas) |
+| Médecin généraliste | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes, Blocs-notes, Chemises à rabat | Reçu | Sous-main calendrier ; Cartes de rendez-vous (verso de la carte) |
+| Dentiste | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes, Chemises à rabat, Blocs-notes | Reçu, devis | Cartes de rendez-vous (verso de la carte) ; Sous-main calendrier |
+| Cardiologue | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes, Chemises à rabat | Reçu | Chemises pour comptes rendus d’examens ; Sous-main calendrier |
+| Pédiatre | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes, Blocs-notes | Reçu | Carnets de vaccination (sur devis) ; Sous-main calendrier |
+| Gynécologue | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes, Chemises à rabat | Reçu | Sous-main calendrier |
+| Ophtalmologue | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Sous-main calendrier |
+| Dermatologue | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Sous-main calendrier |
+| ORL | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Sous-main calendrier |
+| Kinésithérapeute | Fiches patients pliées 22 × 31, Cartes de visite, Dépliants 3 volets, En-têtes de lettre, Enveloppes, Blocs-notes | Reçu | Cartes de rendez-vous (verso de la carte) |
+| Psychiatre, psychologue | Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Ordonnances : pour le psychiatre seulement (le psychologue ne prescrit pas) |
 | Laboratoire d’analyses | En-têtes de lettre, Enveloppes, Dépliants 3 volets, Cartes de visite, Chemises à rabat, Blocs-notes | Reçu, facture | Pack laboratoire : en-têtes et enveloppes à fenêtre pour les résultats |
 | Radiologie, IRM, scanner | Pochettes d’imagerie, Dépliants 3 volets, En-têtes de lettre, Enveloppes, Cartes de visite | Reçu, facture | — |
 | Pharmacie | Cartes de visite, En-têtes de lettre, Étiquettes produit, Flyers A5, Enveloppes, Blocs-notes | Facture, bon de commande, reçu | — |
-| Infirmier, soins | Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Fiches de suivi des soins |
-| Sage-femme | Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | — |
-| Clinique | En-têtes de lettre, Enveloppes, Pochettes d’imagerie, Dépliants 3 volets, Affiches A3, Ordonnances, Certificats médicaux, Fiches patients, Chemises à rabat, Cartes de visite, Blocs-notes | Facture, reçu, bon de commande | Registres |
+| Infirmier, soins | Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | Fiches de suivi des soins |
+| Sage-femme | Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu | — |
+| Clinique | En-têtes de lettre, Enveloppes, Pochettes d’imagerie, Dépliants 3 volets, Affiches A3, Ordonnances, Certificats médicaux, Fiches patients pliées 22 × 31, Chemises à rabat, Cartes de visite, Blocs-notes | Facture, reçu, bon de commande | Registres |
 | Opticien | Cartes de visite, En-têtes de lettre, Certificats de garantie, Flyers A5, Bons cadeaux, Enveloppes, Blocs-notes | Facture, devis, bon de commande, reçu | — |
-| Vétérinaire | Ordonnances, Certificats médicaux, Étiquettes produit, Fiches patients, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu, facture | Fiches de suivi de l’animal |
+| Vétérinaire | Ordonnances, Certificats médicaux, Étiquettes produit, Fiches patients pliées 22 × 31, Cartes de visite, En-têtes de lettre, Enveloppes | Reçu, facture | Fiches de suivi de l’animal |
 
 ## Transport
 

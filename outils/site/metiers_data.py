@@ -172,7 +172,7 @@ PRODUITS = {  # nom, nom AR, prix dès (HT), quantité de référence
  'blocs': ('Blocs-notes','كنشات',100,'50 blocs','50 كنش'),
  'ordonnances': ('Ordonnances','وصفات طبية',70,'1 000 ordonnances','1000 وصفة'),
  'certificats': ('Certificats médicaux','شهائد طبية',70,'1 000 certificats','1000 شهادة'),
- 'fiches': ('Fiches patients','ملفات المرضى',312.5,'500 fiches','500 ملف'),
+ 'fiches': ('Fiches patients pliées 22 × 31','ملفات المرضى المطوية 22 × 31',192.5,'500 fiches','500 ملف'),
  'carnets': ('Carnets autocopiants','دفاتر بنسخ',None,'devis selon format','حسب المقاس'),
  # Imprimés de métier (studio, 29/11/2026) : prix de la plus petite quantité
  'pochettes': ('Pochettes d’imagerie','حافظات التصوير الطبي',260,'500 pochettes','500 حافظة'),

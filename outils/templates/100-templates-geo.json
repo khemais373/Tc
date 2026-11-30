@@ -1,0 +1,702 @@
+[
+ {
+  "id": "T101",
+  "moteur": "compo:soleil_coupe+pile",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Pédiatre"
+ },
+ {
+  "id": "T102",
+  "moteur": "compo:lune_bas+pile",
+  "famille": "Cercles",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T103",
+  "moteur": "compo:demi_soleil+centre_court",
+  "famille": "Cercles",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T104",
+  "moteur": "compo:diagonale+pile",
+  "famille": "Triangles et diagonales",
+  "metier": "Restauration",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T105",
+  "moteur": "compo:grand_triangle+pile",
+  "famille": "Triangles et diagonales",
+  "metier": "Beauté",
+  "exemple": "Esthéticienne"
+ },
+ {
+  "id": "T106",
+  "moteur": "compo:coin_concentrique+pile",
+  "famille": "Cercles",
+  "metier": "BTP",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T107",
+  "moteur": "compo:arcs_coin+haut_bas",
+  "famille": "Arcs et vagues",
+  "metier": "Commerce",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T108",
+  "moteur": "compo:confettis+centre",
+  "famille": "Blocs et frises",
+  "metier": "Garage et auto",
+  "exemple": "Directeur d’agence"
+ },
+ {
+  "id": "T109",
+  "moteur": "compo:trois_cercles+haut_bas",
+  "famille": "Cercles",
+  "metier": "Transport",
+  "exemple": "Transport touristique"
+ },
+ {
+  "id": "T110",
+  "moteur": "compo:frise_haut+haut_bas",
+  "famille": "Blocs et frises",
+  "metier": "Informatique",
+  "exemple": "Designer graphique"
+ },
+ {
+  "id": "T111",
+  "moteur": "compo:decoupe+deux_lignes",
+  "famille": "Cercles",
+  "metier": "Agriculture",
+  "exemple": "Ingénieure agronome"
+ },
+ {
+  "id": "T112",
+  "moteur": "compo:bande_evidee+deux_lignes",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Kinésithérapeute"
+ },
+ {
+  "id": "T113",
+  "moteur": "compo:pilule_nom+coords_bas",
+  "famille": "Blocs et frises",
+  "metier": "Juridique",
+  "exemple": "Huissier de justice"
+ },
+ {
+  "id": "T114",
+  "moteur": "compo:demis_faces+centre",
+  "famille": "Cercles",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T115",
+  "moteur": "compo:losange_coupe+haut_bas",
+  "famille": "Triangles et diagonales",
+  "metier": "Restauration",
+  "exemple": "Chef pâtissière"
+ },
+ {
+  "id": "T116",
+  "moteur": "compo:points_coin+haut_bas_court",
+  "famille": "Cercles",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T117",
+  "moteur": "compo:barres+centre",
+  "famille": "Blocs et frises",
+  "metier": "BTP",
+  "exemple": "Plombier chauffagiste"
+ },
+ {
+  "id": "T118",
+  "moteur": "compo:zigzag+pile_court",
+  "famille": "Triangles et diagonales",
+  "metier": "Commerce",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T119",
+  "moteur": "compo:cercle_partage+pile",
+  "famille": "Cercles",
+  "metier": "Garage et auto",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T120",
+  "moteur": "compo:triangles_opposes+centre",
+  "famille": "Triangles et diagonales",
+  "metier": "Transport",
+  "exemple": "Responsable exploitation"
+ },
+ {
+  "id": "T121",
+  "moteur": "compo:disque_logo+centre_sans_logo",
+  "famille": "Cercles",
+  "metier": "Informatique",
+  "exemple": "Développeur"
+ },
+ {
+  "id": "T122",
+  "moteur": "compo:pixels+deux_lignes",
+  "famille": "Blocs et frises",
+  "metier": "Agriculture",
+  "exemple": "Producteur"
+ },
+ {
+  "id": "T123",
+  "moteur": "compo:cercles_croissants+nom_bas",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Pharmacienne"
+ },
+ {
+  "id": "T124",
+  "moteur": "compo:grand_anneau+pile",
+  "famille": "Cercles",
+  "metier": "Juridique",
+  "exemple": "Avocat près la Cour de cassation"
+ },
+ {
+  "id": "T125",
+  "moteur": "compo:quart_bas+haut_court2",
+  "famille": "Cercles",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T126",
+  "moteur": "compo:carres_decales+deux_lignes",
+  "famille": "Blocs et frises",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T127",
+  "moteur": "compo:demi_suspendu+nom_bas",
+  "famille": "Cercles",
+  "metier": "Beauté",
+  "exemple": "Esthéticienne"
+ },
+ {
+  "id": "T128",
+  "moteur": "compo:pyramide+droite",
+  "famille": "Triangles et diagonales",
+  "metier": "BTP",
+  "exemple": "Architecte"
+ },
+ {
+  "id": "T129",
+  "moteur": "compo:festons+haut_bas",
+  "famille": "Arcs et vagues",
+  "metier": "Commerce",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T130",
+  "moteur": "compo:socle_festonne+coords_socle",
+  "famille": "Arcs et vagues",
+  "metier": "Garage et auto",
+  "exemple": "Directeur d’agence"
+ },
+ {
+  "id": "T131",
+  "moteur": "compo:equerres+haut_bas",
+  "famille": "Blocs et frises",
+  "metier": "Transport",
+  "exemple": "Transport touristique"
+ },
+ {
+  "id": "T132",
+  "moteur": "compo:eventail+droite",
+  "famille": "Arcs et vagues",
+  "metier": "Informatique",
+  "exemple": "Designer graphique"
+ },
+ {
+  "id": "T133",
+  "moteur": "compo:panneau_cercles+droite",
+  "famille": "Cercles",
+  "metier": "Agriculture",
+  "exemple": "Ingénieure agronome"
+ },
+ {
+  "id": "T134",
+  "moteur": "compo:damier+haut_bas",
+  "famille": "Blocs et frises",
+  "metier": "Santé",
+  "exemple": "Biologiste"
+ },
+ {
+  "id": "T135",
+  "moteur": "compo:anneaux+haut_bas_court",
+  "famille": "Cercles",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T136",
+  "moteur": "compo:triangle_haut+centre_sans_logo2",
+  "famille": "Triangles et diagonales",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T137",
+  "moteur": "compo:bande_mediane+autour_bande",
+  "famille": "Blocs et frises",
+  "metier": "Restauration",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T138",
+  "moteur": "compo:colonne_formes+haut_bas",
+  "famille": "Blocs et frises",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T139",
+  "moteur": "compo:coins_ronds+centre",
+  "famille": "Cercles",
+  "metier": "BTP",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T140",
+  "moteur": "compo:vague_bas+haut_bas_court",
+  "famille": "Arcs et vagues",
+  "metier": "Commerce",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T141",
+  "moteur": "compo:losanges_grille+haut_bas",
+  "famille": "Triangles et diagonales",
+  "metier": "Garage et auto",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T142",
+  "moteur": "compo:bandes_obliques+pile_etroit",
+  "famille": "Triangles et diagonales",
+  "metier": "Transport",
+  "exemple": "Responsable exploitation"
+ },
+ {
+  "id": "T143",
+  "moteur": "droite+pastilles+droite",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Informatique",
+  "exemple": "Développeur"
+ },
+ {
+  "id": "T144",
+  "moteur": "gauche+bauhaus+pile",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Agriculture",
+  "exemple": "Producteur"
+ },
+ {
+  "id": "T145",
+  "moteur": "coin+pastilles+haut_bas",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Santé",
+  "exemple": "Médecin généraliste"
+ },
+ {
+  "id": "T146",
+  "moteur": "coin+bauhaus+droite",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T147",
+  "moteur": "coin+bauhaus+nom_bas",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T148",
+  "moteur": "coin+bauhaus+icones",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Restauration",
+  "exemple": "Chef pâtissière"
+ },
+ {
+  "id": "T149",
+  "moteur": "coin_bas+pastilles+pile",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Beauté",
+  "exemple": "Esthéticienne"
+ },
+ {
+  "id": "T150",
+  "moteur": "coin_bas+arches+haut_bas",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "BTP",
+  "exemple": "Plombier chauffagiste"
+ },
+ {
+  "id": "T151",
+  "moteur": "coin_bas+bauhaus+centre",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Commerce",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T152",
+  "moteur": "coin_bas+bauhaus+nom_bas",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Garage et auto",
+  "exemple": "Directeur d’agence"
+ },
+ {
+  "id": "T153",
+  "moteur": "coin_bas+bauhaus+icones",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Transport",
+  "exemple": "Transport touristique"
+ },
+ {
+  "id": "T154",
+  "moteur": "liseré_d+losanges+pile",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Informatique",
+  "exemple": "Designer graphique"
+ },
+ {
+  "id": "T155",
+  "moteur": "liseré_d+bauhaus+haut_bas",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Agriculture",
+  "exemple": "Ingénieure agronome"
+ },
+ {
+  "id": "T156",
+  "moteur": "liseré_d+bauhaus+droite",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Santé",
+  "exemple": "Ophtalmologiste"
+ },
+ {
+  "id": "T157",
+  "moteur": "liseré_d+bauhaus+nom_bas",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Juridique",
+  "exemple": "Huissier de justice"
+ },
+ {
+  "id": "T158",
+  "moteur": "liseré_d+arches+icones",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T159",
+  "moteur": "liseré_g+bauhaus+pile",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T160",
+  "moteur": "liseré_g+bauhaus+nom_bas",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T161",
+  "moteur": "liseré_g+bauhaus+icones",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "BTP",
+  "exemple": "Architecte"
+ },
+ {
+  "id": "T162",
+  "moteur": "deux_coins+bauhaus+pile",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Commerce",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T163",
+  "moteur": "deux_coins+bauhaus+droite",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Garage et auto",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T164",
+  "moteur": "equerre+bauhaus+haut_bas",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Transport",
+  "exemple": "Responsable exploitation"
+ },
+ {
+  "id": "T165",
+  "moteur": "equerre+bauhaus+centre",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Informatique",
+  "exemple": "Développeur"
+ },
+ {
+  "id": "T166",
+  "moteur": "colonne+bauhaus+split",
+  "famille": "Mosaïques Bauhaus",
+  "metier": "Agriculture",
+  "exemple": "Producteur"
+ },
+ {
+  "id": "T167",
+  "moteur": "compo:coin_concentrique+haut_bas",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Cardiologue"
+ },
+ {
+  "id": "T168",
+  "moteur": "compo:arcs_coin+deux_lignes",
+  "famille": "Arcs et vagues",
+  "metier": "Juridique",
+  "exemple": "Avocat près la Cour de cassation"
+ },
+ {
+  "id": "T169",
+  "moteur": "compo:trois_cercles+centre",
+  "famille": "Cercles",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T170",
+  "moteur": "compo:frise_haut+centre",
+  "famille": "Blocs et frises",
+  "metier": "Restauration",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T171",
+  "moteur": "compo:bande_evidee+droite",
+  "famille": "Cercles",
+  "metier": "Beauté",
+  "exemple": "Esthéticienne"
+ },
+ {
+  "id": "T172",
+  "moteur": "compo:demis_faces+haut_bas",
+  "famille": "Cercles",
+  "metier": "BTP",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T173",
+  "moteur": "compo:losange_coupe+centre",
+  "famille": "Triangles et diagonales",
+  "metier": "Commerce",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T174",
+  "moteur": "compo:barres+droite",
+  "famille": "Blocs et frises",
+  "metier": "Garage et auto",
+  "exemple": "Directeur d’agence"
+ },
+ {
+  "id": "T175",
+  "moteur": "compo:zigzag+haut_bas_court",
+  "famille": "Triangles et diagonales",
+  "metier": "Informatique",
+  "exemple": "Designer graphique"
+ },
+ {
+  "id": "T176",
+  "moteur": "compo:triangles_opposes+icones",
+  "famille": "Triangles et diagonales",
+  "metier": "Santé",
+  "exemple": "Chirurgien-dentiste"
+ },
+ {
+  "id": "T177",
+  "moteur": "compo:pixels+haut_bas",
+  "famille": "Blocs et frises",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T178",
+  "moteur": "compo:cercles_croissants+haut_bas",
+  "famille": "Cercles",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T179",
+  "moteur": "compo:grand_anneau+haut_bas",
+  "famille": "Cercles",
+  "metier": "Restauration",
+  "exemple": "Chef pâtissière"
+ },
+ {
+  "id": "T180",
+  "moteur": "compo:pyramide+deux_lignes",
+  "famille": "Triangles et diagonales",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T181",
+  "moteur": "compo:festons+deux_lignes",
+  "famille": "Arcs et vagues",
+  "metier": "BTP",
+  "exemple": "Plombier chauffagiste"
+ },
+ {
+  "id": "T182",
+  "moteur": "compo:eventail+deux_lignes",
+  "famille": "Arcs et vagues",
+  "metier": "Commerce",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T183",
+  "moteur": "compo:damier+deux_lignes",
+  "famille": "Blocs et frises",
+  "metier": "Santé",
+  "exemple": "Pédiatre"
+ },
+ {
+  "id": "T184",
+  "moteur": "compo:anneaux+centre_court",
+  "famille": "Cercles",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T185",
+  "moteur": "compo:colonne_formes+deux_lignes",
+  "famille": "Blocs et frises",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T186",
+  "moteur": "compo:vague_bas+centre_court",
+  "famille": "Arcs et vagues",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T187",
+  "moteur": "compo:losanges_grille+droite",
+  "famille": "Triangles et diagonales",
+  "metier": "Beauté",
+  "exemple": "Esthéticienne"
+ },
+ {
+  "id": "T188",
+  "moteur": "compo:coin_concentrique+centre",
+  "famille": "Cercles",
+  "metier": "BTP",
+  "exemple": "Architecte"
+ },
+ {
+  "id": "T189",
+  "moteur": "compo:trois_cercles+nom_bas",
+  "famille": "Cercles",
+  "metier": "Commerce",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T190",
+  "moteur": "compo:demis_faces+nom_bas",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Kinésithérapeute"
+ },
+ {
+  "id": "T191",
+  "moteur": "compo:losange_coupe+droite",
+  "famille": "Triangles et diagonales",
+  "metier": "Juridique",
+  "exemple": "Huissier de justice"
+ },
+ {
+  "id": "T192",
+  "moteur": "compo:zigzag+centre_court",
+  "famille": "Triangles et diagonales",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T193",
+  "moteur": "compo:pixels+droite",
+  "famille": "Blocs et frises",
+  "metier": "Restauration",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T194",
+  "moteur": "compo:festons+centre",
+  "famille": "Arcs et vagues",
+  "metier": "Santé",
+  "exemple": "Pharmacienne"
+ },
+ {
+  "id": "T195",
+  "moteur": "compo:vague_bas+pile_court",
+  "famille": "Arcs et vagues",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T196",
+  "moteur": "compo:losange_coupe+nom_bas",
+  "famille": "Triangles et diagonales",
+  "metier": "Restauration",
+  "exemple": "Chef pâtissière"
+ },
+ {
+  "id": "T197",
+  "moteur": "compo:grand_anneau+droite",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Biologiste"
+ },
+ {
+  "id": "T198",
+  "moteur": "compo:festons+nom_bas",
+  "famille": "Arcs et vagues",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T199",
+  "moteur": "compo:grand_anneau+nom_bas",
+  "famille": "Cercles",
+  "metier": "Santé",
+  "exemple": "Médecin généraliste"
+ },
+ {
+  "id": "T200",
+  "moteur": "compo:colonne_formes+droite",
+  "famille": "Blocs et frises",
+  "metier": "Santé",
+  "exemple": "Ophtalmologiste"
+ }
+]
