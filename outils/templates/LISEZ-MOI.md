@@ -50,3 +50,15 @@ Dix familles de cinq : Or & nuit, Ivoire & encre, Marbres, Velours & Art déco, 
   - `exception_vitrine.py` : image de l'accueil ; `exception_revue.py` : une image par carte pour la page de revue.
 - Résultat des contrôles (30/11/2026) : 600 faces × 3 tailles d'écriture sans défaut, 1 200 faces avec 6 autres couleurs du studio sans défaut de contraste ;
   avec des textes très longs, seuls des resserrements (aucun débord ni chevauchement).
+
+## Modèles trop ressemblants et filtres regroupés (30/11/2026)
+- Demande de Khemais : retirer les modèles qui se ressemblent à 80 % et réduire le nombre de filtres de style.
+- `doublons_vignettes.py` : rend le recto de chaque carte avec la même palette et les mêmes textes (vignettes 204 × 132).
+  `doublons_similarite.py` : ressemblance = 40 % tons + 60 % structure (contours).
+  `doublons_choisir.py 0.82` : garde le premier de chaque groupe, par ordre Exception, Premium, Signature, Santé premium, Prestige, Géométrie, Formes, Modernes, Créatifs, Couleur, Simples, Identité.
+- Seuil calibré à l'œil sur des planches de paires : 0,82 correspond à « se ressemblent à 80 % ». La Collection Exception et le pack éco ne sont jamais retirés.
+- Résultat : 919 → **404 cartes visibles** (515 retirées). Les numéros retirés valent pour tous les imprimés du même numéro.
+  Retirés de la galerie seulement (`MASQUES_GALERIE`) : ils s'ouvrent encore par lien direct, restent dans les favoris,
+  et réapparaissent dans la galerie d'un sous-métier quand ils lui sont dédiés.
+- Filtres : 7 au lieu de 14 (Tous, Collection Exception, Classiques et sobres, Élégants, Couleur et formes, À l'image de votre métier, Pack médical éco).
+  `GROUPE_DE` relie les anciens styles aux groupes ; les anciens liens `?style=luxe` arrivent sur « Élégants ».

@@ -606,7 +606,7 @@ h1,h2,h3{letter-spacing:-.02em}
         <p class="hero-sub">Choisissez un modèle, ajoutez votre logo et vos textes une seule fois : ils passent sur la carte, l’en-tête, l’enveloppe et tous vos imprimés.</p>
         <div class="hero-cta"><a class="btn btn-ink" href="#catalogue">Choisir un modèle <span class="ar">→</span></a><a class="btn btn-line" href="#designer">Parler à notre designer</a></div>
         <p class="hero-logo">Pas de logo ? Choisissez-en un parmi nos <b>logos de base</b>, inclus avec votre commande.</p>
-        <div class="hero-specs"><span><b>919</b>modèles de cartes</span><span><b>10</b>produits assortis</span><span><b>FR · ع</b>français et arabe</span><span><b>BAT</b>avant impression</span></div>
+        <div class="hero-specs"><span><b>404</b>modèles de cartes</span><span><b>10</b>produits assortis</span><span><b>FR · ع</b>français et arabe</span><span><b>BAT</b>avant impression</span></div>
       </div>
       <div class="vitrine" id="vitrine" aria-hidden="true"></div>
     </div>
@@ -1256,7 +1256,13 @@ const VERSOS = {
 };
 
 /* ---------- Bibliothèque complète, du plus simple au plus travaillé ---------- */
-const STYLES = {tous:'Tous', exception:'Collection Exception', eco:'Pack médical éco', simple:'Simples', moderne:'Modernes', couleur:'Couleur', prestige:'Prestige', creatif:'Créatifs', signature:'Signature', sante:'Santé premium', identite:'Identité métier', luxe:'Premium', geo:'Géométrie colorée', formes:'Formes'};
+/* Filtres de style regroupés (30 nov. 2026) : 7 choix au lieu de 14. d.style ne change pas (il sert aux déclinaisons) ; seul le filtre regroupe. */
+const STYLES = {tous:'Tous', exception:'Collection Exception', classiques:'Classiques et sobres', elegants:'Élégants', couleur:'Couleur et formes', metier:'À l’image de votre métier', eco:'Pack médical éco'};
+const GROUPE_DE = {simple:'classiques', moderne:'classiques', prestige:'elegants', signature:'elegants', sante:'elegants', luxe:'elegants', couleur:'couleur', creatif:'couleur', formes:'couleur', geo:'couleur', identite:'metier'};
+const grp = (d) => GROUPE_DE[d.style] || d.style;
+/* Modèles qui ressemblent à plus de 80 % à un autre (comparaison des rendus, 30 nov. 2026) : retirés de la galerie, pas du site.
+   Ils restent ouverts par lien direct (?modele=), dans les favoris, et dans la galerie d'un sous-métier quand ils lui sont dédiés. */
+const MASQUES_GALERIE = new Set(["017", "018", "028", "038", "048", "058", "107", "110", "111", "112", "113", "115", "116", "118", "119", "120", "121", "122", "123", "124", "125", "126", "127", "128", "129", "130", "131", "132", "133", "134", "135", "136", "137", "138", "139", "140", "141", "142", "143", "144", "145", "146", "147", "148", "150", "151", "152", "153", "154", "155", "156", "157", "158", "159", "160", "161", "162", "163", "164", "165", "166", "167", "168", "169", "170", "171", "172", "173", "174", "175", "176", "177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "193", "194", "195", "196", "197", "198", "199", "200", "201", "202", "204", "206", "208", "209", "210", "211", "212", "213", "214", "226", "256", "259", "261", "264", "277", "319", "393", "416", "418", "420", "421", "428", "429", "435", "438", "442", "443", "444", "450", "452", "453", "454", "455", "456", "457", "458", "459", "460", "462", "463", "464", "465", "466", "467", "468", "469", "470", "472", "474", "476", "479", "481", "482", "484", "485", "486", "487", "488", "489", "490", "491", "492", "493", "494", "495", "496", "497", "498", "499", "500", "501", "502", "503", "504", "507", "508", "509", "510", "511", "512", "513", "514", "515", "516", "517", "518", "519", "520", "521", "522", "523", "524", "525", "526", "528", "529", "530", "531", "532", "533", "534", "535", "536", "537", "538", "539", "540", "541", "542", "543", "544", "545", "546", "547", "548", "550", "551", "552", "553", "554", "555", "556", "557", "558", "559", "560", "561", "562", "563", "564", "565", "566", "567", "568", "569", "571", "572", "573", "574", "575", "576", "577", "578", "579", "580", "581", "582", "583", "584", "585", "586", "587", "588", "589", "590", "591", "593", "595", "596", "597", "598", "599", "600", "601", "602", "604", "605", "606", "607", "608", "609", "610", "611", "612", "613", "615", "616", "617", "618", "619", "620", "621", "622", "623", "624", "625", "626", "627", "628", "629", "630", "631", "632", "633", "634", "635", "637", "638", "639", "640", "641", "642", "643", "644", "645", "646", "647", "648", "649", "650", "651", "652", "653", "654", "655", "656", "657", "659", "660", "661", "662", "663", "664", "665", "666", "667", "669", "670", "671", "672", "673", "674", "675", "676", "677", "678", "679", "680", "681", "682", "683", "684", "685", "686", "687", "688", "689", "690", "691", "692", "693", "694", "695", "696", "697", "698", "699", "700", "702", "703", "704", "705", "706", "707", "708", "709", "710", "711", "712", "713", "714", "715", "716", "717", "718", "719", "720", "721", "722", "724", "725", "726", "727", "728", "729", "730", "731", "732", "733", "734", "735", "736", "737", "738", "739", "740", "741", "742", "743", "744", "746", "747", "748", "749", "750", "751", "752", "753", "754", "755", "756", "757", "758", "759", "760", "761", "762", "763", "764", "765", "766", "768", "769", "770", "771", "772", "773", "774", "775", "776", "777", "778", "779", "780", "781", "782", "783", "784", "785", "786", "787", "788", "790", "791", "792", "793", "794", "795", "796", "797", "798", "799", "800", "801", "802", "803", "804", "805", "806", "807", "808", "809", "811", "812", "813", "814", "815", "816", "817", "818", "819", "820", "821", "822", "823", "824", "825", "826", "827", "828", "829", "830", "831", "833", "834", "835", "836", "837", "838", "839", "840", "841", "842", "843", "844", "845", "846", "847", "848", "849", "850", "851", "852", "853", "855", "856", "857", "858", "859", "860", "861", "862", "863", "864", "865", "866", "868", "869"]);
 const versoSimple = (f,c) => fond(c) + logo(f, CW/2-9, CH/2-13, 18, c, c) + txt(CW/2, CH/2+13, f.societe, 3.4, {bold:true, anchor:'middle', fill:'#fff', ls:0.3, max:LU});
 /* ============ Série Signature : 50 designs premium, faisables en offset (aplats, filets ≥ 0,15 mm, deux tons) ============
    Chaque design = un motif dessiné (patrimoine tunisien, haute facture, géométrie, cartographie, métiers)
@@ -6069,6 +6075,7 @@ const POPULAIRES = ['cartes','entetes','enveloppes','carnets','ordonnances','fly
 const fermerDeroulants = (sauf) => document.querySelectorAll('details.deroulant[open]').forEach(d => { if (d !== sauf) d.open = false; });
 document.addEventListener('click', (ev) => { if (!ev.target.closest('details.deroulant')) fermerDeroulants(); });
 document.addEventListener('toggle', (ev) => { if (ev.target.matches && ev.target.matches('details.deroulant') && ev.target.open) fermerDeroulants(ev.target); }, true);
+const visibleGalerie = (P, d) => !P.styles || d.bilingue || !MASQUES_GALERIE.has(d.id.slice(1)) || !!(specialite && d.specialites && d.specialites.includes(specialite));
 function galerie(){
   const filtre = !tousProduits, utiles = metier !== 'tous' ? produitsUtiles(metier) : POPULAIRES;
   if (filtre && !utiles.includes(produit)) produit = utiles[0], style = 'tous';
@@ -6076,7 +6083,7 @@ function galerie(){
   const liste = filtre ? court : Object.keys(PRODUITS);
   const listeP = Object.entries(PRODUITS).filter(([k]) => liste.includes(k)).sort((a, b) => filtre ? utiles.indexOf(a[0]) - utiles.indexOf(b[0]) : 0);
   const autres = Object.keys(PRODUITS).length - court.length;
-  $('#produits').replaceChildren(...listeP.map(([k,p]) => { const b = el('button',{type:'button', class:'puce-produit', 'aria-pressed':String(k===produit), onclick:()=>{ produit=k; style='tous'; affiches=24; galerie(); }}); b.innerHTML = p.icone; b.append(el('span',{}, el('b',{}, p.nom), el('small',{}, p.designs.length + ' modèles'))); return b; }),
+  $('#produits').replaceChildren(...listeP.map(([k,p]) => { const b = el('button',{type:'button', class:'puce-produit', 'aria-pressed':String(k===produit), onclick:()=>{ produit=k; style='tous'; affiches=24; galerie(); }}); b.innerHTML = p.icone; b.append(el('span',{}, el('b',{}, p.nom), el('small',{}, p.designs.filter(d => visibleGalerie(p, d)).length + ' modèles'))); return b; }),
     el('button',{type:'button', class:'puce-produit tous-produits', 'aria-pressed':String(tousProduits), onclick:()=>{ tousProduits = !tousProduits; galerie(); }},
       el('span',{}, el('b',{}, tousProduits ? (metier !== 'tous' ? 'Mon métier' : 'Les plus demandés') : 'Voir les ' + Object.keys(PRODUITS).length + ' produits'), el('small',{}, tousProduits ? 'Moins de choix' : '+ ' + autres + ' autres'))));
   $('#produitsInfo').textContent = tousProduits ? 'Tous nos produits.' : metier !== 'tous' ? 'Les imprimés utiles à votre métier.' : 'Les plus demandés. Choisissez votre métier pour voir les vôtres.';
@@ -6094,12 +6101,13 @@ function galerie(){
   $('#sens').replaceChildren(...[['h','Horizontales'],['v','Verticales']].map(([k, l]) => el('button',{type:'button', class:'btn-sens '+k, 'aria-pressed':String(k===sens), onclick:()=>{ sens=k; galerie(); }}, el('i',{}), el('span',{}, l))));
   const PP = PRODUITS[produit];
   $('#trioInfo').hidden = !TRIO.includes(produit);
+  if (GROUPE_DE[style]) style = GROUPE_DE[style];   // anciens liens (?style=luxe…)
   if (style !== 'tous' && style !== 'favoris' && !(PP.styles && PP.styles[style])) style = 'tous';
   const nFav = PP.designs.filter(d => estFavori(produit, d)).length;
   const stylesP = PP.styles || {tous:'Tous'};
   $('#blocStyles').hidden = !PP.styles; $('#blocStyles').open = false;
   $('#styleChoisi').textContent = style === 'favoris' ? 'Favoris' : (stylesP[style] || 'Tous');
-  $('#styles').replaceChildren(...Object.entries(stylesP).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, el('span',{}, l), el('small',{}, String(k==='tous'?PP.designs.length:PP.designs.filter(d=>d.style===k).length)))));
+  $('#styles').replaceChildren(...Object.entries(stylesP).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, el('span',{}, l), el('small',{}, String(PP.designs.filter(d => visibleGalerie(PP, d) && (k==='tous' || grp(d)===k)).length)))));
   const fb = $('#favBtn'); fb.setAttribute('aria-pressed', String(style==='favoris')); fb.innerHTML = COEUR; fb.append(el('span',{}, 'Favoris · ' + nFav));
   fb.onclick = () => { style = style === 'favoris' ? 'tous' : 'favoris'; affiches=24; galerie(); };
   const docsM = metier !== 'tous' && !tousProduits ? docsUtiles(metier) : Object.keys(DOCS);
@@ -6109,7 +6117,7 @@ function galerie(){
   const P = PRODUITS[produit];
   vitrineException();
   const pert = (d) => (specialite && d.specialites && d.specialites.includes(specialite) ? 2 : 0) + (metier!=='tous' && d.metiers.includes(metier) ? 1 : 0) + (d.vedette ? .5 : 0);
-  const designs = [...P.designs].filter(d => style==='favoris' ? estFavori(produit, d) : (!P.styles || style==='tous' || d.style===style)).sort((a,b) => pert(b) - pert(a));
+  const designs = [...P.designs].filter(d => style==='favoris' ? estFavori(produit, d) : visibleGalerie(P, d) && (!P.styles || style==='tous' || grp(d)===style)).sort((a,b) => pert(b) - pert(a));
   const visibles = P.styles ? designs.slice(0, affiches) : designs;
   const coeurTuile = (d) => { const on = estFavori(produit, d); const b = el('button',{type:'button', class:'coeur'+(on?' on':''), 'aria-pressed':String(on), 'aria-label': on ? 'Retirer des favoris' : 'Ajouter aux favoris', title: on ? 'Retirer des favoris' : 'Ajouter aux favoris',
     onclick:(ev)=>{ ev.stopPropagation(); const now = basculerFavori(produit, d); if (style === 'favoris' && !now) { galerie(); return; } b.classList.toggle('on', now); b.setAttribute('aria-pressed', String(now)); b.setAttribute('aria-label', now ? 'Retirer des favoris' : 'Ajouter aux favoris'); b.title = b.getAttribute('aria-label');
@@ -6763,7 +6771,7 @@ function vitrine(){
   const sp = q.get('specialite'), dc = q.get('doc');
   if (sp && PERTINENCE.specialites[sp]) specialite = sp;
   if (dc && DOCS[dc]) { doc = dc; docChoisi = true; }
-  if (st && PRODUITS[produit].styles && PRODUITS[produit].styles[st]) style = st;
+  if (st && PRODUITS[produit].styles && PRODUITS[produit].styles[GROUPE_DE[st] || st]) style = GROUPE_DE[st] || st;
   /* Depuis une page métier : activité et fonction pré-remplies (sans écraser ce que le client a déjà tapé) */
   let rempli = false;
   for (const k of ['activite', 'fonction', 'activite_ar', 'fonction_ar']) { const v = (q.get(k) || '').trim().slice(0, 80); if (v && !(memo.champs[k] || '').trim()) { memo.champs[k] = v; rempli = true; } }
