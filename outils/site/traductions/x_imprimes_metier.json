@@ -376,5 +376,9 @@
  "[1]Fiches patients pliées[/1][2]Dossier 4 pages, tableau d’observations à l’intérieur — couché 170 g, 1 couleur[/2]": "[1]بطاقات مرضى مطوية[/1][2]ملف من 4 صفحات، جدول ملاحظات في الداخل — ورق مطلي 170 غ، لون واحد[/2]",
  "500, 1 000 ou 2 000 (quadri : 500 ou 1 000)": "500 أو 1000 أو 2000 (الألوان الأربعة: 500 أو 1000)",
  "[1]Chemises à rabat quadri[/1][2]de 1 000 à 3 000 exemplaires[/2]": "[1]ملفات بلسان بالألوان الأربعة[/1][2]من 1000 إلى 3000 نسخة[/2]",
- "[1]Fiches patients pliées[/1][2]Dossier 4 pages, tableau d’observations à l’intérieur — couché 170 g, quadri[/2]": "[1]بطاقات مرضى مطوية[/1][2]ملف من 4 صفحات، جدول ملاحظات في الداخل — ورق مطلي 170 غ، أربعة ألوان[/2]"
+ "[1]Fiches patients pliées[/1][2]Dossier 4 pages, tableau d’observations à l’intérieur — couché 170 g, quadri[/2]": "[1]بطاقات مرضى مطوية[/1][2]ملف من 4 صفحات، جدول ملاحظات في الداخل — ورق مطلي 170 غ، أربعة ألوان[/2]",
+ "Entrez le mot de passe.": "أدخلوا كلمة السر.",
+ "Mot de passe incorrect.": "كلمة السر غير صحيحة.",
+ "Trop d'essais. Réessayez dans 15 minutes.": "محاولات كثيرة. أعيدوا المحاولة بعد 15 دقيقة.",
+ "Connexion impossible. Réessayez.": "تعذّر الاتصال. أعيدوا المحاولة."
 }

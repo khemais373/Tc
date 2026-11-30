@@ -79,17 +79,19 @@ WhatsApp, et le client les joint lui-même.
 
 ## 3. Espace partenaire
 
-`/partenaires/` affiche un écran de code (stocké uniquement en empreinte
-SHA-256 dans la constante `EMPREINTE`). **C'est un rideau, pas une serrure** : la page
-est déjà chargée derrière.
+`/partenaires/` affiche un écran de code. **La page ne contient aucun prix partenaire** :
+après le code, elle les demande à `commun/prix-partenaires.php`, qui vérifie le code côté serveur
+(empreinte SHA-256 dans la constante `EMPREINTE`, jamais le code en clair) et ne renvoie les prix
+qu'avec le bon code. 8 codes faux par adresse IP bloquent 15 minutes (fichier dans le dossier
+temporaire de PHP, qui doit être accessible en écriture — c'est le cas par défaut).
 
-La vraie protection est `partenaires/.htaccess` : quatre lignes à décommenter après
-avoir créé le fichier `.htpasswd`. À faire à la mise en ligne — cette page contient
-des tarifs qui ne doivent pas être visibles des clients ordinaires.
+Les prix partenaires se modifient donc dans `commun/prix-partenaires.php` (bloc JSON), plus dans la page.
+Rien à activer à la mise en ligne. `partenaires/.htaccess` (mot de passe Apache sur le dossier)
+reste disponible en protection supplémentaire, mais n'est plus nécessaire.
 
 `/partenaires/` est exclu de `robots.txt` et du sitemap, mais il est désormais **lié depuis le menu
-du site** à la demande du gérant. Le verrou serveur devient donc indispensable : sans lui, n'importe
-quel visiteur atteint la page et n'a plus que l'écran de code entre lui et les tarifs partenaires.
+du site** à la demande du gérant : c'est sans risque, puisque les tarifs ne quittent le serveur
+qu'avec le bon code.
 
 ---
 

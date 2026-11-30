@@ -2009,12 +2009,14 @@ function preparerMasque(src){
     im.onerror = () => res(); im.src = src; });
 }
 /* Ramène un dessin à une seule encre : tout passe dans la couleur choisie, les teintes claires disparaissent (pas de tramé) */
-/* Enveloppes : imprimées sur enveloppes déjà fabriquées, le calage ne tient pas au-delà de 2 encres.
-   Chaque couleur du dessin est ramenée à l'une des 2 encres du client (la plus proche) ; une couleur plus claire
-   que son encre devient une trame de cette encre ; les gris et le noir vont sur l'encre la plus foncée. */
+/* Enveloppes : imprimées sur enveloppes déjà fabriquées, le calage ne tient pas au-delà de 2 encres,
+   et les films sont sans trame (tout en aplat 100 %). Chaque couleur du dessin devient l'une des 2 encres
+   du client en aplat, ou disparaît (papier) si elle était trop claire ; les dégradés passent en aplat ;
+   les éléments à peine visibles (filigranes, ombres) sont retirés ; plus aucune transparence. */
 function deuxEncres(svg, c, a){
   const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${svg}</svg>`, 'image/svg+xml');
   if (doc.querySelector('parsererror')) return svg;
+  const R = doc.documentElement;
   const rgb = (v) => { v = String(v).trim().toLowerCase();
     if (v[0] === '#') { let h = v.slice(1); if (h.length === 3 || h.length === 4) h = [...h.slice(0,3)].map(x => x+x).join(''); return [0,2,4].map(i => parseInt(h.slice(i, i+2), 16)); }
     const m = v.match(/rgba?\(([^)]*)\)/); if (m) return m[1].split(',').slice(0,3).map(x => parseFloat(x));
@@ -2023,21 +2025,46 @@ function deuxEncres(svg, c, a){
   const sat = (x) => (Math.max(...x) - Math.min(...x)) / 255;
   const E = [c, a].map(v => ({v, x: rgb(v) || [0,0,0]})); E.forEach(o => o.l = lum(o.x));
   const fonce = E[0].l <= E[1].l ? E[0] : E[1];
-  const ink = (t) => { const x = rgb(t); if (!x) return null; const l = lum(x);
-    if (l > 0.97) return {v:'#ffffff', k:1};
+  /* couleur -> {v: encre ou papier, k: force de la teinte d'origine (1 = pleine)} */
+  const ink = (t, op = 1) => { const x = rgb(t); if (!x) return null; const l = lum(x);
     let e = fonce;
     if (sat(x) > 0.12) e = E.reduce((b, o) => { const d = o.x.reduce((s, v, i) => s + (v - x[i])**2, 0); return d < b.d ? {o, d} : b; }, {o:E[0], d:Infinity}).o;
-    const k = l > e.l + 0.02 ? Math.max(0.1, Math.min(1, (1 - l) / Math.max(0.05, 1 - e.l))) : 1;
-    return {v:e.v, k}; };
-  const OP = {fill:'fill-opacity', stroke:'stroke-opacity', 'stop-color':'stop-opacity', 'flood-color':'flood-opacity'};
-  for (const n of doc.documentElement.querySelectorAll('*')) {
-    for (const at of Object.keys(OP)) if (n.hasAttribute(at)) { const t = n.getAttribute(at).trim(); if (t === 'none' || t.startsWith('url(') || t === 'transparent' || t === 'currentColor') continue;
-      const r = ink(t); if (!r) continue; n.setAttribute(at, r.v);
-      if (r.k < 1) n.setAttribute(OP[at], +((parseFloat(n.getAttribute(OP[at]) || '1')) * r.k).toFixed(3)); }
-    if (n.hasAttribute('style')) n.setAttribute('style', n.getAttribute('style').replace(/(fill|stroke|stop-color|color)\s*:\s*([^;]+)/g, (m, k2, v) => { const r = ink(v); return r ? k2 + ':' + r.v : m; }));
+    const k = (l > e.l + 0.02 ? Math.min(1, (1 - l) / Math.max(0.05, 1 - e.l)) : 1) * op;
+    return {v: k >= 0.45 && l < 0.97 ? e.v : '#ffffff', k}; };
+  const num = (n, at) => { const v = parseFloat(n.getAttribute(at)); return isNaN(v) ? 1 : v; };
+  const opa = (n) => { let o = 1; for (let m = n; m && m !== R; m = m.parentNode) if (m.getAttribute) o *= num(m, 'opacity') * (/opacity:\s*([\d.]+)/.test(m.getAttribute('style') || '') ? parseFloat(RegExp.$1) : 1); return o; };
+  /* dégradés : encre de leur arrêt le plus soutenu */
+  const degrade = {};
+  R.querySelectorAll('linearGradient, radialGradient').forEach(g => { let best = null;
+    g.querySelectorAll('stop').forEach(st => { const r = ink(st.getAttribute('stop-color') || (st.getAttribute('style') || '').replace(/.*stop-color:\s*([^;]+).*/, '$1'), num(st, 'stop-opacity'));
+      if (r && (!best || r.k > best.k)) best = r; });
+    if (g.id) degrade[g.id] = best && best.v !== '#ffffff' ? best.v : '#ffffff'; });
+  const plein = (n, at) => { const t = (n.getAttribute(at) || '').trim();
+    if (!t || t === 'none' || t === 'transparent' || t === 'currentColor') return;
+    const m = t.match(/^url\(\s*#([^)\s]+)\s*\)$/);
+    if (m) { if (m[1] in degrade) n.setAttribute(at, degrade[m[1]]); return; }
+    const r = ink(t, num(n, at + '-opacity') * opa(n)); if (r) n.setAttribute(at, r.v); };
+  /* masques : un fondu par masque est de la trame -> l'élément est montré tel quel, en aplat */
+  R.querySelectorAll('[mask]').forEach(n => n.removeAttribute('mask'));
+  R.querySelectorAll('mask').forEach(m => m.remove());
+  const tous = [...R.querySelectorAll('*')];
+  /* éléments presque invisibles : retirés (sauf textes) */
+  tous.forEach(n => { if (!n.parentNode || /^(defs|linearGradient|radialGradient|stop|clipPath|mask|pattern)$/i.test(n.tagName)) return;
+    const o = opa(n) * Math.min(num(n, 'fill-opacity'), n.hasAttribute('fill-opacity') || n.hasAttribute('stroke-opacity') ? Math.max(num(n, 'fill-opacity'), num(n, 'stroke-opacity')) : 1);
+    if (o < 0.45 && n.tagName !== 'text' && !n.querySelector('text')) n.remove(); });
+  for (const n of R.querySelectorAll('*')) {
+    plein(n, 'fill'); plein(n, 'stroke');
+    if (n.tagName === 'stop') n.setAttribute('stop-color', degrade[n.parentNode.id] || n.getAttribute('stop-color'));
+    if (n.hasAttribute('style')) n.setAttribute('style', n.getAttribute('style')
+      .replace(/(fill|stroke|stop-color|color)\s*:\s*([^;]+)/g, (m, k2, v) => { const r = ink(v); return r ? k2 + ':' + r.v : m; })
+      .replace(/(^|;)\s*(opacity|fill-opacity|stroke-opacity|stop-opacity)\s*:[^;]*/g, '$1'));
+    ['opacity','fill-opacity','stroke-opacity','stop-opacity'].forEach(at => n.removeAttribute(at));
+    if (n.hasAttribute('filter')) n.removeAttribute('filter');       // ombres et flous : de la trame
+    if (n.tagName === 'image') n.removeAttribute('opacity');
   }
+  R.querySelectorAll('filter').forEach(f => f.remove());
   const ser = new XMLSerializer();
-  return [...doc.documentElement.childNodes].map(x => ser.serializeToString(x)).join('').replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '');
+  return [...R.childNodes].map(x => ser.serializeToString(x)).join('').replace(/ xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '');
 }
 function monochrome(svg, c){
   const doc = new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">${svg}</svg>`, 'image/svg+xml');
@@ -3946,7 +3973,7 @@ const PRODUITS = {
     icone:'<svg viewBox="0 0 44 44"><rect x="9" y="4" width="26" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="9" y="4" width="26" height="3" fill="#0BA894"/><rect x="12" y="10" width="5" height="5" rx="1" fill="#12151A"/><rect x="19" y="11" width="12" height="1.8" fill="#12151A"/><rect x="12" y="19" width="20" height="1.2" fill="#C8CCD2"/><rect x="12" y="22.5" width="20" height="1.2" fill="#C8CCD2"/><rect x="12" y="26" width="14" height="1.2" fill="#C8CCD2"/><rect x="12" y="35" width="20" height="1" fill="#9AA0A8"/></svg>'},
   enveloppes: {nom:'Enveloppes', unite:'enveloppes', parUnite:' / enveloppe', designs:ENVELOPPES, duo:true, styles:{...STYLES, bilingue:'Français + arabe'}, principal:'societe', champs:['societe','activite','adresse','tel','email'], ar:['societe_ar','activite_ar','adresse_ar'],
     quantites:() => [1000,2000,3000,5000], prix:(e,q) => estEco(e) ? PRIX_ECO.enveloppes[q] : ({1000:200,2000:370,3000:540,5000:750})[q],
-    note:() => '11 × 22 cm, blanches. Impression en 2 couleurs au plus (enveloppes déjà fabriquées) ; votre logo est adapté à ces 2 couleurs par notre infographiste.',
+    note:() => '11 × 22 cm, blanches. Impression en 2 couleurs au plus, en aplat (enveloppes déjà fabriquées) ; votre logo est adapté à ces 2 couleurs par notre infographiste.',
     quoi:(e) => `Enveloppes 11 × 22 cm · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="3" y="11" width="38" height="22" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="6" y="14" width="4" height="4" rx=".8" fill="#0BA894"/><rect x="12" y="14.5" width="10" height="1.4" fill="#12151A"/><rect x="12" y="17.5" width="7" height="1" fill="#9AA0A8"/><rect x="24" y="24" width="13" height="1.2" fill="#C8CCD2"/><rect x="24" y="27" width="10" height="1.2" fill="#C8CCD2"/></svg>'},
   chemises: {nom:'Chemises à rabat', unite:'chemises', parUnite:' / chemise', designs:CHEMISES, duo:true, styles:STYLES, principal:'societe', champs:['societe','activite','adresse','tel','email','site','mf'], faces:['couverture','dos'],
