@@ -67,7 +67,7 @@
 <link rel="preload" as="image" href="/images/accueil/identite-conseil.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Bodoni+Moda:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#F7F5EF;--paper2:#EFECE3;--card:#fff;--ink:#12151A;--ink2:#3D434D;--ink3:#71767F;--line:#E1DDD1;--line2:#D2CDBF;--teal:#0BA894;--teal-d:#087D6E;
   --c:#00AEEF;--m:#EC008C;--y:#FFD400;--k:#12151A;--ease:cubic-bezier(.23,1,.32,1);--max:1240px}
@@ -152,6 +152,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 .etapes p{color:var(--ink2);font-size:.97rem}
 
 /* ---------- Imprimés connectés ---------- */
+.exception{background:radial-gradient(120% 120% at 78% 30%,#1C2333 0%,#0B1019 60%);color:#F1EADB;border-radius:32px;margin:0 20px;overflow:hidden;position:relative}
+.exception::before{content:'';position:absolute;inset:12px;border:1px solid rgba(214,182,110,.38);border-radius:22px;pointer-events:none}
+.exception .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center;padding-top:80px;padding-bottom:80px}
+.exception .sec-title{font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-weight:500;letter-spacing:.01em;color:#E8D29A}
+.exception .sec-sub{color:#CDC6B6}
+.exception .ex-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.exception .ex-cta small{color:#A9A294;font-size:.88rem;max-width:34ch}
+.btn-or{color:#1E1708;background:linear-gradient(120deg,#B48C46,#F0DDA5 45%,#C29B55)}
+.exception figure{margin:0}
+.exception img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+@media (max-width:900px){.exception .in{grid-template-columns:1fr;gap:36px;padding-top:56px;padding-bottom:56px}}
 .connecte{background:var(--ink);color:#fff;border-radius:32px;margin:0 20px;overflow:hidden;position:relative}
 .connecte .cmjn{position:absolute;inset:0 0 auto 0}.connecte .cmjn .k{background:var(--teal)}
 .connecte .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:76px;padding-bottom:76px}
@@ -331,6 +342,17 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
 </section>
 <!-- METIERS:fin -->
 
+<section class="exception" id="exception" aria-labelledby="exception-titre">
+  <div class="in">
+    <div>
+      <h2 class="sec-title" id="exception-titre">Collection Exception</h2>
+      <p class="sec-sub">50 cartes de visite dessinées une à une : effets dorés, marbres, Art déco et motifs de chez nous, du zellige à la porte de Sidi Bou Saïd. Chaque carte a son verso et sa version verticale, et se décline sur votre en-tête et votre enveloppe.</p>
+      <div class="ex-cta"><a class="btn btn-or" href="/conception/?produit=cartes&amp;style=exception">Voir la collection</a><small>Dès 168 DT HT les 1 000 cartes. Les effets dorés sont imprimés en quadri.</small></div>
+    </div>
+    <figure><img src="/images/accueil/collection-exception.webp" width="1400" height="1050" alt="Cartes de la collection Exception : sceau d’or, marbre noir, mosaïque de Carthage, porte bleue, armoiries et étoile de zellige" loading="lazy"></figure>
+  </div>
+</section>
+
 <section class="sec produits" id="produits" aria-labelledby="produits-titre">
   <div class="in">
     <div class="tete-sec">
@@ -357,7 +379,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
   <div class="in">
     <h2 class="sec-title" id="comment-titre">Comment ça marche</h2>
     <ol class="etapes">
-      <li><b>Choisissez un modèle</b><p>Plus de 200 modèles par produit et 869 cartes de visite, horizontales ou verticales, classés par métier, aux couleurs que vous voulez.</p></li>
+      <li><b>Choisissez un modèle</b><p>Plus de 200 modèles par produit et 919 cartes de visite, horizontales ou verticales, classés par métier, aux couleurs que vous voulez.</p></li>
       <li><b>Tapez vos textes une seule fois</b><p>Nom, téléphone, logo : ils passent sur tous vos imprimés. Pas de logo ? Choisissez-en un parmi nos logos de base, inclus avec votre commande.</p></li>
       <li><b>Validez, nous imprimons</b><p>Vous recevez l’aperçu et le devis par e-mail. Notre service commercial vous appelle, puis nous imprimons et livrons partout en Tunisie.</p></li>
     </ol>

@@ -106,3 +106,7 @@ qu'avec le bon code.
 - Les grilles de prix sont en dur dans chaque page (constantes en haut de script).
   **Ne jamais les modifier sans accord écrit du gérant.**
 - Aucune mention de matériel de production nulle part, y compris dans les attributs `alt`.
+- Studio : les cartes de la **Collection Exception** (c870 à c919) viennent de `outils/templates/moteur_exception.js`,
+  recopié dans `conception/index.html` par `python3 outils/templates/inserer_exception.py`. Modifier la source, jamais le bloc recopié.
+  Elles utilisent des polices Google ajoutées au lien du studio (Bodoni Moda, Italiana, Poiret One, Tenor Sans, Pinyon Script,
+  Gilda Display, Marcellus, Aref Ruqaa) : si le site passe un jour en polices hébergées sur le serveur, les héberger aussi.

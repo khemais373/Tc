@@ -29,3 +29,24 @@ Prochaine étape après validation : déclinaison de chaque template sur les 28 
 - `geo_rendre.py` + `exemples_geo.js` : rendu avec de vrais textes par métier (auto, transport, commerce, agriculture ajoutés).
 - `verif_formes.py` : chevauchements, marges, et **texte posé sur une forme colorée** (nouveau contrôle).
 - `100-templates-geo.json` : les 100 retenus.
+
+## Lot 4 — Collection Exception (cartes c870 à c919)
+50 cartes très haut de gamme, dessinées une à une : recto et verso horizontaux, recto et verso verticaux, et une « matière » (motif signature) qui habille les déclinaisons (en-tête, enveloppe, imprimés du métier).
+Dix familles de cinq : Or & nuit, Ivoire & encre, Marbres, Velours & Art déco, Héritage tunisien, Mosaïques & artisanat, Épure, Lignes & reliefs, Formes nobles, Pastels précieux.
+
+- `moteur_exception.js` : **la source**. Ne pas modifier le bloc recopié dans le studio : modifier ce fichier, puis lancer
+  `python3 outils/templates/inserer_exception.py` (recopie entre `/* <<EXCEPTION */` et `/* EXCEPTION>> */` dans `conception/index.html`).
+- Polices ajoutées au lien Google Fonts du studio : Bodoni Moda, Italiana, Poiret One, Tenor Sans, Pinyon Script, Gilda Display, Marcellus, Aref Ruqaa (+ Cormorant 300/400, Cinzel 400).
+  Bodoni Moda est variable : la taille optique est figée à 11 dans chaque texte (`font-variation-settings`), comme l'instance mesurée.
+- Texte : la chasse de chaque signe est mesurée police par police (`CHASSE`). Un texte trop long resserre d'abord l'interlettrage, puis le corps (jusqu'à −20 %), enfin les signes.
+  `T2` passe un nom de société sur deux lignes quand il ne tient pas ; ce qui suit est décalé (`apres()`).
+- Branchements dans le studio : `NOUVELLES_CARTES` (style `exception`, `vedette`), `MOTEUR_VERTICAL.recto/verso` (`rectoV`, `versoV`), `identite` + `matiere` (`S.mat`),
+  `cfgNouveau` (décor choisi par la carte : `d.decor`), tri de la galerie (vedette en tête), pastille « Exception », vitrine au-dessus de la grille (`vitrineException`),
+  champs arabes dans « Vos textes » pour la carte bilingue (`d.arabe`). Accueil : section `#exception` et image `images/accueil/collection-exception.webp`.
+- Outils (atelier : serveur PHP local `/tmp/imp/srv.sh`, polices fontsource installées par npm dans `/tmp/polices`) :
+  - `exception_polices.py` : CSS des polices en base64 pour les rendus hors ligne ; `exception_chasses.py` : mesure de la chasse des signes.
+  - `exception_planche.py debut fin sortie.png [taille] [métier] [teinte] [base|img] [1=textes longs]` : planche de revue.
+  - `exception_verif.py [teintes] [tailles] [1=textes longs]` : débords (3,2 mm), chevauchements, texte trop serré, contraste réel sur le fond rendu.
+  - `exception_vitrine.py` : image de l'accueil ; `exception_revue.py` : une image par carte pour la page de revue.
+- Résultat des contrôles (30/11/2026) : 600 faces × 3 tailles d'écriture sans défaut, 1 200 faces avec 6 autres couleurs du studio sans défaut de contraste ;
+  avec des textes très longs, seuls des resserrements (aucun débord ni chevauchement).
