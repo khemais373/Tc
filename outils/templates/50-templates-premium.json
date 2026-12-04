@@ -1,0 +1,402 @@
+[
+ {
+  "id": "T051",
+  "moteur": "P01",
+  "nom": "Double cadre",
+  "famille": "Cadres",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T052",
+  "moteur": "P02",
+  "nom": "Coins ornés",
+  "famille": "Cadres",
+  "metier": "Santé",
+  "exemple": "Chirurgien-dentiste"
+ },
+ {
+  "id": "T053",
+  "moteur": "P04",
+  "nom": "Nuit éditoriale",
+  "famille": "Fonds profonds",
+  "metier": "Santé",
+  "exemple": "Ophtalmologiste"
+ },
+ {
+  "id": "T054",
+  "moteur": "P05",
+  "nom": "Monogramme centré",
+  "famille": "Monogrammes",
+  "metier": "Santé",
+  "exemple": "Pédiatre"
+ },
+ {
+  "id": "T055",
+  "moteur": "P06",
+  "nom": "Monogramme latéral",
+  "famille": "Monogrammes",
+  "metier": "Santé",
+  "exemple": "Médecin généraliste"
+ },
+ {
+  "id": "T056",
+  "moteur": "P07",
+  "nom": "Grandes capitales",
+  "famille": "Typographiques",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T057",
+  "moteur": "P09",
+  "nom": "Rosace",
+  "famille": "Guilloché",
+  "metier": "Juridique",
+  "exemple": "Avocat près la Cour de cassation"
+ },
+ {
+  "id": "T058",
+  "moteur": "P10",
+  "nom": "Médaillon",
+  "famille": "Médaillons",
+  "metier": "Juridique",
+  "exemple": "Huissier de justice"
+ },
+ {
+  "id": "T059",
+  "moteur": "P11",
+  "nom": "Coupe nette",
+  "famille": "Coupes",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T060",
+  "moteur": "P12",
+  "nom": "Horizon",
+  "famille": "Filets",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T061",
+  "moteur": "P13",
+  "nom": "Grand blanc",
+  "famille": "Épurés",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T062",
+  "moteur": "P14",
+  "nom": "Pli central",
+  "famille": "Filets",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T063",
+  "moteur": "P15",
+  "nom": "Coins coupés",
+  "famille": "Fonds profonds",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T064",
+  "moteur": "P16",
+  "nom": "Cartouche à crochets",
+  "famille": "Cadres",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T065",
+  "moteur": "P17",
+  "nom": "Lignes de tête",
+  "famille": "Filets",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T066",
+  "moteur": "P18",
+  "nom": "Arche",
+  "famille": "Arches",
+  "metier": "Santé",
+  "exemple": "Kinésithérapeute"
+ },
+ {
+  "id": "T067",
+  "moteur": "P20",
+  "nom": "Losange central",
+  "famille": "Typographiques",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T068",
+  "moteur": "P21",
+  "nom": "Socle sombre",
+  "famille": "Fonds profonds",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T069",
+  "moteur": "P22",
+  "nom": "Tête sombre",
+  "famille": "Fonds profonds",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T070",
+  "moteur": "P23",
+  "nom": "Colonne dorée",
+  "famille": "Filets",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T071",
+  "moteur": "P24",
+  "nom": "Étiquette",
+  "famille": "Fonds profonds",
+  "metier": "Juridique",
+  "exemple": "Avocat près la Cour de cassation"
+ },
+ {
+  "id": "T072",
+  "moteur": "P25",
+  "nom": "Doubles filets",
+  "famille": "Filets",
+  "metier": "Juridique",
+  "exemple": "Huissier de justice"
+ },
+ {
+  "id": "T073",
+  "moteur": "P26",
+  "nom": "Signature",
+  "famille": "Typographiques",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T074",
+  "moteur": "P28",
+  "nom": "Triptyque",
+  "famille": "Filets",
+  "metier": "BTP",
+  "exemple": "Gérant"
+ },
+ {
+  "id": "T075",
+  "moteur": "P30",
+  "nom": "Bandeau de raison sociale",
+  "famille": "Fonds profonds",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T076",
+  "moteur": "P31",
+  "nom": "Axe central",
+  "famille": "Filets",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T077",
+  "moteur": "P32",
+  "nom": "Cadre ouvert",
+  "famille": "Cadres",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T078",
+  "moteur": "P33",
+  "nom": "Rang de perles",
+  "famille": "Ornements",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T079",
+  "moteur": "P34",
+  "nom": "Marge verticale",
+  "famille": "Typographiques",
+  "metier": "Santé",
+  "exemple": "Pharmacienne"
+ },
+ {
+  "id": "T080",
+  "moteur": "P35",
+  "nom": "Grand cercle",
+  "famille": "Médaillons",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T081",
+  "moteur": "P36",
+  "nom": "Lever d’or",
+  "famille": "Fonds profonds",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T082",
+  "moteur": "P37",
+  "nom": "Éventail",
+  "famille": "Art déco",
+  "metier": "Juridique",
+  "exemple": "Avocat près la Cour de cassation"
+ },
+ {
+  "id": "T083",
+  "moteur": "P38",
+  "nom": "Soleil Art déco",
+  "famille": "Art déco",
+  "metier": "Juridique",
+  "exemple": "Huissier de justice"
+ },
+ {
+  "id": "T084",
+  "moteur": "P39",
+  "nom": "Écusson",
+  "famille": "Médaillons",
+  "metier": "Bureau et conseil",
+  "exemple": "Conseillère immobilier"
+ },
+ {
+  "id": "T085",
+  "moteur": "P40",
+  "nom": "Colonne sombre",
+  "famille": "Fonds profonds",
+  "metier": "Bureau et conseil",
+  "exemple": "Expert-comptable"
+ },
+ {
+  "id": "T086",
+  "moteur": "P42",
+  "nom": "Nom vertical",
+  "famille": "Typographiques",
+  "metier": "Juridique",
+  "exemple": "Avocate à la Cour"
+ },
+ {
+  "id": "T087",
+  "moteur": "P44",
+  "nom": "Ondes",
+  "famille": "Lignes fines",
+  "metier": "Santé",
+  "exemple": "Biologiste"
+ },
+ {
+  "id": "T088",
+  "moteur": "P47",
+  "nom": "Sceau",
+  "famille": "Médaillons",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T089",
+  "moteur": "P48",
+  "nom": "Horizon de nuit",
+  "famille": "Fonds profonds",
+  "metier": "BTP",
+  "exemple": "Architecte"
+ },
+ {
+  "id": "T090",
+  "moteur": "P49",
+  "nom": "Écrin",
+  "famille": "Cadres",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T091",
+  "moteur": "P50",
+  "nom": "Fer à droite",
+  "famille": "Filets",
+  "metier": "Santé",
+  "exemple": "Cardiologue"
+ },
+ {
+  "id": "T092",
+  "moteur": "P51",
+  "nom": "Ivoire encadré",
+  "famille": "Cadres",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T093",
+  "moteur": "P53",
+  "nom": "Diptyque ivoire",
+  "famille": "Ivoire",
+  "metier": "Juridique",
+  "exemple": "Notaire"
+ },
+ {
+  "id": "T094",
+  "moteur": "P54",
+  "nom": "Liseré",
+  "famille": "Cadres",
+  "metier": "Santé",
+  "exemple": "Chirurgien-dentiste"
+ },
+ {
+  "id": "T095",
+  "moteur": "P55",
+  "nom": "Médaillon d’angle",
+  "famille": "Médaillons",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T096",
+  "moteur": "P56",
+  "nom": "Ovale",
+  "famille": "Médaillons",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T097",
+  "moteur": "P57",
+  "nom": "Pilier",
+  "famille": "Fonds profonds",
+  "metier": "Bureau et conseil",
+  "exemple": "Agent général"
+ },
+ {
+  "id": "T098",
+  "moteur": "P58",
+  "nom": "Plinthe",
+  "famille": "Fonds profonds",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ },
+ {
+  "id": "T099",
+  "moteur": "P59",
+  "nom": "Frise",
+  "famille": "Art déco",
+  "metier": "Restauration",
+  "exemple": "Gérante"
+ },
+ {
+  "id": "T100",
+  "moteur": "P60",
+  "nom": "Lettrine",
+  "famille": "Typographiques",
+  "metier": "Beauté",
+  "exemple": "Coiffeuse visagiste"
+ }
+]

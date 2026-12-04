@@ -1,0 +1,24 @@
+/* ===================== Technic Compo — version arabe (RTL) =====================
+   Polices arabes partout sauf dans les dessins (svg), et corrections des mises en page pensées de gauche à droite. */
+html[dir=rtl] body *:not(svg):not(svg *):not(code):not(pre):not(.ltr):not([dir=ltr]){font-family:'IBM Plex Sans Arabic','Instrument Sans',system-ui,sans-serif!important;letter-spacing:normal!important}
+html[dir=rtl] body :is(h1,h2,h3,.sec-title,.reveal-print,.logo-titre,.titre):not(svg *){font-family:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0!important;line-height:1.35}
+html[dir=rtl] body{text-align:right}
+/* Textes qui restent en caractères latins (numéros, e-mails, marques) : gauche à droite */
+html[dir=rtl] a[href^="tel:"],html[dir=rtl] a[href^="mailto:"],html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email],html[dir=rtl] input[type=url]{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email]{text-align:right}
+/* Logo TC : le nom de marque reste en latin, dans l'ordre */
+html[dir=rtl] .logo,html[dir=rtl] .tcnav a.home{direction:ltr}
+/* Flèches et icônes de direction */
+html[dir=rtl] .ar,html[dir=rtl] .st-go{display:inline-block}
+/* Défilements horizontaux (marquee) : sens conservé */
+html[dir=rtl] .marquee,html[dir=rtl] .marquee-track{direction:ltr}
+html[dir=rtl] .marquee-track span{direction:rtl}
+/* Éléments cachés hors écran (pièges à robots) : en RTL, on les sort par la droite pour ne pas créer de défilement */
+html[dir=rtl] .hp,html[dir=rtl] [style*="-9999px"]{left:auto!important;right:-9999px!important}
+html[dir=rtl],html[dir=rtl] body{overflow-x:clip}
+/* Les dessins des imprimés gardent leur propre sens : seuls leurs textes arabes (attribut direction="rtl") vont de droite à gauche */
+html[dir=rtl] svg{direction:ltr}
+/* Compteur de la visite guidée (1 / 4) */
+html[dir=rtl] .visite-n{direction:ltr;unicode-bidi:isolate;text-align:right}
+/* Champs : le sens suit ce qui est tapé (un numéro reste lisible), alignés à droite */
+html[dir=rtl] input:not([type=checkbox]):not([type=radio]),html[dir=rtl] textarea{unicode-bidi:plaintext;text-align:right}

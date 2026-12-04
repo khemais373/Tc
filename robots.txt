@@ -1,6 +1,9 @@
 User-agent: *
 Disallow: /partenaires/
 Disallow: /merci/
+Disallow: /ar/partenaires/
+Disallow: /ar/merci/
+Disallow: /outils/
 Allow: /
 
 Sitemap: https://techniccompo.tn/sitemap.xml
