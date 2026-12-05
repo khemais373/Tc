@@ -38,6 +38,7 @@ const FORMULAIRES = [
   'demande-designer'   => [EMAIL_TC,      'Demande au designer'],
   'demande-scandar'    => [EMAIL_SCANDAR, 'Demande Scandar'],
   'commande-scandar'   => [EMAIL_SCANDAR, 'Commande Scandar'],
+  'commande-minisite'  => [EMAIL_SCANDAR, 'Commande mini-site (Scandar)'],
 ];
 
 /* Champs techniques à ne pas recopier dans le mail */

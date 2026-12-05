@@ -1,0 +1,3 @@
+Photos du mini-site (Scandar) : déposer ici photo-1.webp à photo-4.webp (format portrait 3:4 conseillé, 900 × 1200 px).
+Tant qu’une photo manque, la page affiche « Photo à venir » à sa place.
+1 : accueil du mini-site · 2 : menu en plusieurs langues · 3 : le QR code sur la table · 4 : les statistiques de scans.
