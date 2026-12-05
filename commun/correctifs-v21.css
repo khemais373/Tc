@@ -1,0 +1,48 @@
+/* Correctifs v21 (5 déc. 2026) — chargé en dernier sur toutes les pages.
+   Charte : fond crème, noir très gras, sarcelle #0D6E6E. */
+
+/* Boutons sarcelle : texte blanc (le sarcelle est foncé) */
+.btn-teal,a.btn-teal{background:#0D6E6E!important;border-color:#0D6E6E!important;color:#fff!important}
+.btn-teal:hover{background:#0A5656!important;border-color:#0A5656!important;color:#fff!important}
+
+/* Point 3 — tuiles métiers de l'accueil : la photo passe derrière un voile sombre, le texte se lit */
+body[data-barre="accueil"] .metiers-grille .mt:not(.mt-autre)::before{opacity:.3!important;filter:saturate(.75) blur(.6px)}
+body[data-barre="accueil"] .metiers-grille .mt:not(.mt-autre):hover::before{opacity:.42!important}
+body[data-barre="accueil"] .metiers-grille .mt:not(.mt-autre)::after{background:linear-gradient(180deg,rgba(8,20,24,.55) 0%,rgba(8,20,24,.72) 45%,rgba(8,20,24,.94) 100%)!important}
+body[data-barre="accueil"] .metiers-grille .mt:not(.mt-autre) .mt-tx b{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+body[data-barre="accueil"] .metiers-grille .mt:not(.mt-autre) .mt-tx small{color:rgba(255,255,255,.9)!important;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+
+/* Point 4 — bouton « Personnaliser » sur les modèles du studio : blanc sur sarcelle, toujours lisible */
+body[data-visite="conception"] .tuile .survol span,
+body[data-visite="conception"] #catalogue .tuile .survol span{background:#0D6E6E!important;color:#fff!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 0 #084848,0 10px 20px rgba(0,0,0,.25)!important}
+body[data-visite="conception"] #catalogue .tuile .survol span::after,
+body[data-visite="conception"] .tuile .survol span::after{color:#fff!important}
+
+/* Point 5 — barre d'actions mobile : glisse proprement quand elle s'efface */
+@media (max-width:900px){.barre-mob{transition:transform .25s ease!important}}
+
+/* Point 7 — pages métier : la photo d'exemple prend toute la largeur, légende en bandeau dessous */
+.atelier-metier-scene{display:block!important;overflow:hidden;border-radius:20px}
+.atelier-metier-scene img{width:100%!important;aspect-ratio:21/9!important;object-fit:cover}
+.atelier-metier-scene figcaption,[dir="rtl"] .atelier-metier-scene figcaption{padding:14px 20px!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;background:#fff;border-top:1px solid rgba(16,24,32,.08)}
+.atelier-metier-scene b{font-size:1.05rem!important}
+.atelier-metier-scene span{margin-top:0!important}
+@media (max-width:640px){.atelier-metier-scene img{aspect-ratio:4/3!important}}
+
+/* Point 6 — vignettes photo de l'accueil : même cadrage pour toutes */
+body[data-barre="accueil"] .grille-p .pr .img img{width:100%;height:100%;object-fit:cover}
+
+/* Studio — carte « Parlez à notre designer » : texte blanc sur fond noir (il était blanc sur blanc) */
+body[data-visite="conception"] .tuile.speciale.fonce{background:#111111!important;border:0!important;color:#fff!important}
+body[data-visite="conception"] .tuile.speciale.fonce b{color:#fff!important}
+body[data-visite="conception"] .tuile.speciale.fonce small{color:rgba(255,255,255,.8)!important}
+body[data-visite="conception"] .tuile.speciale.fonce .ic{background:#0D6E6E!important;border-color:#0D6E6E!important;color:#fff!important}
+
+/* Point 8 — accueil : le vert menthe du bandeau remplacé par la charte (crème + sarcelle clair) */
+html body[data-barre="accueil"] .hero h1 span{color:#8CC9C4!important}
+html body[data-barre="accueil"] .hero .hero-cta .btn-ink{background:#F0EBE3!important;color:#111111!important;border-color:#F0EBE3!important}
+html body[data-barre="accueil"] .hero .hero-cta .btn-ink:hover{background:#fff!important;border-color:#fff!important}
+
+/* Point 8 — pages métier : bouton principal du bandeau en crème, comme l'accueil */
+html body[data-section=metier] .hero a.btn-ink{background:#F0EBE3!important;border-color:#F0EBE3!important;color:#111111!important}
+html body[data-section=metier] .hero a.btn-ink:hover{background:#fff!important;border-color:#fff!important}

@@ -1,4 +1,4 @@
-# Technique Compo — Design Studio V6
+# Technic Compo — Design Studio V6
 
 Cette version repart du ZIP complet `technique-compo-metiers-produits-v2` et applique une refonte CSS ciblée à `conception/index.html`.
 

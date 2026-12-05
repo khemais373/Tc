@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#F7F5EF">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F7F5EF;--paper2:#EFECE3;--card:#fff;--ink:#12151A;--ink2:#3D434D;--ink3:#71767F;--line:#E1DDD1;--line2:#D2CDBF;--teal:#0BA894;--teal-dk:#087F71;--cyan:#00AEEF;--magenta:#EC008C;--yellow:#FFD400;--ease-out:cubic-bezier(.23,1,.32,1)}
+:root{--paper:#F7F5EF;--paper2:#EFECE3;--card:#fff;--ink:#12151A;--ink2:#3D434D;--ink3:#71767F;--line:#E1DDD1;--line2:#D2CDBF;--teal:#0D6E6E;--teal-dk:#0A5656;--cyan:#00AEEF;--magenta:#EC008C;--yellow:#FFD400;--ease-out:cubic-bezier(.23,1,.32,1)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
@@ -124,27 +124,31 @@ h1,h2,h3{font-family:'Unbounded','IBM Plex Sans Arabic',sans-serif;letter-spacin
 @media(max-width:640px){.autres-prod a{flex:1 1 calc(50% - 10px);min-width:0}.prod-img{padding:8px}.prod-tx b{font-size:.9rem}.prod-tx span{font-size:.78rem}.hero-ic{width:52px;height:52px;margin-bottom:14px}.hero-ic svg{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<link rel="stylesheet" href="/commun/site.css">
-<link rel="stylesheet" href="/commun/charte-energetique.css">
+<link rel="stylesheet" href="/commun/site.css?v=21">
+<link rel="stylesheet" href="/commun/charte-energetique.css?v=21">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://techniccompo.tn/ar/"}, {"@type": "ListItem", "position": 2, "name": "المهن", "item": "https://techniccompo.tn/ar/metier/"}, {"@type": "ListItem", "position": 3, "name": "المطاعم والمقاهي", "item": "https://techniccompo.tn/ar/metier/restauration/"}, {"@type": "ListItem", "position": 4, "name": "مطعم", "item": "https://techniccompo.tn/ar/metier/restaurant/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "كم تكلف مطبوعات مطعم؟", "acceptedAnswer": {"@type": "Answer", "text": "بطاقات الزيارة ابتداءً من 168 د.ت للألف، ورؤوس الرسائل ابتداءً من 210 د.ت للألف (دون احتساب الأداءات). السعر الدقيق يظهر في الاستوديو بمجرد اختيار الكمية. التوصيل 20 د.ت."}}, {"@type": "Question", "name": "ما عندي شعار، كيف أفعل؟", "acceptedAnswer": {"@type": "Answer", "text": "في الاستوديو، اضغط على «ما عنديش شعار: اختر شعاراً أساسياً». تختار رمزاً مرسوماً لمهنتك، فيأخذ اسمك وألوان النموذج. مشمول مع طلبيتك."}}, {"@type": "Question", "name": "هل أرى النتيجة قبل الطباعة؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. ترى كل مطبوع في الاستوديو، وتتحصل على نسخة بالبريد الإلكتروني (BAT). لا نطبع شيئاً قبل أن يتصل بك مكتبنا التجاري للتأكيد."}}, {"@type": "Question", "name": "هل يمكن أن تكون المطبوعات بالعربية؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. أغلب النماذج تقبل النص بالفرنسية والعربية، والوصفات والشهائد الطبية بلغتين."}}, {"@type": "Question", "name": "ما هي آجال التسليم؟", "acceptedAnswer": {"@type": "Answer", "text": "عادةً من 48 إلى 72 ساعة بعد تأكيد الطلب، مع التوصيل لكامل تراب الجمهورية."}}]}]}</script>
+<link rel="stylesheet" href="/commun/atelier-v9.css?v=21">
+<link rel="stylesheet" href="/commun/edition.css?v=21">
+<link rel="stylesheet" href="/commun/collection-v15.css?v=21">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21">
 </head>
-<body data-barre="metier" data-visite="metier">
+<body data-section="metier" data-barre="metier" data-visite="metier"><a class="tc-skip" href="#contenu-principal">الانتقال إلى المحتوى</a>
 <div class="cmjn" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header class="tete"><div class="page">
-  <a class="logo" href="/ar/"><span class="badge">TC</span>Technique <em>Compo</em></a>
-  <ul class="menu"><li><a href="/ar/metier/" aria-current="page">المهن</a></li><li><a href="/ar/conception/">استوديو التصميم</a></li><li><a href="/ar/mini-site/">موقع مصغّر</a></li><li><a href="/ar/tarifs/">الأسعار</a></li><li><a href="/ar/#contact">اتصل بنا</a></li></ul>
+  <a class="logo" href="/ar/"><span class="badge">TC</span>Technic <em>Compo</em></a>
+  <ul class="menu"><li><a href="/ar/metier/" aria-current="page">المهن</a></li><li><a href="/ar/conception/">استوديو التصميم</a></li><li><a href="/ar/mini-site/">موقع مصغّر</a></li><li><a href="/ar/medical/">الطبي</a></li><li><a href="/ar/tarifs/">الأسعار</a></li><li><a href="/ar/#contact">اتصل بنا</a></li></ul>
   <div class="outils">
     <button type="button" class="btn-loupe" data-ouvrir-recherche aria-label="ابحث عن مهنتك" data-aide="اعثر على مطبوعات مهنتك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <a class="langue" data-langue href="#" lang="fr" data-aide="Version française">Français</a>
     <a class="btn btn-ink btn-petit" href="/ar/#envoyer-demande" data-aide="سعر نهائي خلال ساعتين">اطلب عرض سعر</a>
   </div>
 </div></header>
-<main class="page">
+<main tabindex="-1" id="contenu-principal" class="page">
   <nav class="ariane" aria-label="مسار التصفح"><ol><li><a href="/ar/">الرئيسية</a></li><li><a href="/ar/metier/">المهن</a></li><li><a href="/ar/metier/restauration/">المطاعم والمقاهي</a></li><li><span aria-current="page">مطعم</span></li></ol></nav>
   <section class="hero">
     <div>
       <div class="hero-ic"><svg viewBox="12 12 76 76" aria-hidden="true" focusable="false"><path d="M34 24v14M40 24v14M46 24v14M34 38c0 6 12 6 12 0M40 42v34" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M64 24c-7 7-7 23 0 28v24" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h1>مطبوعات مطعم</h1>
+      <a class="tc-parent" href="/ar/metier/">دليل المهن</a><h1>مطبوعات مطعم</h1>
       <p class="intro">كل مطبوعات مطعم. دفاتر وصولات الطلبات، بطاقات زيارة، كنشات ومطبوعات على صورة محلك. والمنيو بالكود QR مع Scandar.</p>
       <div class="actions">
         <a class="btn btn-ink" href="/ar/conception/?metier=restaurant&amp;produit=carnets&amp;doc=salle&amp;specialite=restaurant&amp;activite=Restaurant&amp;fonction=G%C3%A9rant&amp;activite_ar=%D9%85%D8%B7%D8%B9%D9%85&amp;fonction_ar=%D8%A7%D9%84%D9%85%D8%B3%D9%8A%D8%B1" data-aide="يفتح الاستوديو بمطبوعات مهنتك: تكتب نصوصك وترى النتيجة حالاً" data-aide-etape="1">صمّم مطبوعاتي في الاستوديو</a>
@@ -154,7 +158,11 @@ h1,h2,h3{font-family:'Unbounded','IBM Plex Sans Arabic',sans-serif;letter-spacin
     </div>
     <div class="eventail" aria-hidden="true"><figure class="f1"><img src="/images/metiers/restauration-cartes.webp" alt="" width="597" height="830" fetchpriority="high"></figure><figure class="f2"><img src="/images/metiers/restauration-carnets-salle.webp" alt="" width="612" height="866"></figure></div>
   </section>
-  <section class="bloc" id="pack">
+  <figure class="atelier-metier-scene">
+  <img src="/images/atelier/restaurant-960.webp" srcset="/images/atelier/restaurant-480.webp 480w, /images/atelier/restaurant-960.webp 960w" sizes="(max-width: 640px) 92vw, 42vw" width="960" height="720" alt="" loading="lazy" decoding="async">
+  <figcaption><b>مثال على المطبوعات النهائية</b><span>قائمة A4 ودفتر طلبيات A6 وحامل QR.</span></figcaption>
+</figure>
+<section class="bloc" id="pack">
     <div class="tete-bloc"><div><h2>الباقة المقترحة</h2><p class="sous">اختر نموذجاً، اكتب نصوصك مرة واحدة، فتظهر على كل المطبوعات.</p></div></div>
     <div class="produits" data-aide="كل بطاقة تفتح المطبوع في الاستوديو مع السعر" data-aide-etape="2"><article class="prod"><div class="prod-img"><img src="/images/metiers/restauration-carnets-salle.webp" alt="دفاتر بنسخ — نموذج المطاعم والمقاهي" loading="lazy" width="612" height="866"></div>
       <div class="prod-tx"><b>دفاتر بنسخ — وصل طلب في القاعة</b><span class="prix">سعر حسب المقاس</span>
@@ -179,14 +187,13 @@ h1,h2,h3{font-family:'Unbounded','IBM Plex Sans Arabic',sans-serif;letter-spacin
     <h2 style="font-size:1.2rem;margin:32px 0 16px">كل المهن</h2><div class="puces"><a href="/ar/metier/sante/">الصحة</a><a href="/ar/metier/transport/">النقل</a><a href="/ar/metier/btp/">البناء والأشغال</a><a href="/ar/metier/restauration/">المطاعم والمقاهي</a><a href="/ar/metier/commerce/">التجارة</a><a href="/ar/metier/garage/">السيارات</a><a href="/ar/metier/beaute/">التجميل</a><a href="/ar/metier/bureau-conseil/">المكاتب والاستشارات</a><a href="/ar/metier/informatique/">الإعلامية والاتصال</a><a href="/ar/metier/avocat/">المحاماة والعدالة</a><a href="/ar/metier/agriculture/">الفلاحة</a></div></section>
 </main>
 <footer class="pied"><div class="page">
-  <div><b>Technique Compo</b><p>مطبعة أوفست بباب الجديد، تونس. دفاتر بنسخ، مطبوعات طبية، بطاقات زيارة ومطبوعات إدارية.</p><p style="margin-top:10px">زاوية سيدي عبد الجليل وبقيرة، باب الجديد، تونس 1008</p></div>
+  <div><b>Technic Compo</b><p>مطبعة أوفست بباب الجديد، تونس. دفاتر بنسخ، مطبوعات طبية، بطاقات زيارة ومطبوعات إدارية.</p><p style="margin-top:10px">زاوية سيدي عبد الجليل وبقيرة، باب الجديد، تونس 1008</p></div>
   <div><b>روابط</b><a href="/ar/metier/">كل المهن</a><a href="/ar/conception/">استوديو التصميم</a><a href="/ar/mini-site/">موقع مصغّر</a><a href="/ar/medical/">المطبوعات الطبية</a><a href="/ar/tarifs/">الأسعار</a></div>
   <div><b>اتصل بنا</b><a href="tel:+21624678721" dir="ltr">+216 24 678 721</a><a href="tel:+21621730367" dir="ltr">+216 21 730 367</a><a href="mailto:hello@techniccompo.tn">hello@techniccompo.tn</a></div>
   <p class="bas">© 2026 تكنيك كومبو ش.ذ.م.م · <button type="button" class="aide-relancer" data-lancer-visite><b>?</b>أعد الجولة التعريفية</button></p>
 </div></footer>
-<script src="/commun/pictos.js" defer></script>
-<script src="/commun/metiers.js" defer></script>
-<script src="/commun/motion-premium.js" defer></script>
-<script src="/commun/site.js" defer></script>
+<script src="/commun/pictos.js?v=21" defer></script>
+<script src="/commun/metiers.js?v=21" defer></script>
+<script src="/commun/site.js?v=21" defer></script>
 </body>
 </html>

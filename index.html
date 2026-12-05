@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Technic Compo — Créez vos imprimés en ligne, imprimés à Tunis</title>
-<meta name="description" content="Design studio en ligne : cartes de visite, en-têtes, ordonnances, carnets, menus, chevalets QR et 28 imprimés à personnaliser, prix affichés, aperçu avant impression. Imprimerie offset à Tunis, livraison partout en Tunisie.">
+<meta name="description" content="Design studio en ligne : cartes de visite, en-têtes, ordonnances, carnets, menus, chevalets QR et 30 imprimés à personnaliser, prix affichés, aperçu avant impression. Imprimerie offset à Tunis, livraison partout en Tunisie.">
 <meta name="author" content="Technic Compo SARL">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://techniccompo.tn/">
@@ -64,12 +64,11 @@
   "priceRange": "$$"
 }
 </script>
-<link rel="preload" as="image" href="/images/accueil/identite-conseil.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Bodoni+Moda:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#F7F5EF;--paper2:#EFECE3;--card:#fff;--ink:#12151A;--ink2:#3D434D;--ink3:#71767F;--line:#E1DDD1;--line2:#D2CDBF;--teal:#0BA894;--teal-d:#087D6E;
+:root{--paper:#F7F5EF;--paper2:#EFECE3;--card:#fff;--ink:#12151A;--ink2:#3D434D;--ink3:#71767F;--line:#E1DDD1;--line2:#D2CDBF;--teal:#0D6E6E;--teal-d:#087D6E;
   --c:#00AEEF;--m:#EC008C;--y:#FFD400;--k:#12151A;--ease:cubic-bezier(.23,1,.32,1);--max:1240px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -171,7 +170,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .connecte ul{list-style:none;margin-top:24px;display:grid;gap:12px}
 .connecte li{display:flex;gap:12px;align-items:flex-start;color:#E6E8EB}
 .connecte li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--teal);margin-top:.6em;flex:none}
-.connecte .encart{margin-top:26px;padding:16px 18px;border-radius:16px;background:rgba(11,168,148,.14);border:1px solid rgba(11,168,148,.4);color:#E9FBF7}
+.connecte .encart{margin-top:26px;padding:16px 18px;border-radius:16px;background:rgba(13,110,110,.14);border:1px solid rgba(13,110,110,.4);color:#E9FBF7}
 .connecte .encart b{color:#fff}
 .connecte .hero-cta{margin-top:28px}
 .connecte .btn-ligne{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
@@ -260,11 +259,15 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
 @media(max-width:1020px){.nav-outils{margin-inline-start:auto;margin-inline-end:10px}}
 </style><!-- METIERS-CSS:fin -->
 <style>main .metiers-in{max-width:var(--max);padding:72px 32px}main .metiers-sec{background:transparent;border-bottom:0}@media(max-width:760px){main .metiers-in{padding:44px 20px}}</style>
-<link rel="stylesheet" href="/commun/site.css">
-<link rel="stylesheet" href="/commun/charte-energetique.css">
+<link rel="stylesheet" href="/commun/site.css?v=21">
+<link rel="stylesheet" href="/commun/charte-energetique.css?v=21">
 <link rel="alternate" hreflang="fr" href="https://techniccompo.tn/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/">
+<link rel="stylesheet" href="/commun/atelier-v9.css?v=21">
+<link rel="stylesheet" href="/commun/edition.css?v=16">
+<link rel="stylesheet" href="/commun/collection-v15.css?v=21">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21">
 </head>
-<body data-visite="accueil" data-barre="accueil">
+<body data-section="accueil" data-visite="accueil" data-barre="accueil"><a class="tc-skip" href="#contenu-principal">Aller au contenu</a>
 <div class="cmjn" aria-hidden="true"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
 
 <header class="nav" id="nav">
@@ -272,10 +275,10 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
     <a href="/" class="logo" aria-label="Technic Compo, accueil"><span class="badge">TC</span>Technic&nbsp;<em>Compo</em></a>
     <ul class="liens">
       <li><a href="/metier/">Métiers</a></li>
-      <li><a href="/conception/">Design studio</a></li><li><a href="/mini-site/">Mini-site</a></li>
+      <li><a href="/conception/">Design studio</a></li>
+      <li><a href="/mini-site/">Mini-site</a></li>
       <li><a href="/medical/">Médical</a></li>
       <li><a href="/tarifs/">Tarifs</a></li>
-      <li><a href="#connecte">QR connecté</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="actions">
@@ -283,7 +286,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
         <button type="button" class="btn-loupe" data-ouvrir-recherche aria-label="Rechercher votre métier" data-aide="Trouvez les imprimés de votre métier (raccourci : touche /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
         <a class="langue" data-langue href="/ar/" lang="ar" hreflang="ar" data-aide="Version arabe du site — النسخة العربية">ع</a>
       </div>
-      <a href="#envoyer-demande" class="btn btn-ligne" data-aide="Un prix ferme sous 2 h, sans engagement">Devis</a>
+      <a href="#envoyer-demande" class="btn btn-ligne" data-aide="Un prix ferme sous 2 h, sans engagement">Demander un devis</a>
       <a href="/conception/" class="btn btn-ink" data-aide="Ouvrez le studio : choisissez un modèle, tapez vos textes, voyez le résultat tout de suite">Créer mon imprimé</a>
       <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mmenu"><span></span></button>
     </div>
@@ -300,12 +303,12 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
   </nav>
 </header>
 
-<main>
+<main tabindex="-1" id="contenu-principal">
 <section class="hero" aria-labelledby="titre">
   <div class="in">
     <div>
-      <h1 id="titre">Créez vos imprimés en ligne. <span>Nous les imprimons à Tunis.</span></h1>
-      <p class="chapeau">Choisissez un modèle et tapez vos textes une seule fois : ils passent sur la carte de visite, l’en-tête, l’enveloppe et tous vos imprimés. Vous voyez le résultat avant l’impression.</p>
+      <h1 id="titre">Vos imprimés pros. <span>Du modèle au papier.</span></h1>
+      <p class="chapeau">Cartes de visite, ordonnances, menus et carnets autocopiants. Personnalisez les imprimés de votre métier dans le Studio. Nous les imprimons à Tunis.</p>
       <div class="hero-cta">
         <a href="/conception/" class="btn btn-ink" data-aide="Ouvrez le studio : choisissez un modèle, tapez vos textes, voyez le résultat tout de suite" data-aide-etape="1">Ouvrir le Design studio</a>
         <a href="#envoyer-demande" class="btn btn-ligne" data-aide="Décrivez votre travail : nous vous envoyons un prix sous 2 h" data-aide-etape="4">Demander un devis</a>
@@ -317,16 +320,22 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
         <li>Livraison 20 DT</li>
       </ul>
     </div>
-    <figure class="identite">
-      <div class="cadre">
-        <img class="on" src="/images/accueil/identite-conseil.webp" width="1100" height="932" alt="Modèle 074 aux couleurs de Conseil Plus : en-tête, enveloppe et cartes de visite">
-        <img src="/images/accueil/identite-medical.webp" width="1100" height="932" alt="Le même modèle pour le Cabinet Les Jasmins" loading="lazy">
-        <img src="/images/accueil/identite-restaurant.webp" width="1100" height="932" alt="Le même modèle pour le restaurant Dar Zitouna" loading="lazy">
-      </div>
-      <figcaption><span class="pastilles" role="group" aria-label="Changer d’identité"><button type="button" aria-pressed="true" aria-label="Conseil Plus"></button><button type="button" aria-pressed="false" aria-label="Cabinet Les Jasmins"></button><button type="button" aria-pressed="false" aria-label="Dar Zitouna"></button></span><span>Un seul modèle, trois métiers : <span class="nom" id="nomIdentite">Conseil Plus</span></span></figcaption>
+    <figure class="atelier-showcase" data-atelier-showcase aria-label="Exemples par métier">
+      <div class="atelier-showcase-tabs" role="group" aria-label="Exemples par métier"><button type="button" aria-controls="atelier-scene-cabinet" aria-pressed="true">Cabinet médical</button><button type="button" aria-controls="atelier-scene-restaurant" aria-pressed="false">Restaurant</button><button type="button" aria-controls="atelier-scene-avocat" aria-pressed="false">Cabinet d’avocat</button></div>
+      <div class="atelier-scene" id="atelier-scene-cabinet">
+          <div class="atelier-scene-image"><img  src="/images/atelier/accueil-cabinet-dos-960.webp" srcset="/images/atelier/accueil-cabinet-dos-480.webp 480w, /images/atelier/accueil-cabinet-dos-960.webp 960w" sizes="(max-width: 700px) 92vw, 46vw" width="960" height="720" alt="Ordonnancier A5, carte de visite et enveloppe DL." fetchpriority="high"></div>
+          <div class="atelier-scene-copy"><div><strong>Une papeterie de cabinet</strong><span>Ordonnancier A5, carte de visite et enveloppe DL.</span></div><a href="/conception/?produit=ordonnances&amp;metier=medical&amp;modele=094">Explorer la papeterie médicale<span aria-hidden="true">↗︎</span></a></div>
+        </div><div class="atelier-scene" id="atelier-scene-restaurant" hidden>
+          <div class="atelier-scene-image"><img  src="/images/atelier/accueil-restaurant-960.webp" srcset="/images/atelier/accueil-restaurant-480.webp 480w, /images/atelier/accueil-restaurant-960.webp 960w" sizes="(max-width: 700px) 92vw, 46vw" width="960" height="720" alt="Menu A4, carnet de commande A6 et chevalet QR." loading="lazy" decoding="async"></div>
+          <div class="atelier-scene-copy"><div><strong>Du menu au bon de commande</strong><span>Menu A4, carnet de commande A6 et chevalet QR.</span></div><a href="/conception/?produit=menus&amp;metier=restaurant">Découvrir les menus<span aria-hidden="true">↗︎</span></a></div>
+        </div><div class="atelier-scene" id="atelier-scene-avocat" hidden>
+          <div class="atelier-scene-image"><img  src="/images/atelier/accueil-avocat-960.webp" srcset="/images/atelier/accueil-avocat-480.webp 480w, /images/atelier/accueil-avocat-960.webp 960w" sizes="(max-width: 700px) 92vw, 46vw" width="960" height="720" alt="En-tête A4, enveloppe DL et cartes 85 × 55 mm." loading="lazy" decoding="async"></div>
+          <div class="atelier-scene-copy"><div><strong>Une identité sur trois supports</strong><span>En-tête A4, enveloppe DL et cartes 85 × 55 mm.</span></div><a href="/conception/?produit=entetes&amp;metier=avocat">Voir la papeterie juridique<span aria-hidden="true">↗︎</span></a></div>
+        </div>
     </figure>
   </div>
 </section>
+
 
 <!-- METIERS:debut -->
 <section class="metiers-sec" id="metiers" aria-labelledby="metiers-titre">
@@ -361,17 +370,17 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
         <h2 class="sec-title" id="produits-titre">Les imprimés les plus demandés</h2>
         <p class="sec-sub">Touchez un produit : il s’ouvre dans le studio, prêt à personnaliser.</p>
       </div>
-      <a class="lien-fort" href="/conception/#catalogue">Voir les 28 produits</a>
+      <a class="lien-fort" href="/conception/#catalogue">Voir les 30 produits</a>
     </div>
     <div class="grille-p">
-      <a class="pr" href="/conception/?produit=cartes"><span class="img"><img src="/images/metiers/bureau-conseil-cartes.webp" alt="" loading="lazy"></span><span class="tx"><b>Cartes de visite</b><small>Dès 168 DT HT · 1 000 cartes</small></span></a>
-      <a class="pr" href="/conception/?produit=entetes"><span class="img"><img src="/images/metiers/bureau-conseil-entetes.webp" alt="" loading="lazy"></span><span class="tx"><b>En-têtes de lettre</b><small>Dès 210 DT HT · 1 000 feuilles</small></span></a>
-      <a class="pr" href="/conception/?produit=ordonnances&amp;metier=medical"><span class="img"><img src="/images/metiers/sante-ordonnances.webp" alt="" loading="lazy"></span><span class="tx"><b>Ordonnances</b><small>Dès 70 DT HT · 1 000 ordonnances</small></span></a>
-      <a class="pr" href="/conception/?produit=carnets"><span class="img"><img src="/images/metiers/transport-carnets-bl.webp" alt="" loading="lazy"></span><span class="tx"><b>Carnets autocopiants</b><small>Factures, bons, reçus · prix selon le format</small></span></a>
-      <a class="pr" href="/conception/?produit=menus&amp;metier=restaurant"><span class="img"><img src="/images/metiers/restauration-menus.webp" alt="" loading="lazy"></span><span class="tx"><b>Menus A4</b><small>Dès 218,15 DT HT · 50 menus</small></span></a>
-      <a class="pr" href="/conception/?produit=chevalets&amp;metier=restaurant"><span class="img"><img src="/images/metiers/restauration-chevalets.webp" alt="" loading="lazy"></span><span class="tx"><b>Chevalets QR code</b><small>Dès 116,95 DT HT · 50 chevalets</small></span></a>
-      <a class="pr" href="/conception/?produit=flyers"><span class="img"><img src="/images/metiers/commerce-flyers.webp" alt="" loading="lazy"></span><span class="tx"><b>Flyers A5</b><small>Dès 244 DT HT · 1 000 flyers</small></span></a>
-      <a class="pr" href="/conception/?produit=pochettes&amp;metier=medical"><span class="img"><img src="/images/metiers/sante-pochettes.webp" alt="" loading="lazy"></span><span class="tx"><b>Pochettes d’imagerie</b><small>Dès 260 DT HT · 500 pochettes</small></span></a>
+      <a class="pr" href="/conception/?produit=cartes"><span class="img"><img class="atelier-product-photo" src="/images/tc-21-cartes-visite.webp" alt="" loading="lazy"></span><span class="tx"><b>Cartes de visite</b><small>Dès 168 DT HT · 1 000 cartes</small></span></a>
+      <a class="pr" href="/conception/?produit=entetes"><span class="img"><img class="atelier-product-photo" src="/images/produits/entetes.webp" alt="" loading="lazy"></span><span class="tx"><b>En-têtes de lettre</b><small>Dès 210 DT HT · 1 000 feuilles</small></span></a>
+      <a class="pr" href="/conception/?produit=ordonnances&amp;metier=medical"><span class="img"><img class="atelier-product-photo" src="/images/atelier/accueil-cabinet-dos-960.webp" srcset="/images/atelier/accueil-cabinet-dos-480.webp 480w, /images/atelier/accueil-cabinet-dos-960.webp 960w" sizes="(max-width: 600px) 45vw, 25vw" width="960" height="720" alt="" loading="lazy" decoding="async"></span><span class="tx"><b>Ordonnances</b><small>Dès 70 DT HT · 1 000 ordonnances</small></span></a>
+      <a class="pr" href="/conception/?produit=carnets"><span class="img"><img class="atelier-product-photo" src="/images/atelier/carnets-960.webp" srcset="/images/atelier/carnets-480.webp 480w, /images/atelier/carnets-960.webp 960w" sizes="(max-width: 600px) 45vw, 25vw" width="960" height="720" alt="" loading="lazy" decoding="async"></span><span class="tx"><b>Carnets autocopiants</b><small>Factures, bons, reçus · prix selon le format</small></span></a>
+      <a class="pr" href="/conception/?produit=menus&amp;metier=restaurant"><span class="img"><img class="atelier-product-photo" src="/images/atelier/accueil-restaurant-960.webp" srcset="/images/atelier/accueil-restaurant-480.webp 480w, /images/atelier/accueil-restaurant-960.webp 960w" sizes="(max-width: 600px) 45vw, 25vw" width="960" height="720" alt="" loading="lazy" decoding="async"></span><span class="tx"><b>Menus A4</b><small>Dès 218,15 DT HT · 50 menus</small></span></a>
+      <a class="pr" href="/conception/?produit=chevalets&amp;metier=restaurant"><span class="img"><img class="atelier-product-photo" src="/images/c-qr-dix-langues.webp" alt="" loading="lazy"></span><span class="tx"><b>Chevalets QR code</b><small>Dès 116,95 DT HT · 50 chevalets</small></span></a>
+      <a class="pr" href="/conception/?produit=flyers"><span class="img"><img class="atelier-product-photo" src="/images/tc-24-flyers.webp" alt="" loading="lazy"></span><span class="tx"><b>Flyers A5</b><small>Dès 244 DT HT · 1 000 flyers</small></span></a>
+      <a class="pr" href="/conception/?produit=pochettes&amp;metier=medical"><span class="img"><img class="atelier-product-photo" src="/images/tc-45-pochette-imagerie.webp" alt="" loading="lazy"></span><span class="tx"><b>Pochettes d’imagerie</b><small>Dès 260 DT HT · 500 pochettes</small></span></a>
     </div>
   </div>
 </section>
@@ -487,14 +496,6 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
   burger.addEventListener('click', () => { const o = mm.classList.toggle('ouvert'); burger.setAttribute('aria-expanded', String(o)); });
   mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('ouvert'); burger.setAttribute('aria-expanded', 'false'); }));
 
-  /* une identité, trois métiers : les trois compositions défilent */
-  const imgs = [...document.querySelectorAll('.identite img')], bts = [...document.querySelectorAll('.pastilles button')], nom = document.getElementById('nomIdentite');
-  let i = 0, minuterie = null;
-  const montrer = (n) => { i = n; imgs.forEach((im, k) => im.classList.toggle('on', k === n)); bts.forEach((b, k) => b.setAttribute('aria-pressed', String(k === n))); nom.textContent = bts[n].getAttribute('aria-label'); };
-  const lancer = () => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; clearInterval(minuterie); minuterie = setInterval(() => montrer((i + 1) % imgs.length), 4200); };
-  bts.forEach((b, k) => b.addEventListener('click', () => { montrer(k); lancer(); }));
-  lancer();
-
   /* demande de devis : envoi par /envoi.php */
   const f = document.getElementById('fdevis'), msg = document.getElementById('d-message'), qr = document.getElementById('d-qr');
   qr.addEventListener('change', () => { document.getElementById('d-qr-val').value = qr.checked ? 'Oui' : 'Non'; });
@@ -513,13 +514,9 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:.93rem}
   });
 })();
 </script>
-<script src="/commun/pictos.js" defer></script>
-<script src="/commun/metiers.js" defer></script>
-<script src="/commun/motion-premium.js" defer></script>
-<script src="/commun/site.js" defer></script>
-<script src="/commun/pictos.js" defer></script>
-<script src="/commun/metiers.js" defer></script>
-<script src="/commun/motion-premium.js" defer></script>
-<script src="/commun/site.js" defer></script>
+<script src="/commun/pictos.js?v=21" defer></script>
+<script src="/commun/metiers.js?v=21" defer></script>
+<script src="/commun/site.js?v=21" defer></script>
+<script src="/commun/atelier-v9.js?v=21" defer></script>
 </body>
 </html>

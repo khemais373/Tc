@@ -1,0 +1,316 @@
+:root{
+  --atelier-ink:#15191e;
+  --atelier-paper:#faf8f2;
+  --atelier-sheet:#fff;
+  --atelier-rule:#ded9ce;
+  --atelier-muted:#50555c;
+  --atelier-accent:#087467;
+  --atelier-cmy:linear-gradient(90deg,#00aeef 0 25%,#ec008c 25% 50%,#ffd400 50% 75%,#0D6E6E 75%);
+  --atelier-ease:cubic-bezier(.22,.68,.32,1);
+}
+html :is(a,button,summary,input,select,textarea):focus-visible{
+  outline:2px solid var(--atelier-accent);
+  outline-offset:4px;
+}
+:is(.nav,.top) .logo{flex-shrink:0}
+:is(.nav,.top) :is(.liens a,.menu a){text-underline-offset:.35em}
+:is(.nav,.top) :is(.liens a,.menu a):hover{text-decoration:underline;text-decoration-thickness:2px}
+html body :is(a,button).btn{
+  border-radius:10px!important;
+  box-shadow:none!important;
+  transition:background-color .22s var(--atelier-ease),color .22s var(--atelier-ease),border-color .22s var(--atelier-ease),transform .19s var(--atelier-ease);
+}
+html body :is(a,button).btn-ink:is(:hover,:focus-visible){background:#24524b!important;border-color:#24524b!important;color:#fff!important}
+html body :is(a,button):is(.btn-ligne,.btn-line):is(:hover,:focus-visible){border-color:var(--atelier-accent)!important}
+html body :is(a,button).btn:active{transform:translateY(1px)}
+html body :is(a,button).btn:disabled{opacity:.6;cursor:wait}
+html body :is(.rm input,.champ input,.champ textarea,.champ select):focus-visible{outline-offset:2px}
+html body :is(.prod,.pr,.mt,.tuile,.fam,.famille){box-shadow:none!important}
+html body :is(.prod,.pr,.mt,.tuile):focus-within{border-color:var(--atelier-accent)!important}
+
+body[data-barre="accueil"] .hero{
+  padding:clamp(44px,6vw,88px) 0 clamp(52px,6vw,88px);
+  background:var(--atelier-paper);
+  border-bottom:1px solid var(--atelier-rule);
+}
+body[data-barre="accueil"] .hero::before,
+body[data-barre="accueil"] .hero::after{content:none}
+body[data-barre="accueil"] .hero .in{
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  gap:clamp(28px,4.6vw,70px);
+  align-items:center;
+}
+body[data-barre="accueil"] .hero h1{
+  max-width:13ch;
+  color:var(--atelier-ink);
+  font-size:clamp(3.05rem,6.2vw,6.15rem);
+  line-height:.96;
+  letter-spacing:-.065em;
+}
+body[data-barre="accueil"] .hero h1 span{display:block;color:#15564d}
+body[data-barre="accueil"] .hero h1 span::after{content:none}
+body[data-barre="accueil"] .hero .chapeau{color:var(--atelier-muted);margin-top:24px;line-height:1.62}
+body[data-barre="accueil"] .hero-cta{margin-top:28px;gap:10px}
+body[data-barre="accueil"] .hero-cta .btn{min-height:50px;padding-inline:18px}
+body[data-barre="accueil"] .garanties{gap:8px 15px}
+body[data-barre="accueil"] .garanties li{
+  border:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;padding:0!important;
+  color:#3d4548;font-weight:550;
+}
+body[data-barre="accueil"] .garanties li::before{width:13px;height:13px;background-size:7px}
+html[dir="rtl"] body[data-barre="accueil"] .hero h1{font-size:clamp(2.8rem,5.3vw,5.45rem);letter-spacing:0;line-height:1.18;max-width:15ch}
+
+.atelier-showcase{min-width:0;margin:0;background:#fff;border:1px solid var(--atelier-rule);border-radius:18px;overflow:hidden}
+.atelier-showcase-tabs{display:flex;gap:1px;border-bottom:1px solid var(--atelier-rule);background:var(--atelier-rule)}
+.atelier-showcase-tabs button{
+  position:relative;flex:1 1 0;display:grid;place-items:center;min-width:0;min-height:48px;padding:9px 6px;
+  border:0;background:var(--atelier-paper);color:#3c4249;font:inherit;font-size:.87rem;font-weight:680;line-height:1.25;cursor:pointer;
+}
+.atelier-showcase-tabs button[aria-pressed="true"]{background:#fff;color:#15191e}
+.atelier-showcase-tabs button[aria-pressed="true"]::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--atelier-cmy)}
+.atelier-showcase-tabs button:hover{background:#eaf5f2}
+.atelier-showcase-tabs button:focus-visible{outline-offset:-5px;z-index:1}
+.atelier-scene[hidden]{display:none}
+.atelier-scene-image{aspect-ratio:4/3;background:#e9decc;overflow:hidden}
+.atelier-scene-image img{width:100%;height:100%;object-fit:cover;display:block}
+.atelier-scene[data-motion] img{animation:atelier-image .33s var(--atelier-ease) both}
+@keyframes atelier-image{from{opacity:.42;transform:scale(1.018) translateY(4px)}to{opacity:1;transform:none}}
+.atelier-scene-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 18px;padding:15px 18px 16px}
+.atelier-scene-copy strong,.atelier-scene-copy div>span{display:block}
+.atelier-scene-copy strong{font-size:1.02rem;color:var(--atelier-ink);line-height:1.25;margin-bottom:4px}
+.atelier-scene-copy div>span{font-size:.83rem;color:var(--atelier-muted);line-height:1.35}
+.atelier-scene-copy a,.atelier-case-link{display:inline-flex;align-items:center;gap:8px;color:var(--atelier-accent);font-size:.83rem;font-weight:750;text-underline-offset:4px}
+.atelier-scene-copy a{min-height:40px}
+.atelier-scene-copy a:hover{text-decoration:underline}
+.atelier-scene-copy a span,.atelier-case-link span{display:inline-block;transition:transform .22s var(--atelier-ease)}
+.atelier-scene-copy a:hover span,.atelier-case:hover .atelier-case-link span{transform:translate(2px,-2px)}
+[dir="rtl"] .atelier-case-link span,[dir="rtl"] .atelier-scene-copy a span{scale:-1 1}
+
+.atelier-cases{background:#fff}
+.atelier-section-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}
+.atelier-section-head p{max-width:40ch;color:var(--atelier-muted);line-height:1.5}
+.atelier-case-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.atelier-case{
+  display:flex;flex-direction:column;min-width:0;
+  border:1px solid var(--atelier-rule);border-radius:14px;overflow:hidden;color:var(--atelier-ink);
+  background:#fff;transition:border-color .22s var(--atelier-ease),transform .22s var(--atelier-ease);
+}
+.atelier-case:hover{border-color:var(--atelier-accent);transform:translateY(-3px)}
+.atelier-case-photo{aspect-ratio:4/3;overflow:hidden;background:var(--atelier-paper)}
+.atelier-case-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--atelier-ease)}
+.atelier-case:hover img{transform:scale(1.035)}
+.atelier-case-copy{display:flex;flex-direction:column;align-items:start;flex:1;padding:16px;gap:7px}
+.atelier-case-copy p{color:#146054;font-size:.79rem;font-weight:750}
+.atelier-case-copy h3{color:var(--atelier-ink);font-size:1.05rem;letter-spacing:-.025em;line-height:1.23}
+.atelier-case-copy>span:not(.atelier-case-link){color:var(--atelier-muted);font-size:.83rem;line-height:1.4}
+.atelier-case-link{margin-top:auto;padding-top:7px}
+body[data-barre="accueil"] .metiers-sec{background:var(--atelier-paper)}
+body[data-barre="accueil"] .metiers-grille{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html body[data-barre="accueil"] .metiers-grille .mt{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;
+  gap:9px;min-height:86px;padding:12px;border-radius:12px!important;background:#fff;
+}
+body[data-barre="accueil"] .mt .mt-ic{width:40px;height:40px;border-radius:10px}
+body[data-barre="accueil"] .mt .mt-ic svg{width:24px;height:24px}
+body[data-barre="accueil"] .mt:hover .mt-tx b{text-decoration:underline;text-underline-offset:3px}
+body[data-barre="accueil"] .pr .img .atelier-product-photo{
+  width:100%;height:100%;inset:0;object-fit:cover;filter:none;
+  transition:transform .5s var(--atelier-ease);
+}
+body[data-barre="accueil"] .pr .img{overflow:hidden}
+body[data-barre="accueil"] .pr:hover .atelier-product-photo{transform:scale(1.035)}
+body[data-barre="accueil"] .pr:hover{border-color:var(--atelier-accent)!important}
+
+body[data-visite="conception"] .hero{background:#15191e}
+body[data-visite="conception"] .hero::after{content:none}
+body[data-visite="conception"] .hero .halftone{opacity:.35}
+html body[data-visite="conception"] .hero .btn-ink{background:#fff!important;border-color:#fff!important;color:#15191e!important}
+html body[data-visite="conception"] .hero .btn-ink:hover{background:#d9f1eb!important;border-color:#d9f1eb!important;color:#0b3630!important}
+html body[data-visite="conception"] .hero .btn-line:hover{background:#33433f!important;color:#fff!important}
+html body[data-visite="conception"] > main > .catalogue{scroll-margin-top:95px}
+html body[data-visite="conception"] :is(.puces-metiers button,.puce-produit,.btn-favoris,.btn-sens,.outils-galerie summary){
+  border-radius:10px!important;box-shadow:none!important;transition:background-color .2s var(--atelier-ease),border-color .2s var(--atelier-ease),transform .2s var(--atelier-ease);
+}
+html body[data-visite="conception"] :is(.puces-metiers button,.puce-produit)[aria-pressed="true"]{
+  background:#e9f6f1!important;border-color:var(--atelier-accent)!important;color:#0d3e36!important;
+}
+html body[data-visite="conception"] :is(.puces-metiers button,.puce-produit):hover{transform:none;border-color:var(--atelier-accent)!important}
+.atelier-studio-details:has(.atelier-studio-preview:not([hidden])){
+  display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:14px;align-items:start;margin-block:18px 10px;
+}
+.atelier-studio-details>div{min-width:0}
+.atelier-studio-preview[hidden]{display:none}
+.atelier-studio-preview{
+  display:grid;grid-template-columns:minmax(90px,32%) minmax(0,1fr);align-items:center;gap:13px;min-width:0;
+  border:1px solid var(--atelier-rule);border-radius:12px;background:#fff;color:var(--atelier-ink);overflow:hidden;padding:0 12px 0 0;
+}
+[dir="rtl"] .atelier-studio-preview{padding:0 0 0 12px}
+.atelier-studio-preview img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.atelier-studio-preview strong,.atelier-studio-preview span{display:block;line-height:1.35}
+.atelier-studio-preview strong{font-size:.88rem;margin-bottom:4px}
+.atelier-studio-preview span{font-size:.77rem;color:var(--atelier-muted)}
+html body[data-visite="conception"] .atelier-model{
+  position:relative;border:1px solid #dedbd1!important;border-radius:13px!important;background:#fff!important;
+  transition:border-color .22s var(--atelier-ease),transform .22s var(--atelier-ease);
+}
+html body[data-visite="conception"] .atelier-model:hover{border-color:#88b8ab!important;transform:translateY(-2px)}
+html body[data-visite="conception"] .atelier-model .ap{background-color:#f1eee5}
+.atelier-model-open{position:absolute;inset:0;z-index:2;width:100%;border:0;border-radius:inherit;background:none;cursor:pointer}
+html .atelier-model-open:focus-visible{outline-offset:-4px}
+.atelier-model .survol{z-index:3;pointer-events:none}
+.atelier-model .coeur,.atelier-model .pastilles{position:relative;z-index:4}
+.atelier-model .coeur{position:absolute}
+.atelier-model .pastilles{display:flex;gap:1px}
+.atelier-model .pastilles button{
+  width:29px;height:30px;position:relative;border:0;background:transparent;cursor:pointer;flex:none;
+}
+.atelier-model .pastilles button::before{
+  content:"";position:absolute;inset:6px 5px;background:var(--nuance);border:1px solid #0003;border-radius:50%;
+}
+.atelier-model .pastilles button.on::before{outline:1.5px solid var(--atelier-ink);outline-offset:2px}
+.atelier-model .coeur.on svg{animation:atelier-heart .24s var(--atelier-ease)}
+@keyframes atelier-heart{50%{transform:scale(1.2)}}
+html body .prod{overflow:hidden;border-radius:14px}
+.prod .prod-img img{transition:transform .4s var(--atelier-ease)}
+.prod:hover .prod-img img{transform:scale(1.035)}
+html body .prod .prod-tx :is(.btn-line,.btn-ligne){border-color:#d4ded8!important}
+
+@media (max-width:1000px){
+  .atelier-case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-barre="accueil"] .metiers-grille{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:740px){
+  body[data-barre="accueil"] .hero .in{grid-template-columns:1fr;gap:24px}
+  body[data-barre="accueil"] .hero h1{font-size:clamp(2.55rem,10.8vw,4.65rem);max-width:16ch}
+  html[dir="rtl"] body[data-barre="accueil"] .hero h1{font-size:clamp(2.35rem,9vw,4rem)}
+  body[data-barre="accueil"] .hero .chapeau{margin-top:15px;font-size:1rem}
+  body[data-barre="accueil"] .hero-cta{margin-top:18px}
+  .atelier-section-head{display:block}
+  .atelier-section-head p{margin-top:8px}
+  body[data-barre="accueil"] .metiers-grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .atelier-studio-details:has(.atelier-studio-preview:not([hidden])){grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  body[data-barre="accueil"] .hero{padding:32px 0 36px}
+  .atelier-showcase{border-radius:13px}
+  .atelier-showcase-tabs button{font-size:.76rem;min-height:46px}
+  .atelier-scene-copy{grid-template-columns:1fr;gap:3px;padding:12px}
+  .atelier-scene-copy a{min-height:36px}
+  .atelier-case-grid{gap:9px}
+  .atelier-case-copy{padding:10px}
+  .atelier-case-copy h3{font-size:.96rem}
+  .atelier-case-link{font-size:.74rem;gap:4px}
+  html body[data-barre="accueil"] .metiers-grille .mt{grid-template-columns:minmax(0,1fr) auto;min-height:82px;gap:7px;padding:10px}
+  body[data-barre="accueil"] .mt .mt-ic{display:none}
+  .atelier-model .pastilles button{width:25px;min-height:30px}
+}
+@media (prefers-reduced-motion:reduce){
+  body :is(.btn,.atelier-case,.atelier-case *, .atelier-scene img,.atelier-scene a span,.atelier-model,.atelier-model *,.prod .prod-img img,.pr .atelier-product-photo){animation:none!important;transition:none!important}
+  body :is(.btn,.atelier-case,.atelier-model,.atelier-case img,.prod .prod-img img,.pr .atelier-product-photo):is(:hover,:active){transform:none!important}
+}
+
+@media(min-width:741px){
+  body[data-barre="accueil"] .hero h1{font-size:clamp(3.25rem,5.3vw,5.05rem);max-width:15ch}
+}
+.atelier-studio-preview{
+  grid-template-columns:minmax(0,50%) minmax(0,1fr);
+  align-self:stretch;
+}
+.atelier-studio-preview img{height:auto}
+.atelier-studio-preview>div{padding-block:11px}
+html body[data-visite="conception"] #catalogue .etape-titre>span{background:#e8f3ee;color:#164d44;box-shadow:none;border:1px solid #c9e1d8}
+html body[data-visite="conception"] #catalogue :is(.puce-produit,.puces-metiers button,.outils-galerie summary,.btn-favoris){background:#fff!important;box-shadow:none!important}
+html body[data-visite="conception"] #catalogue :is(.puce-produit,.puces-metiers button)[aria-pressed="true"]{background:#e7f4ee!important;border-color:#087467!important;color:#183b34!important}
+html body[data-visite="conception"] #catalogue :is(.puce-produit,.puces-metiers button) :is(svg,.pic){
+  background:#eaf3ed!important;box-shadow:none!important;filter:none!important;border-color:#dceae3!important;
+}
+html body[data-visite="conception"] #catalogue .puces-metiers button .pic svg{background:none!important}
+html body[data-visite="conception"] #catalogue :is(.puce-produit,.puces-metiers button)[aria-pressed="true"] :is(b,small,.pic){color:#183b34!important}
+html body[data-visite="conception"] #catalogue .btn-favoris[aria-pressed="true"]{background:#fff1f6!important}
+html body[data-visite="conception"] #catalogue .atelier-model .ap{background:#f1eee5!important}
+html body[data-visite="conception"] #catalogue .atelier-model .survol span{
+  background:#242d2b!important;box-shadow:none!important;border-radius:8px;padding:7px 11px;
+}
+html body[data-visite="conception"] #catalogue .atelier-model .coeur{box-shadow:none!important}
+html body[data-visite="conception"] #studio :is(.barre-h button,.panneau button,.faces button,.autres button,.trio button,.plus){
+  border-radius:9px!important;box-shadow:none!important;
+}
+html body[data-visite="conception"] #studio :is(.barre-h button,.panneau button,.faces button,.autres button,.trio button):not([aria-pressed="true"]):not(.actif):not(.gros):not(.on){
+  background-image:none!important;
+}
+html body[data-visite="conception"] #studio :is(.panneau button,.faces button,.autres button,.trio button)[aria-pressed="true"]{
+  background:#e4f2eb!important;border-color:#087467!important;color:#164d44!important;
+}
+html body[data-visite="conception"] #studio :is(button.gros,button.plus){
+  background:#173f37!important;color:#fff!important;border:1px solid #173f37!important;
+}
+html body[data-visite="conception"] #studio button.gros.contour{background:#fff!important;color:#173f37!important}
+html body[data-barre="accueil"] .exception{background:#15191e}
+html body[data-barre="accueil"] .exception .btn-or{background:#f6f1e6!important;color:#15191e!important}
+.atelier-style-scene[hidden]{display:none}
+.atelier-style-scene{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;align-items:center;
+  background:#fff;border:1px solid var(--atelier-rule);border-radius:13px;margin:14px 0;
+}
+.atelier-style-art{
+  display:flex;justify-content:center;align-items:center;gap:10px;padding:19px;min-width:0;min-height:125px;
+  background:#efe9dd;
+}
+.atelier-style-art svg{width:min(50%,150px);height:100%;max-height:104px;overflow:visible;filter:drop-shadow(0 3px 2px #17140c22)}
+.atelier-style-art svg:first-child{transform:rotate(-5deg)}
+.atelier-style-art svg:nth-child(2){transform:rotate(6deg)}
+.atelier-style-copy{padding:13px 18px}
+.atelier-style-copy strong{display:block;line-height:1.2;font-size:1rem;color:#15191e}
+.atelier-style-copy p{color:var(--atelier-muted);font-size:.84rem;margin:4px 0 9px}
+.atelier-style-copy button{min-height:38px}
+.atelier-metier-scene{
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4vw,45px);
+  border:1px solid var(--atelier-rule);border-radius:15px;background:#fff;overflow:hidden;margin:24px 0;
+}
+.atelier-metier-scene img{display:block;width:100%;height:auto;aspect-ratio:2;object-fit:cover}
+.atelier-metier-scene figcaption{padding:10px 20px 10px 0;color:var(--atelier-ink)}
+[dir="rtl"] .atelier-metier-scene figcaption{padding:10px 0 10px 20px}
+.atelier-metier-scene b,.atelier-metier-scene span{display:block}
+.atelier-metier-scene b{font-size:clamp(1.18rem,2.5vw,1.9rem);line-height:1.25}
+.atelier-metier-scene span{margin-top:7px;color:var(--atelier-muted)}
+@media(max-width:560px){
+  .atelier-metier-scene{grid-template-columns:1fr;gap:0;margin-block:15px}
+  .atelier-metier-scene img{aspect-ratio:4/3}
+  .atelier-metier-scene figcaption,[dir="rtl"] .atelier-metier-scene figcaption{padding:14px}
+  .atelier-style-copy{padding-inline:10px}
+  .atelier-style-art{gap:5px;padding:12px}
+}
+
+@media(max-width:520px){
+  body[data-barre="accueil"] .hero-cta{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+  body[data-barre="accueil"] .hero-cta .btn{min-height:46px;padding-inline:7px;font-size:.8rem;text-align:center;line-height:1.2}
+  body[data-barre="accueil"] .garanties{margin-top:14px;gap:6px 10px}
+  body[data-barre="accueil"] .garanties li{font-size:.76rem}
+  body[data-barre="accueil"] .hero .chapeau{font-size:.94rem;line-height:1.5}
+}
+@media(max-width:365px){
+  html body[data-barre="accueil"] .nav .in{padding-inline:12px;gap:5px}
+  html body[data-barre="accueil"] .nav .logo{font-size:.92rem;gap:6px}
+  html body[data-barre="accueil"] .nav .actions{gap:5px}
+  html body[data-barre="accueil"] .nav .nav-outils{gap:5px}
+  html body[data-barre="accueil"] .nav :is(.burger,.langue,.btn-loupe){width:34px;min-width:34px;height:36px;min-height:36px}
+  html body[data-visite="conception"] .top .wrap{gap:7px;padding-inline:12px}
+  html body[data-visite="conception"] .top .logo{font-size:.9rem;gap:6px}
+  html body[data-visite="conception"] .top .outils-tete{gap:4px}
+}
+
+@media(max-width:740px){
+  body[data-barre="accueil"] .hero .in,
+  body[data-barre="accueil"] .connecte .in{grid-template-columns:minmax(0,1fr)}
+  body[data-barre="accueil"] :is(.hero,.connecte) .in>*{min-width:0}
+}
+@media(max-width:365px){
+  html body[data-barre="accueil"] .nav .nav-outils{margin-inline-end:0}
+  body[data-barre="accueil"] .connecte .in{padding-inline:15px;}
+}
+.atelier-metier-scene img{aspect-ratio:4/3}
+
+@media(max-width:520px){
+  body[data-barre="accueil"] .hero-cta{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  html body[data-barre="accueil"] .hero-cta .btn{min-width:0;white-space:normal}
+}

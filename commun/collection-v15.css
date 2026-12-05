@@ -1,0 +1,46 @@
+/* Charte de l'accueil appliquée aux pages intérieures. */
+:root{--tc-papier:#f8f7f2;--tc-encre:#152326;--tc-texte:#324244;--tc-filet:#d3dbd4;--tc-sauge:#c4eddf;--tc-fonce:#193d38;--tc-rayon:14px}
+body[data-section]:not([data-section=accueil]){background-color:var(--tc-papier);color:var(--tc-encre)}
+body[data-section] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #24816c;outline-offset:3px}
+body[data-section] :is(.tete,.top,.tcnav){border-block-end:1px solid var(--tc-filet)}
+.tc-parent{display:inline-flex;align-items:center;min-height:32px;text-underline-offset:.24em;text-decoration:underline;color:inherit;font-size:.83rem;font-weight:650}
+html body[data-section=metier] .page>.hero,
+.tc-directory-cover,body:is([data-section=societes],[data-section=scandar],[data-section=partenaires]) .wrap>.hero,
+body[data-section=tarifs] .wrap>header,.tc-med-cover{
+ background:linear-gradient(112deg,#132428,#22483f)!important;border:0!important;color:#fff!important;
+ border-radius:var(--tc-rayon);padding:clamp(22px,4vw,58px)!important;margin-block:clamp(16px,3vw,36px);position:relative
+}
+body[data-section=metier] .page>.hero :is(h1,.intro,.tc-parent),
+.tc-directory-cover :is(h1,p),body:is([data-section=scandar],[data-section=societes],[data-section=partenaires]) .wrap>.hero :is(h1,p),
+body[data-section=tarifs] .wrap>header :is(h1,.lede,.kick),.tc-med-cover :is(h1,p){color:#f3f7f3!important}
+body[data-section=metier] .hero .garanties li{color:#14352d!important;background:#e0eee6!important;border-color:#c4dacf!important;border-radius:7px;padding:4px 8px}
+body[data-section=metier] .hero a.btn-ink{background:var(--tc-sauge)!important;border-color:var(--tc-sauge)!important;color:var(--tc-encre)!important}
+body[data-section=metier] .hero a.btn-ligne{background:#fff!important;color:var(--tc-fonce)!important}
+body[data-section] .hero .trust>div{background:#e3f1eb;color:#183a32;border:1px solid #c4dace}
+body[data-section] .wrap>.hero .und{color:var(--tc-sauge)}
+html[lang=fr] body:is([data-section=scandar],[data-section=societes],[data-section=partenaires]) .wrap>.hero .und{font-family:Georgia,serif;font-style:italic;font-weight:500}
+body[data-section] :is(.famille,.app-card,.med-item .app-card,.wrap>.card,.wrap>.blk,.gate-box,.tc-suite,.atelier-model,.prod,.tuile){border-radius:var(--tc-rayon)!important;border-color:var(--tc-filet)!important}
+body[data-section] :is(.creer,.gate-wa,.btn,.med-action){font-weight:650;text-underline-offset:.25em}
+body[data-section=medical] .tc-med-cover{padding:0!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;overflow:hidden}
+.tc-med-cover>div{padding:clamp(18px,3vw,38px)}
+.tc-med-cover img{display:block;width:100%;height:100%;object-fit:cover;min-height:160px}
+body[data-section=medical] .tc-med-cover h1{font-size:clamp(1.75rem,3.4vw,3.15rem);line-height:1.06}
+body[data-section=medical] .med-item .app-card{background:white;box-shadow:0 2px 6px #172d2010}
+body[data-section=tarifs] table th{background:var(--tc-fonce);color:#fff}
+body[data-section=tarifs] table td{border-color:var(--tc-filet)}
+body:is([data-section=commande],[data-section=merci],[data-section=partenaires]) :is(.card,.blk,.gate-box){box-shadow:0 6px 24px #1d342511;background:white}
+body[data-section=conception] .hero{border-block-end:1px solid var(--tc-filet);background-color:#edf2ec}
+body[data-section=conception] .etape-titre{border-block-start:1px solid var(--tc-filet);padding-block-start:16px}
+@media(max-width:650px){body[data-section=medical] .tc-med-cover{grid-template-columns:1fr}.tc-med-cover img{aspect-ratio:2.25;height:auto;min-height:0}.tc-med-cover>div{padding:20px}body[data-section=metier] .page>.hero{margin-inline:0}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){body[data-section] :is(.app-card,.prod,.creer){transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}body[data-section] :is(.app-card,.prod):hover{box-shadow:0 6px 18px #203a301a;transform:translateY(-2px)}}
+body[data-section=commande]>header{background:linear-gradient(112deg,#132428,#22483f);color:white;border-bottom:0}
+body[data-section=commande]>header :is(h1,.lede,.tagline){color:#f3f7f3}
+body[data-section=commande]>header .b{color:var(--tc-sauge)}
+body[data-section=merci] .wrap>.card{border-block-start:4px solid var(--tc-fonce);border-radius:var(--tc-rayon)}
+body[data-section=metier] .hero-ic{background:#e3f1eb;color:#17483c}
+.tc-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:12px}
+.tc-compare-grid[hidden]{display:none}.tc-compare-grid>div{background:#f3f1eb;border-radius:10px;padding:10px;min-width:0}
+.tc-compare-grid select,.tc-share input{width:100%;max-width:100%;min-height:40px}.tc-compare-art svg{display:block;width:100%;max-height:360px;margin-block:10px;background:white}
+.tc-share,.tc-piece-order{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;margin:12px 0}.tc-share small{flex-basis:100%;text-align:center}.tc-share p:empty{display:none}
+.tc-piece-order select{max-width:100%;padding:8px;border:1px solid #9cb5ac;border-radius:7px;background:white;color:#15372c}
+@media(prefers-reduced-motion:no-preference){.tc-detail:not([hidden]) .tc-detail-art{animation:tc-inspect .25s ease-out}@keyframes tc-inspect{from{opacity:.35;transform:scale(.96)}to{opacity:1;transform:scale(1)}}}

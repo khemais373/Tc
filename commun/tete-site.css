@@ -1,0 +1,22 @@
+/* En-tête commun du site (copié des pages métier), pour les pages qui ont leur propre feuille : médical. v21 */
+.tete .page{max-width:1160px;margin:0 auto;padding:0 24px}
+:root{--paper:#F7F5EF;--paper2:#EFECE3;--card:#fff;--ink:#12151A;--ink2:#3D434D;--ink3:#71767F;--line:#E1DDD1;--line2:#D2CDBF;--teal:#0D6E6E;--teal-dk:#0A5656;--cyan:#00AEEF;--magenta:#EC008C;--yellow:#FFD400;--ease-out:cubic-bezier(.23,1,.32,1)}
+.tete{position:sticky;top:0;z-index:300;background:rgba(247,245,239,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tete .page{display:flex;align-items:center;gap:20px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1.02rem;white-space:nowrap}
+.logo .badge{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;font:700 .78rem 'Unbounded',sans-serif;box-shadow:inset 0 -3px 0 var(--teal)}
+.logo em{font-style:normal;color:var(--teal-dk)}
+.menu{display:flex;gap:24px;margin-inline-start:auto;list-style:none;font-size:.9rem;font-weight:500;color:var(--ink2)}
+.menu a{padding:6px 0}
+.menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+@media (hover:hover) and (pointer:fine){.menu a:hover{color:var(--ink)}}
+.outils{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:100px;font-weight:600;font-size:.92rem;border:1.5px solid transparent;cursor:pointer;transition:transform .16s var(--ease-out),box-shadow .2s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-teal{background:var(--teal);color:#04201C}
+.btn-ligne{border-color:var(--ink);color:var(--ink);background:transparent}
+@media (hover:hover) and (pointer:fine){.btn-ink:hover,.btn-teal:hover{box-shadow:0 10px 24px -12px rgba(18,21,26,.55)}.btn-ligne:hover{background:#fff}}
+.btn-petit{min-height:38px;padding:0 16px;font-size:.84rem}
+.tete-bloc{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+@media(max-width:900px){.menu{display:none}.outils .btn{display:none}.outils{margin-inline-start:auto}}

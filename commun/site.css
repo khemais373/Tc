@@ -1,7 +1,7 @@
 /* ===================== Technic Compo — composants communs ===================== */
 :root{
   --tc-paper:var(--paper,#F7F5EF); --tc-paper2:var(--paper2,#EFECE3); --tc-ink:var(--ink,#12151A); --tc-ink2:var(--ink2,#3D434D); --tc-ink3:var(--ink3,#71767F);
-  --tc-line:var(--line,#E1DDD1); --tc-line2:var(--line2,#D2CDBF); --tc-teal:var(--teal,#0BA894); --tc-teal-dk:var(--teal-dk,#087F71);
+  --tc-line:var(--line,#E1DDD1); --tc-line2:var(--line2,#D2CDBF); --tc-teal:var(--teal,#0D6E6E); --tc-teal-dk:var(--teal-dk,#0A5656);
   --ease-out:cubic-bezier(.23,1,.32,1); --ease-drawer:cubic-bezier(.32,.72,0,1);
 }
 

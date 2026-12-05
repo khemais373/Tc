@@ -1,10 +1,10 @@
-# Technique Compo — évolution de la charte visuelle
+# Technic Compo — évolution de la charte visuelle
 
 Cette version applique une évolution visuelle « Creative Tech / Premium Startup » sans modifier la logique métier, les tarifs, les données du catalogue, les formulaires ni le moteur de génération.
 
 ## Direction artistique
 - Conservation du monogramme TC et de son identité CMJN.
-- Nom de marque harmonisé en « Technique Compo » dans les pages HTML.
+- Nom de marque harmonisé en « Technic Compo » dans les pages HTML.
 - Turquoise signature plus présent, avec un accent vert électrique réservé aux actions et aux points de focus.
 - Fonds plus frais, contraste renforcé, typographie plus expressive et hiérarchie éditoriale plus nette.
 - Boutons plus visibles, plus tactiles et mieux différenciés.

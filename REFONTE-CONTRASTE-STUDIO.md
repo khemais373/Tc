@@ -1,4 +1,4 @@
-# Technique Compo — Renforcement graphique du Design Studio
+# Technic Compo — Renforcement graphique du Design Studio
 
 Cette version renforce exclusivement le style visuel de la page Design Studio.
 

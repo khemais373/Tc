@@ -227,6 +227,9 @@
       b('bm-studio bm-fort', studioLien, ic.studio, T('Créer mon design', 'صمّم مطبوعاتي'), T('Ouvre le studio : vous créez vos imprimés en ligne', 'يفتح الاستوديو: صمّم مطبوعاتك على الخط')),
       b('bm-devis', devis, ic.devis, T('Devis', 'عرض سعر'), T('Demandez un prix, réponse sous 2 h', 'اطلب سعراً، الرد خلال ساعتين')));
     doc.body.append(barre); doc.body.classList.add('a-barre-mob');
+    /* v21 : la barre s'efface tant que le grand bandeau d'accueil est à l'écran (il a déjà ses propres boutons) */
+    const heros = doc.querySelector('.hero');
+    if (heros && 'IntersectionObserver' in window) new IntersectionObserver((e) => barre.classList.toggle('cachee', e[0].isIntersecting), { rootMargin: '0px 0px -55% 0px' }).observe(heros);
   }
 
   /* ---------- 4. Langue ---------- */
@@ -245,7 +248,6 @@
     doc.querySelectorAll('[data-recherche-metier]').forEach(h => monterRecherche(h));
     boutonsLangue(); boutonsRecherche(); barreMobile();
     doc.querySelectorAll('[data-lancer-visite]').forEach(b => b.addEventListener('click', () => lancerVisite(doc.body.dataset.visite || location.pathname, true)));
-    const v = doc.body.dataset.visite; if (v) setTimeout(() => lancerVisite(v), 1400);
   }
   window.TC = { monterRecherche, chercher, ouvrirRecherche: ouvrirCalque, lancerVisite, normaliser, AR };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', demarrer); else demarrer();

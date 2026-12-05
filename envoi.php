@@ -21,6 +21,7 @@
    Si possible : upload_max_filesize = 10M et post_max_size = 12M.
    ============================================================ */
 
+require_once __DIR__.'/atelier/storage.php';
 date_default_timezone_set('Africa/Tunis');
 
 const EMAIL_TC      = 'hello@techniccompo.tn';
@@ -44,7 +45,7 @@ const FORMULAIRES = [
 /* Champs techniques à ne pas recopier dans le mail */
 const IGNORES = ['form-name', 'destinataire', 'bot-field', 'bot-field-devis',
                  'bot-field-scandar', 'bot-field-sc', 'access_key', 'subject',
-                 'from_name', 'replyto', 'redirect'];
+                 'from_name', 'replyto', 'redirect','cle','planches'];
 
 function veut_json() {
   $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
@@ -72,18 +73,6 @@ function json_sortie($donnees, $code = 200) {
   exit;
 }
 /* Numéro de devis du site, propre au site (WEB-AAAA-xxxx), compteur verrouillé hors du dossier public si possible */
-function numero_web() {
-  $dossier = is_writable(dirname(__DIR__)) ? dirname(__DIR__) : __DIR__;
-  $fichier = $dossier . '/.tc-compteur-devis-web.json';
-  $h = @fopen($fichier, 'c+');
-  if (!$h) return 'WEB-' . date('Y') . '-' . str_pad((string)(time() % 10000), 4, '0', STR_PAD_LEFT);
-  flock($h, LOCK_EX);
-  $data = json_decode(stream_get_contents($h) ?: '{}', true) ?: [];
-  $an = date('Y'); $n = (int)($data[$an] ?? 0) + 1; $data[$an] = $n;
-  ftruncate($h, 0); rewind($h); fwrite($h, json_encode($data)); fflush($h);
-  flock($h, LOCK_UN); fclose($h);
-  return sprintf('WEB-%s-%04d', $an, $n);
-}
 /* Contrôles du Design studio (les mêmes que dans la page) */
 function tel_tunisien($v) {
   $v = preg_replace('/[\s.\-()\/]/', '', (string)$v);
@@ -130,7 +119,8 @@ $nom_form = $_POST['form-name'] ?? '';
 /* Design studio : réservation du numéro de devis */
 if ($nom_form === 'numero') {
   if (!empty($_POST['bot-field'])) json_sortie(['ok' => false], 400);
-  json_sortie(['ok' => true, 'numero' => numero_web()]);
+  [$dir,$numero,$lock]=tc_receipt($_POST['cle']??'');
+  json_sortie(['ok'=>true,'numero'=>$numero]);
 }
 if (!isset(FORMULAIRES[$nom_form])) reponse(false, 400);
 [$destinataire, $objet] = FORMULAIRES[$nom_form];
@@ -155,7 +145,11 @@ if ($nom_form === 'conception') {
     if (!mf_tunisien($_POST['mf'] ?? '')) $erreurs['mf'] = 'Format attendu : 1234567A/A/M/000.';
   }
   if ($erreurs) json_sortie(['ok' => false, 'erreurs' => $erreurs], 422);
-  if ($studio_commande && !preg_match('/^WEB-\d{4}-\d{4}$/', (string)($_POST['numero'] ?? ''))) $_POST['numero'] = numero_web();
+  if ($studio_commande) {
+    [$dir,$numero,$lock]=tc_receipt($_POST['cle']??'');
+    if (($_POST['numero']??'')!==$numero) json_sortie(['ok'=>false],409);
+    if(is_file($dir.'/commande.json')) json_sortie(['ok'=>true,'numero'=>$numero,'etat'=>'reçue']);
+  }
 }
 
 /* Corps du mail : tous les champs, dans l'ordre du formulaire */
@@ -179,12 +173,13 @@ $texte = $sujet . "\n" . str_repeat('-', 40) . "\n\n" . implode("\n", $lignes)
 $fichiers = [];          // mail à Technic Compo
 $pour_client = [];       // mail au client (Design studio) : aperçus filigranés + devis
 $total = 0;
+$received=[];
 $types_ok = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/svg+xml', 'application/pdf'];
 foreach ($_FILES as $cle_champ => $champ) {
   $noms = (array)$champ['name']; $tmps = (array)$champ['tmp_name'];
   $errs = (array)$champ['error']; $tailles = (array)$champ['size'];
   foreach ($noms as $i => $nom) {
-    if (($errs[$i] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) continue;
+    if (($errs[$i] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {if($studio_commande)json_sortie(['ok'=>false],422);continue;}
     if (!is_uploaded_file($tmps[$i])) continue;
     $type = function_exists('mime_content_type') ? mime_content_type($tmps[$i]) : 'application/octet-stream';
     if (preg_match('/\.svg$/i', $nom) && in_array($type, ['text/xml', 'text/plain', 'text/html', 'image/svg', 'application/xml'], true)) {
@@ -194,12 +189,34 @@ foreach ($_FILES as $cle_champ => $champ) {
     if (!in_array($type, $types_ok, true)) continue;
     $total += $tailles[$i];
     if ($total > MAX_FICHIERS) break 2;
+    if($studio_commande && $cle_champ==='sources'){
+      if($type!=='image/svg+xml' || !preg_match('/^face-[0-9]{1,3}\.svg$/D',$nom) || isset($received[$nom]))json_sortie(['ok'=>false],422);
+      if(filesize($tmps[$i])>MAX_FICHIERS)json_sortie(['ok'=>false],422);
+      tc_write($dir.'/'.$nom,file_get_contents($tmps[$i]));$received[$nom]=true;continue;
+    }
     $f = ['nom' => preg_replace('/[^\w.\- ]+/u', '_', basename($nom)) ?: 'fichier',
           'type' => $type, 'data' => file_get_contents($tmps[$i])];
     if ($cle_champ === 'apercus') { $pour_client[] = $f; continue; }   // jamais dans le mail de production
     if ($cle_champ === 'devis') $pour_client[] = $f;
     $fichiers[] = $f;
   }
+}
+if($studio_commande){
+  $pages=json_decode($_POST['planches']??'',true);
+  if($total>MAX_FICHIERS || !is_array($pages)||!count($pages)||count($pages)!==count($received)||count($pour_client)!==count($pages)+1)
+    json_sortie(['ok'=>false],422);
+  $receiptFiles=array_column($pour_client,'type');
+  if(count(array_filter($receiptFiles,function($type){return $type==='application/pdf';}))!==1)json_sortie(['ok'=>false],422);
+  $seen=[];foreach($pages as $pg){
+    if(!is_array($pg) || !is_string($pg['file']??null) || !is_string($pg['produit']??null)
+       || !preg_match('/^[a-z0-9-]{1,40}$/D',$pg['produit']) || !is_numeric($pg['w']??null) || !is_numeric($pg['h']??null)
+       || min($pg['w'],$pg['h'])<=0 || max($pg['w'],$pg['h'])>1200 || ($pg['source']??null)!=='vector'
+       || !in_array($pg['bleed']??null,[0,5],true) || !in_array($pg['separations']??null,['quadri','controle-encres'],true))json_sortie(['ok'=>false],422);
+    $name=$pg['file']??'';if(!isset($received[$name]) || isset($seen[$name]))json_sortie(['ok'=>false],422);$seen[$name]=true;
+  }
+  // Commit the complete request before attempting notifications.
+  foreach(array_merge($fichiers,$pour_client) as $f)tc_write($dir.'/pj-'.$f['nom'],$f['data']);
+  tc_write($dir.'/commande.json',json_encode(['numero'=>$numero,'date'=>date('c'),'pages'=>$pages,'demande'=>$texte,'email'=>$_POST['email'],'etat'=>'reçue — contrôle prépresse requis'],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
 }
 if ($total > MAX_FICHIERS) $texte .= "\n(Certains fichiers dépassaient 10 Mo et n'ont pas été joints.)\n";
 
@@ -217,7 +234,7 @@ if ($ok && $studio_commande && $email_client) {
        . "Vous trouverez ci-joint :\n"
        . "- l'aperçu de votre conception (filigrané, réservé à votre relecture) ;\n"
        . "- votre devis n° $num" . (!empty($_POST['total_ttc']) ? " (total " . propre($_POST['total_ttc']) . " TND TTC)" : '') . ".\n\n"
-       . "Votre validation vaut bon à tirer (BAT). Notre service commercial vous appelle pour la confirmer avec vous : rien n'est imprimé avant cet appel.\n"
+       . "Notre atelier vérifiera vos fichiers et vous enverra le bon à tirer (BAT) par e-mail pour votre accord avant impression.\n"
        . "Une correction à faire ? Répondez simplement à ce mail.\n\n"
        . "Bien cordialement,\n\n"
        . "Technic Compo — Imprimerie offset\n"
@@ -230,17 +247,22 @@ if ($ok && $studio_commande && $email_client) {
          . "تجد في المرفقات:\n"
          . "- معاينة تصميمك (بعلامة مائية، للمراجعة فقط)؛\n"
          . "- عرض السعر رقم $num" . (!empty($_POST['total_ttc']) ? " (المجموع " . propre($_POST['total_ttc']) . " د.ت باعتبار الأداءات)" : '') . ".\n\n"
-         . "مصادقتك تعتبر نسخة إثبات (BAT). سيتصل بك مكتبنا التجاري لتأكيدها معك: لا شيء يُطبع قبل هذا الاتصال.\n"
+         . "سنراجع ملفاتك ونرسل لك نسخة الإثبات عبر البريد الإلكتروني للموافقة عليها قبل الطباعة.\n"
          . "تحب تصحح شيئاً؟ رد ببساطة على هذا البريد.\n\n"
          . "مع أطيب التحيات،\n\n"
          . "تكنيك كومبو — مطبعة أوفست\n"
          . "زاوية سيدي عبد الجليل وبقيرة، باب الجديد، تونس 1008\n"
          . "الهاتف: 24 678 721 / 21 730 367\n"
          . "hello@techniccompo.tn · techniccompo.tn\n";
-    mail_multipart($email_client, "تصميمك مع تكنيك كومبو — عرض السعر $num", $msg, $pour_client, 'Technic Compo', EXPEDITEUR);
+    $clientMail=mail_multipart($email_client, "تصميمك مع تكنيك كومبو — عرض السعر $num", $msg, $pour_client, 'Technic Compo', EXPEDITEUR);
   } else {
-    mail_multipart($email_client, "Votre conception Technic Compo — devis $num", $msg, $pour_client, 'Technic Compo', EXPEDITEUR);
+    $clientMail=mail_multipart($email_client, "Votre conception Technic Compo — devis $num", $msg, $pour_client, 'Technic Compo', EXPEDITEUR);
   }
+}
+if($studio_commande){
+  tc_write($dir.'/notification-client',!empty($clientMail)?'acceptée par mail()':'à relancer');
+  tc_write($dir.'/notification-atelier',$ok?'acceptée par mail()':'à relancer');
+  json_sortie(['ok'=>true,'numero'=>$numero,'etat'=>'reçue','notification'=>$ok]);
 }
 if ($nom_form === 'conception' && veut_json()) json_sortie(['ok' => (bool)$ok, 'numero' => $_POST['numero'] ?? null], $ok ? 200 : 500);
 reponse($ok, 500);

@@ -1,0 +1,96 @@
+/* Couverture et doubles pages du portfolio */
+html body[data-barre="accueil"] .hero {
+  background:radial-gradient(ellipse at 88% 8%,#244841 0,transparent 48%),#121d21!important;
+  color:white; isolation:isolate;position:relative;
+  padding-block:clamp(38px,5vw,78px);
+}
+html body[data-barre="accueil"] .hero h1 {color:#fff!important;font-size:clamp(3rem,5.6vw,5.9rem);line-height:1.02}
+html body[data-barre="accueil"] .hero h1 span {color:#b5ecdd!important}
+html[lang="fr"] body[data-barre="accueil"] .hero h1 span {font-family:Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.06em}
+html body[data-barre="accueil"] .hero .chapeau {color:#d2dedb!important;max-width:47ch}
+html body[data-barre="accueil"] .hero .garanties li {color:#d2dedb!important}
+html body[data-barre="accueil"] .hero .hero-cta .btn-ink {background:#c5f1e4!important;color:#142c26!important;border-color:#c5f1e4!important}
+html body[data-barre="accueil"] .hero .hero-cta .btn-ligne {background:transparent!important;color:white!important;border:1px solid #819c94!important}
+html body[data-barre="accueil"] .hero .btn:focus-visible {outline-color:white}
+html body[data-barre="accueil"] .atelier-showcase {display:flex;flex-direction:column;background:#fcfaf5;border:6px solid #fcfaf5;border-radius:14px;box-shadow:0 18px 44px #0004}
+.atelier-showcase .atelier-scene-image {aspect-ratio:1.65;border-radius:7px}
+.atelier-showcase .atelier-scene-copy {padding:18px 13px}
+.atelier-showcase .atelier-scene-copy strong {font-size:clamp(1.2rem,2vw,1.65rem);letter-spacing:-.035em}
+.atelier-showcase .atelier-showcase-tabs {order:1;background:transparent;border:0;border-top:1px solid #d7ded9;gap:4px;padding-top:6px}
+.atelier-showcase .atelier-showcase-tabs button {border-radius:6px;background:transparent;min-height:44px}
+.atelier-showcase .atelier-showcase-tabs button[aria-pressed="true"] {color:white;background:#214940}
+.atelier-showcase .atelier-showcase-tabs button[aria-pressed="true"]::after {content:none}
+html body .atelier-cases {background:#f6f5f0}
+html body .atelier-case-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html body .atelier-case {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #d2d9d3;border-radius:12px;align-items:stretch;overflow:hidden;background:#fff}
+html body .atelier-case-photo {position:relative;width:100%;min-width:0;min-height:160px;overflow:hidden}
+html body .atelier-case-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+html body .atelier-case-copy {min-width:0;overflow-wrap:anywhere;background:#fff;padding:clamp(15px,1.8vw,28px);justify-content:center}
+html body .atelier-case-copy h3 {font-size:clamp(1.15rem,1.7vw,1.55rem)}
+html body .atelier-case-copy .atelier-case-link {margin-top:8px}
+html body[data-barre="metier"] .page>.hero {border-block-start:3px solid #246252;border-radius:12px;background:linear-gradient(110deg,#f2f7f3,#fff 72%);padding:clamp(18px,3vw,44px)}
+html body[data-visite="conception"] .hero .hero-specs {border-block-start:1px solid #c3d2cb;padding-top:16px}
+html body[data-visite="conception"] .vitrine {border-radius:16px;background-color:#edf2ee}
+html body :is(a,button).btn {min-height:44px;border-radius:8px!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html body :is(a,button).btn:hover {transform:translateY(-2px);box-shadow:0 4px 12px #14262020!important}
+ html body .atelier-case:hover img {transform:scale(1.045)}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-barre="accueil"] .hero h1,body[data-barre="accueil"] .atelier-showcase {animation:edition-enter .55s cubic-bezier(.2,.7,.2,1) backwards}
+ body[data-barre="accueil"] .atelier-showcase {animation-delay:.08s}
+ @keyframes edition-enter {from{opacity:.25;transform:translateY(12px)}}
+}
+@media(max-width:820px){html body .atelier-case-grid{grid-template-columns:1fr}html body .atelier-case-photo{min-height:150px}}
+@media(max-width:520px){
+ html body[data-barre="accueil"] .hero .hero-cta {display:grid;grid-template-columns:1fr;gap:8px}
+ html body[data-barre="accueil"] .hero .hero-cta .btn {font-size:.95rem;min-height:46px}
+
+ .atelier-showcase .atelier-scene-copy {padding:12px 8px}
+ html body .atelier-case-copy {padding:14px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.tc-skip{position:fixed;z-index:99999;inset-block-start:6px;inset-inline-start:8px;background:#fff;color:#153c33;padding:12px 18px;border-radius:6px;transform:translateY(-145%)}
+.tc-skip:focus{transform:none}
+.tc-search{display:grid;gap:7px;max-width:40rem;font-weight:650}
+.tc-search input{width:100%;appearance:none;background:white;color:#192924;border:1px solid #9daea7;border-radius:8px;min-height:48px;font:inherit;padding:10px 14px}
+#tcCount{margin-block:8px 12px;color:#425951;font-size:.9rem}
+html body .atelier-model .tx{border-top:1px solid #dce2db;padding:14px;background:#fff}
+html body .atelier-model .ap{background-color:#f1f2ed}
+html body .atelier-model:focus-within{outline:2px solid #246252;outline-offset:2px}
+@media(max-width:520px){html body .atelier-model .tx{padding:9px}html body .atelier-model .tx b{overflow-wrap:anywhere}}
+.tc-desk{position:relative;aspect-ratio:5/3;overflow:hidden;isolation:isolate;background:#d8cbb7 center/100% 100% no-repeat;direction:ltr}
+.tc-desk .tc-paper{display:block;position:absolute;margin:0!important;padding:0!important;border:0;background:white;color:#172522;transform:rotate(var(--angle));box-shadow:0 1px 1px #58452f60,2px 3px 4px #39231555;transition:transform .24s ease,box-shadow .24s ease;border-radius:0!important;min-height:0;min-width:0}
+html body .tc-desk .tc-paper>svg{display:block;width:100%!important;height:100%!important;max-width:none;max-height:none}
+.tc-desk button.tc-paper:is(:hover,:focus-visible){transform:translateY(-2px) rotate(0deg) scale(1.025);z-index:2;cursor:zoom-in;box-shadow:1px 6px 9px #36210d66}
+.tc-suite{border:1px solid #cbd3cb;background:#faf9f4;border-radius:12px;overflow:hidden;margin-bottom:14px}
+.tc-suite summary{cursor:pointer;padding:14px;color:#173e36;font-weight:700}
+.tc-detail{padding:14px;text-align:center}.tc-detail strong{display:block;margin:10px}.tc-detail-art svg{max-width:100%;max-height:50vh;width:auto;background:white;box-shadow:0 2px 9px #192c251c}
+.tc-suite [hidden]{display:none!important}
+html body[data-visite="conception"] #grille{grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+html body .atelier-model .tc-desk{width:100%}
+html body .atelier-model .survol{pointer-events:none}
+@media(max-width:959px){html body[data-visite="conception"] .scene-col{position:static}}
+.tc-suite-feature{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:center;background:#182c30;color:white;border-radius:14px;overflow:hidden;margin-bottom:20px;text-decoration:none}
+.tc-suite-feature img{display:block;width:100%;height:auto}
+.tc-suite-feature>span{padding:clamp(18px,3vw,44px);display:grid;gap:12px}
+.tc-suite-feature strong{font-size:clamp(1.4rem,2.6vw,2.6rem);line-height:1.1;color:white}
+.tc-suite-feature small{font-size:.95rem;color:#c9e6dd}
+@media(max-width:650px){.tc-suite-feature{grid-template-columns:1fr}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .atelier-model:hover .tc-paper{transform:rotate(var(--angle)) translateY(-1px);box-shadow:1px 3px 4px #38261b66}
+ .tc-suite-feature img{transition:filter .25s ease}.tc-suite-feature:hover img{filter:brightness(1.035)}
+}
+@media(prefers-reduced-motion:reduce){.tc-paper,.tc-suite-feature img{transition:none!important}}
+html body .atelier-model .pastilles button::before{content:none!important}
+html body :is(.teintes,.atelier-model .pastilles) button{display:inline-grid;place-items:center;padding:0!important;appearance:none;position:relative}
+html body :is(.teintes,.atelier-model .pastilles) button .tc-chip{display:block!important;width:24px!important;height:24px!important;max-width:none!important;box-shadow:none!important;background:none!important}
+html body :is(.teintes,.atelier-model .pastilles) button[aria-pressed=true] .tc-chip{border-radius:50%;outline:2px solid #1f3440;outline-offset:0}
+body[data-barre="accueil"] .atelier-showcase .atelier-scene-image{aspect-ratio:2/1}
+
+@media(max-width:650px){
+ html body .atelier-case{display:flex;flex-direction:column;height:auto}
+ html body .atelier-case-photo{flex:none;aspect-ratio:2/1;height:auto;min-height:0}
+ html body .atelier-case-copy{flex:none;padding:16px 18px;gap:6px}
+ html body .atelier-case-link{font-size:.9rem}
+}

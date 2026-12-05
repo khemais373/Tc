@@ -1,4 +1,4 @@
-# Technique Compo — amélioration métiers & produits
+# Technic Compo — amélioration métiers & produits
 
 Cette évolution affine uniquement la présentation de la page d'accueil.
 
