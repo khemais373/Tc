@@ -280,7 +280,7 @@ const IMPS = {
     note:(e) => fmtPochette(e) === 'A3' ? 'Pochette patient A3 en carton rigide, imprimée au recto.' : 'Pochette blanche déjà fabriquée, imprimée au recto ; rien n’est imprimé au bord.',
     quoi:(e) => `Pochettes ${FMT_POCHETTE[fmtPochette(e)].nom}, impression recto`},
   bandes:{nom:'Bandes de toilette', unite:'bandes', lettre:'W', mono:true, champs:['societe','activite'],
-    format:() => ({W:300, H:50}), ...grille({1000:150, 2000:300, 5000:750, 10000:1500}),
+    format:() => ({W:300, H:50}), ...grille({5000:750, 10000:1500, 20000:3000}),   // par lots de 5 000 minimum (déc. 2026)
     note:() => 'Bande « désinfecté » pour abattant de WC, 30 × 5 cm, offset 80 g, 1 couleur.', quoi:() => 'Bandes de toilette 30 × 5 cm, offset 80 g, 1 couleur'},
   portecartes:{nom:'Porte-cartes clés', unite:'porte-cartes', lettre:'K', champs:['societe','activite','tel','email','site'],
     format:() => ({W:180, H:60}), ...grille({500:153, 1000:230, 2000:460, 5000:1150}),
@@ -340,12 +340,12 @@ const IMPS = {
     format:() => ({W:297, H:210}), ...grille({50:92.6, 100:138.9, 250:347.25, 500:694.5}),
     note:() => 'A4, bristol 250 g, quadri recto ; le nom se remplit à la main ou à l’imprimante.', quoi:(e) => `Attestations A4 « ${(e.champs.titre_doc || COMMUN.titre_doc).trim()} », bristol 250 g, quadri recto`},
   sousmain:{nom:'Sous-main calendrier 2027', unite:'sous-mains', lettre:'X', champs:['societe','activite','adresse','tel','email','site'],
-    format:() => ({W:400, H:300}), ...grille({50:null, 100:null, 250:null, 500:null}),
-    note:() => 'Sous-main de bureau 40 × 30 cm : bloc de 50 feuilles détachables, offset 80 g, calendrier 2027 et zone de notes, quadri recto, collé en tête avec carton au dos. Prix confirmé avec le devis.',
+    format:() => ({W:400, H:300}), ...grille({10:35, 25:87.5, 50:175, 100:350}),   // 35 DT HT les 10 (6 déc. 2026)
+    note:() => 'Sous-main de bureau 40 × 30 cm : bloc de 50 feuilles détachables, offset 80 g, calendrier 2027 et zone de notes, quadri recto, collé en tête avec carton au dos. 35 DT HT les 10 sous-mains.',
     quoi:() => 'Sous-mains calendrier 2027, 40 × 30 cm, blocs de 50 feuilles offset 80 g, quadri recto, collés en tête avec carton au dos'},
   calpoche:{nom:'Calendriers de poche 2027', unite:'calendriers', lettre:'Y', faces:['recto','verso'], legendes:{recto:'Votre identité', verso:'Les 12 mois'}, champs:['societe','activite','tel','email','site'],
-    format:() => ({W:85, H:55}), ...grille({500:null, 1000:null, 2000:null, 5000:null}),
-    note:() => 'Format carte 8,5 × 5,5 cm, couché mat 350 g, quadri recto-verso, pelliculé mat : votre identité au recto, les 12 mois de 2027 au verso. Prix confirmé avec le devis.',
+    format:() => ({W:85, H:55}), ...grille({500:125, 1000:250, 2000:500, 5000:1250}),   // 250 DT HT les 1 000 (6 déc. 2026)
+    note:() => 'Format carte 8,5 × 5,5 cm, couché mat 350 g, quadri recto-verso, pelliculé mat : votre identité au recto, les 12 mois de 2027 au verso. 250 DT HT les 1 000.',
     quoi:() => 'Calendriers de poche 2027, 8,5 × 5,5 cm, couché mat 350 g, quadri recto-verso, pelliculés mat'},
 };
 /* Petite icône du produit, dessinée à partir de son format */
@@ -699,8 +699,8 @@ function noeud(d){ const b = document.createElement('div'); b.innerHTML = enSvg(
 
 /* ============ Fiche de chaque produit : ce que le client reçoit, affiché dès qu'il choisit le produit ============ */
 const FICHES_PRODUIT = {
-  sousmain:{usage:'Le grand calendrier de bureau à votre nom : votre client l’a sous les yeux toute l’année.', l:[['Format','40 × 30 cm, à l’italienne'],['Pages','Bloc de 50 feuilles détachables : les 12 mois de 2027 et une zone de notes'],['Papier','Offset blanc 80 g, carton gris au dos'],['Impression','Quadri recto'],['Finition','Collé en tête'],['Prix','Sur devis, confirmé avec le BAT']]},
-  calpoche:{usage:'Le petit calendrier 2027 au format carte, à glisser dans le portefeuille de vos clients.', l:[['Format','8,5 × 5,5 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso : votre identité au recto, les 12 mois au verso'],['Finition','Pelliculage mat'],['Prix','Sur devis, confirmé avec le BAT']]},
+  sousmain:{usage:'Le grand calendrier de bureau à votre nom : votre client l’a sous les yeux toute l’année.', l:[['Format','40 × 30 cm, à l’italienne'],['Pages','Bloc de 50 feuilles détachables : les 12 mois de 2027 et une zone de notes'],['Papier','Offset blanc 80 g, carton gris au dos'],['Impression','Quadri recto'],['Finition','Collé en tête'],['Prix','35 DT HT les 10 sous-mains']]},
+  calpoche:{usage:'Le petit calendrier 2027 au format carte, à glisser dans le portefeuille de vos clients.', l:[['Format','8,5 × 5,5 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso : votre identité au recto, les 12 mois au verso'],['Finition','Pelliculage mat'],['Prix','250 DT HT les 1 000 calendriers']]},
   cartes:{usage:'La carte que vous donnez à vos clients et à vos patients.', l:[['Format','8,5 × 5,5 cm, en horizontal ou en vertical'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso (ou recto seul)'],['Finition','Pelliculage mat ou brillant compris'],['Quantité','À partir de 1 000 cartes']]},
   entetes:{usage:'Le papier à lettre de vos courriers, factures et comptes rendus.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Quantité','À partir de 1 000 feuilles']]},
   enveloppes:{usage:'L’enveloppe assortie à votre papier à lettre.', l:[['Format','11 × 22 cm (DL), pour une feuille A4 pliée en 3'],['Papier','Enveloppe blanche 80 g, déjà fabriquée'],['Impression','Recto, 2 couleurs au plus ; rien n’est imprimé au bord'],['Quantité','À partir de 1 000']]},
@@ -838,7 +838,7 @@ function galerie(){
   const stylesP = PP.styles || {tous:'Tous'};
   $('#blocStyles').hidden = !PP.styles; $('#blocStyles').open = false;
   $('#styleChoisi').textContent = style === 'favoris' ? 'Favoris' : (stylesP[style] || 'Tous');
-  $('#styles').replaceChildren(...Object.entries(stylesP).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, el('span',{}, l), el('small',{}, String(PP.designs.filter(d => visibleGalerie(PP, d) && (k==='tous' || grp(d)===k)).length)))));
+  $('#styles').replaceChildren(...Object.entries(stylesP).filter(([k]) => k === 'tous' || PP.designs.some(d => visibleGalerie(PP, d) && grp(d) === k)).map(([k,l]) => el('button',{type:'button','aria-pressed':String(k===style), onclick:()=>{ style=k; affiches=24; galerie(); }}, el('span',{}, l), el('small',{}, String(PP.designs.filter(d => visibleGalerie(PP, d) && (k==='tous' || grp(d)===k)).length)))));
   const fb = $('#favBtn'); fb.setAttribute('aria-pressed', String(style==='favoris')); fb.innerHTML = COEUR; fb.append(el('span',{}, 'Favoris · ' + nFav));
   fb.onclick = () => { style = style === 'favoris' ? 'tous' : 'favoris'; affiches=24; galerie(); };
   const docsM = metier !== 'tous' && !tousProduits ? docsUtiles(metier) : Object.keys(DOCS);
