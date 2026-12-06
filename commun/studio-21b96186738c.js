@@ -283,68 +283,68 @@ const IMPS = {
     format:() => ({W:300, H:50}), ...grille({5000:750, 10000:1500, 20000:3000}),   // par lots de 5 000 minimum (déc. 2026)
     note:() => 'Bande « désinfecté » pour abattant de WC, 30 × 5 cm, offset 80 g, 1 couleur.', quoi:() => 'Bandes de toilette 30 × 5 cm, offset 80 g, 1 couleur'},
   portecartes:{nom:'Porte-cartes clés', unite:'porte-cartes', lettre:'K', champs:['societe','activite','tel','email','site'],
-    format:() => ({W:180, H:60}), ...grille({500:153, 1000:230, 2000:460, 5000:1150}),
+    format:() => ({W:180, H:60}), ...grille({500:159, 1000:291.5, 2000:530, 5000:1192.5}),
     note:() => 'Étui pour la carte-clé de la chambre : 18 × 6 cm ouvert, plié en 9 × 6 cm, couché mat 350 g, quadri, rainé et plié.', quoi:() => 'Porte-cartes clés 18 × 6 cm ouvert (9 × 6 plié), couché mat 350 g, quadri recto'},
   accroches:{nom:'Accroche-portes', unite:'accroche-portes', lettre:'D', faces:['recto','verso'], legendes:{recto:'Ne pas déranger', verso:'Chambre à faire'}, champs:['societe','activite'],
-    format:() => ({W:90, H:220}), ...grille({250:204.25, 500:306.5, 1000:613, 2000:1226}),
+    format:() => ({W:90, H:220}), ...grille({250:212, 500:388.5, 1000:706.5, 2000:1272}),
     note:() => '9 × 22 cm, couché mat 350 g, quadri recto-verso, découpé pour la poignée. La forme de découpe est facturée une seule fois en plus, sur devis.',
     quoi:() => 'Accroche-portes 9 × 22 cm « Ne pas déranger / Chambre à faire », couché mat 350 g, quadri recto-verso, découpés'},
   tombola:{nom:'Carnets de tombola', unite:'carnets', lettre:'T', numerote:true, champs:['societe','activite','evenement','tirage','lots','prix_billet'],
-    format:() => ({W:250, H:90}), ...grille({20:159.44, 50:298.95, 100:597.9, 200:1195.8}),
+    format:() => ({W:250, H:90}), ...grille({20:165.5, 50:379.5, 100:689.5, 200:1241.5}),
     note:() => 'Carnets de 50 billets 9 × 25 cm (souche + billet), offset 80 g, quadri recto, numérotés et perforés, agrafés avec carton au dos.',
     quoi:(e) => `Carnets de tombola de 50 billets 9 × 25 cm, quadri recto, numérotés${e.numero ? ' dès n° ' + e.numero : ''} et perforés`},
   chevalets:{nom:'Chevalets QR code', unite:'chevalets', lettre:'Q', champs:['societe','activite'],
-    format:() => ({W:100, H:310}), ...grille({50:116.95, 100:175.5, 250:438.75, 500:877.5}),
+    format:() => ({W:100, H:310}), ...grille({200:164, 500:376, 1000:683.5, 2000:1230}),
     note:() => 'Chevalet de table 10 × 14 cm par face (10 × 31 cm à plat), couché mat 350 g, quadri, pelliculé mat, rainé, livré à plat. Notre équipe pose le QR code de votre menu en ligne (Scandar, abonnement à part).',
     quoi:() => 'Chevalets QR code 10 × 14 cm par face, couché mat 350 g, quadri, pelliculés mat, rainés'},
   minimenus:{nom:'Mini-menus QR code', unite:'mini-menus', lettre:'N', faces:['recto','verso'], legendes:{recto:'Extérieur', verso:'Intérieur'}, champs:['societe','activite','adresse','tel','email','site'],
-    format:() => ({W:210, H:148}), ...grille({50:137.25, 100:205.9, 250:514.75, 500:1029.5}),
+    format:() => ({W:210, H:148}), ...grille({50:142.5, 100:261, 250:594, 500:1069}),
     note:() => 'A6 plié (21 × 14,8 cm ouvert), couché mat 350 g, couverture quadri pelliculée mat, QR code imprimé à l’intérieur. Notre équipe pose le QR code de votre menu en ligne (Scandar, abonnement à part).',
     quoi:() => 'Mini-menus QR code A6 pliés, couché mat 350 g, extérieur quadri pelliculé mat, intérieur 1 couleur'},
   sets:{nom:'Sets de table', unite:'sets', lettre:'S', champs:['societe','activite','slogan','adresse','tel','site'], defauts:{encre:'quadri'},
     format:() => ({W:420, H:297}), options:[{cle:'encre', titre:'Impression', choix:[['quadri','Quadri','Toutes les couleurs du modèle'],['mono','1 couleur','La couleur principale seule']]}],
-    quantites:() => [1000,2000,5000,10000], prix:(e, q) => (e.encre === 'mono' ? {1000:110, 2000:192, 5000:440, 10000:850} : {1000:210, 2000:336, 5000:790, 10000:1580})[q] ?? null,
+    quantites:() => [1000,2000,5000,10000], prix:(e, q) => (e.encre === 'mono' ? {1000:110, 2000:192, 5000:440, 10000:850} : {1000:217.5, 2000:399, 5000:906, 10000:1631})[q] ?? null,
     note:(e) => 'Set de table papier A3 (29,7 × 42 cm), offset 80 g, ' + (e.encre === 'mono' ? '1 couleur.' : 'quadri.'), quoi:(e) => `Sets de table A3, offset 80 g, ${e.encre === 'mono' ? '1 couleur' : 'quadri'}`},
   menus:{nom:'Menus A4', unite:'menus', lettre:'M', faces:['recto','verso'], legendes:{recto:'Couverture', verso:'Votre carte'}, champs:['societe','activite','carte','adresse','tel','email'],
-    format:() => ({W:210, H:297}), ...grille({50:218.15, 100:327.3, 250:818.25, 500:1636.5}),
+    format:() => ({W:210, H:297}), ...grille({50:226.5, 100:415, 250:944, 500:1699}),
     note:() => 'Carte menu A4 recto-verso, couché mat 350 g, quadri, pelliculée mat sur les 2 faces.', quoi:() => 'Menus A4 recto-verso, couché mat 350 g, quadri, pelliculés mat 2 faces'},
   depliants:{nom:'Dépliants 3 volets', unite:'dépliants', lettre:'V', faces:['recto','verso'], legendes:{recto:'Extérieur', verso:'Intérieur'}, champs:['societe','activite','slogan','texte','adresse','tel','email','site'],
-    format:() => ({W:297, H:210}), ...grille({500:276.5, 1000:415, 2000:830, 5000:2075}),
+    format:() => ({W:297, H:210}), ...grille({500:286.5, 1000:525, 2000:955, 5000:2149}),
     note:() => 'A4 plié en 3 volets, couché mat 170 g, quadri recto-verso, pliage compris.', quoi:() => 'Dépliants A4 3 volets, couché mat 170 g, quadri recto-verso, pliés'},
   flyers:{nom:'Flyers A5', unite:'flyers', lettre:'F', faces:['recto','verso'], champs:['societe','activite','slogan','texte','adresse','tel','email','site'],
     format:() => ({W:148, H:210}), ...grille({1000:244, 2000:366, 5000:915, 10000:1830}),
     note:() => 'A5 recto-verso, couché mat 170 g, quadri.', quoi:() => 'Flyers A5 recto-verso, couché mat 170 g, quadri'},
   affiches:{nom:'Affiches A3', unite:'affiches', lettre:'A', champs:['societe','activite','slogan','texte','adresse','tel','email','site'],
-    format:() => ({W:297, H:420}), ...grille({50:96.35, 100:144.6, 250:361.5, 500:723}),
+    format:() => ({W:297, H:420}), ...grille({50:100, 100:183.5, 250:416.5, 500:750}),
     note:() => 'A3 (29,7 × 42 cm), couché mat 170 g, quadri recto.', quoi:() => 'Affiches A3, couché mat 170 g, quadri recto'},
   etiquettes:{nom:'Étiquettes produit', unite:'étiquettes', lettre:'E', champs:['produit_nom','contenance','societe','activite','adresse','tel'], principal:'produit_nom',
-    format:() => ({W:100, H:70}), ...grille({500:100.5, 1000:151, 2000:302, 5000:755}),
+    format:() => ({W:100, H:70}), ...grille({500:104, 1000:190.5, 2000:346.5, 5000:780}),
     note:() => 'Autocollant 10 × 7 cm, papier adhésif brillant, quadri, coupé à l’unité.', quoi:() => 'Étiquettes autocollantes 10 × 7 cm, adhésif brillant, quadri'},
   autocollants:{nom:'Petits autocollants', unite:'autocollants', lettre:'R', mono:true, champs:['societe','activite','tel'], defauts:{modele:'vidange'},
     format:() => ({W:60, H:40}), options:[{cle:'modele', titre:'Modèle', choix:[['vidange','Rappel de vidange','Pour le pare-brise'],['depannage','Dépannage','Votre numéro sur le tableau électrique ou le chauffe-eau']]}],
-    ...grille({500:35, 1000:53, 2000:106, 5000:265}),
+    ...grille({500:36, 1000:66, 2000:120, 5000:270}),
     note:() => 'Autocollant 6 × 4 cm, adhésif brillant, 1 couleur.', quoi:(e) => `Autocollants 6 × 4 cm « ${e.modele === 'depannage' ? 'Dépannage' : 'Prochaine vidange'} », adhésif brillant, 1 couleur`},
   etiqcles:{nom:'Étiquettes porte-clés', unite:'étiquettes', lettre:'C', mono:true, numerote:true, champs:['societe','activite'],
-    format:() => ({W:50, H:90}), ...grille({500:60, 1000:90, 2000:180, 5000:450}),
+    format:() => ({W:50, H:90}), ...grille({500:62, 1000:113.5, 2000:206.5, 5000:465}),
     note:() => 'Étiquette 5 × 9 cm pour les clés des véhicules, bristol 300 g, 1 couleur, numérotée et percée.', quoi:(e) => `Étiquettes porte-clés 5 × 9 cm, bristol 300 g, 1 couleur, numérotées${e.numero ? ' dès n° ' + e.numero : ''}, percées`},
   colis:{nom:'Étiquettes colis', unite:'étiquettes', lettre:'L', mono:true, champs:['societe','activite','adresse','tel'],
     format:() => ({W:105, H:148}), ...grille({1000:79, 2000:132, 5000:300}),
     note:() => 'Étiquette d’expédition A6 (10,5 × 14,8 cm), adhésif brillant, 1 couleur.', quoi:() => 'Étiquettes colis A6, adhésif brillant, 1 couleur'},
   boncadeaux:{nom:'Bons cadeaux', unite:'bons', lettre:'B', numerote:true, faces:['recto','verso'], champs:['societe','activite','valeur','conditions','adresse','tel','site'],
-    format:() => ({W:210, H:100}), ...grille({100:178.1, 250:334, 500:668, 1000:1336}),
+    format:() => ({W:210, H:100}), ...grille({100:185, 250:424, 500:771, 1000:1387.5}),
     note:() => '21 × 10 cm, couché mat 350 g, quadri recto-verso, numérotés.', quoi:(e) => `Bons cadeaux 21 × 10 cm, couché mat 350 g, quadri recto-verso, numérotés${e.numero ? ' dès n° ' + e.numero : ''}`},
   garanties:{nom:'Certificats de garantie', unite:'certificats', lettre:'G', numerote:true, champs:['societe','activite','adresse','tel','email','site'],
-    format:() => ({W:105, H:148}), ...grille({250:105.5, 500:158.5, 1000:317, 2000:634}),
+    format:() => ({W:105, H:148}), ...grille({250:109.5, 500:200.5, 1000:365, 2000:657}),
     note:() => 'A6 (10,5 × 14,8 cm), bristol 250 g, quadri recto, numérotés.', quoi:(e) => `Certificats de garantie A6, bristol 250 g, quadri recto, numérotés${e.numero ? ' dès n° ' + e.numero : ''}`},
   attestations:{nom:'Attestations A4', unite:'attestations', lettre:'J', champs:['titre_doc','societe','activite'], principal:'titre_doc',
-    format:() => ({W:297, H:210}), ...grille({50:92.6, 100:138.9, 250:347.25, 500:694.5}),
+    format:() => ({W:297, H:210}), ...grille({50:96, 100:176, 250:400, 500:720}),
     note:() => 'A4, bristol 250 g, quadri recto ; le nom se remplit à la main ou à l’imprimante.', quoi:(e) => `Attestations A4 « ${(e.champs.titre_doc || COMMUN.titre_doc).trim()} », bristol 250 g, quadri recto`},
   sousmain:{nom:'Sous-main calendrier 2027', unite:'sous-mains', lettre:'X', champs:['societe','activite','adresse','tel','email','site'],
-    format:() => ({W:400, H:300}), ...grille({10:35, 25:87.5, 50:175, 100:350}),   // 35 DT HT les 10 (6 déc. 2026)
+    format:() => ({W:400, H:300}), ...grille({10:35, 25:80, 50:146, 100:262.5}),   // 35 DT HT les 10 (6 déc. 2026)
     note:() => 'Sous-main de bureau 40 × 30 cm : bloc de 50 feuilles détachables, offset 80 g, calendrier 2027 et zone de notes, quadri recto, collé en tête avec carton au dos. 35 DT HT les 10 sous-mains.',
     quoi:() => 'Sous-mains calendrier 2027, 40 × 30 cm, blocs de 50 feuilles offset 80 g, quadri recto, collés en tête avec carton au dos'},
   calpoche:{nom:'Calendriers de poche 2027', unite:'calendriers', lettre:'Y', faces:['recto','verso'], legendes:{recto:'Votre identité', verso:'Les 12 mois'}, champs:['societe','activite','tel','email','site'],
-    format:() => ({W:85, H:55}), ...grille({500:125, 1000:250, 2000:500, 5000:1250}),   // 250 DT HT les 1 000 (6 déc. 2026)
+    format:() => ({W:85, H:55}), ...grille({500:136.5, 1000:250, 2000:454.5, 5000:1022.5}),   // 250 DT HT les 1 000 (6 déc. 2026)
     note:() => 'Format carte 8,5 × 5,5 cm, couché mat 350 g, quadri recto-verso, pelliculé mat : votre identité au recto, les 12 mois de 2027 au verso. 250 DT HT les 1 000.',
     quoi:() => 'Calendriers de poche 2027, 8,5 × 5,5 cm, couché mat 350 g, quadri recto-verso, pelliculés mat'},
 };
@@ -715,7 +715,7 @@ const FICHES_PRODUIT = {
   portecartes:{usage:'L’étui de la carte-clé remis au client à l’arrivée, avec le numéro de chambre.', l:[['Format','18 × 6 cm ouvert, plié en 9 × 6 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto'],['Finition','Rainé et plié'],['Quantité','À partir de 500']]},
   accroches:{usage:'« Ne pas déranger » d’un côté, « Chambre à faire » de l’autre.', l:[['Format','9 × 22 cm, découpé pour la poignée'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Découpe à la forme (forme facturée une fois, sur devis)'],['Quantité','À partir de 250']]},
   tombola:{usage:'Vos carnets de billets de tombola, avec souche.', l:[['Format','Billet 9 × 25 cm (souche + billet)'],['Pages','50 billets par carnet'],['Papier','Offset blanc 80 g, carton au dos'],['Impression','Quadri recto'],['Finition','Numérotés, perforés, agrafés'],['Quantité','À partir de 20 carnets']]},
-  chevalets:{usage:'Le chevalet posé sur la table : vos clients scannent le QR code et lisent le menu.', l:[['Format','10 × 14 cm par face (10 × 31 cm à plat)'],['Papier','Couché mat 350 g'],['Impression','Quadri, avec le QR code de votre menu en ligne'],['Finition','Pelliculé mat, rainé, livré à plat prêt à monter'],['Quantité','À partir de 50']]},
+  chevalets:{usage:'Le chevalet posé sur la table : vos clients scannent le QR code et lisent le menu.', l:[['Format','10 × 14 cm par face (10 × 31 cm à plat)'],['Papier','Couché mat 350 g'],['Impression','Quadri, avec le QR code de votre menu en ligne'],['Finition','Pelliculé mat, rainé, livré à plat prêt à monter'],['Quantité','À partir de 200']]},
   minimenus:{usage:'Un petit menu plié : le QR code à l’intérieur ouvre votre carte en ligne.', l:[['Format','A6 plié (21 × 14,8 cm ouvert)'],['Papier','Couché mat 350 g'],['Impression','Extérieur quadri, intérieur 1 couleur avec le QR code'],['Finition','Pelliculé mat, rainé et plié'],['Quantité','À partir de 50']]},
   sets:{usage:'Le set de table en papier, à votre image.', l:[['Format','A3 · 29,7 × 42 cm'],['Papier','Offset blanc 80 g'],['Impression','Quadri ou 1 couleur'],['Quantité','À partir de 1 000']]},
   menus:{usage:'Votre carte, solide et lavable, pour la salle.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Pelliculé mat sur les 2 faces'],['Quantité','À partir de 50']]},
@@ -918,9 +918,9 @@ function galerie(){
   search.oninput = () => { affiches = 24; galerie(); };
   const designs = [...P.designs].filter(d => !query || normalize(d.nom+' '+d.id).includes(query)).filter(d => style==='favoris' ? estFavori(produit, d) : visibleGalerie(P, d) && (!P.styles || style==='tous' || grp(d)===style)).sort((a,b) => pert(b) - pert(a));
   panacher(designs, (d) => Math.floor(pert(d)));   // la vedette (Exception) ne forme plus un bloc à part : elle se mêle aux autres styles
-  $('#tcCount').textContent = designs.length + ' نموذج';
+  $('#tcCount').textContent = designs.length + (designs.length === 1 ? ' modèle' : ' modèles');
   const sceneStyle = $('#atelierStyle');
-  const nomsScene = {classiques:'مطبوعات بسيطة', elegants:'مطبوعات مكاتب الاستشارة', couleur:'مطبوعات إبداعية', metier:'مطبوعات حسب المهنة', eco:'مطبوعات طبية', exception:'المجموعة الاستثنائية'};
+  const nomsScene = {classiques:'Papeterie sobre', elegants:'Papeterie de conseil', couleur:'Papeterie créative', metier:'Mise en situation métier', eco:'Papeterie médicale', exception:'Collection Exception'};
   const exemple = designs[0];
   sceneStyle.hidden = !(exemple && nomsScene[style]);
   if (!sceneStyle.hidden) {
@@ -928,7 +928,7 @@ function galerie(){
     const options = {metier:metier==='tous' ? exemple.metiers[0] : metier, couleur:teinteDe(exemple), verso:'assorti', sens, doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
     apercus.append(noeud(dessin(produit, exemple, options, 'recto')));
     if (produit==='cartes') apercus.append(noeud(dessin(produit, exemple, options, 'verso')));
-    const action = el('button',{type:'button',class:'btn btn-ligne',onclick:()=>ouvrirStudio(exemple, options.couleur, options.metier)}, 'افتح هذا النموذج');
+    const action = el('button',{type:'button',class:'btn btn-ligne',onclick:()=>ouvrirStudio(exemple, options.couleur, options.metier)}, 'Ouvrir ce modèle');
     sceneStyle.replaceChildren(apercus, el('div',{class:'atelier-style-copy'}, el('strong',{}, nomsScene[style]), el('p',{}, exemple.nom), action));
   }
   const pageSize = window.matchMedia("(max-width:650px)").matches ? 8 : 24;
