@@ -707,7 +707,7 @@ h1,h2,h3{letter-spacing:-.02em}
 <link rel="stylesheet" href="/commun/edition.css?v=21">
 <link rel="stylesheet" href="/commun/collection-v15.css?v=21">
 <link rel="stylesheet" href="/commun/produit-studio.css?v=21">
-<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21d">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21e">
 <link rel="canonical" href="https://techniccompo.tn/conception/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technic Compo">
@@ -754,9 +754,11 @@ h1,h2,h3{letter-spacing:-.02em}
   <div class="wrap catalogue" id="catalogue">
     <div class="rappel" id="rappel" hidden></div>
     <div class="etape-titre"><span>01</span><h2>Votre métier</h2><p>Les produits, les modèles et les textes d’exemple s’adaptent à votre activité.</p></div>
-    <div class="defile" data-aide="Votre métier : les modèles et les exemples s’adaptent" data-aide-etape="2"><div class="puces-metiers" id="metiers"></div></div>
+    <div class="defile defile-choix" data-aide="Votre métier : les modèles et les exemples s’adaptent" data-aide-etape="2"><div class="puces-metiers" id="metiers"></div></div>
+    <button type="button" class="selecteur" id="selMetier" aria-haspopup="dialog"></button>
     <div class="etape-titre"><span>02</span><h2>Le produit</h2><p id="produitsInfo"></p></div>
-    <div class="defile"><div class="puces-produits" id="produits" data-aide="Choisissez le produit : carte, en-tête, ordonnance…" data-aide-etape="1"></div></div>
+    <div class="defile defile-choix"><div class="puces-produits" id="produits" data-aide="Choisissez le produit : carte, en-tête, ordonnance…" data-aide-etape="1"></div></div>
+    <button type="button" class="selecteur" id="selProduit" aria-haspopup="dialog"></button>
     <div class="atelier-studio-details"><div id="ficheProduit" aria-live="polite"></div><aside id="atelierProduit" class="atelier-studio-preview" hidden></aside></div>
     <p class="trio-info" id="trioInfo">Chaque modèle numéroté existe en <b>carte de visite</b>, <b>en-tête de lettre</b>, <b>enveloppe</b>, <b>chemise à rabat</b>, <b>bloc-notes</b> et, pour les médecins, <b>ordonnance</b>, <b>certificat médical</b> et <b>fiche patient</b> : même design, mêmes couleurs.</p>
     <div class="etape-titre"><span>03</span><h2>Le modèle</h2><p>Touchez un modèle pour le personnaliser. Les pastilles changent la couleur.</p></div>
@@ -819,7 +821,7 @@ h1,h2,h3{letter-spacing:-.02em}
 <script src="/commun/atelier-v9.js?v=produit20"></script>
 <script defer src="/commun/logos-ia.js?v=21"></script>
 <script defer src="/commun/studio-01117767c8f6.js"></script>
-<script defer src="/commun/studio-a64f48271d43.js"></script>
+<script defer src="/commun/studio-711c9326d4a2.js"></script>
 
 <script src="/commun/pictos.js?v=21" defer></script>
 <script src="/commun/metiers.js?v=21" defer></script>

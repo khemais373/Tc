@@ -169,7 +169,7 @@ html.lock,html.lock body{overflow:hidden}
 <link rel="stylesheet" href="/commun/edition.css?v=21">
 <style>.med-item{display:flex;flex-direction:column;min-width:0}.med-item a{color:inherit;text-decoration:none}.med-item .app-card{flex:1}.med-action{display:block;margin:5px 0;color:#00458b;font-weight:700;font-size:13px}.med-direct{align-self:flex-start;margin-inline-start:12px;padding:7px 4px;text-decoration:underline;color:#384b61;font-size:12px}</style><link rel="stylesheet" href="/commun/collection-v15.css?v=21">
 <link rel="stylesheet" href="/commun/tete-site.css?v=21">
-<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21d">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21e">
 <link rel="canonical" href="https://techniccompo.tn/medical/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Technic Compo">
@@ -1672,7 +1672,7 @@ function ajouterComplement(cle){
 }
 
 function cartTotal(){ return cart.reduce((s,it) => s + it.total, 0); }
-const DELIVERY_FEE = 20;   /* livraison forfaitaire, identique sur toutes les commandes */
+const DELIVERY_FEE = 20, FRANCO_LIV = 400;   /* 6 déc. 2026 : livraison 20 DT, offerte à partir de 400 DT HT ; pas affichée dans les totaux, mentionnée à la fin */
 /* Chaine fiscale tunisienne : FODEC sur le HT, TVA sur HT + FODEC, timbre en fin. */
 const FODEC = 0.01, TVA = 0.19, TIMBRE = 1;
 const dt3 = v => v.toLocaleString('fr-FR',{minimumFractionDigits:3, maximumFractionDigits:3});
@@ -1680,7 +1680,10 @@ function taxes(ht){
   const fodec = ht * FODEC, tva = (ht + fodec) * TVA;
   return { fodec, tva, timbre: TIMBRE, ttc: ht + fodec + tva + TIMBRE };
 }
-function deliveryFee(){ return DELIVERY_FEE; }
+function deliveryFee(s){ return (s == null ? cartTotal() : s) >= FRANCO_LIV ? 0 : DELIVERY_FEE; }
+function texteLivraison(s){ const ar = document.documentElement.lang === 'ar', f = deliveryFee(s);
+  return f ? (ar ? 'التوصيل إلى تونس الكبرى: 20 د.ت دون احتساب الأداءات، ويصبح مجانياً ابتداءً من 400 د.ت.' : 'Livraison Grand Tunis : 20 DT HT en plus. Elle est offerte à partir de 400 DT HT de commande.')
+    : (ar ? 'التوصيل إلى تونس الكبرى مجاني لهذه الطلبية (ابتداءً من 400 د.ت).' : 'Livraison Grand Tunis offerte pour cette commande (à partir de 400 DT HT).'); }
 function grandTotal(){ const s = cartTotal(); return s + deliveryFee(s); }
 
 function renderCartBar(){
@@ -1688,7 +1691,7 @@ function renderCartBar(){
   if (!cart.length){ bar.classList.add('hidden'); return; }
   bar.classList.remove('hidden');
   document.getElementById('cart-count').innerText = cart.length + (cart.length>1 ? " produits" : " produit");
-  document.getElementById('cart-total').innerText = grandTotal();
+  document.getElementById('cart-total').innerText = cartTotal();
 }
 
 function openCartSheet(){ renderCartSheet(); openSheet('cart'); }
@@ -1708,18 +1711,12 @@ function renderCartSheet(){
   renderSuggestions();
   // Récapitulatif : sous-total, livraison, total
   {
-    const sub = cartTotal(), fee = deliveryFee();
-    const t = taxes(sub + fee);
+    const sub = cartTotal();
+    const t = taxes(sub);
     document.getElementById('cart-summary').innerHTML = `
-      <div class="flex justify-between text-[13px] text-slate-500"><span>Sous-total</span><span class="mono">${sub} TND HT</span></div>
-      <div class="flex justify-between text-[13px] text-slate-500">
-        <span><i class="fa-solid fa-truck mr-1"></i>Livraison — Grand Tunis</span>
-        <span class="mono">${fee} TND</span>
-      </div>
-      
       <div class="flex justify-between items-center pt-2 border-t border-slate-200">
         <span class="font-semibold">Total <span class="text-[11px] font-bold text-slate-400">HT</span></span>
-        <span class="font-bold text-[17px]">${sub+fee} <span class="text-[12px]">TND</span></span>
+        <span class="font-bold text-[17px]">${sub} <span class="text-[12px]">TND</span></span>
       </div>
       <div class="flex justify-between text-[13px] text-slate-500"><span>FODEC 1 %</span><span class="mono">${dt3(t.fodec)}</span></div>
       <div class="flex justify-between text-[13px] text-slate-500"><span>TVA 19 %</span><span class="mono">${dt3(t.tva)}</span></div>
@@ -1727,7 +1724,8 @@ function renderCartSheet(){
       <div class="flex justify-between items-center pt-2 border-t border-slate-200">
         <span class="font-semibold">Total <span class="text-[11px] font-bold text-slate-400">TTC</span></span>
         <span class="heading text-2xl text-[#003087]">${dt3(t.ttc)} <span class="text-sm">TND</span></span>
-      </div>`;
+      </div>
+      <p class="text-[12.5px] text-slate-600 pt-2"><i class="fa-solid fa-truck mr-1"></i>${texteLivraison(sub)}</p>`;
   }
   // Rappel des infos de livraison si le client est connu
   const u = store.get('technic_user');

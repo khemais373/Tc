@@ -87,3 +87,64 @@ h3.sous{font-size:15px;margin:18px 0 8px;letter-spacing:.02em}
 /* En-tête du Design studio sur téléphone : moins d'écart pour que le menu tienne, en arabe aussi */
 @media(max-width:900px){header.top .wrap{gap:10px}header.top .outils-tete{margin-inline-start:auto}header.top .tc-burger{margin-inline-start:2px}}
 @media(max-width:400px){header.top .wrap{padding-inline:12px}}
+
+/* ===== 6 déc. 2026 — Studio : sélecteurs métier/produit (téléphone), fenêtres du bas, boutons des produits assortis ===== */
+.selecteur{display:none}
+@media(max-width:700px){
+  .catalogue .defile-choix,.defile-choix{display:none}
+  .selecteur{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1.5px solid var(--line2,#d8d3c7);background:var(--card,#fff);border-radius:16px;padding:10px 12px 10px 10px;font:inherit;color:var(--ink,#12151A);cursor:pointer;margin:6px 0 2px;box-shadow:0 2px 0 rgba(18,21,26,.04)}
+  .selecteur:active{transform:scale(.985)}
+  .selecteur .pic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:16px}
+  .selecteur .pic svg{width:22px;height:22px}
+  .selecteur .ico{flex:none;display:grid;place-items:center;width:42px;height:42px}
+  .selecteur .ico svg{width:40px;height:40px}
+  .selecteur .sel-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+  .selecteur .sel-txt small{font-size:.7rem;color:var(--ink3,#71767F);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+  .selecteur .sel-txt b{font-size:1rem;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .selecteur .sel-txt em{font-style:normal;font-size:.78rem;color:var(--ink3,#71767F)}
+  .selecteur .sel-chg{flex:none;font-size:.8rem;font-weight:700;color:#0D6E6E;border:1.5px solid currentColor;border-radius:100px;padding:6px 12px}
+}
+dialog.feuille{border:0;padding:0;margin:auto;width:min(560px,calc(100% - 24px));max-height:min(86vh,780px);border-radius:20px;background:var(--paper,#F7F5EF);color:var(--ink,#12151A);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+dialog.feuille[open]{display:flex;flex-direction:column}
+dialog.feuille::backdrop{background:rgba(18,21,26,.5)}
+@media(max-width:700px){dialog.feuille{margin:auto 0 0;width:100%;max-width:100%;max-height:92vh;max-height:92dvh;border-radius:20px 20px 0 0}}
+.fe-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 12px;border-bottom:1px solid var(--line,#E1DDD1);background:#fff}
+.fe-tete b{font-size:1.05rem;line-height:1.3}
+.fe-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2,#D2CDBF);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:inherit}
+.fe-corps{overflow:auto;padding:14px 16px 18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.fe-pied{display:flex;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#E1DDD1);background:#fff}
+.fe-pied .btn{flex:1;justify-content:center}
+.fe-cherche{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line2,#D2CDBF);border-radius:12px;background:#fff;margin:0 0 12px;color:inherit}
+.fe-cherche:focus{outline:none;border-color:#0D6E6E;box-shadow:0 0 0 3px rgba(13,110,110,.15)}
+.fe-liste{display:grid;gap:8px}
+.fe-liste.grille2{grid-template-columns:1fr 1fr}
+.fe-tuile{display:flex;align-items:center;gap:10px;text-align:start;border:1.5px solid var(--line2,#D2CDBF);background:#fff;border-radius:14px;padding:9px 10px;font:inherit;color:inherit;cursor:pointer;min-height:56px;min-width:0}
+.fe-tuile>svg{width:32px;height:32px;flex:none}
+.fe-tuile .pic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px}
+.fe-tuile .pic svg{width:17px;height:17px}
+.fe-tuile>span:last-child{min-width:0}
+.fe-tuile b{display:block;font-size:.9rem;line-height:1.2;font-weight:600}
+.fe-tuile small{display:block;color:var(--ink3,#71767F);font-size:.74rem;margin-top:1px}
+.fe-tuile[aria-pressed=true]{border-color:var(--ink,#12151A);box-shadow:inset 0 0 0 1px var(--ink,#12151A)}
+.fe-tuile:active{transform:scale(.98)}
+.fe-sec{margin:16px 0 8px;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3,#71767F);font-weight:700}
+.fe-sec:first-child{margin-top:2px}
+.fe-vide{color:var(--ink3,#71767F);font-size:.9rem;margin:0 0 10px}
+.fe-apercu{display:grid;place-items:center;background:#ECE8DD;border-radius:14px;padding:16px;margin:0 0 8px}
+.fe-apercu svg{max-width:100%;max-height:28vh;width:auto;height:auto;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.fe-note{font-size:.86rem;color:var(--ink2,#3D434D);margin:4px 0 6px;line-height:1.45}
+.fe-intro{font-size:.86rem;color:var(--ink2,#3D434D);background:#fff;border:1px solid var(--line,#E1DDD1);border-radius:12px;padding:10px 12px;margin:0 0 12px;line-height:1.45}
+.feuille .etiquette{margin:14px 0 6px;font-weight:600;font-size:.86rem}
+.feuille .fiche-produit{margin:0}
+.fe-remettre{display:block;margin:14px 0 0;background:none;border:0;padding:0;color:#0D6E6E;font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer}
+.extra .extra-spec{display:block;font-size:12px;color:var(--ink3,#71767F);line-height:1.35;margin-top:2px;font-weight:400}
+.extra select{width:100%}
+.extra-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px;align-items:center}
+.extra-btn{border:1px solid var(--line2,#D2CDBF);background:#fff;border-radius:100px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--ink,#12151A);min-height:32px}
+.extra-btn:active{transform:scale(.96)}
+.extra-perso{font-size:11.5px;color:#0D6E6E;font-weight:700}
+.note-livraison{font-weight:600;color:var(--ink,#12151A)}
+dialog.feuille:has(.fe-cherche){height:min(86vh,780px)}
+@media(max-width:700px){dialog.feuille:has(.fe-cherche){height:88vh;height:88dvh}}
+.fe-pied .btn:last-child:not(.btn-ligne){background:var(--ink,#12151A);color:#fff;border-color:var(--ink,#12151A)}
+.extras .extra-btn{background:#fff;border:1px solid var(--line2,#D2CDBF);border-radius:100px;padding:6px 14px;min-height:34px;font-size:12.5px}
