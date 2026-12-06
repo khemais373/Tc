@@ -53,3 +53,37 @@ html body[data-section=metier] .hero a.btn-ink:hover{background:#fff!important;b
 .pile-feuillets span{position:absolute;left:0;top:0;width:40px;height:50px;border:1px solid rgba(16,24,32,.28);border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 [dir="rtl"] .pile-feuillets span{left:auto;right:0}
 h3.sous{font-size:15px;margin:18px 0 8px;letter-spacing:.02em}
+
+/* ===== Audit du 6 déc. 2026 ===== */
+/* Menu sur téléphone (burger) des pages intérieures */
+.tc-burger{display:none}
+@media(max-width:900px){
+  .tc-burger{display:inline-grid;place-items:center;width:40px;height:40px;flex:none;margin-inline-start:6px;padding:0;border:1px solid #E1DDD1;border-radius:100px;background:#fff;color:#12151A;cursor:pointer}
+  .tc-burger span,.tc-burger span::before,.tc-burger span::after{display:block;width:17px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s ease,background .2s ease}
+  .tc-burger span{position:relative}
+  .tc-burger span::before,.tc-burger span::after{content:"";position:absolute;inset-inline-start:0}
+  .tc-burger span::before{top:-6px}.tc-burger span::after{top:6px}
+  .tc-burger[aria-expanded="true"] span{background:transparent}
+  .tc-burger[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+  .tc-burger[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+}
+.tc-mmenu{position:fixed;inset-inline:0;top:66px;z-index:450;display:flex;flex-direction:column;max-height:calc(100vh - 66px);overflow:auto;padding:6px 20px 20px;background:#F7F5EF;border-bottom:1px solid #E1DDD1;box-shadow:0 22px 40px -22px rgba(18,21,26,.4);font-family:'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif}
+[dir=rtl] .tc-mmenu{font-family:'IBM Plex Sans Arabic','Instrument Sans',system-ui,sans-serif}
+.tc-mmenu[hidden]{display:none}
+.tc-mmenu>a{display:block;padding:15px 4px;border-bottom:1px solid #E1DDD1;color:#12151A;font-size:1.05rem;font-weight:600;text-decoration:none}
+.tc-mmenu>a[aria-current]{color:#0D6E6E}
+.tc-mmenu-cta{display:grid;gap:10px;margin-top:16px}
+.tc-mm-btn{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid #12151A;border-radius:100px;color:#12151A;font-weight:600;text-decoration:none}
+.tc-mm-plein{background:#12151A;color:#fff}
+.tc-mmenu-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:16px;font-size:.92rem}
+.tc-mmenu-contact a{color:#0A5656;font-weight:600}
+@media(min-width:901px){.tc-mmenu{display:none!important}}
+/* Champ piège anti-robots : hors de vue sans décaler la page (RTL compris) */
+.hp,p.hp{position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+/* Pages arabes : prix unitaires lus comme en français (« 0,070 /u ») ; étiquette « المقاس » au lieu de « Format » sur téléphone */
+[dir=rtl] td.p .u{direction:ltr;unicode-bidi:isolate}
+@media(max-width:620px){[dir=rtl] td.f::before{content:"المقاس";margin-right:0;margin-left:14px}}
+@media(max-width:620px){[dir=rtl] td.d2::before{content:"المحتوى";margin-right:0;margin-left:14px}}
+/* En-tête du Design studio sur téléphone : moins d'écart pour que le menu tienne, en arabe aussi */
+@media(max-width:900px){header.top .wrap{gap:10px}header.top .outils-tete{margin-inline-start:auto}header.top .tc-burger{margin-inline-start:2px}}
+@media(max-width:400px){header.top .wrap{padding-inline:12px}}

@@ -59,65 +59,34 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 <link rel="stylesheet" href="/commun/atelier-v9.css?v=21">
 <link rel="stylesheet" href="/commun/edition.css?v=21">
 <link rel="stylesheet" href="/commun/collection-v15.css?v=21">
-<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21c">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21d">
+<link rel="stylesheet" href="/commun/entete-unifie.css?v=21d">
+<meta name="description" content="وصل طلبك إلى تكنيك كومبو. نرد عليك خلال ساعتين من أوقات العمل.">
+<link rel="canonical" href="https://techniccompo.tn/ar/merci/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technic Compo">
+<meta property="og:locale" content="ar_TN">
+<meta property="og:title" content="تم استلام الطلب — تكنيك كومبو">
+<meta property="og:description" content="وصل طلبك إلى تكنيك كومبو. نرد عليك خلال ساعتين من أوقات العمل.">
+<meta property="og:url" content="https://techniccompo.tn/ar/merci/">
+<meta property="og:image" content="https://techniccompo.tn/images/partage/accueil-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تم استلام الطلب — تكنيك كومبو">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12151A">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/images/icone/favicon-32.png"><link rel="apple-touch-icon" href="/images/icone/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 </head>
 <body data-section="merci"><script src="/commun/ar-dico.js?v=21c"></script><script src="/commun/i18n.js?v=21"></script>
-<nav class="tcnav" style="--nv-bg:#F7F5EF;--nv-line:#E7E3D8;--nv-ink:#12151A;--nv-mut:#6E747C">
-<a class="home" href="/ar/"><span class="bdg">TC</span> techniccompo.tn</a>
-<a data-aide="اعثر على مطبوعات مهنتك" href="/ar/metier/">المهن</a>
-<a href="/ar/medical/">الطبي</a>
-<a href="/ar/medical/?espace=img">التصوير الطبي</a>
-<a href="/ar/medical/?espace=labo">المخابر</a>
-<a href="https://scandar.tn/" rel="noopener" target="_blank">Scandar</a>
-<a href="/ar/tarifs/">الأسعار</a>
-<a href="/ar/partenaires/">الشركاء</a>
-<a class="tc-langue" data-aide="Version française — النسخة الفرنسية" data-langue="" href="/merci/" lang="fr">Français</a>
-</nav>
-<style>
-/* ====== CALAGE PRESSE — transition de page ====== */
-.tcload{position:fixed;inset:0;z-index:9999;background:var(--lo-bg);display:flex;align-items:center;
-  justify-content:center;transition:opacity .5s ease,visibility .5s}
-.tcload.done{opacity:0;visibility:hidden;pointer-events:none}
-.tcload .lpass{position:absolute;inset:0;transform:translateX(-102%);mix-blend-mode:var(--lo-blend);pointer-events:none}
-.tcload .lpass.c{background:var(--lo-a);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .05s forwards}
-.tcload .lpass.m{background:var(--lo-b);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .19s forwards}
-.tcload .lpass.y{background:var(--lo-c);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .33s forwards}
-.tcload .lpass.k{background:var(--lo-ink);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .47s forwards;mix-blend-mode:normal}
-@keyframes tclpass{0%{transform:translateX(-102%)}100%{transform:translateX(102%)}}
-.tcload .lcore{position:relative;text-align:center;z-index:2}
-.tcload .lbadge{position:relative;width:58px;height:58px;margin:0 auto 16px;background:var(--lo-ink);
-  color:var(--lo-bg);border-radius:16px;display:flex;align-items:center;justify-content:center;
-  font-family:'Instrument Sans',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em;overflow:hidden}
-.tcload .lbadge::after{content:'';position:absolute;bottom:0;left:0;right:0;height:6px;
-  background:linear-gradient(90deg,var(--lo-a) 33%,var(--lo-b) 33% 66%,var(--lo-c) 66%)}
-.tcload .lt{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.7rem;font-weight:600;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--lo-mut)}
-.tcload .ld{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.tcload .ld i{width:10px;height:10px;border-radius:2px;opacity:0;animation:tcldot .3s forwards}
-.tcload .ld i:nth-child(1){background:var(--lo-a);animation-delay:.12s}
-.tcload .ld i:nth-child(2){background:var(--lo-b);animation-delay:.26s}
-.tcload .ld i:nth-child(3){background:var(--lo-c);animation-delay:.40s}
-.tcload .ld i:nth-child(4){background:var(--lo-ink);animation-delay:.54s}
-@keyframes tcldot{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.tcload{display:none}}
-</style>
-<div aria-hidden="true" class="tcload" id="tcload" style="--lo-bg:#F7F5EF;--lo-ink:#12151A;--lo-mut:#8B9099;--lo-a:#00AEEF;--lo-b:#EC008C;--lo-c:#FFD400;--lo-blend:multiply">
-<span class="lpass c"></span><span class="lpass m"></span><span class="lpass y"></span><span class="lpass k"></span>
-<div class="lcore">
-<div class="lbadge">TC</div>
-<div class="lt">تم استلام الطلب</div>
-<div class="ld"><i></i><i></i><i></i><i></i></div>
-</div>
-</div>
-<noscript><style>.tcload{display:none}</style></noscript>
-<script>
-(function(){
-  var l=document.getElementById('tcload'); if(!l) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ l.style.display='none'; return; }
-  setTimeout(function(){ l.classList.add('done'); }, 950);
-  setTimeout(function(){ l.style.display='none'; }, 1500);
-})();
-</script>
+<div class="tete" role="banner"><div class="page">
+  <a class="logo" href="/ar/"><span class="badge">TC</span>Technic <em>Compo</em></a>
+  <ul class="menu"><li><a href="/ar/metier/">المهن</a></li><li><a href="/ar/conception/">استوديو التصميم</a></li><li><a href="/ar/mini-site/">موقع مصغّر</a></li><li><a href="/ar/medical/">الطبي</a></li><li><a href="/ar/tarifs/">الأسعار</a></li><li><a href="/ar/#contact">اتصل بنا</a></li></ul>
+  <div class="outils">
+    <button type="button" class="btn-loupe" data-ouvrir-recherche aria-label="ابحث عن مهنتك" data-aide="اعثر على مطبوعات مهنتك"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="langue" data-langue href="/merci/" lang="fr" data-aide="Version française">Français</a>
+    <a class="btn btn-ink btn-petit" href="/ar/#envoyer-demande" data-aide="سعر نهائي خلال ساعتين">اطلب عرض سعر</a>
+  </div>
+</div></div>
 <div class="cmjn"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
 <div class="wrap">
 <div class="logo">TC</div>
@@ -129,10 +98,10 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 </div>
 <a class="btn" href="/ar/">العودة إلى الرئيسية</a>
 <a class="wa" href="https://wa.me/21624678721">تحب تضيف توضيحاً؟ اكتب لنا على واتساب</a>
-<div class="end">TECHNIC COMPO SARL — زاوية سيدي عبد الجليل وبقيرة، باب الجديد، تونس 1008<br/> 24 678 721 · 21 730 367 — hello@techniccompo.tn<br/> المعرف الجبائي 1968566V/A/M/000</div>
+<div class="end">TECHNIC COMPO SARL — زاوية سيدي عبد الجليل وبقيرة، باب الجديد، تونس 1008<br/> 24 678 721 · 21 730 367 — hello@techniccompo.tn<br/> المعرف الجبائي 1968566V/A/M/000</div>
 </div>
 <script defer="" src="/commun/pictos.js?v=21"></script>
 <script defer="" src="/commun/metiers.js?v=21"></script>
-<script defer="" src="/commun/site.js?v=21"></script>
+<script defer="" src="/commun/site.js?v=21d"></script>
 </body>
 </html>

@@ -170,7 +170,21 @@ html.lock,html.lock body{overflow:hidden}
 <link rel="stylesheet" href="/commun/edition.css?v=21">
 <style>.med-item{display:flex;flex-direction:column;min-width:0}.med-item a{color:inherit;text-decoration:none}.med-item .app-card{flex:1}.med-action{display:block;margin:5px 0;color:#00458b;font-weight:700;font-size:13px}.med-direct{align-self:flex-start;margin-inline-start:12px;padding:7px 4px;text-decoration:underline;color:#384b61;font-size:12px}</style><link rel="stylesheet" href="/commun/collection-v15.css?v=21">
 <link rel="stylesheet" href="/commun/tete-site.css?v=21">
-<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21c">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21d">
+<link rel="canonical" href="https://techniccompo.tn/ar/medical/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technic Compo">
+<meta property="og:locale" content="ar_TN">
+<meta property="og:title" content="تكنيك كومبو • طلب المطبوعات">
+<meta property="og:description" content="اطلب وصفاتك وشهائدك ورؤوس رسائلك وبطاقات زيارتك من هاتفك: صوّر نموذجك، اختر الكمية، والسعر فوري.">
+<meta property="og:url" content="https://techniccompo.tn/ar/medical/">
+<meta property="og:image" content="https://techniccompo.tn/images/partage/medical-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="تكنيك كومبو • طلب المطبوعات">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/images/icone/favicon-32.png"><link rel="apple-touch-icon" href="/images/icone/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "تكنيك كومبو • طلب المطبوعات", "url": "https://techniccompo.tn/ar/medical/", "inLanguage": "ar-TN", "isPartOf": {"@type": "WebSite", "name": "Technic Compo", "url": "https://techniccompo.tn/ar/"}, "publisher": {"@type": "Organization", "name": "Technic Compo SARL", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "telephone": "+21624678721"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://techniccompo.tn/ar/"}, {"@type": "ListItem", "position": 2, "name": "المطبوعات الطبية", "item": "https://techniccompo.tn/ar/medical/"}]}, "description": "اطلب وصفاتك وشهائدك ورؤوس رسائلك وبطاقات زيارتك من هاتفك: صوّر نموذجك، اختر الكمية، والسعر فوري."}</script>
 </head>
 <body data-section="medical"><script src="/commun/ar-dico.js?v=21c"></script><script src="/commun/i18n.js?v=21"></script>
 <header class="tete"><div class="page">
@@ -182,51 +196,6 @@ html.lock,html.lock body{overflow:hidden}
     <a class="btn btn-ink btn-petit" href="/ar/#envoyer-demande" data-aide="سعر نهائي خلال ساعتين">اطلب عرض سعر</a>
   </div>
 </div></header>
-<style>
-/* ====== CALAGE PRESSE — transition de page ====== */
-.tcload{position:fixed;inset:0;z-index:9999;background:var(--lo-bg);display:flex;align-items:center;
-  justify-content:center;transition:opacity .5s ease,visibility .5s}
-.tcload.done{opacity:0;visibility:hidden;pointer-events:none}
-.tcload .lpass{position:absolute;inset:0;transform:translateX(-102%);mix-blend-mode:var(--lo-blend);pointer-events:none}
-.tcload .lpass.c{background:var(--lo-a);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .05s forwards}
-.tcload .lpass.m{background:var(--lo-b);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .19s forwards}
-.tcload .lpass.y{background:var(--lo-c);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .33s forwards}
-.tcload .lpass.k{background:var(--lo-ink);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .47s forwards;mix-blend-mode:normal}
-@keyframes tclpass{0%{transform:translateX(-102%)}100%{transform:translateX(102%)}}
-.tcload .lcore{position:relative;text-align:center;z-index:2}
-.tcload .lbadge{position:relative;width:58px;height:58px;margin:0 auto 16px;background:var(--lo-ink);
-  color:var(--lo-bg);border-radius:16px;display:flex;align-items:center;justify-content:center;
-  font-family:'Instrument Sans',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em;overflow:hidden}
-.tcload .lbadge::after{content:'';position:absolute;bottom:0;left:0;right:0;height:6px;
-  background:linear-gradient(90deg,var(--lo-a) 33%,var(--lo-b) 33% 66%,var(--lo-c) 66%)}
-.tcload .lt{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.7rem;font-weight:600;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--lo-mut)}
-.tcload .ld{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.tcload .ld i{width:10px;height:10px;border-radius:2px;opacity:0;animation:tcldot .3s forwards}
-.tcload .ld i:nth-child(1){background:var(--lo-a);animation-delay:.12s}
-.tcload .ld i:nth-child(2){background:var(--lo-b);animation-delay:.26s}
-.tcload .ld i:nth-child(3){background:var(--lo-c);animation-delay:.40s}
-.tcload .ld i:nth-child(4){background:var(--lo-ink);animation-delay:.54s}
-@keyframes tcldot{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.tcload{display:none}}
-</style>
-<div aria-hidden="true" class="tcload" id="tcload" style="--lo-bg:#F7F5EF;--lo-ink:#12151A;--lo-mut:#8B9099;--lo-a:#00AEEF;--lo-b:#EC008C;--lo-c:#FFD400;--lo-blend:multiply">
-<span class="lpass c"></span><span class="lpass m"></span><span class="lpass y"></span><span class="lpass k"></span>
-<div class="lcore">
-<div class="lbadge">TC</div>
-<div class="lt">المطبوعات الطبية</div>
-<div class="ld"><i></i><i></i><i></i><i></i></div>
-</div>
-</div>
-<noscript><style>.tcload{display:none}</style></noscript>
-<script>
-(function(){
-  var l=document.getElementById('tcload'); if(!l) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ l.style.display='none'; return; }
-  setTimeout(function(){ l.classList.add('done'); }, 450);
-  setTimeout(function(){ l.style.display='none'; }, 1000);
-})();
-</script>
 <div class="app-shell max-w-[480px] mx-auto min-h-screen bg-white relative">
 <!-- ===== HEADER ===== -->
 <header class="px-5 py-4 flex justify-between items-center sticky top-0 bg-[#FAFAF7]/90 backdrop-blur z-40 border-b border-[#E7E7DE]">
@@ -256,7 +225,7 @@ html.lock,html.lock body{overflow:hidden}
 </main>
 <!-- ===== VUE MES COMMANDES ===== -->
 <main class="hidden px-5 pt-7 pb-28" id="view-orders">
-<h1 class="heading text-3xl">طلبياتي</h1>
+<h2 class="heading text-3xl">طلبياتي</h2>
 <p class="text-slate-500 mt-1.5">السجل محفوظ على هذا الجهاز.</p>
 <div class="mt-6 space-y-3" id="orders-list"></div>
 </main>
@@ -2162,6 +2131,6 @@ renderProducts(); refreshProfileChip(); updateBadge(); renderCartBar(); initCrop
 </script>
 <script defer="" src="/commun/pictos.js?v=21"></script>
 <script defer="" src="/commun/metiers.js?v=21"></script>
-<script defer="" src="/commun/site.js?v=21"></script>
+<script defer="" src="/commun/site.js?v=21d"></script>
 </body>
 </html>

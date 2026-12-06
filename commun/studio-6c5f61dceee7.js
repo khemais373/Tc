@@ -1559,9 +1559,10 @@ function formulaire(prod, e){
         fd.append('devis',await pdfDevis({numero,date:quand,client,lignes,fiscal:F}));
         /* Fichiers prêts à imprimer pour l'atelier (un PDF par produit et par face) */
         const tailleSans=Array.from(fd.values()).reduce((n,v)=>n+(v instanceof Blob?v.size:0),0), tailleImp=fi.imprimables.reduce((n,f)=>n+f.size,0);
+        const nbSans=Array.from(fd.values()).filter(v=>v instanceof Blob).length;   // PHP refuse au-delà de 20 fichiers par envoi (max_file_uploads)
         let noteImp='\n\nFICHIERS D’IMPRESSION : ';
-        if(fi.imprimables.length && tailleSans+tailleImp<=10485760){ fi.imprimables.forEach(f=>fd.append('fichiers[]',f)); noteImp+=fi.imprimables.length+' PDF vectoriel(s) joint(s) — format fini + fond perdu 5 mm (sauf enveloppes), traits de coupe, textes vectorisés.'; }
-        else noteImp+=fi.imprimables.length?'trop lourds pour le mail (plus de 10 Mo) : à générer depuis le dossier de la commande.':'non générés : à préparer à l’atelier.';
+        if(fi.imprimables.length && tailleSans+tailleImp<=10485760 && nbSans+fi.imprimables.length<=20){ fi.imprimables.forEach(f=>fd.append('fichiers[]',f)); noteImp+=fi.imprimables.length+' PDF vectoriel(s) joint(s) — format fini + fond perdu 5 mm (sauf enveloppes), traits de coupe, textes vectorisés.'; }
+        else noteImp+=!fi.imprimables.length?'non générés : à préparer à l’atelier.':nbSans+fi.imprimables.length>20?'trop nombreux pour un seul envoi : à générer depuis le dossier de la commande.':'trop lourds pour le mail (plus de 10 Mo) : à générer depuis le dossier de la commande.';
         if(fi.alertes.length) noteImp+='\nÀ VÉRIFIER :\n- '+[...new Set(fi.alertes)].join('\n- ');
         fd.set('demande', resume+noteImp);
       }catch{return retry('Préparation des fichiers interrompue. Votre demande est conservée à l’écran. Réessayez.');}

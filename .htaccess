@@ -1,6 +1,7 @@
 # ============================================================
 #  TECHNIC COMPO — techniccompo.tn
 #  Fichier a deposer a la racine du site sur l'hebergement .tn
+#  (revu lors de l'audit du 6 dec. 2026)
 # ============================================================
 
 # --- HTTPS obligatoire ---
@@ -12,33 +13,62 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
 RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
+# --- Pas de liste du contenu des dossiers ---
+Options -Indexes
+
+# --- Fichiers internes : jamais servis sur le web ---
+#     outils/ (grilles de couts, sources), atelier/ (stockage des commandes),
+#     notes (.md), scripts (.py), sauvegardes (.orig), fichiers caches (.git, .user.ini)
+RedirectMatch 404 ^/outils(/|$)
+RedirectMatch 404 ^/atelier(/|$)
+RedirectMatch 404 \.(md|py|orig|bak|log|sh|sql)$
+RedirectMatch 404 ^/_headers$
+RedirectMatch 404 /\.(?!well-known/)
+
 # --- Page d'erreur ---
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html
 
 # --- Compression ---
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json application/manifest+json image/svg+xml image/x-icon application/wasm font/ttf
 </IfModule>
 
-# --- Cache des images ---
-<IfModule mod_expires.c>
-  ExpiresActive On
-  ExpiresByType image/webp "access plus 1 year"
-  ExpiresByType image/jpeg "access plus 1 year"
-  ExpiresByType image/png  "access plus 1 year"
-  ExpiresByType text/css   "access plus 1 month"
-</IfModule>
-
-# --- Ne pas indexer l'espace partenaire ---
-<IfModule mod_headers.c>
-  <FilesMatch "^partenaires">
-    Header set X-Robots-Tag "noindex, nofollow"
-  </FilesMatch>
-</IfModule>
-
-# --- Fichiers d'impression du Design studio (module JS + WebAssembly + polices) ---
+# --- Types des fichiers du Design studio (module JS, WebAssembly, polices) ---
 <IfModule mod_mime.c>
   AddType text/javascript .mjs
   AddType application/wasm .wasm
   AddType font/ttf .ttf
+  AddType application/manifest+json .webmanifest
 </IfModule>
+
+# --- Cache navigateur ---
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html                "access plus 0 seconds"
+  ExpiresByType image/webp               "access plus 1 year"
+  ExpiresByType image/jpeg               "access plus 1 year"
+  ExpiresByType image/png                "access plus 1 year"
+  ExpiresByType image/svg+xml            "access plus 1 year"
+  ExpiresByType image/x-icon             "access plus 1 month"
+  ExpiresByType text/css                 "access plus 1 month"
+  ExpiresByType text/javascript          "access plus 1 month"
+  ExpiresByType application/javascript   "access plus 1 month"
+  ExpiresByType application/wasm         "access plus 1 year"
+  ExpiresByType font/ttf                 "access plus 1 year"
+</IfModule>
+
+# --- Securite ---
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  # Fichiers du studio nommes par leur empreinte (studio-xxxxxxxxxxxx.js) : jamais modifies
+  <FilesMatch "^studio-[0-9a-f]{12}\.js$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# --- L'espace partenaires et la page de remerciement portent deja <meta name="robots" content="noindex"> ---
+# (Si l'hebergeur renvoie une erreur 500 apres depot de ce fichier : retirer la ligne « Options -Indexes ».)

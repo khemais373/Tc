@@ -114,6 +114,16 @@ function entete_utf8($texte) {
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') reponse(false, 405);
 
+/* Anti-abus (audit du 6 déc. 2026) : 30 envois par adresse IP et par 10 minutes au plus */
+(function () {
+  $f = sys_get_temp_dir() . '/tc_envois_' . hash('sha256', $_SERVER['REMOTE_ADDR'] ?? 'inconnu');
+  $e = is_file($f) ? json_decode((string) @file_get_contents($f), true) : null;
+  if (!is_array($e) || time() - ($e['t'] ?? 0) > 600) $e = ['t' => time(), 'n' => 0];
+  $e['n']++;
+  @file_put_contents($f, json_encode($e), LOCK_EX);
+  if ($e['n'] > 30) reponse(false, 429);
+})();
+
 $nom_form = $_POST['form-name'] ?? '';
 
 /* Design studio : réservation du numéro de devis */
@@ -174,12 +184,15 @@ $fichiers = [];          // mail à Technic Compo
 $pour_client = [];       // mail au client (Design studio) : aperçus filigranés + devis
 $total = 0;
 $received=[];
+$impression_non_recus = [];   // PDF d'impression refusés par le serveur (taille) : la commande passe quand même
 $types_ok = ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/svg+xml', 'application/pdf'];
 foreach ($_FILES as $cle_champ => $champ) {
   $noms = (array)$champ['name']; $tmps = (array)$champ['tmp_name'];
   $errs = (array)$champ['error']; $tailles = (array)$champ['size'];
   foreach ($noms as $i => $nom) {
-    if (($errs[$i] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {if($studio_commande)json_sortie(['ok'=>false],422);continue;}
+    if (($errs[$i] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
+      if ($studio_commande && $cle_champ === 'fichiers') { if (($errs[$i] ?? 0) !== UPLOAD_ERR_NO_FILE) $impression_non_recus[] = (string)$nom; continue; }
+      if($studio_commande)json_sortie(['ok'=>false],422);continue;}
     if (!is_uploaded_file($tmps[$i])) continue;
     $type = function_exists('mime_content_type') ? mime_content_type($tmps[$i]) : 'application/octet-stream';
     if (preg_match('/\.svg$/i', $nom) && in_array($type, ['text/xml', 'text/plain', 'text/html', 'image/svg', 'application/xml'], true)) {
@@ -187,6 +200,7 @@ foreach ($_FILES as $cle_champ => $champ) {
       if (stripos($contenu, '<svg') !== false && !preg_match('/<script|on\w+\s*=|javascript:/i', $contenu)) $type = 'image/svg+xml';
     }
     if (!in_array($type, $types_ok, true)) continue;
+    if ($studio_commande && $cle_champ === 'fichiers' && $total + $tailles[$i] > MAX_FICHIERS) { $impression_non_recus[] = (string)$nom; continue; }
     $total += $tailles[$i];
     if ($total > MAX_FICHIERS) break 2;
     if($studio_commande && $cle_champ==='sources'){
@@ -219,6 +233,7 @@ if($studio_commande){
   tc_write($dir.'/commande.json',json_encode(['numero'=>$numero,'date'=>date('c'),'pages'=>$pages,'demande'=>$texte,'email'=>$_POST['email'],'etat'=>'reçue — contrôle prépresse requis'],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
 }
 if ($total > MAX_FICHIERS) $texte .= "\n(Certains fichiers dépassaient 10 Mo et n'ont pas été joints.)\n";
+if ($impression_non_recus) $texte .= "\nATTENTION : PDF d'impression non reçus (trop lourds pour le serveur) : " . implode(', ', array_map('propre', $impression_non_recus)) . ". Les sources SVG sont dans le dossier de la commande.\n";
 
 if (client_arabe()) $texte .= "\nLangue du client : arabe (commande passée sur la version arabe du site).\n";
 

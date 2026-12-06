@@ -1,0 +1,12 @@
+{
+  "name": "Technic Compo — Imprimerie offset à Tunis",
+  "short_name": "Technic Compo",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F7F5EF",
+  "theme_color": "#12151A",
+  "icons": [
+    {"src": "/images/icone/icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/images/icone/icone-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

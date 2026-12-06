@@ -3,6 +3,7 @@
    2. Bulles d'aide (survol sur ordinateur) + visite guidée à la première visite
    3. Barre d'actions en bas de l'écran (téléphone uniquement)
    4. Sélecteur de langue FR / ع
+   5. Menu sur téléphone (burger) pour les pages sans menu mobile
    Dépend de commun/metiers.js (window.TC_METIERS) et commun/pictos.js (window.TC_PICTO). */
 (function () {
   'use strict';
@@ -241,12 +242,42 @@
   function boutonsLangue() {
     doc.querySelectorAll('[data-langue]').forEach(a => { a.href = lienLangue(); a.addEventListener('click', () => memoire.ecrire('tc-langue', AR() ? 'fr' : 'ar')); });
   }
+  /* ---------- 5. Menu sur téléphone (burger) — toutes les pages qui n'en avaient pas (audit du 6 déc. 2026) ---------- */
+  function menuMobile() {
+    const zone = doc.querySelector('.tete .page, header.top .wrap');
+    if (!zone || doc.getElementById('burger') || zone.querySelector('.tc-burger')) return;
+    const liens = [...zone.querySelectorAll('.menu a, .liens a')];
+    if (!liens.length) return;
+    const tete = zone.closest('.tete, header') || zone;
+    const panneau = el('nav', { id: 'tc-mmenu', class: 'tc-mmenu', 'aria-label': T('Menu', 'القائمة'), hidden: true });
+    liens.forEach(a => { const c = a.cloneNode(true); c.removeAttribute('data-aide'); panneau.append(c); });
+    const devis = zone.querySelector('a[href*="envoyer-demande"]');
+    panneau.append(
+      el('div', { class: 'tc-mmenu-cta' },
+        el('a', { class: 'tc-mm-btn tc-mm-plein', href: prefixe() + '/conception/' }, T('Créer mon imprimé', 'صمّم مطبوعك')),
+        el('a', { class: 'tc-mm-btn', href: devis ? devis.getAttribute('href') : prefixe() + '/#envoyer-demande' }, T('Demander un devis', 'اطلب عرض سعر'))),
+      el('div', { class: 'tc-mmenu-contact' },
+        el('a', { href: 'tel:+21624678721' }, T('Appeler le 24\u202f678\u202f721', 'اتصل: 24\u202f678\u202f721')),
+        el('a', { href: 'https://wa.me/21624678721', target: '_blank', rel: 'noopener' }, 'WhatsApp')));
+    const bouton = el('button', { type: 'button', class: 'tc-burger', 'aria-label': T('Menu', 'القائمة'), 'aria-expanded': 'false', 'aria-controls': 'tc-mmenu' }, el('span', {}));
+    const ouvrir = (oui) => {
+      bouton.setAttribute('aria-expanded', String(oui)); panneau.hidden = !oui;
+      if (oui) panneau.style.top = Math.max(0, tete.getBoundingClientRect().bottom) + 'px';
+    };
+    bouton.addEventListener('click', () => ouvrir(panneau.hidden));
+    panneau.addEventListener('click', (e) => { if (e.target.closest('a')) ouvrir(false); });
+    doc.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panneau.hidden) { ouvrir(false); bouton.focus(); } });
+    doc.addEventListener('click', (e) => { if (!panneau.hidden && !panneau.contains(e.target) && !bouton.contains(e.target)) ouvrir(false); });
+    window.addEventListener('resize', () => { if (innerWidth > 900) ouvrir(false); });
+    zone.append(bouton);
+    doc.body.append(panneau);
+  }
   function boutonsRecherche() { doc.querySelectorAll('[data-ouvrir-recherche]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); ouvrirCalque(); })); }
 
   function demarrer() {
     doc.body.append(bulle);
     doc.querySelectorAll('[data-recherche-metier]').forEach(h => monterRecherche(h));
-    boutonsLangue(); boutonsRecherche(); barreMobile();
+    boutonsLangue(); boutonsRecherche(); barreMobile(); menuMobile();
     doc.querySelectorAll('[data-lancer-visite]').forEach(b => b.addEventListener('click', () => lancerVisite(doc.body.dataset.visite || location.pathname, true)));
   }
   window.TC = { monterRecherche, chercher, ouvrirRecherche: ouvrirCalque, lancerVisite, normaliser, AR };

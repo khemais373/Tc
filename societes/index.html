@@ -214,69 +214,35 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 <link rel="stylesheet" href="/commun/atelier-v9.css?v=21">
 <link rel="stylesheet" href="/commun/edition.css?v=21">
 <link rel="stylesheet" href="/commun/collection-v15.css?v=21">
-<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21c">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21d">
+<link rel="stylesheet" href="/commun/entete-unifie.css?v=21d">
+<meta name="description" content="Papeterie pour sociétés à Tunis : en-têtes, cartes de visite, enveloppes, carnets et chemises à rabat, avec les prix affichés et la commande en ligne.">
+<link rel="canonical" href="https://techniccompo.tn/societes/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technic Compo">
+<meta property="og:locale" content="fr_TN">
+<meta property="og:title" content="Catalogue papeterie société — Technic Compo">
+<meta property="og:description" content="Papeterie pour sociétés à Tunis : en-têtes, cartes de visite, enveloppes, carnets et chemises à rabat, avec les prix affichés et la commande en ligne.">
+<meta property="og:url" content="https://techniccompo.tn/societes/">
+<meta property="og:image" content="https://techniccompo.tn/images/partage/tarifs-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Catalogue papeterie société — Technic Compo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12151A">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/images/icone/favicon-32.png"><link rel="apple-touch-icon" href="/images/icone/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Catalogue papeterie société — Technic Compo", "url": "https://techniccompo.tn/societes/", "inLanguage": "fr-TN", "isPartOf": {"@type": "WebSite", "name": "Technic Compo", "url": "https://techniccompo.tn/"}, "publisher": {"@type": "Organization", "name": "Technic Compo SARL", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "telephone": "+21624678721"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://techniccompo.tn/"}, {"@type": "ListItem", "position": 2, "name": "Papeterie sociétés", "item": "https://techniccompo.tn/societes/"}]}, "description": "Papeterie pour sociétés à Tunis : en-têtes, cartes de visite, enveloppes, carnets et chemises à rabat, avec les prix affichés et la commande en ligne."}</script>
 </head>
 <body data-section="societes">
-<nav class="tcnav" style="--nv-bg:#131519;--nv-line:#22262C;--nv-ink:#F4F5F7;--nv-mut:#8B92A0">
-  <a class="home" href="/"><span class="bdg">TC</span> techniccompo.tn</a>
-  <a href="/metier/" data-aide="Trouvez les imprimés de votre métier">Métiers</a>
-  <a href="/medical/">Médical</a>
-  <a href="/medical/?espace=img">Imagerie</a>
-  <a href="/medical/?espace=labo">Laboratoires</a>
-  <a href="https://scandar.tn/" target="_blank" rel="noopener">Scandar</a>
-  <a href="/tarifs/">Tarifs</a>
-  <a href="/partenaires/">Partenaires</a>
-  <a class="tc-langue" data-langue href="/ar/" lang="ar" data-aide="Version arabe du site — النسخة العربية">ع عربي</a>
-</nav>
-
-<style>
-/* ====== CALAGE PRESSE — transition de page ====== */
-.tcload{position:fixed;inset:0;z-index:9999;background:var(--lo-bg);display:flex;align-items:center;
-  justify-content:center;transition:opacity .5s ease,visibility .5s}
-.tcload.done{opacity:0;visibility:hidden;pointer-events:none}
-.tcload .lpass{position:absolute;inset:0;transform:translateX(-102%);mix-blend-mode:var(--lo-blend);pointer-events:none}
-.tcload .lpass.c{background:var(--lo-a);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .05s forwards}
-.tcload .lpass.m{background:var(--lo-b);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .19s forwards}
-.tcload .lpass.y{background:var(--lo-c);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .33s forwards}
-.tcload .lpass.k{background:var(--lo-ink);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .47s forwards;mix-blend-mode:normal}
-@keyframes tclpass{0%{transform:translateX(-102%)}100%{transform:translateX(102%)}}
-.tcload .lcore{position:relative;text-align:center;z-index:2}
-.tcload .lbadge{position:relative;width:58px;height:58px;margin:0 auto 16px;background:var(--lo-ink);
-  color:var(--lo-bg);border-radius:16px;display:flex;align-items:center;justify-content:center;
-  font-family:'Instrument Sans',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em;overflow:hidden}
-.tcload .lbadge::after{content:'';position:absolute;bottom:0;left:0;right:0;height:6px;
-  background:linear-gradient(90deg,var(--lo-a) 33%,var(--lo-b) 33% 66%,var(--lo-c) 66%)}
-.tcload .lt{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.7rem;font-weight:600;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--lo-mut)}
-.tcload .ld{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.tcload .ld i{width:10px;height:10px;border-radius:2px;opacity:0;animation:tcldot .3s forwards}
-.tcload .ld i:nth-child(1){background:var(--lo-a);animation-delay:.12s}
-.tcload .ld i:nth-child(2){background:var(--lo-b);animation-delay:.26s}
-.tcload .ld i:nth-child(3){background:var(--lo-c);animation-delay:.40s}
-.tcload .ld i:nth-child(4){background:var(--lo-ink);animation-delay:.54s}
-@keyframes tcldot{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.tcload{display:none}}
-</style>
-<div class="tcload" id="tcload" aria-hidden="true"
-     style="--lo-bg:#0A0B0D;--lo-ink:#F4F5F7;--lo-mut:#6B727D;--lo-a:#22C8F5;--lo-b:#FF3D9A;--lo-c:#FFD400;--lo-blend:screen">
-  <span class="lpass c"></span><span class="lpass m"></span><span class="lpass y"></span><span class="lpass k"></span>
-  <div class="lcore">
-    <div class="lbadge">TC</div>
-    <div class="lt">Catalogue sociétés</div>
-    <div class="ld"><i></i><i></i><i></i><i></i></div>
+<div class="tete" role="banner"><div class="page">
+  <a class="logo" href="/"><span class="badge">TC</span>Technic <em>Compo</em></a>
+  <ul class="menu"><li><a href="/metier/">Métiers</a></li><li><a href="/conception/">Design studio</a></li><li><a href="/mini-site/">Mini-site</a></li><li><a href="/medical/">Médical</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/#contact">Contact</a></li></ul>
+  <div class="outils">
+    <button type="button" class="btn-loupe" data-ouvrir-recherche aria-label="Rechercher votre métier" data-aide="Trouvez les imprimés de votre métier (touche /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="langue" data-langue href="/ar/societes/" lang="ar" data-aide="Version arabe — النسخة العربية">عربي</a>
+    <a class="btn btn-ink btn-petit" href="/#envoyer-demande" data-aide="Un prix ferme sous 2 h, sans engagement">Demander un devis</a>
   </div>
-</div>
-<noscript><style>.tcload{display:none}</style></noscript>
-<script>
-(function(){
-  var l=document.getElementById('tcload'); if(!l) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ l.style.display='none'; return; }
-  setTimeout(function(){ l.classList.add('done'); }, 950);
-  setTimeout(function(){ l.style.display='none'; }, 1500);
-})();
-</script>
-
-
+</div></div>
 
 <div class="cmjn"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
 <div class="top"><div class="top-in">
@@ -398,7 +364,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
     <div class="f"><span class="lab">Façonnage</span><div class="pills" id="sKfac"></div>
       <div class="hint" id="hKfac"></div></div>
     <div class="f" id="boxNum"><span class="lab">Numéro de départ <em style="color:var(--mg);font-style:normal">obligatoire</em></span>
-      <input class="inp n" id="numDep" name="numero_depart" placeholder="0001" inputmode="numeric">
+      <input aria-label="0001" class="inp n" id="numDep" name="numero_depart" placeholder="0001" inputmode="numeric">
       <div class="hint">Le premier numéro imprimé sur votre carnet. Si vous continuez une série existante,
         reprenez le numéro qui suit votre dernier carnet utilisé.</div></div>
     <div class="sep"></div>
@@ -460,7 +426,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
       <div class="t1">Joindre logo, ancien modèle ou maquette</div>
       <div class="t2" id="dropLim">AI, PDF, EPS, PNG, JPG</div>
     </div>
-    <input type="file" id="file" name="fichiers" accept="image/*,application/pdf,.ai,.eps,.psd" multiple style="display:none">
+    <input aria-label="Fichiers" type="file" id="file" name="fichiers" accept="image/*,application/pdf,.ai,.eps,.psd" multiple style="display:none">
     <div id="thumbs"></div>
     <div class="hint" id="fileHint"></div>
   </div>
@@ -471,16 +437,16 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
     <div class="h2">Votre société</div>
     <div class="bar"><i style="background:var(--cy)"></i><i style="background:var(--yl)"></i><i style="background:var(--mg)"></i><i style="background:var(--ink)"></i></div>
     <div class="sep"></div>
-    <div class="f"><span class="lab">Raison sociale</span><input class="inp" name="societe" required></div>
-    <div class="f"><span class="lab">Matricule fiscal</span><input class="inp n" name="matricule" placeholder="0000000/X/A/M/000" required></div>
-    <div class="f"><span class="lab">Interlocuteur</span><input class="inp" name="contact" required></div>
+    <div class="f"><span class="lab">Raison sociale</span><input aria-label="Societe" class="inp" name="societe" required></div>
+    <div class="f"><span class="lab">Matricule fiscal</span><input aria-label="0000000/X/A/M/000" class="inp n" name="matricule" placeholder="0000000/X/A/M/000" required></div>
+    <div class="f"><span class="lab">Interlocuteur</span><input aria-label="Contact" class="inp" name="contact" required></div>
     <div class="f row">
-      <div><span class="lab">Téléphone</span><input class="inp n" name="telephone" inputmode="tel" required></div>
-      <div><span class="lab">Ville</span><input class="inp" name="ville" required></div>
+      <div><span class="lab">Téléphone</span><input aria-label="Telephone" class="inp n" name="telephone" inputmode="tel" required></div>
+      <div><span class="lab">Ville</span><input aria-label="Ville" class="inp" name="ville" required></div>
     </div>
-    <div class="f"><span class="lab">E-mail</span><input class="inp" type="email" name="email" required></div>
+    <div class="f"><span class="lab">E-mail</span><input aria-label="Email" class="inp" type="email" name="email" required></div>
     <div class="f" style="margin-bottom:0"><span class="lab">Remarques <em style="color:var(--ink-3);font-style:normal;font-weight:400">facultatif</em></span>
-      <textarea class="inp" name="remarques" placeholder="Plusieurs noms sur les cartes, texte à modifier, délai souhaité, adresse de livraison..."></textarea></div>
+      <textarea aria-label="Plusieurs noms sur les cartes, texte à modifier, délai souhaité, adresse de livraison..." class="inp" name="remarques" placeholder="Plusieurs noms sur les cartes, texte à modifier, délai souhaité, adresse de livraison..."></textarea></div>
   </div>
 
   <div class="card">
@@ -533,39 +499,39 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
       badges, étiquettes, ou un travail particulier : décrivez-le, nous chiffrons et vous répondons sous 2 heures ouvrées.</p>
 
     <div class="f"><span class="lab">Ce que vous voulez imprimer</span>
-      <input class="inp" name="travail" required placeholder="Affiche A2, dépliant 3 volets, autocollants…"></div>
+      <input aria-label="Affiche A2, dépliant 3 volets, autocollants…" class="inp" name="travail" required placeholder="Affiche A2, dépliant 3 volets, autocollants…"></div>
 
     <div class="row">
-      <div><span class="lab">Format ou dimensions</span><input class="inp" name="format" placeholder="A2, 21 × 10 cm…"></div>
-      <div><span class="lab">Quantité</span><input class="inp n" name="quantite" inputmode="numeric" required placeholder="500"></div>
+      <div><span class="lab">Format ou dimensions</span><input aria-label="A2, 21 × 10 cm…" class="inp" name="format" placeholder="A2, 21 × 10 cm…"></div>
+      <div><span class="lab">Quantité</span><input aria-label="500" class="inp n" name="quantite" inputmode="numeric" required placeholder="500"></div>
     </div>
 
     <div class="row" style="margin-top:12px">
-      <div><span class="lab">Impression</span><input class="inp" name="impression" placeholder="Quadri recto, 1 couleur R/V…"></div>
-      <div><span class="lab">Papier</span><input class="inp" name="papier" placeholder="Couché 135 g, offset 80 g…"></div>
+      <div><span class="lab">Impression</span><input aria-label="Quadri recto, 1 couleur R/V…" class="inp" name="impression" placeholder="Quadri recto, 1 couleur R/V…"></div>
+      <div><span class="lab">Papier</span><input aria-label="Couché 135 g, offset 80 g…" class="inp" name="papier" placeholder="Couché 135 g, offset 80 g…"></div>
     </div>
 
     <div class="f" style="margin-top:12px"><span class="lab">Délai souhaité</span>
-      <input class="inp" name="delai" placeholder="Sous 10 jours, pour le 30 du mois…"></div>
+      <input aria-label="Sous 10 jours, pour le 30 du mois…" class="inp" name="delai" placeholder="Sous 10 jours, pour le 30 du mois…"></div>
 
     <div class="f"><span class="lab">Précisions</span>
-      <textarea class="inp" name="precisions" rows="3" placeholder="Façonnage, pliage, vernis, numérotation, livraison… tout ce qui compte."></textarea></div>
+      <textarea aria-label="Façonnage, pliage, vernis, numérotation, livraison… tout ce qui compte." class="inp" name="precisions" rows="3" placeholder="Façonnage, pliage, vernis, numérotation, livraison… tout ce qui compte."></textarea></div>
 
     <div class="f"><span class="lab">Visuel ou maquette (facultatif)</span>
-      <input class="inp" type="file" id="devisFile" name="fichier_devis"
+      <input aria-label="Fichier devis" class="inp" type="file" id="devisFile" name="fichier_devis"
              accept="image/*,application/pdf,.ai,.eps,.psd" multiple>
       <div class="hint" style="margin-top:7px">8 Mo maximum. Au-delà, envoyez les fichiers sur WhatsApp.</div></div>
 
     <div class="sep"></div>
 
-    <div class="f"><span class="lab">Raison sociale</span><input class="inp" name="societe_devis" required></div>
-    <div class="f"><span class="lab">Interlocuteur</span><input class="inp" name="contact_devis" required></div>
+    <div class="f"><span class="lab">Raison sociale</span><input aria-label="Societe devis" class="inp" name="societe_devis" required></div>
+    <div class="f"><span class="lab">Interlocuteur</span><input aria-label="Contact devis" class="inp" name="contact_devis" required></div>
     <div class="row">
-      <div><span class="lab">Téléphone</span><input class="inp n" name="telephone_devis" inputmode="tel" required></div>
-      <div><span class="lab">Ville</span><input class="inp" name="ville_devis" required></div>
+      <div><span class="lab">Téléphone</span><input aria-label="Telephone devis" class="inp n" name="telephone_devis" inputmode="tel" required></div>
+      <div><span class="lab">Ville</span><input aria-label="Ville devis" class="inp" name="ville_devis" required></div>
     </div>
     <div class="f" style="margin-top:12px"><span class="lab">E-mail</span>
-      <input class="inp" type="email" name="email_devis" required></div>
+      <input aria-label="Email devis" class="inp" type="email" name="email_devis" required></div>
 
     <div class="ferr" id="derr"></div>
     <button class="go" id="dbtn" type="submit" style="width:100%;margin-top:16px">Demander le devis</button>
@@ -922,6 +888,6 @@ drawPacks(); paint(); paintCart();
 </script>
 <script src="/commun/pictos.js?v=21" defer></script>
 <script src="/commun/metiers.js?v=21" defer></script>
-<script src="/commun/site.js?v=21" defer></script>
+<script src="/commun/site.js?v=21d" defer></script>
 </body>
 </html>
