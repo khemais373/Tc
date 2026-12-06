@@ -29,7 +29,7 @@ const PRODUITS = {
     champs:['nom','fonction','societe','adresse','tel','site'], ar:['nom_ar','fonction_ar','societe_ar','adresse_ar'],
     quantites:() => [1000,2000,3000], prix:(e,q) => estEco(e) ? PRIX_ECO.ordonnances[q] : PRIX_ORDO_1C[q],
     note:(e) => 'A5, offset 80 g, en blocs de 100 collés en tête. ' + (e.encre === 'mono' ? 'Impression 1 couleur.' : 'Impression quadri.'),
-    quoi:(e) => `Certificats médicaux A5 bilingues, offset 80 g, blocs de 100 collés, ${e.encre === 'mono' ? '1 couleur' : 'quadri'} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
+    quoi:(e) => `Certificats médicaux A5, texte en ${e.champs.cert_langue === 'ar' ? 'arabe' : 'français'}, offset 80 g, blocs de 100 collés, ${e.encre === 'mono' ? '1 couleur' : 'quadri'} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="10" y="4" width="24" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="13" y="8" width="7" height="1.8" fill="#12151A"/><rect x="24" y="8" width="7" height="1.8" fill="#12151A"/><rect x="15" y="15" width="14" height="1.6" fill="#0D6E6E"/><rect x="13" y="20" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="20" width="8" height="1" fill="#9AA0A8"/><rect x="13" y="23.5" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="23.5" width="8" height="1" fill="#9AA0A8"/><rect x="13" y="27" width="8" height="1" fill="#9AA0A8"/><rect x="23" y="27" width="8" height="1" fill="#9AA0A8"/><circle cx="27" cy="33.5" r="2.6" fill="none" stroke="#0D6E6E" stroke-width="1.2"/></svg>'},
   fiches: {nom:'Fiches patients pliées 22 × 31', unite:'fiches', parUnite:' / fiche', designs:FICHES, duo:true, styles:STYLES, principal:'nom', bilingue:true,
     champs:['nom','fonction','societe','adresse','tel','site'], ar:['nom_ar','fonction_ar','societe_ar','adresse_ar'],
@@ -43,10 +43,10 @@ const PRODUITS = {
     note:(e) => `${fmtBloc(e)} (${BLOC_FMT[fmtBloc(e)].d}), offset 80 g, ${REGLES[e.regle] || 'lignes'}, blocs de ${e.feuilles || 50} feuilles collés en tête avec carton au dos, ${e.encre === 'mono' ? '1 couleur' : 'quadri'}.`,
     quoi:(e) => `Blocs-notes ${fmtBloc(e)}, ${REGLES[e.regle] || 'lignes'}, offset 80 g, ${e.feuilles || 50} feuilles par bloc, ${e.encre === 'mono' ? '1 couleur' : 'quadri'} · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="10" y="6" width="24" height="33" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="10" y="6" width="24" height="4" fill="#12151A"/><rect x="13" y="13" width="5" height="4" rx="1" fill="#0D6E6E"/><rect x="20" y="14" width="10" height="1.6" fill="#12151A"/><rect x="13" y="21" width="18" height="0.9" fill="#C8CCD2"/><rect x="13" y="25" width="18" height="0.9" fill="#C8CCD2"/><rect x="13" y="29" width="18" height="0.9" fill="#C8CCD2"/><rect x="13" y="33" width="18" height="0.9" fill="#C8CCD2"/></svg>'},
-  carnets: {nom:'Carnets autocopiants', unite:'carnets', parUnite:' / carnet', designs:CARNETS, principal:'societe', champs:['societe','activite','adresse','tel','email','mf'],
-    quantites:(e) => Object.keys(PRIX_CARNETS[e.format][e.plis]).map(Number), prix:(e,q) => { const u = PRIX_CARNETS[e.format][e.plis][q]; return Math.round((e.encreCarnet === 'noir' ? Math.max(u*0.9, ((PLANCHER_NOIR[e.format]||{})[e.plis]||{})[q] || 0) : u)*q*1000)/1000; },   // intérieur en noir : −10 %, sans passer sous 10 % de marge
-    note:(e) => 'Numérotés, perforés, agrafés · '+LIASSES[e.plis]+' liasses par carnet.',
-    quoi:(e) => `Carnets ${DOCS[e.doc]} ${e.format}, ${e.plis} feuillets, numérotés perforés, ${e.encreCarnet === 'noir' ? 'intérieur imprimé en noir (−10 %)' : 'intérieur en couleur'}${e.numero?' dès n° '+e.numero:''} · design « ${e.design.nom} »`,
+  carnets: {nom:'Carnets autocopiants', unite:'carnets', parUnite:' / carnet', designs:CARNETS, styles:STYLES, principal:'societe', champs:['societe','activite','adresse','tel','email','mf'],
+    quantites:() => QTE_CARNETS, prix:(e, q) => prixCarnet(e, q),   // grille du 6 déc. 2026 (option B), avec ou sans numéro au même prix
+    note:(e) => (e.numerotation === 'non' ? 'Sans numéro, perforés, agrafés · ' : 'Numérotés, perforés, agrafés · ') + (e.liasses || '50') + ' liasses par carnet · de 50 à 500 carnets.',
+    quoi:(e) => `Carnets ${DOCS[e.doc]} ${e.format}, ${e.plis} feuillets (${papiersCarnet(e).map(p => NOMS_FEUILLETS[p]).join(' / ')}), ${e.liasses || '50'} liasses par carnet, ${e.numerotation === 'non' ? 'sans numéro' : 'numérotés' + (e.numero ? ' dès n° ' + e.numero : '')}, perforés, agrafés, ${e.encreCarnet === 'noir' ? 'impression en noir' : 'impression en couleur'} · design « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="12" y="5" width="24" height="32" rx="2" fill="#F4E28A"/><rect x="10" y="7" width="24" height="32" rx="2" fill="#9CC8F0"/><rect x="8" y="9" width="24" height="32" rx="2" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="11" y="13" width="18" height="3.6" rx="1" fill="#0D6E6E"/><rect x="11" y="20" width="18" height="1.4" fill="#9AA0A8"/><rect x="11" y="24" width="18" height="1.4" fill="#9AA0A8"/><rect x="11" y="28" width="18" height="1.4" fill="#9AA0A8"/></svg>'},
 };
 /* ============ Imprimés de métier (hôtel, restauration, commerce, santé…) : même identité que l'en-tête du même numéro ============
@@ -692,7 +692,7 @@ function dessinBrut(prod, design, e, face){
   if (prod === 'blocs') { const [c,a0] = e.couleur.split('|'), fm = fmtBloc(e), F = BLOC_FMT[fm]; return {W:F.W, H:F.H, svg: design.pages[fm](f, c, e.encre === 'mono' ? c : a0, e.regle)}; }
   if (prod === 'fiches') { const [c,a0] = e.couleur.split('|'), a = e.encre === 'mono' ? c : a0, fc = (!face || face === 'recto') ? 'couverture' : face; return {W: fc === 'interieur' ? 2*FW : FW, H:FH, svg: faceFiche(design.cfg, fc, e.cols)(f, c, a)}; }
   if (prod === 'ordonnances' || prod === 'certificats') { const [c,a] = e.couleur.split('|'); return {W:OW, H:OH, svg: design.page(f, c, e.encre === 'mono' ? c : a)}; }
-  return carnetSvg(design, e.doc, e.format, f, e.encreCarnet === 'noir' ? '#000000' : e.couleur, e.numero);
+  return carnetSvg(design, e.doc, e.format, f, e.encreCarnet === 'noir' ? '#000000' : e.couleur, e.numerotation === 'non' ? null : e.numero);
 }
 const enSvg = (d, w) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${d.W} ${d.H}"${w?` width="${d.W*w}" height="${d.H*w}"`:''}>${d.svg}</svg>`;
 function noeud(d){ const b = document.createElement('div'); b.innerHTML = enSvg(d); return b.firstChild; }
@@ -706,10 +706,10 @@ const FICHES_PRODUIT = {
   enveloppes:{usage:'L’enveloppe assortie à votre papier à lettre.', l:[['Format','11 × 22 cm (DL), pour une feuille A4 pliée en 3'],['Papier','Enveloppe blanche 80 g, déjà fabriquée'],['Impression','Recto, 2 couleurs au plus ; rien n’est imprimé au bord'],['Quantité','À partir de 1 000']]},
   chemises:{usage:'La chemise qui range et présente vos documents, devis ou dossiers.', l:[['Format','A4 : 22 × 32 cm fermée, avec rabat intérieur'],['Papier','Carton 300 g'],['Impression','Quadri sur la face et le dos ; intérieur et rabat non imprimés'],['Finition','Pelliculage mat ou brillant, découpe, pliage et collage compris'],['Quantité','À partir de 1 000 chemises']]},
   ordonnances:{usage:'Vos ordonnances en français et en arabe, à votre nom.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Finition','Blocs de 100 feuilles collés en tête'],['Quantité','Par 1 000 (10 blocs)']]},
-  certificats:{usage:'Vos certificats médicaux en français et en arabe, avec le texte prêt à remplir.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Finition','Blocs de 100 feuilles collés en tête'],['Quantité','Par 1 000 (10 blocs)']]},
+  certificats:{usage:'Vos certificats médicaux : en-tête du modèle, texte en français ou en arabe au choix, prêt à remplir.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Finition','Blocs de 100 feuilles collés en tête'],['Quantité','Par 1 000 (10 blocs)']]},
   fiches:{usage:'Le dossier de suivi de chaque patient : la fiche se range dans votre classeur.', l:[['Format','44 × 31 cm ouverte, pliée en 22 × 31 cm'],['Pages','4 pages : face, dos et un grand tableau Date / Observations à l’intérieur'],['Papier','Couché mat 350 g (rainé et plié) ou 170 g (plié)'],['Impression','1 couleur ou quadri'],['Quantité','500, 1 000 ou 2 000 (quadri : 500 ou 1 000)']]},
   blocs:{usage:'Le bloc de prise de notes à votre nom, pour le bureau ou à offrir.', l:[['Format','A4, A5 ou A6'],['Pages','50 ou 100 feuilles par bloc, avec lignes, pointillés ou page libre'],['Papier','Offset blanc 80 g, carton gris au dos'],['Impression','1 couleur ou quadri'],['Finition','Collé en tête'],['Quantité','À partir de 50 blocs']]},
-  carnets:{usage:'Factures, bons de livraison, reçus… en plusieurs exemplaires, sans carbone.', l:[['Format','A4, A5 ou A6'],['Pages','2 feuillets (50 liasses), 3 ou 4 feuillets (25 liasses) par carnet'],['Papier','Autocopiant : original blanc, copies jaune, bleue, verte selon le nombre de feuillets'],['Impression','En-tête en couleur ; intérieur en noir possible (−10 %)'],['Finition','Numérotés, perforés, agrafés'],['Quantité','À partir de 50 carnets']]},
+  carnets:{usage:'Factures, bons de livraison, reçus… en plusieurs exemplaires, sans carbone.', l:[['Format','A4, A5 ou A6'],['Pages','2, 3 ou 4 feuillets ; 25 ou 50 liasses par carnet'],['Papier','Autocopiant : 1er feuillet blanc, dernier jaune ; au milieu vert, bleu ou rose au choix'],['Impression','En couleur, ou tout en noir'],['Finition','Avec ou sans numéro, perforés, agrafés'],['Quantité','De 50 à 500 carnets']]},
   pochettes:{usage:'La pochette qui protège les films, CD et comptes rendus de vos patients.', l:[['Formats','22,9 × 32,4 · 25 × 35 · 30 × 40 cm, ou pochette patient A3 en carton'],['Papier','Pochette blanche déjà fabriquée'],['Impression','Recto ; rien n’est imprimé au bord'],['Quantité','Par 1 000 (pochette A3 : par 500)']]},
   bandes:{usage:'La bande « désinfecté » posée sur l’abattant des toilettes de vos chambres.', l:[['Format','30 × 5 cm'],['Papier','Offset blanc 80 g'],['Impression','1 couleur'],['Quantité','À partir de 1 000 bandes']]},
   portecartes:{usage:'L’étui de la carte-clé remis au client à l’arrivée, avec le numéro de chambre.', l:[['Format','18 × 6 cm ouvert, plié en 9 × 6 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto'],['Finition','Rainé et plié'],['Quantité','À partir de 500']]},
@@ -978,7 +978,7 @@ const initialPocketFormat=new URLSearchParams(location.search).get('format');
 function ouvrirStudio(design, couleur, met, shared){
   dernierModele = design.id;
   const prod = produit, P = PRODUITS[prod]; lienPage(design);
-  const e = {design, metier:met, couleur, verso:'assorti', sens: prod === 'cartes' ? sens : 'h', doc, format:'A5', plis:'2', encreCarnet:'couleur', numero:'', quantite:null, champs:memo.champs, logo:memo.logo, extras:{}};
+  const e = {design, metier:met, couleur, verso:'assorti', sens: prod === 'cartes' ? sens : 'h', doc, format:'A5', plis:'2', liasses:'50', pap1:'bleu', pap2:'vert', numerotation:'oui', encreCarnet:'couleur', numero:'', quantite:null, champs:memo.champs, logo:memo.logo, extras:{}};
   if (prod === 'chemises') { e.format = 'A4'; e.pellic = 'mat'; e.fond = 'couleur'; }
   if (MEDICAL.includes(prod)) e.encre = 'quadri';
   if (design.style === 'eco') { e.encre = 'mono'; if (!e.couleur.includes('|') || !ECO_COULEURS.includes(e.couleur.split('|')[0])) e.couleur = ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; if (prod === 'cartes') e.verso = 'blanc'; }
@@ -1037,13 +1037,17 @@ function ouvrirStudio(design, couleur, met, shared){
       onclick:()=>{ ECO[cle] = k; r(); sauverMemo(); rendu(); rendreAutres(); majEtapes(); }}, cle === 'ar' ? 'الياسمين' : l, el('small',{style:'font-family:inherit'}, cle === 'ar' ? l : 'Aa 123')))); r(); return box; };
   window.rerendreStudio = () => { rendu(); rendreAutres(); };
   const texteCertificat = () => {
+    /* 6 déc. 2026 : le texte du certificat est dans UNE seule langue — français par défaut, arabe au choix. L'en-tête ne change pas. */
     const box = el('div');
-    const zone = (cle, lib, def, attrs) => { const t = el('textarea',{rows:6, ...attrs, placeholder:'Laissez vide pour ne pas écrire dans cette langue', oninput:(ev)=>{ e.champs[cle] = ev.target.value; rendu(); majEtapes(); }}); t.value = e.champs[cle] || ''; return el('label',{class:'champ large'}, el('span',{}, lib), t); };
-    const r = () => { const libre = e.champs.cert_mode === 'libre';
+    const r = () => { const libre = e.champs.cert_mode === 'libre', enAr = e.champs.cert_langue === 'ar', cle = enAr ? 'cert_ar' : 'cert_fr';
+      const zone = el('textarea',{rows:7, ...(enAr ? {dir:'rtl', lang:'ar'} : {}), oninput:(ev)=>{ e.champs[cle] = ev.target.value; rendu(); majEtapes(); }}); zone.value = e.champs[cle] || '';
       box.replaceChildren(
-        el('div',{class:'choix'}, ...[['modele','Texte proposé','Français et arabe, à compléter à la main'],['libre','Mon texte','Je l’écris moi-même, comme dans Word']].map(([v,l,d]) => el('button',{type:'button','aria-pressed':String((e.champs.cert_mode || 'modele') === v), onclick:()=>{ e.champs.cert_mode = v; if (v === 'libre' && !(e.champs.cert_fr || '').trim() && !(e.champs.cert_ar || '').trim()) { e.champs.cert_fr = CERT_FR_DEF; e.champs.cert_ar = CERT_AR_DEF; } r(); rendu(); majEtapes(); }}, l, el('small',{}, d)))),
-        libre ? el('div',{class:'champs', style:'margin-top:12px'}, zone('cert_fr', 'Texte en français', CERT_FR_DEF, {}), zone('cert_ar', 'Texte en arabe', CERT_AR_DEF, {dir:'rtl', lang:'ar'})) : null,
-        el('p',{class:'note'}, libre ? 'Écrivez en français, en arabe ou dans les deux langues. Une seule langue occupe toute la largeur de la page. Les points (.....) laissent la place pour écrire à la main.' : 'Le texte bilingue habituel, avec les lignes à compléter à la main.')); };
+        el('p',{class:'etiquette'}, 'Langue du texte'),
+        el('div',{class:'choix'}, ...[['fr','Français','Le plus courant'],['ar','Arabe','عربية']].map(([v,l,d]) => el('button',{type:'button','aria-pressed':String((enAr ? 'ar' : 'fr') === v), onclick:()=>{ e.champs.cert_langue = v; if (e.champs.cert_mode === 'libre') { const k2 = v === 'ar' ? 'cert_ar' : 'cert_fr'; if (!(e.champs[k2] || '').trim()) e.champs[k2] = v === 'ar' ? CERT_AR_DEF : CERT_FR_DEF; } r(); rendu(); majEtapes(); }}, l, el('small',{}, d)))),
+        el('p',{class:'etiquette'}, 'Texte'),
+        el('div',{class:'choix'}, ...[['modele','Texte proposé','À compléter à la main'],['libre','Mon texte','Je l’écris moi-même, comme dans Word']].map(([v,l,d]) => el('button',{type:'button','aria-pressed':String((e.champs.cert_mode || 'modele') === v), onclick:()=>{ e.champs.cert_mode = v; if (v === 'libre' && !(e.champs[cle] || '').trim()) e.champs[cle] = enAr ? CERT_AR_DEF : CERT_FR_DEF; r(); rendu(); majEtapes(); }}, l, el('small',{}, d)))),
+        libre ? el('div',{class:'champs', style:'margin-top:12px'}, el('label',{class:'champ large'}, el('span',{}, enAr ? 'Texte en arabe' : 'Texte en français'), zone)) : null,
+        el('p',{class:'note'}, libre ? 'Le texte occupe toute la largeur de la page. Les points (.....) laissent la place pour écrire à la main. L’en-tête reste celui du modèle.' : 'Le texte habituel, avec les lignes à compléter à la main. L’en-tête reste celui du modèle.')); };
     r(); return box; };
   const memeStyle = () => P.styles ? P.designs.filter(d => d.style===e.design.style) : P.designs;
   const rendreAutres = () => { autres.hidden = true; };
@@ -1165,7 +1169,7 @@ function ouvrirStudio(design, couleur, met, shared){
       choix([[350,'Couché mat 350 g','Rainée et pliée'],[170,'Couché mat 170 g','Pliée']], 'papier', () => { rendreQte(); rendreExtras(); }),
       el('div',{style:'height:10px'}), (estEco(e) ? el('p',{class:'note'}, 'Pack médical éco : impression 1 couleur, dans l’encre choisie.') : choix([['quadri','Quadri','Toutes les couleurs du modèle'],['mono','1 couleur','La couleur principale seule']], 'encre', () => { rendreQte(); rendreExtras(); })),
       el('p',{class:'note'}, 'Format ouvert 44 × 31 cm, plié en 22 × 31 cm, sans rabat. 4 pages imprimées : la face (page 1), le grand tableau à l’intérieur (pages 2 et 3) et le dos (page 4).')]}] : []),
-    ...(prod === 'certificats' ? [{t:'Texte du certificat', resume:()=> e.champs.cert_mode === 'libre' ? 'Mon texte' : 'Texte proposé', corps:()=>[ texteCertificat() ]}] : []),
+    ...(prod === 'certificats' ? [{t:'Texte du certificat', resume:()=> (e.champs.cert_langue === 'ar' ? 'Arabe' : 'Français') + ' · ' + (e.champs.cert_mode === 'libre' ? 'Mon texte' : 'Texte proposé'), corps:()=>[ texteCertificat() ]}] : []),
     ...(prod === 'fiches' ? [{t:'Tableau des pages 2 et 3', resume:()=> e.cols.map(k => k.fr || k.ar || '…').join(' · '), corps:()=>[ tableauCols ]}] : []),
     ...(MEDICAL.includes(prod) && prod !== 'fiches' ? [{t:'Impression', resume:()=> 'A5 · ' + (e.encre === 'mono' ? '1 couleur' : 'quadri'), corps:()=>[
       (estEco(e) ? el('p',{class:'note'}, 'Pack médical éco : impression 1 couleur, dans l’encre choisie.') : choix([['quadri','Quadri','Toutes les couleurs du modèle'],['mono','1 couleur','La couleur principale seule']], 'encre', () => { rendreQte(); rendreExtras(); })),
@@ -1174,12 +1178,25 @@ function ouvrirStudio(design, couleur, met, shared){
       choix([['couleur','Couverture en couleur'],['blanc','Couverture sur fond blanc']], 'fond'),
       el('div',{style:'height:10px'}), choix([['mat','Pelliculage mat'],['brillant','Pelliculage brillant']], 'pellic', () => { rendreQte(); rendreExtras(); }),
       el('p',{class:'note'}, 'Format A4 : fermée 22 × 32 cm. Carton 300 g, impression quadri, pelliculage compris, découpe, pliage et collage compris. Seuls la face et le dos sont imprimés, l\'intérieur et le rabat restent blancs.')]}] : []),
-    ...(prod === 'carnets' ? [{t:'Document', resume:()=> DOCS[e.doc]+' · '+e.format+' · '+e.plis+' feuillets'+(e.encreCarnet === 'noir' ? ' · en noir' : ''), corps:()=>[
+    ...(prod === 'carnets' ? [{t:'Document', resume:()=> DOCS[e.doc]+' · '+e.format+' · '+e.plis+' feuillets · '+(e.liasses || '50')+' liasses'+(e.encreCarnet === 'noir' ? ' · en noir' : '')+(e.numerotation === 'non' ? ' · sans numéro' : ''), corps:()=>{
+      const pile = el('div',{class:'pile-feuillets', 'aria-hidden':'true'});
+      const majPile = () => { const P2 = papiersCarnet(e); pile.replaceChildren(...P2.map((p, i) => el('span',{style:`background:${COULEURS_FEUILLETS[p]};z-index:${9-i};transform:translate(${i*7}px,${i*5}px)`, title:NOMS_FEUILLETS[p]}))); };
+      const milieux = el('div',{});
+      const COUL = [['vert','Vert'],['bleu','Bleu'],['rose','Rose']];
+      const majMilieux = () => { const n = +e.plis; milieux.replaceChildren(...(n < 3 ? [] : [el('p',{class:'etiquette'}, n === 3 ? 'Couleur du feuillet du milieu' : 'Couleur du 2e feuillet'), choix(COUL, 'pap1', majPile)]),
+        ...(n < 4 ? [] : [el('p',{class:'etiquette'}, 'Couleur du 3e feuillet'), choix(COUL, 'pap2', majPile)])); majPile(); };
+      const champNum = el('label',{class:'champ', style:'margin-top:10px'}, el('span',{},'N° de départ'), el('input',{inputmode:'numeric', placeholder:'0001', value:e.numero, oninput:(ev)=>{ e.numero = ev.target.value.replace(/\D/g, '').slice(0, 6); rendu(); }}));
+      champNum.hidden = e.numerotation === 'non';
+      majMilieux();
+      return [
       choix((tousProduits ? Object.keys(DOCS) : docsUtiles(e.metier)).concat(docsUtiles(e.metier).includes(e.doc) || tousProduits ? [] : [e.doc]).map(v => [v, DOCS[v]]), 'doc'),
-      el('div',{style:'height:10px'}), choix([['A5','A5'],['A4','A4'],['A6','A6']], 'format', rendreQte),
-      el('div',{style:'height:10px'}), choix([['2','2 feuillets'],['3','3 feuillets'],['4','4 feuillets']], 'plis', rendreQte),
-      el('div',{style:'height:10px'}), choix([['couleur','Intérieur en couleur'],['noir','Intérieur en noir · −10 %']], 'encreCarnet', () => { rendreQte(); rendu(); }),
-      el('label',{class:'champ', style:'margin-top:10px'}, el('span',{},'N° de départ'), el('input',{inputmode:'numeric', placeholder:'0001', value:e.numero, oninput:(ev)=>{ e.numero=ev.target.value; rendu(); }}))]}] : []),
+      el('p',{class:'etiquette'}, 'Format'), choix([['A5','A5'],['A4','A4'],['A6','A6']], 'format', rendreQte),
+      el('p',{class:'etiquette'}, 'Nombre de feuillets'), choix([['2','2 feuillets'],['3','3 feuillets'],['4','4 feuillets']], 'plis', () => { majMilieux(); rendreQte(); }),
+      el('p',{class:'etiquette'}, 'Liasses par carnet'), choix([['25','25 liasses'],['50','50 liasses']], 'liasses', rendreQte),
+      el('p',{class:'etiquette'}, 'Couleurs des feuillets'), el('div',{class:'feuillets-ligne'}, pile, el('p',{class:'note', style:'margin:0'}, 'Le 1er feuillet (l’original) est toujours blanc et le dernier toujours jaune.')), milieux,
+      el('p',{class:'etiquette'}, 'Impression'), choix([['couleur','Impression en couleur'],['noir','Impression en noir']], 'encreCarnet', () => { rendreQte(); rendu(); }),
+      el('p',{class:'etiquette'}, 'Numérotation'), choix([['oui','Avec numéro'],['non','Sans numéro']], 'numerotation', () => { champNum.hidden = e.numerotation === 'non'; rendu(); }),
+      champNum]; }}] : []),
     ...(P.imp && (IMPS[prod].options || P.numerote) ? [{t:'Format et options', resume:()=> [...(IMPS[prod].options || []).map(o => ((o.choix.find(x => x[0] === e[o.cle]) || [])[1] || '')), P.numerote && e.numero ? 'dès n° ' + e.numero : ''].filter(Boolean).join(' · '), corps:()=>[
       ...(IMPS[prod].options || []).flatMap((o, i) => [i ? el('div',{style:'height:10px'}) : null, el('p',{class:'etiquette'}, o.titre), choix(o.choix, o.cle, () => { rendreQte(); rendreExtras(); })]),
       P.numerote ? el('label',{class:'champ', style:'margin-top:10px'}, el('span',{},'N° de départ'), el('input',{inputmode:'numeric', placeholder:'0001', value:e.numero, oninput:(ev)=>{ e.numero = ev.target.value.replace(/\D/g, '').slice(0, 6); rendu(); majEtapes(); }})) : null,
@@ -1504,7 +1521,8 @@ function formulaire(prod, e){
     const devisTxt = T.devis ? ' (+ articles sur devis)' : '';
     const quoi = [P.quoi(e) + typoResume() + (e.quantite ? ' · ' + nb(e.quantite) + ' ' + P.unite : '')].concat(Object.entries(e.extras).filter(([,x]) => x.actif).map(([k,x]) => PRODUITS[k].quoi({...e, design:assorti(k, e.design), verso:'assorti', format:'A4', pellic:'mat'}) + ' · ' + nb(x.q) + ' ' + PRODUITS[k].unite)).join('\n') + (T.pack ? '\nPack identité appliqué' : '');
     const lesTextes = P.champs.concat(prod==='cartes' && e.verso==='arabe' ? ['nom_ar','fonction_ar','societe_ar','adresse_ar'] : []).concat(P.ar && (e.design.bilingue || P.bilingue) ? P.ar : []).map(c => `${CHAMPS[c]} : ${(e.champs[c]||'').trim() || '(exemple non remplacé : '+(f[c]||'')+')'}`).join('\n');
-    const texteCert = (prod === 'certificats' || e.extras.certificats?.actif) && e.champs.cert_mode === 'libre' ? `\n\nTEXTE DU CERTIFICAT (écrit par le client)\nFrançais :\n${(e.champs.cert_fr || '').trim() || '(aucun)'}\nArabe :\n${(e.champs.cert_ar || '').trim() || '(aucun)'}` : '';
+    const certOn = prod === 'certificats' || e.extras.certificats?.actif, enArC = e.champs.cert_langue === 'ar';
+    const texteCert = certOn ? `\n\nCERTIFICAT MÉDICAL — texte en ${enArC ? 'ARABE' : 'FRANÇAIS'} (une seule langue ; en-tête du modèle inchangé)` + (e.champs.cert_mode === 'libre' ? `\nTexte écrit par le client :\n${((enArC ? e.champs.cert_ar : e.champs.cert_fr) || '').trim() || '(aucun)'}` : '\nTexte proposé, à compléter à la main') : '';
     const quand = new Date().toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'});
     zone.querySelectorAll('button').forEach(b => b.disabled = true);
     msg.classList.add('attente'); msg.textContent = auDesigner ? 'Envoi en cours…' : 'Préparation de vos fichiers et de votre devis…';

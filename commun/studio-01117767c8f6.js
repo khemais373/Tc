@@ -2,14 +2,15 @@
 const EMAIL = 'hello@techniccompo.tn';
 /* ============ Prix HT (grille sociétés Technic Compo) ============ */
 const PRIX_CARTES = {1000:168, 2000:309, 3000:428, 5000:665};   // quadri pelliculées, même prix en recto seul ou recto-verso (décision du 29/11/2026)
-const PRIX_CARNETS = {   // prix d'un carnet, numéroté et perforé (révisé le 29/11/2026 : 25 % de marge minimum)
-  A5:{2:{50:6,100:4,200:3.69,300:3.499,500:3.446,1000:3.408,2000:3.389}, 3:{50:6,100:3.866,200:3.567,300:3.364,500:3.161,1000:3.016,2000:2.9}, 4:{50:6,100:4.932,200:4.551,300:4.292,500:4.033,1000:3.848,2000:3.7}},
-  A4:{2:{50:10,100:6.798,200:6.382,300:6.319,500:6.268,1000:6.23,2000:6.211}, 3:{50:10,100:6.532,200:6.027,300:5.684,500:5.341,1000:5.096,2000:4.9}, 4:{50:10,100:6.998,200:6.458,300:6.254,500:6.171,1000:6.111,2000:6.082}},
-  A6:{2:{50:3.881,100:2.427,200:2.16,300:2.087,500:2.036,1000:1.997,2000:1.978}, 3:{50:4.085,100:2.411,200:2.087,300:1.925,500:1.768,1000:1.662,2000:1.584}, 4:{50:4.004,100:3.013,200:2.61,300:2.409,500:2.213,1000:2.081,2000:1.984}}
-};
-// Intérieur en noir : −10 %, mais jamais sous 25 % de marge (coût de revient de l'outil de devis ÷ 0,75)
-const PLANCHER_NOIR = {A5: {2: {100: 3.754, 200: 3.558, 300: 3.499, 500: 3.446, 1000: 3.408, 2000: 3.389}}, A4: {2: {100: 6.568, 200: 6.382, 300: 6.319, 500: 6.268, 1000: 6.23, 2000: 6.211}, 3: {1000: 4.663, 2000: 4.64}, 4: {100: 6.653, 200: 6.345, 300: 6.254, 500: 6.171, 1000: 6.111, 2000: 6.082}}, A6: {2: {100: 2.342, 200: 2.151, 300: 2.087, 500: 2.036, 1000: 1.997, 2000: 1.978}, 3: {2000: 1.445}, 4: {2000: 1.81}}};
-const LIASSES = {2:50, 3:25, 4:25};
+/* Carnets autocopiants — prix HT d'un carnet (6 déc. 2026, option B : coût de revient × 1,40 à 50 et 100, × 1,37 à 200, × 1,34 à 500).
+   [format][feuillets][liasses][couleur|noir][quantité]. Avec ou sans numéro : même prix. Grille complète : outils/carnets/grille_B.json */
+const GRILLE_CARNETS = {"A6":{"2":{"25":{"couleur":{"50":3.236,"100":2.167,"200":1.594,"500":1.252},"noir":{"50":1.759,"100":1.349,"200":1.119,"500":0.978}},"50":{"couleur":{"50":4.333,"100":3.258,"200":2.667,"500":2.303},"noir":{"50":2.697,"100":2.286,"200":2.041,"500":1.881}}},"3":{"25":{"couleur":{"50":3.847,"100":2.659,"200":2.019,"500":1.635},"noir":{"50":2.37,"100":1.842,"200":1.543,"500":1.361}},"50":{"couleur":{"50":5.319,"100":4.126,"200":3.461,"500":3.047},"noir":{"50":3.683,"100":3.154,"200":2.835,"500":2.625}}},"4":{"25":{"couleur":{"50":4.457,"100":3.152,"200":2.443,"500":2.017},"noir":{"50":2.981,"100":2.334,"200":1.968,"500":1.743}},"50":{"couleur":{"50":6.305,"100":4.994,"200":4.255,"500":3.791},"noir":{"50":4.669,"100":4.022,"200":3.629,"500":3.369}}}},"A5":{"2":{"25":{"couleur":{"50":4.132,"100":3.057,"200":2.47,"500":2.111},"noir":{"50":2.496,"100":2.085,"200":1.844,"500":1.688}},"50":{"couleur":{"50":6.113,"100":5.049,"200":4.414,"500":4.016},"noir":{"50":4.17,"100":3.769,"200":3.487,"500":3.298}}},"3":{"25":{"couleur":{"50":5.118,"100":3.924,"200":3.264,"500":2.854},"noir":{"50":3.482,"100":2.953,"200":2.638,"500":2.432}},"50":{"couleur":{"50":7.849,"100":6.671,"200":5.944,"500":5.482},"noir":{"50":5.906,"100":5.391,"200":5.017,"500":4.763}}},"4":{"25":{"couleur":{"50":6.103,"100":4.792,"200":4.058,"500":3.598},"noir":{"50":4.467,"100":3.821,"200":3.432,"500":3.176}},"50":{"couleur":{"50":9.585,"100":8.294,"200":7.474,"500":6.947},"noir":{"50":7.642,"100":7.014,"200":6.547,"500":6.229}}}},"A4":{"2":{"25":{"couleur":{"50":5.912,"100":4.847,"200":4.217,"500":3.823},"noir":{"50":3.969,"100":3.567,"200":3.29,"500":3.105}},"50":{"couleur":{"50":9.694,"100":8.619,"200":7.919,"500":7.442},"noir":{"50":7.135,"100":6.724,"200":6.388,"500":6.134}}},"3":{"25":{"couleur":{"50":7.647,"100":6.47,"200":5.747,"500":5.289},"noir":{"50":5.705,"100":5.19,"200":4.82,"500":4.571}},"50":{"couleur":{"50":12.939,"100":11.746,"200":10.926,"500":10.351},"noir":{"50":10.38,"100":9.851,"200":9.395,"500":9.043}}},"4":{"25":{"couleur":{"50":9.383,"100":8.092,"200":7.277,"500":6.754},"noir":{"50":7.44,"100":6.812,"200":6.35,"500":6.036}},"50":{"couleur":{"50":16.184,"100":14.873,"200":13.933,"500":13.26},"noir":{"50":13.625,"100":12.978,"200":12.402,"500":11.952}}}}};
+const QTE_CARNETS = [50, 100, 200, 500];
+const COULEURS_FEUILLETS = {blanc:'#FFFFFF', jaune:'#F6E27C', vert:'#BFE3B4', bleu:'#AECDEF', rose:'#F5C2D4'};
+const NOMS_FEUILLETS = {blanc:'blanc', jaune:'jaune', vert:'vert', bleu:'bleu', rose:'rose'};
+/* Le blanc est toujours le 1er feuillet (original), le jaune toujours le dernier ; au milieu : vert, bleu ou rose au choix */
+const papiersCarnet = (e) => { const n = +e.plis || 2, mil = [e.pap1 || 'bleu', e.pap2 || 'vert'].slice(0, Math.max(0, n - 2)); return ['blanc', ...mil, 'jaune']; };
+const prixCarnet = (e, q) => { const L = ((((GRILLE_CARNETS[e.format] || {})[e.plis] || {})[e.liasses || '50'] || {})[e.encreCarnet === 'noir' ? 'noir' : 'couleur'] || {}); return L[q] == null ? null : Math.round(L[q] * q * 1000) / 1000; };
 
 /* ============ Base de données : métiers (thèmes) ============
    couleur : teinte conseillée · picto : logo provisoire · exemple : textes d'exemple du métier */
@@ -4499,29 +4500,26 @@ function pageOrdonnance(cfg, doc) {
     s += tc(PW/2, yR + 25, cert ? 'CERTIFICAT MÉDICAL' : 'ORDONNANCE', 5.4, {ff, w:600, anchor:'middle', fill:c, ls:cert ? 1.6 : 2.2})
       + ar(PW/2, yR + 33, cert ? 'شهادة طبية' : 'وصفة طبية', 5.4, {ffa, anchor:'middle', fill:aT});
     if (!cert) s += tc(x0, yR + 46, 'Nom et prénom', 3.4, {fill:'#444'}) + pts(x0 + 25*ECH_TEXTE, x1 - 25*ECH_TEXTE, yR + 46.4) + ar(x1, yR + 46, 'الاسم واللقب', 4, {fill:'#444', ffa});
-    else if (f.cert_mode === 'libre' && ((f.cert_fr || '').trim() || (f.cert_ar || '').trim())) {
-      /* Texte écrit par le médecin : français à gauche, arabe à droite ; une seule langue = toute la largeur */
-      const fr = (f.cert_fr || '').trim(), arb = (f.cert_ar || '').trim(), deux = fr && arb, mil = (x0 + x1) / 2, yT = yR + 50, lh = 6.4;
-      const lFr = coupeLignes(fr, Math.floor((deux ? mil - 5 - x0 : x1 - x0) / 1.55)), lAr = coupeLignes(arb, Math.floor((deux ? x1 - mil - 5 : x1 - x0) / 1.75));
-      const yMax = PH - 44 - z.b, n = Math.min(Math.max(lFr.length, lAr.length), Math.floor((yMax - 18 - yT) / lh) + 1);
-      lFr.slice(0, n).forEach((t, i) => { s += tc(x0, yT + i * lh, t, 3.6, {fill:'#222'}); });
-      lAr.slice(0, n).forEach((t, i) => { s += ar(x1, yT + i * lh, t, 4.1, {fill:'#222', ffa}); });
-      if (deux) s += `<rect x="${mil - 0.15}" y="${yT - 6}" width="0.3" height="${n * lh + 2}" fill="${c}" fill-opacity=".18"/>`;
+    else if (f.cert_mode === 'libre' && (f.cert_langue === 'ar' ? (f.cert_ar || '').trim() : (f.cert_fr || '').trim())) {
+      /* Texte écrit par le médecin, dans UNE seule langue (6 déc. 2026) : toute la largeur de la page */
+      const enAr = f.cert_langue === 'ar', texte = (enAr ? f.cert_ar : f.cert_fr).trim(), yT = yR + 50, lh = 6.4;
+      const L = coupeLignes(texte, Math.floor((x1 - x0) / (enAr ? 1.75 : 1.55)));
+      const yMax = PH - 44 - z.b, n = Math.min(L.length, Math.floor((yMax - 18 - yT) / lh) + 1);
+      L.slice(0, n).forEach((l, i) => { s += enAr ? ar(x1, yT + i * lh, l, 4.1, {fill:'#222', ffa}) : tc(x0, yT + i * lh, l, 3.6, {fill:'#222'}); });
       const yS = Math.min(yMax, yT + n * lh + 12);
-      s += (fr || !arb ? tc(x0, yS, 'Signature et cachet', 3.2, {fill:aT, it:true}) : '') + (arb || !fr ? ar(x1, yS, 'الإمضاء والختم', 3.8, {fill:aT, ffa}) : '');
+      s += enAr ? ar(x1, yS, 'الإمضاء والختم', 3.8, {fill:aT, ffa}) : tc(x0, yS, 'Signature et cachet', 3.2, {fill:aT, it:true});
     }
     else {
-      /* Texte du certificat : français dans la colonne de gauche, arabe dans celle de droite, lignes à compléter */
-      const mil = (x0 + x1) / 2, xg = mil - 5, xd = mil + 5, pas = 11, yT = yR + 50;
-      const FR = [['Je soussigné(e), Docteur', 1], ['certifie avoir examiné ce jour', 0], ['M. / Mme', 1], ['et que son état de santé nécessite', 0], ['un repos de', 1, 'jours'], ['à compter du', 1], ['Certificat délivré pour servir', 0], ['et valoir ce que de droit.', 0]];
-      const AR = [['أنا الممضي(ة) أسفله، الدكتور(ة)', 1], ['أشهد أنني فحصت اليوم', 0], ['السيد(ة)', 1], ['وأن حالته الصحية تستوجب', 0], ['راحة لمدة', 1, 'أيام'], ['ابتداء من', 1], ['سلمت هذه الشهادة للإدلاء بها', 0], ['عند الحاجة.', 0]];
-      FR.forEach(([t, l, fin], i) => { const y = yT + i * pas, w = t.length * 1.85 + 1;
-        s += tc(x0, y, t, 3.4, {fill:'#333'}) + (l ? pts(x0 + w + 1.5, xg - (fin ? 9 : 0), y + 0.4) + (fin ? tc(xg, y, fin, 3.4, {fill:'#333', anchor:'end'}) : '') : ''); });
-      AR.forEach(([t, l, fin], i) => { const y = yT + i * pas, w = t.length * 1.72 + 2;
-        s += ar(x1, y, t, 4, {fill:'#333', ffa}) + (l ? pts(xd + (fin ? 9 : 0), x1 - w - 1.5, y + 0.4) + (fin ? ar(xd, y, fin, 4, {fill:'#333', ffa, anchor:'start'}) : '') : ''); });
-      s += `<rect x="${mil - 0.15}" y="${yT - 6}" width="0.3" height="${FR.length * pas}" fill="${c}" fill-opacity=".18"/>`;
-      const yS = yT + FR.length * pas + 14;
-      s += tc(x0, yS, 'Signature et cachet', 3.2, {fill:aT, it:true}) + ar(x1, yS, 'الإمضاء والختم', 3.8, {fill:aT, ffa});
+      /* Texte proposé, dans UNE seule langue (français par défaut, arabe au choix), lignes à compléter sur toute la largeur */
+      const enAr = f.cert_langue === 'ar', pas = 11, yT = yR + 50;
+      const FR = [['Je soussigné(e), Docteur', 1], ['certifie avoir examiné ce jour M. / Mme', 1], ['et que son état de santé nécessite un repos de', 1, 'jours'], ['à compter du', 1], ['Certificat délivré pour servir et valoir ce que de droit.', 0]];
+      const AR = [['أنا الممضي(ة) أسفله، الدكتور(ة)', 1], ['أشهد أنني فحصت اليوم السيد(ة)', 1], ['وأن حالته الصحية تستوجب راحة لمدة', 1, 'أيام'], ['ابتداء من', 1], ['سلمت هذه الشهادة للإدلاء بها عند الحاجة.', 0]];
+      if (!enAr) FR.forEach(([t, l, fin], i) => { const y = yT + i * pas, w = t.length * 1.85 + 1;
+        s += tc(x0, y, t, 3.6, {fill:'#333'}) + (l ? pts(x0 + w + 1.5, x1 - (fin ? 12 : 0), y + 0.4) + (fin ? tc(x1, y, fin, 3.6, {fill:'#333', anchor:'end'}) : '') : ''); });
+      else AR.forEach(([t, l, fin], i) => { const y = yT + i * pas, w = t.length * 1.72 + 2;
+        s += ar(x1, y, t, 4.2, {fill:'#333', ffa}) + (l ? pts(x0 + (fin ? 12 : 0), x1 - w - 1.5, y + 0.4) + (fin ? ar(x0, y, fin, 4.2, {fill:'#333', ffa, anchor:'start'}) : '') : ''); });
+      const yS = yT + 5 * pas + 14;
+      s += enAr ? ar(x1, yS, 'الإمضاء والختم', 3.8, {fill:aT, ffa}) : tc(x0, yS, 'Signature et cachet', 3.2, {fill:aT, it:true});
     }
     /* Pied : adresse en français à gauche, en arabe à droite */
     if (cfg.pied === 'bande' && cfg.piedH) {
@@ -4637,8 +4635,8 @@ const TITRES = {bl:'BON DE LIVRAISON', bc:'BON DE COMMANDE', facture:'FACTURE', 
 /* Chaque design reçoit g = {W,H,k,m,f,c,type,num} et renvoie {s, bas (début du corps), x (marge gauche du corps), pied (hauteur réservée en bas), serif} */
 const infos = (g, x, y, o={}) => { const {k,f} = g, a = o.anchor, fill = o.fill || '#444', max = o.max || g.W*0.5;
   return txt(x, y, f.activite, 3*k, {fill, anchor:a, max}) + txt(x, y+3.9*k, f.adresse, 2.8*k, {fill, anchor:a, max}) + txt(x, y+7.8*k, [f.tel, f.email].filter(Boolean).join(' · '), 2.8*k, {fill, anchor:a, max:max*1.1}) + txt(x, y+11.5*k, f.mf ? 'MF : '+f.mf : '', 2.6*k, {fill: o.fill || '#666', anchor:a}); };
-const numero = (g, x, y, o={}) => txt(x, y, 'N° '+g.num, 4*g.k, {bold:true, anchor:o.anchor||'end', fill:o.fill||'#C0392B'});
-const CARNETS = [
+const numero = (g, x, y, o={}) => g.num == null ? '' : txt(x, y, 'N° '+g.num, 4*g.k, {bold:true, anchor:o.anchor||'end', fill:o.fill||'#C0392B'});
+const CARNETS_BASE = [
   {id:'bandeau', nom:'Bandeau', metiers:['transport','commerce','btp'], entete(g){ const {W,k,m,f,c,type} = g, L = 20*k;
     let s = logo(f, m, m, L, c) + txt(m+L+3*k, m+5.5*k, f.societe, 4.8*k, {bold:true, max:W-2*m-L-3*k}) + infos(g, m+L+3*k, m+10*k);
     const y = m + 26*k;
@@ -4701,11 +4699,26 @@ const CARNETS = [
     s += `<rect y="${H-h}" width="${W}" height="${h}" fill="${c}"/>` + txt(W/2, H-h+5.4*k, [f.adresse, f.tel].filter(Boolean).join('  ·  '), 2.8*k, {anchor:'middle', fill:'#fff', max:W-2*m}) + txt(W/2, H-h+9.4*k, [f.email, f.mf ? 'MF '+f.mf : ''].filter(Boolean).join('  ·  '), 2.6*k, {anchor:'middle', fill:'#ffffffd9', max:W-2*m});
     return {s, bas:m+L+5*k, x:m, pied:h}; }},
 ];
+/* 10 en-têtes × 10 habillages = 100 modèles de carnets (6 déc. 2026). Le 1er habillage garde le modèle d'origine (même identifiant). */
+const HABILLAGES_CARNET = [
+  {id:'',          nom:'',            style:'couleur'},
+  {id:'leger',     nom:'Tableau clair', style:'classiques'},
+  {id:'contour',   nom:'Contour',     style:'classiques'},
+  {id:'zebre',     nom:'Lignes alternées', style:'couleur'},
+  {id:'arrondi',   nom:'Arrondi',     style:'elegants'},
+  {id:'double',    nom:'Double cadre', style:'elegants'},
+  {id:'lisere',    nom:'Liseré',      style:'couleur'},
+  {id:'filet',     nom:'Filets',      style:'classiques'},
+  {id:'pointille', nom:'Pointillés',  style:'classiques'},
+  {id:'serif',     nom:'Romain',      style:'elegants'},
+];
+const CARNETS = CARNETS_BASE.flatMap(b => HABILLAGES_CARNET.map(h => ({...b, id: h.id ? b.id + '-' + h.id : b.id, nom: h.nom ? b.nom + ' · ' + h.nom : b.nom, style: h.style, hab: h.id, serif: h.id === 'serif' ? true : b.serif})));
+
 function carnetSvg(design, type, fmt, f, c, num) {
   const [W,H] = FMT[fmt] || FMT.A5, k = W/148, m = 8*k;
-  const g = {W, H, k, m, f, c, type, num: num || '0001'};
-  const e = design.entete(g), xg = e.x, x2 = W - m, ser = !!design.serif;
-  let s = `<rect width="${W}" height="${H}" fill="#fff"/>` + e.s;
+  const g = {W, H, k, m, f, c, type, num: num === null ? null : (num || '0001')};   // null : carnet sans numéro
+  const e = design.entete(g), xg = e.x, x2 = W - m, ser = !!design.serif, hab = design.hab || '';
+  let s = `<rect width="${W}" height="${H}" fill="#fff"/>` + (hab === 'lisere' ? `<rect x="0" y="0" width="${2.6*k}" height="${H}" fill="${c}"/><rect x="${3.6*k}" y="0" width="${0.5*k}" height="${H}" fill="${c}" fill-opacity=".4"/>` : '') + e.s;
   let y = e.bas + 7*k;
   if (!e.sansDate) s += txt(xg, y, 'Date : ........ / ........ / ............', 3*k, {serif:ser});
   else y -= 3*k;
@@ -4734,12 +4747,17 @@ function carnetSvg(design, type, fmt, f, c, num) {
                : type==='bc' ? [['Réf.',0.13],['Désignation',0.47],['Qté',0.12],['P.U.',0.14],['Total',0.14]]
                : [['Désignation',0.52],['Qté',0.12],['P.U. HT',0.18],['Total HT',0.18]];
     const fin = (type==='facture'||type==='devis') ? basCorps - 24*k : ['reparation','intervention','salle'].includes(type) ? basCorps - 8*k : basCorps;
-    const leger = e.tableau === 'leger';
-    s += `<rect x="${xg}" y="${y}" width="${x2-xg}" height="${7*k}" fill="${c}" fill-opacity="${leger?0.07:0.9}"/>`;
-    s += `<rect x="${xg}" y="${y}" width="${x2-xg}" height="${fin-y}" fill="none" stroke="${c}" stroke-width="${0.35*k}"/>`;
+    const leger = hab === 'leger' || hab === 'filet' || (e.tableau === 'leger' && !['zebre','arrondi','double'].includes(hab)), vide = hab === 'contour' || hab === 'filet';
+    const rx = hab === 'arrondi' ? 2.4*k : 0, lw = hab === 'contour' ? 0.6*k : 0.35*k;
+    if (hab === 'zebre') for (let yy = y + 14*k, n = 0; yy < fin - 0.5; yy += 14*k, n++) s += `<rect x="${xg}" y="${yy}" width="${x2-xg}" height="${Math.min(7*k, fin-yy)}" fill="${c}" fill-opacity=".07"/>`;
+    if (!vide) s += rx ? `<path d="M${xg} ${y+7*k}V${y+rx}Q${xg} ${y} ${xg+rx} ${y}H${x2-rx}Q${x2} ${y} ${x2} ${y+rx}V${y+7*k}Z" fill="${c}" fill-opacity="${leger?0.07:0.9}"/>`
+                      : `<rect x="${xg}" y="${y}" width="${x2-xg}" height="${7*k}" fill="${c}" fill-opacity="${leger?0.07:0.9}"/>`;
+    if (hab === 'filet') s += `<rect x="${xg}" y="${y}" width="${x2-xg}" height="${0.9*k}" fill="${c}"/><rect x="${xg}" y="${y+7*k}" width="${x2-xg}" height="${0.3*k}" fill="${c}"/><rect x="${xg}" y="${fin}" width="${x2-xg}" height="${0.9*k}" fill="${c}"/>`;
+    else s += `<rect x="${xg}" y="${y}" width="${x2-xg}" height="${fin-y}" rx="${rx}" fill="none" stroke="${c}" stroke-width="${lw}"/>` + (hab === 'contour' ? `<line x1="${xg}" y1="${y+7*k}" x2="${x2}" y2="${y+7*k}" stroke="${c}" stroke-width="${lw}"/>` : '');
+    if (hab === 'double') s += `<rect x="${xg-1.3*k}" y="${y-1.3*k}" width="${x2-xg+2.6*k}" height="${fin-y+2.6*k}" fill="none" stroke="${c}" stroke-width="${0.2*k}"/>`;
     let x = xg;
-    cols.forEach(([nom,part],i) => { s += txt(x+2*k, y+4.8*k, nom, 2.8*k, {bold:true, fill: leger?c:'#fff', serif:ser}); x += part*(x2-xg); if (i<cols.length-1) s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${fin}" stroke="${c}" stroke-width="${0.25*k}"/>`; });
-    s += lignes(xg, x2, y+7*k, fin-1, 7*k, '#cfcfcf');
+    cols.forEach(([nom,part],i) => { s += txt(x+2*k, y+4.8*k, nom, 2.8*k, {bold:true, fill: (leger||vide)?c:'#fff', serif:ser}); x += part*(x2-xg); if (i<cols.length-1) s += `<line x1="${x}" y1="${y + (hab === 'filet' ? 0.9*k : 0)}" x2="${x}" y2="${fin}" stroke="${hab === 'filet' ? '#cfcfcf' : c}" stroke-width="${0.25*k}"/>`; });
+    s += hab === 'pointille' ? lignes(xg, x2, y+7*k, fin-1, 7*k, '#bdbdbd').replace(/stroke-width="0.2"/g, `stroke-width="0.25" stroke-dasharray="${0.8*k} ${0.8*k}"`) : lignes(xg, x2, y+7*k, fin-1, 7*k, '#cfcfcf');
     if (type==='facture'||type==='devis') {
       const bx = x2 - 0.38*(x2-xg);
       ['Total HT','FODEC 1 %','TVA 19 %','Timbre','Total TTC'].forEach((t,i)=>{ const yy = fin + 4.5*k*(i+1); s += txt(bx, yy, t, 2.8*k, {bold:i===4}) + txt(x2, yy, '..............', 2.8*k, {anchor:'end'}); });

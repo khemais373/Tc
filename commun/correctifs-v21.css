@@ -46,3 +46,10 @@ html body[data-barre="accueil"] .hero .hero-cta .btn-ink:hover{background:#fff!i
 /* Point 8 — pages métier : bouton principal du bandeau en crème, comme l'accueil */
 html body[data-section=metier] .hero a.btn-ink{background:#F0EBE3!important;border-color:#F0EBE3!important;color:#111111!important}
 html body[data-section=metier] .hero a.btn-ink:hover{background:#fff!important;border-color:#fff!important}
+
+/* Carnets : aperçu de la pile de feuillets (6 déc. 2026) */
+.feuillets-ligne{display:flex;align-items:center;gap:18px;margin:4px 0 6px}
+.pile-feuillets{position:relative;width:64px;height:62px;flex:none}
+.pile-feuillets span{position:absolute;left:0;top:0;width:40px;height:50px;border:1px solid rgba(16,24,32,.28);border-radius:3px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+[dir="rtl"] .pile-feuillets span{left:auto;right:0}
+h3.sous{font-size:15px;margin:18px 0 8px;letter-spacing:.02em}
