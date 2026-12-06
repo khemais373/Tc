@@ -35,3 +35,10 @@ ErrorDocument 404 /index.html
     Header set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
 </IfModule>
+
+# --- Fichiers d'impression du Design studio (module JS + WebAssembly + polices) ---
+<IfModule mod_mime.c>
+  AddType text/javascript .mjs
+  AddType application/wasm .wasm
+  AddType font/ttf .ttf
+</IfModule>

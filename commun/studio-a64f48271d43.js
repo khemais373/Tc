@@ -1468,7 +1468,8 @@ async function reserverNumero(cle){
 /* Tous les fichiers de la commande, en restant sous 10 Mo (qualité baissée si besoin) */
 async function fichiersCommande(prod, e, numero){
   const items = [[prod, e.design, e]].concat(Object.entries(e.extras || {}).filter(([k, x]) => x.actif && assorti(k, e.design)).map(([k, x]) => [k, assorti(k, e.design), {...e, verso:'assorti', format:x.format || 'A4', pellic:x.pellic || 'mat'}]));
-  const sources=[],planches=[];
+  const sources=[],planches=[],imprimables=[],alertes=[];
+  let imp=null; try { imp = await import('/commun/impression/impression.mjs?v=21c'); } catch(err) { console.error(err); alertes.push('Module d’impression indisponible : fichiers PDF à préparer à l’atelier.'); }
   for(const [k,design,state] of items){
     const fabrique=k==='enveloppes'||!!PRODUITS[k].fabrique;
     const bleed=fabrique?0:FONDPERDU;
@@ -1479,10 +1480,15 @@ async function fichiersCommande(prod, e, numero){
       sources.push(new File([source],file,{type:'image/svg+xml'}));
       planches.push({file,produit:k,modele:design.id,face:face||'recto',w:page.W,h:page.H,bleed,source:"vector",
         separations:k==='enveloppes'||k==='carnets'||design.style==='eco'||state.encre==='mono'||IMPS[k]?.mono?'controle-encres':'quadri'});
+      /* Fichier prêt à imprimer : PDF vectoriel, textes vectorisés, fond perdu réel et traits de coupe (6 déc. 2026) */
+      if (imp) { try { const fc = face || 'recto', nom = `${numero || 'demande'}-${k}-${fc}`;
+        const r = await imp.fichiersImpression(page, {fondPerdu: bleed, nom, legende: `${numero || ''} · ${PRODUITS[k].nom} · modèle ${design.id} · ${fc} · format fini ${page.W} × ${page.H} mm${bleed ? ' · fond perdu ' + bleed + ' mm' : ' · sans fond perdu'}`});
+        imprimables.push(r.pdf); r.alertes.forEach(a => alertes.push(`${PRODUITS[k].nom} (${fc}) : ${a}`));
+      } catch(err) { console.error(err); alertes.push(`${PRODUITS[k].nom} (${face || 'recto'}) : PDF d’impression non généré, à préparer à l’atelier.`); } }
     }
   }
   const apercus = []; for (const [k, d, ee] of items) for (const fc of facesImprimees(k, ee)) apercus.push(await apercuClient(k, d, ee, fc, numero));
-  return {sources,planches,apercus};
+  return {sources,planches,apercus,imprimables,alertes};
 }
 /* Contrôles du formulaire (les mêmes que côté serveur, dans envoi.php) */
 const VALIDE = {
@@ -1551,6 +1557,13 @@ function formulaire(prod, e){
         fd.append('planches',JSON.stringify(fi.planches));fi.sources.forEach(f=>fd.append('sources[]',f));
         fi.apercus.forEach(f=>fd.append('apercus[]',f));
         fd.append('devis',await pdfDevis({numero,date:quand,client,lignes,fiscal:F}));
+        /* Fichiers prêts à imprimer pour l'atelier (un PDF par produit et par face) */
+        const tailleSans=Array.from(fd.values()).reduce((n,v)=>n+(v instanceof Blob?v.size:0),0), tailleImp=fi.imprimables.reduce((n,f)=>n+f.size,0);
+        let noteImp='\n\nFICHIERS D’IMPRESSION : ';
+        if(fi.imprimables.length && tailleSans+tailleImp<=10485760){ fi.imprimables.forEach(f=>fd.append('fichiers[]',f)); noteImp+=fi.imprimables.length+' PDF vectoriel(s) joint(s) — format fini + fond perdu 5 mm (sauf enveloppes), traits de coupe, textes vectorisés.'; }
+        else noteImp+=fi.imprimables.length?'trop lourds pour le mail (plus de 10 Mo) : à générer depuis le dossier de la commande.':'non générés : à préparer à l’atelier.';
+        if(fi.alertes.length) noteImp+='\nÀ VÉRIFIER :\n- '+[...new Set(fi.alertes)].join('\n- ');
+        fd.set('demande', resume+noteImp);
       }catch{return retry('Préparation des fichiers interrompue. Votre demande est conservée à l’écran. Réessayez.');}
     } else {
       try {

@@ -1,0 +1,14 @@
+Fichiers prêts à imprimer du Design studio (6 déc. 2026)
+---------------------------------------------------------
+impression.mjs : à chaque commande, fabrique pour chaque produit et chaque face un PDF vectoriel :
+  - textes vectorisés (mêmes polices que l'aperçu, arabe compris, grâce à HarfBuzz) ;
+  - fond perdu réel de 5 mm : les aplats qui touchent le bord sont prolongés, les motifs continuent,
+    le reste du bord (photos, dégradés) est étiré sur 5 mm ; rien n'est recopié de ce qui ne touche pas le bord ;
+  - traits de coupe à 6–12 mm du format fini, légende (n° de demande, produit, modèle, face, format) ;
+  - TrimBox (format fini) et BleedBox (fond perdu) dans le PDF ;
+  - enveloppes déjà fabriquées : ni fond perdu ni traits de coupe.
+  Les PDF partent dans le mail de commande à l'atelier (si le total reste sous 10 Mo).
+  Couleurs en RVB : la conversion en CMJN se fait au flashage, comme avant.
+Bibliothèques : jsPDF et svg2pdf.js (MIT), harfbuzzjs (MIT, voir hb/LICENCE-harfbuzzjs.txt).
+Polices (dossier polices/) : Google Fonts, licence SIL Open Font License 1.1.
+Le fichier .htaccess déclare les types .mjs, .wasm et .ttf.
