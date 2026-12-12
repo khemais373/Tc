@@ -36,6 +36,7 @@ const FORMULAIRES = [
   'devis-libre'        => [EMAIL_TC,      'Devis hors catalogue'],
   'devenir-partenaire' => [EMAIL_TC,      'Candidature partenaire'],
   'conception'         => [EMAIL_TC,      'Commande Design studio'],
+  'commande-panier'    => [EMAIL_TC,      'Commande panier — Design studio'],
   'demande-designer'   => [EMAIL_TC,      'Demande au designer'],
   'demande-scandar'    => [EMAIL_SCANDAR, 'Demande Scandar'],
   'commande-scandar'   => [EMAIL_SCANDAR, 'Commande Scandar'],
@@ -143,12 +144,13 @@ foreach (['bot-field', 'bot-field-devis', 'bot-field-scandar', 'bot-field-sc'] a
 
 /* Design studio : contrôles serveur */
 $studio_commande = ($nom_form === 'conception' && ($_POST['mode'] ?? '') === 'commande');
-if ($nom_form === 'conception') {
+$panier = ($nom_form === 'commande-panier');   // 12 déc. 2026 : panier du Design studio (plusieurs imprimés, une commande)
+if ($nom_form === 'conception' || $panier) {
   $erreurs = [];
   $n = trim((string)($_POST['nom'] ?? ''));
   if ($n === '' || mb_strlen($n) > 120) $erreurs['nom'] = 'Votre nom et prénom.';
   if (!filter_var(trim((string)($_POST['email'] ?? '')), FILTER_VALIDATE_EMAIL)) $erreurs['email'] = 'Une adresse e-mail valide.';
-  if ($studio_commande) {
+  if ($studio_commande || $panier) {
     if (!tel_tunisien($_POST['telephone'] ?? '')) $erreurs['telephone'] = 'Un numéro tunisien à 8 chiffres.';
     if (trim((string)($_POST['adresse'] ?? '')) === '') $erreurs['adresse'] = 'L’adresse de livraison.';
     if (trim((string)($_POST['ville'] ?? '')) === '') $erreurs['ville'] = 'La ville.';
@@ -279,5 +281,21 @@ if($studio_commande){
   tc_write($dir.'/notification-atelier',$ok?'acceptée par mail()':'à relancer');
   json_sortie(['ok'=>true,'numero'=>$numero,'etat'=>'reçue','notification'=>$ok]);
 }
+/* Panier : copie au client, avec les aperçus (jamais de fichiers de production) */
+if ($ok && $panier && $email_client) {
+  $apercus = array_values(array_filter($fichiers, function ($f) { return $f['type'] === 'image/jpeg' && preg_match('/^\d{2}-/', $f['nom']); }));
+  $recap = trim((string)($_POST['panier'] ?? ''));
+  $recap = preg_split('/\n\nTEXTES DU CLIENT/', $recap)[0];
+  if (client_arabe()) {
+    $msg = "مرحباً " . propre($_POST['nom'] ?? '') . "،\n\nشكراً على طلبيتك عبر استوديو التصميم لتكنيك كومبو.\n\n" . $recap
+         . "\n\nسنراجع ملفاتك ونرسل لك نسخة الإثبات عبر البريد الإلكتروني للموافقة عليها قبل الطباعة.\nتحب تصحح شيئاً؟ رد ببساطة على هذا البريد.\n\nتكنيك كومبو — مطبعة أوفست\nالهاتف: 24 678 721 / 21 730 367\nhello@techniccompo.tn · techniccompo.tn\n";
+    mail_multipart($email_client, 'طلبيتك مع تكنيك كومبو', $msg, $apercus, 'Technic Compo', EXPEDITEUR);
+  } else {
+    $msg = "Bonjour " . propre($_POST['nom'] ?? '') . ",\n\nMerci pour votre commande sur le Design studio de Technic Compo. En voici le récapitulatif :\n\n" . $recap
+         . "\n\nNotre atelier vérifie vos fichiers et vous envoie le bon à tirer (BAT) par e-mail pour votre accord avant impression.\nUne correction à faire ? Répondez simplement à ce mail.\n\nBien cordialement,\n\nTechnic Compo — Imprimerie offset\nCoin Sidi Abdeljalil et Bkira, Bab Jedid, Tunis 1008\nTél. 24 678 721 / 21 730 367\nhello@techniccompo.tn · techniccompo.tn\n";
+    mail_multipart($email_client, 'Votre commande Technic Compo', $msg, $apercus, 'Technic Compo', EXPEDITEUR);
+  }
+}
+if ($panier && veut_json()) json_sortie(['ok' => (bool)$ok], $ok ? 200 : 500);
 if ($nom_form === 'conception' && veut_json()) json_sortie(['ok' => (bool)$ok, 'numero' => $_POST['numero'] ?? null], $ok ? 200 : 500);
 reponse($ok, 500);

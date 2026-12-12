@@ -577,6 +577,22 @@ function textes(metier, champs, logoClient){
   f.logo = logoClient || null;
   return f;
 }
+
+/* ============ 12 déc. 2026 — Textes propres à un produit ============
+   Masquer ou changer une ligne sur un seul produit (ex. pas d'e-mail sur l'enveloppe),
+   sans toucher aux autres imprimés. Gardé dans memo.propres[produit] = {masques:[], textes:{}}. */
+function appliquerPropres(prod, f){
+  const p = (typeof memo !== 'undefined' && memo.propres && memo.propres[prod]) || null; if (!p) return f;
+  (p.masques || []).forEach(k => { f[k] = ''; });
+  Object.entries(p.textes || {}).forEach(([k, v]) => { if (v && String(v).trim()) f[k] = String(v).trim(); });
+  return f;
+}
+function textePropres(prod){
+  const p = memo.propres && memo.propres[prod]; if (!p) return '';
+  const L = [...(p.masques || []).map(c => '- ' + (CHAMPS[c] || c) + ' : masqué sur ce produit'),
+    ...Object.entries(p.textes || {}).filter(([, v]) => (v || '').trim()).map(([c, v]) => '- ' + (CHAMPS[c] || c) + ' : « ' + v.trim() + ' » sur ce produit')];
+  return L.length ? '\n\nRéglages propres à ce produit :\n' + L.join('\n') : '';
+}
 const estEco = (e) => !!(e && e.design && e.design.style === 'eco');
 /* ============ v21 : police et réglages d'écriture choisis par le client (5 déc. 2026) ============
    Appliqués après le dessin, sur tous les produits : police française, police arabe, gras et italique (nom et titres),
@@ -681,7 +697,7 @@ function dessinModele(prod, design, e, face){
 }
 function dessinBrut(prod, design, e, face){
   ECH_TEXTE = +(memo.taille || 1); ECH_REEL = 1;
-  const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo);
+  const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo); appliquerPropres(prod, f);
   f.teinte = e.couleur;
   if (IMPS[prod]) return dessinImp(prod, design, e, face, f);
   if (prod === 'cartes' && e.sens === 'v') { const [c,a] = e.couleur.split('|'); return {W:MOTEUR_VERTICAL.W, H:MOTEUR_VERTICAL.H, svg: face === 'verso' ? MOTEUR_VERTICAL.verso(e.verso, design, f, c, a) : MOTEUR_VERTICAL.recto(design, f, c, a)}; }
@@ -813,11 +829,11 @@ function basculerFavori(k, d){ const c = k + ':' + d.id; FAVORIS.has(c) ? FAVORI
 const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 /* Ce que le client a tapé (textes, logo, colonnes, coordonnées) : repris sur tous les produits et gardé sur l'appareil */
 const CLE_MEMO = 'tc-conception-v1';
-const memo = (() => { const m = {champs:{}, logo:null, logoFichier:null, cols:null, taille:1, contact:{nom:'', email:'', telephone:''}};
-  try { const d = JSON.parse(localStorage.getItem(CLE_MEMO) || 'null'); if (d) { Object.assign(m.champs, d.champs || {}); if (d.police) Object.assign(ECO, d.police); if (d.typo) for (const k in TYPO_DEF) if (d.typo[k] !== undefined) TYPO[k] = d.typo[k]; m.logo = d.logo || null; m.cols = d.cols || null; m.taille = [1, 1.2, 1.4].includes(+d.taille) ? +d.taille : 1; Object.assign(m.contact, d.contact || {}); } } catch(err) {}
+const memo = (() => { const m = {champs:{}, logo:null, logoFichier:null, cols:null, taille:1, contact:{nom:'', email:'', telephone:''}, propres:{}};
+  try { const d = JSON.parse(localStorage.getItem(CLE_MEMO) || 'null'); if (d) { Object.assign(m.champs, d.champs || {}); if (d.police) Object.assign(ECO, d.police); if (d.typo) for (const k in TYPO_DEF) if (d.typo[k] !== undefined) TYPO[k] = d.typo[k]; m.logo = d.logo || null; m.cols = d.cols || null; m.taille = [1, 1.2, 1.4].includes(+d.taille) ? +d.taille : 1; Object.assign(m.contact, d.contact || {}); if (d.propres && typeof d.propres === 'object') m.propres = d.propres; } } catch(err) {}
   return m; })();
 function sauverMemo(){
-  const d = {champs:memo.champs, cols:memo.cols, taille:memo.taille, contact:memo.contact, logo:memo.logo, police:{...ECO}, typo:{...TYPO}};
+  const d = {champs:memo.champs, propres:memo.propres, cols:memo.cols, taille:memo.taille, contact:memo.contact, logo:memo.logo, police:{...ECO}, typo:{...TYPO}};
   try { localStorage.setItem(CLE_MEMO, JSON.stringify(d)); } catch(err) { try { localStorage.setItem(CLE_MEMO, JSON.stringify({...d, logo:null})); } catch(err2) {} }
   majRappel();
 }
@@ -1073,6 +1089,165 @@ function detailsExtra(k, ctx){
     [el('button',{type:'button', class:'btn', onclick:() => dlg.close()}, L2('Fermer','إغلاق'))]);
 }
 
+
+/* ============ 12 déc. 2026 — Panier : plusieurs imprimés, une seule commande ============
+   Chaque article garde son produit, son modèle, sa couleur, ses réglages et sa quantité.
+   Les textes et le logo restent ceux du client (écrits une fois, repris partout),
+   plus les réglages propres à chaque produit (memo.propres). */
+const Panier = {
+  CLE:'tc-panier-v1', edition:null, restaurer:null,
+  lire(){ try { const a = JSON.parse(localStorage.getItem(this.CLE) || '[]'); return Array.isArray(a) ? a.filter(it => it && PRODUITS[it.prod] && PRODUITS[it.prod].designs.some(d => d.id === it.design)) : []; } catch(_) { return []; } },
+  ecrire(a){ try { localStorage.setItem(this.CLE, JSON.stringify(a)); } catch(_) {} majBoutonsPanier(); },
+  mettre(it, id){ const a = this.lire(); let i = id ? a.findIndex(x => x.id === id) : -1; if (i < 0) i = a.findIndex(x => x.prod === it.prod && x.design === it.design);
+    const n = {...it, id: i >= 0 ? a[i].id : 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)};
+    if (i >= 0) a[i] = n; else a.push(n); this.ecrire(a); return n; },
+  retirer(id){ this.ecrire(this.lire().filter(x => x.id !== id)); },
+  vider(){ this.ecrire([]); },
+  contient(prod, d){ return !!d && this.lire().some(x => x.prod === prod && x.design === d.id); },
+  reglagesDe(c){ const r = {}; for (const [k, v] of Object.entries(c)) if (!['design','champs','logo','extras','quantite','metier','couleur'].includes(k) && typeof v !== 'function') r[k] = v;
+    if (c.champs && c.champs.cert_langue) r.cert_langue = c.champs.cert_langue;
+    try { return JSON.parse(JSON.stringify(r)); } catch(_) { return {}; } },
+};
+function designArticle(it){ return PRODUITS[it.prod].designs.find(d => d.id === it.design); }
+function ctxArticle(it){
+  const r = {verso:'assorti', sens:'h', format:'A5', extras:{}, ...(it.reglages || {}), design:designArticle(it), metier:it.metier, couleur:it.couleur, champs:memo.champs, logo:memo.logo, quantite:it.quantite};
+  if (r.cert_langue) r.champs = {...memo.champs, cert_langue:r.cert_langue};
+  return r;
+}
+function prixArticle(it){ try { const p = PRODUITS[it.prod].prix(ctxArticle(it), it.quantite); return p == null ? null : p; } catch(_) { return null; } }
+function totalPanier(a){
+  const L = a.map(it => [it.prod, it.quantite, prixArticle(it)]);
+  const somme = L.reduce((t, l) => t + (l[2] || 0), 0);
+  const trois = ['cartes','entetes','enveloppes'].map(k => L.find(l => l[0] === k && l[1] === PACK.q));
+  const pack = trois.every(Boolean), remise = pack ? trois.reduce((t, l) => t + (l[2] || 0), 0) - PACK.prix : 0;
+  return {somme, total: somme - Math.max(0, remise), pack: pack && remise > 0, remise: Math.max(0, remise), devis: L.some(l => l[2] == null)};
+}
+const SAC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function majBoutonsPanier(){
+  const n = Panier.lire().length;
+  document.querySelectorAll('[data-panier-compte]').forEach(s => { s.textContent = n ? String(n) : ''; s.hidden = !n; });
+  document.querySelectorAll('.btn-panier').forEach(b => b.setAttribute('aria-label', L2('Panier', 'السلة') + (n ? ' (' + n + ')' : '')));
+}
+function poserBoutonsPanier(){
+  const fab = (cls) => { const b = el('button',{type:'button', class:'btn-panier ' + cls, onclick:() => ouvrirPanier(), 'data-aide':L2('Votre panier : commandez tous vos imprimés en une fois','سلتك: اطلب كل مطبوعاتك مرة واحدة')});
+    b.innerHTML = SAC; b.append(el('span',{class:'bp-txt'}, L2('Panier','السلة')), el('span',{class:'bp-n', 'data-panier-compte':''})); return b; };
+  const tete = document.querySelector('.top .outils-tete');
+  if (tete && !tete.querySelector('.btn-panier')) tete.prepend(fab('tete'));
+  const bh = document.querySelector('#studio .barre-h .wrap'), coeur = document.getElementById('studioCoeur');
+  if (bh && !bh.querySelector('.btn-panier')) bh.insertBefore(fab('studio-panier'), coeur || null);
+  majBoutonsPanier();
+}
+function rouvrirArticle(it){
+  const d = designArticle(it); if (!d) return;
+  document.getElementById('tcFeuille')?.close();
+  produit = it.prod; try { rendreSelecteurs(); } catch(_) {}
+  Panier.edition = it.id; Panier.restaurer = it;
+  ouvrirStudio(d, it.couleur, it.metier);
+}
+function nomArticle(it){ const d = designArticle(it); return trA(PRODUITS[it.prod].nom) + L2(' · modèle ', ' · النموذج ') + (d ? d.id.slice(1) + ' « ' + d.nom + ' »' : ''); }
+function quoiArticle(it){ const P = PRODUITS[it.prod], c = ctxArticle(it); try { return P.quoi ? P.quoi(c) : P.nom; } catch(_) { return P.nom; } }
+function ouvrirPanier(){
+  const corps = el('div',{class:'pa-corps'}), pied = el('div',{class:'pa-pied'});
+  const dlg = feuille(L2('Votre panier','سلتك'), [corps], [pied]);
+  dlg.classList.add('feuille-panier');
+  const r = () => {
+    const a = Panier.lire();
+    if (!a.length) { corps.replaceChildren(el('p',{class:'pa-vide'}, L2('Votre panier est vide.','سلتك فارغة.')), el('p',{class:'note'}, L2('Dans le studio, choisissez la quantité puis touchez « Ajouter au panier ». Ajoutez autant d’imprimés que vous voulez : carte, en-tête, enveloppe… puis commandez le tout en une fois.','في الاستوديو، اختر الكمية ثم المس « أضف إلى السلة ». أضف ما تشاء من المطبوعات ثم اطلبها كلها مرة واحدة.')));
+      pied.replaceChildren(el('button',{type:'button', class:'btn', onclick:() => dlg.close()}, L2('Fermer','إغلاق'))); return; }
+    const T = totalPanier(a);
+    corps.replaceChildren(
+      ...a.map(it => { const P = PRODUITS[it.prod], c = ctxArticle(it), d = designArticle(it), p = prixArticle(it);
+        const mini = el('span',{class:'pa-mini'}); try { mini.append(noeud(dessin(it.prod, d, c, 'recto'))); } catch(_) {}
+        const qs = (() => { try { return P.quantites(c); } catch(_) { return [it.quantite]; } })();
+        const sel = el('select',{'aria-label':L2('Quantité','الكمية'), onchange:(ev) => { Panier.mettre({...it, quantite:Number(ev.target.value)}, it.id); r(); }},
+          qs.map(q => { const pq = P.prix({...c, quantite:q}, q); return el('option',{value:q, selected:q === it.quantite}, nb(q) + ' ' + P.unite + ' · ' + (pq == null ? L2('sur devis','حسب عرض السعر') : dt(pq) + ' HT')); }));
+        return el('div',{class:'pa-article'}, mini,
+          el('div',{class:'pa-info'}, el('b',{}, nomArticle(it)), el('small',{}, document.documentElement.lang === 'ar' ? noteExtra(it.prod, c) : quoiArticle(it)),
+            textePropres(it.prod) ? el('small',{class:'pa-propre'}, L2('Textes adaptés pour ce produit','نصوص معدّلة لهذا المنتج')) : null,
+            el('div',{class:'pa-ligne'}, sel, el('b',{class:'pa-prix'}, p == null ? L2('Sur devis','حسب عرض السعر') : dt(p))),
+            el('div',{class:'pa-actions'}, el('button',{type:'button', class:'extra-btn', onclick:() => rouvrirArticle(it)}, L2('Modifier','تعديل')),
+              el('button',{type:'button', class:'extra-btn pa-retirer', onclick:() => { Panier.retirer(it.id); r(); }}, L2('Retirer','حذف'))))); }),
+      el('div',{class:'total pa-total'},
+        T.pack ? el('div',{class:'pack'}, el('span',{}, L2('Pack identité (carte + en-tête + enveloppe à 1 000)','باقة الهوية')), el('span',{}, '− ' + dt(T.remise))) : null,
+        el('div',{class:'grand'}, el('span',{}, T.devis ? L2('Total HT (hors devis)','المجموع دون الأداءات (دون ما هو حسب العرض)') : L2('Total HT','المجموع دون الأداءات')), el('span',{}, dt(T.total)))),
+      el('p',{class:'note'}, L2('Prix HT · FODEC 1 % et TVA 19 % en sus · BAT par e-mail avant impression.','الأسعار دون الأداءات · نسخة إثبات بالبريد قبل الطباعة.')));
+    pied.replaceChildren(el('button',{type:'button', class:'btn btn-ligne', onclick:() => dlg.close()}, L2('Continuer','متابعة')),
+      el('button',{type:'button', class:'btn', onclick:() => commanderPanier(corps, pied, dlg)}, L2('Commander le panier','اطلب السلة') + ' →'));
+  };
+  r();
+}
+async function apercuJpg(d, nom){
+  const st = await policesIntegrees(d.svg);
+  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(enSvg({...d, svg: st + d.svg}, 1)); await im.decode();
+  const k = 1600 / Math.max(d.W, d.H), cv = document.createElement('canvas'); cv.width = Math.round(d.W * k); cv.height = Math.round(d.H * k);
+  const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
+  return new File([await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.86))], nom, {type:'image/jpeg'});
+}
+const telTunisien = (v) => /^[2-9]\d{7}$/.test(String(v || '').replace(/[\s.\-()\/]/g, '').replace(/^(\+|00)216/, ''));
+function commanderPanier(corps, pied, dlg){
+  const a = Panier.lire(); if (!a.length) return;
+  const T = totalPanier(a), ar = document.documentElement.lang === 'ar';
+  const champ = (nom, lib, attrs = {}) => el('label',{class:'champ' + (attrs.large ? ' large' : '')}, el('span',{}, lib), el(attrs.zone ? 'textarea' : 'input',{name:nom, rows:attrs.zone ? 3 : null, type:attrs.type || null, autocomplete:attrs.ac || null, inputmode:attrs.im || null, placeholder:attrs.ph || null, value:attrs.zone ? null : (attrs.v || '')}));
+  const f = el('form',{class:'pa-form', novalidate:true},
+    el('div',{class:'champs'},
+      champ('nom', L2('Nom et prénom *','الاسم واللقب *'), {ac:'name', v:memo.contact.nom}),
+      champ('email', L2('E-mail *','البريد الإلكتروني *'), {type:'email', ac:'email', v:memo.contact.email}),
+      champ('telephone', L2('Téléphone *','الهاتف *'), {type:'tel', ac:'tel', im:'tel', v:memo.contact.telephone, ph:'24 678 721'}),
+      champ('ville', L2('Ville *','المدينة *'), {ac:'address-level2'}),
+      champ('adresse', L2('Adresse de livraison *','عنوان التسليم *'), {ac:'street-address', large:true}),
+      champ('mf', L2('Matricule fiscal (facultatif)','المعرف الجبائي (اختياري)'), {ph:'1234567A/A/M/000', large:true}),
+      champ('remarques', L2('Remarques (facultatif)','ملاحظات (اختياري)'), {zone:true, large:true})),
+    el('input',{class:'cache', name:'bot-field', tabindex:'-1', autocomplete:'off'}),
+    el('p',{class:'note'}, L2('Livraison : 20 DT HT pour une commande de moins de 400 DT HT, offerte au-dessus. Rien à payer en ligne : vous recevez le BAT par e-mail pour accord avant impression.',
+      'التسليم: 20 د.ت دون الأداءات لطلبية أقل من 400 د.ت، ومجاني فوق ذلك. لا شيء للدفع على الخط: تصلك نسخة الإثبات بالبريد للموافقة قبل الطباعة.')),
+    el('p',{class:'erreur', role:'alert'}));
+  corps.replaceChildren(el('p',{class:'pa-recap'}, a.length + L2(' article' + (a.length > 1 ? 's' : '') + ' · Total ',' منتج · المجموع ') + dt(T.total) + ' HT'), f);
+  const envoyer = el('button',{type:'button', class:'btn'}, L2('Envoyer ma commande','أرسل طلبيتي') + ' →');
+  pied.replaceChildren(el('button',{type:'button', class:'btn btn-ligne', onclick:() => ouvrirPanierDans(dlg)}, L2('← Panier','← السلة')), envoyer);
+  const resumeTexte = () => {
+    const lignes = a.map((it, i) => { const p = prixArticle(it), P = PRODUITS[it.prod];
+      return `${i + 1}. ${nomArticle(it)} — couleur ${it.couleur} — ${nb(it.quantite)} ${P.unite} — ${p == null ? 'sur devis' : dt(p) + ' HT'}\n   ${quoiArticle(it)}${textePropres(it.prod).replace(/\n/g, '\n   ')}`; });
+    const tx = Object.entries(memo.champs || {}).filter(([k, v]) => typeof v === 'string' && v.trim() && CHAMPS[k]).map(([k, v]) => `${CHAMPS[k]} : ${v.trim()}`);
+    const logo = estLogoBase(memo.logo) ? (() => { const {id} = lireLogoBase(memo.logo); return 'logo de base n° ' + id.slice(1); })() : memo.logo ? 'fourni par le client (fichier joint)' : 'aucun';
+    return `PANIER — ${a.length} article(s)\n\n${lignes.join('\n\n')}\n\n${T.pack ? 'Pack identité : − ' + dt(T.remise) + '\n' : ''}TOTAL : ${dt(T.total)} HT${T.devis ? ' (hors articles sur devis)' : ''}\nLivraison : ${T.total >= FRANCO ? 'offerte' : dt(LIVRAISON) + ' HT'}\n\nTEXTES DU CLIENT (communs à tous les produits)\n${tx.length ? tx.join('\n') : '(textes d’exemple non remplacés)'}\nLogo : ${logo}`;
+  };
+  envoyer.onclick = async () => {
+    const v = Object.fromEntries(new FormData(f)), err = f.querySelector('.erreur'); err.textContent = '';
+    const manque = [];
+    if (!(v.nom || '').trim()) manque.push(L2('votre nom','اسمك'));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((v.email || '').trim())) manque.push(L2('un e-mail valide','بريد إلكتروني صحيح'));
+    if (!telTunisien(v.telephone)) manque.push(L2('un numéro tunisien à 8 chiffres','رقم تونسي من 8 أرقام'));
+    if (!(v.ville || '').trim()) manque.push(L2('la ville','المدينة'));
+    if (!(v.adresse || '').trim()) manque.push(L2('l’adresse de livraison','عنوان التسليم'));
+    if (manque.length) { err.textContent = L2('Il manque : ','ينقص: ') + manque.join(', ') + '.'; return; }
+    memo.contact = {nom:v.nom.trim(), email:v.email.trim(), telephone:v.telephone.trim()}; sauverMemo();
+    envoyer.disabled = true; envoyer.textContent = L2('Envoi en cours…','جارٍ الإرسال…');
+    const resume = resumeTexte(), fd = new FormData();
+    fd.append('form-name', 'commande-panier'); fd.append('langue', ar ? 'ar' : 'fr');
+    for (const k of ['nom','email','telephone','ville','adresse','mf','remarques']) fd.append(k, (v[k] || '').trim());
+    fd.append('panier', resume); fd.append('total_ht', String(T.total)); fd.append('bot-field', v['bot-field'] || '');
+    try {
+      for (const [i, it] of a.entries()) { const c = ctxArticle(it), d = designArticle(it), faces = it.prod === 'cartes' ? ['recto','verso'] : ['recto'];
+        for (const fc of faces) fd.append('fichiers[]', await apercuJpg(dessin(it.prod, d, c, fc), `${String(i + 1).padStart(2, '0')}-${it.prod}-${d.id.slice(1)}${faces.length > 1 ? '-' + fc : ''}.jpg`)); }
+      if (memo.logoFichier instanceof File) fd.append('fichiers[]', memo.logoFichier);
+      else if (memo.logo && /^data:image\//.test(memo.logo)) { const bl = await (await fetch(memo.logo)).blob(); fd.append('fichiers[]', new File([bl], 'logo-client.' + ((bl.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg')), {type:bl.type})); }
+    } catch(_) {}
+    let ok = false, erreurs = null;
+    try { const rep = await fetch('/envoi.php', {method:'POST', body:fd, headers:{Accept:'application/json'}}); const j = await rep.json().catch(() => ({})); ok = rep.ok && !!j.ok; erreurs = j.erreurs || null; } catch(_) {}
+    if (erreurs) { err.textContent = Object.values(erreurs).join(' '); envoyer.disabled = false; envoyer.textContent = L2('Envoyer ma commande','أرسل طلبيتي') + ' →'; return; }
+    const wa = 'https://wa.me/21624678721?text=' + encodeURIComponent((ok ? L2('Bonjour, je viens de passer commande sur le Design studio (panier).\n','مرحباً، أرسلت طلبية من استوديو التصميم (السلة).\n') : '') + resume.split('\n\nTEXTES DU CLIENT')[0] + '\n\n' + v.nom.trim() + ' · ' + v.telephone.trim());
+    if (ok) Panier.vider();
+    corps.replaceChildren(el('div',{class:'pa-fin'},
+      el('b',{}, ok ? L2('Commande envoyée, merci !','تم إرسال الطلبية، شكراً!') : L2('L’envoi n’a pas abouti.','لم يتم الإرسال.')),
+      el('p',{}, ok ? L2('Notre atelier vérifie vos fichiers et vous envoie le BAT par e-mail pour validation avant impression.','نراجع ملفاتك ونرسل لك نسخة الإثبات بالبريد الإلكتروني للموافقة قبل الطباعة.')
+        : L2('Envoyez-nous votre panier sur WhatsApp : le message est prêt. Votre panier reste enregistré.','أرسل لنا سلتك عبر واتساب: الرسالة جاهزة. سلتك تبقى محفوظة.')),
+      el('a',{class:'btn btn-ligne', href:wa, target:'_blank', rel:'noopener'}, ok ? L2('Prévenir aussi sur WhatsApp','أعلمنا أيضاً عبر واتساب') : L2('Envoyer sur WhatsApp','أرسل عبر واتساب'))));
+    pied.replaceChildren(el('button',{type:'button', class:'btn', onclick:() => dlg.close()}, L2('Fermer','إغلاق')));
+  };
+}
+function ouvrirPanierDans(dlg){ dlg.close(); ouvrirPanier(); }
+window.addEventListener('storage', (ev) => { if (ev.key === Panier.CLE) majBoutonsPanier(); });
+
 /* ============ Studio ============ */
 const studio = $('#studio');
 let dernierModele = null;
@@ -1103,6 +1278,10 @@ function ouvrirStudio(design, couleur, met, shared){
   if (prod === 'fiches') { e.papier = 350; e.cols = memo.cols || (memo.cols = COLS_FICHE.map(k => ({...k}))); }
   if (TRIO.includes(prod)) trioDe(prod, met).filter(k => k !== prod).forEach(k => { if (assorti(k, design)) { const qs = PRODUITS[k].quantites({...e}); e.extras[k] = {actif:false, q: qs.includes(1000) ? 1000 : qs[1] || qs[0]}; } });
   if(shared)readDesignLink(e,shared.q,shared.fragment);
+  /* 12 déc. 2026 — article du panier rouvert avec « Modifier » : on remet ses réglages et sa quantité */
+  { const rest = Panier.restaurer; Panier.restaurer = null;
+    if (rest && rest.prod === prod && rest.design === design.id) { const rg = {...(rest.reglages || {})}; if (rg.cert_langue) { e.champs.cert_langue = rg.cert_langue; delete rg.cert_langue; } Object.assign(e, rg); e.quantite = rest.quantite; }
+    else Panier.edition = null; }
   let face = 'recto', ouvert = 0;
   const scene = $('#scene'), faces = $('#faces'), autres = $('#autres'), panneau = $('#panneau');
   document.querySelector('#studio .tc-share')?.remove();
@@ -1291,8 +1470,9 @@ function ouvrirStudio(design, couleur, met, shared){
         const sel = el('select',{'aria-label':L2('Quantité','الكمية'), onclick:(ev)=>ev.stopPropagation(), onchange:(ev)=>{ x.q = Number(ev.target.value); x.actif = true; rendreExtras(); majEtapes(); }}, qs.map(q => { const p = Pk.prix(ctx, q); return el('option',{value:q, selected:q===x.q}, nb(q)+' '+Pk.unite+' · '+(p == null ? 'sur devis' : dt(p)+' HT')); }));
         const stop = (fn) => (ev) => { ev.preventDefault(); ev.stopPropagation(); fn(); };
         const actions = el('span',{class:'extra-actions'},
+          el('button',{type:'button', class:'extra-btn fort', onclick:stop(() => changerProduit(k))}, L2('Modifier dans le studio','تعديل في الاستوديو')),
           el('button',{type:'button', class:'extra-btn', onclick:stop(() => detailsExtra(k, ctx))}, L2('Détails','التفاصيل')),
-          OPTS_EXTRA[k] ? el('button',{type:'button', class:'extra-btn', onclick:stop(() => modifierExtra(k))}, L2('Modifier','تعديل')) : null,
+          OPTS_EXTRA[k] ? el('button',{type:'button', class:'extra-btn', onclick:stop(() => modifierExtra(k))}, L2('Options','الخيارات')) : null,
           x.opts ? el('small',{class:'extra-perso'}, L2('Réglé à part','إعداد خاص')) : null);
         return el('label',{class:'extra'+(x.actif?' on':'')}, el('input',{type:'checkbox', checked:x.actif, onchange:(ev)=>{ x.actif = ev.target.checked; rendreExtras(); majEtapes(); }}),
           el('span',{class:'mini'}, noeud(dessin(k, d, ctx, k==='chemises'?'couverture':'recto'))), el('span',{}, el('b',{}, NOMS_EXTRAS[k] || Pk.nom), el('small',{class:'extra-spec'}, noteExtra(k, ctx)), sel, actions));
@@ -1301,6 +1481,51 @@ function ouvrirStudio(design, couleur, met, shared){
         T.pack ? el('div',{class:'pack'}, el('span',{}, 'Pack identité'), el('span',{}, '− '+dt(T.remise))) : null,
         el('div',{class:'grand'}, el('span',{}, T.devis ? 'Total HT (hors devis)' : 'Total HT'), el('span',{}, dt(T.total)))) : null));
   };
+  /* 12 déc. 2026 — Sur ce produit seulement : masquer ou changer une ligne sans toucher aux autres imprimés */
+  const blocPropres = () => {
+    const box = el('details',{class:'propres'}), corps = el('div',{class:'propres-corps'}), resume = el('small',{});
+    const pp = () => (memo.propres[prod] = memo.propres[prod] || {masques:[], textes:{}});
+    const nettoyer = () => { const p = memo.propres[prod]; if (p && !(p.masques || []).length && !Object.values(p.textes || {}).some(v => (v || '').trim())) delete memo.propres[prod]; };
+    const majResume = () => { const p = memo.propres[prod], n = p ? (p.masques || []).length + Object.values(p.textes || {}).filter(v => (v || '').trim()).length : 0;
+      resume.textContent = n ? L2(n + (n > 1 ? ' réglages propres' : ' réglage propre') + ' à ce produit', n + ' إعداد خاص بهذا المنتج') : L2('Masquer ou changer une ligne','إخفاء سطر أو تغييره'); };
+    const apres = () => { nettoyer(); sauverMemo(); rendu(); majResume(); };
+    const r = () => { const p = memo.propres[prod] || {masques:[], textes:{}};
+      corps.replaceChildren(el('p',{class:'note'}, L2('Ces réglages ne changent que « ' + P.nom + ' ». Vos autres imprimés gardent tous leurs textes.', 'هذه الإعدادات تغيّر هذا المنتج فقط. مطبوعاتك الأخرى تحتفظ بكل نصوصها.')),
+        ...P.champs.map(c => { const visible = !(p.masques || []).includes(c);
+          const inp = el('input',{value:(p.textes || {})[c] || '', placeholder: visible ? L2('Même texte que sur les autres produits','نفس النص كالمنتجات الأخرى') : L2('Ligne masquée sur ce produit','سطر مخفي في هذا المنتج'), disabled: !visible, 'aria-label': (CHAMPS[c] || c) + L2(' — pour ce produit seulement',' — لهذا المنتج فقط'),
+            oninput:(ev) => { const q = pp(); q.textes = q.textes || {}; q.textes[c] = ev.target.value; apres(); }});
+          const bt = el('button',{type:'button', class:'propre-oeil', 'aria-pressed':String(visible), title: visible ? L2('Masquer cette ligne sur ce produit','إخفاء هذا السطر في هذا المنتج') : L2('Afficher de nouveau cette ligne','إظهار هذا السطر من جديد'),
+            onclick:() => { const q = pp(); q.masques = visible ? [...(q.masques || []), c] : (q.masques || []).filter(x => x !== c); apres(); r(); majEtapes(); }}, visible ? L2('Affiché','ظاهر') : L2('Masqué','مخفي'));
+          return el('div',{class:'propre-ligne' + (visible ? '' : ' masque'), 'data-champ':c}, el('span',{class:'propre-nom'}, CHAMPS[c] || c), bt, inp); }),
+        memo.propres[prod] ? el('button',{type:'button', class:'lien', onclick:() => { delete memo.propres[prod]; apres(); r(); majEtapes(); }}, L2('Tout remettre comme sur les autres produits','إرجاع كل شيء كالمنتجات الأخرى')) : ''); };
+    box.append(el('summary',{}, el('b',{}, L2('Sur ce produit seulement','في هذا المنتج فقط')), resume), corps);
+    if (memo.propres[prod]) box.open = true;
+    r(); majResume(); return box; };
+  /* 12 déc. 2026 — Passer d'un produit à l'autre en un clic, sans quitter le studio (même modèle, mêmes textes, même logo) */
+  const changerProduit = (k) => { const d2 = assorti(k, e.design); if (!d2) return; produit = k; try { rendreSelecteurs(); } catch(_) {} Panier.edition = null; ouvrirStudio(d2, e.couleur, e.metier); };
+  const barreProduits = () => {
+    const ks = TRIO.includes(prod) ? trioDe(prod, met).filter(k => k === prod || assorti(k, e.design)) : [];
+    const box = el('div',{class:'barre-produits', role:'navigation', 'aria-label':L2('Vos imprimés assortis','مطبوعاتك المتناسقة')});
+    if (ks.length < 2) { box.hidden = true; return box; }
+    box.append(el('p',{class:'bp-titre'}, el('b',{}, L2('Vos imprimés assortis','مطبوعاتك المتناسقة')), el('small',{}, L2('Touchez un produit pour le modifier','المس منتجاً لتعديله'))),
+      el('div',{class:'bp-liste'}, ...ks.map(k => { const dans = Panier.contient(k, assorti(k, e.design) || e.design);
+        const b = el('button',{type:'button', class:'bp-produit', 'aria-current': k === prod ? 'true' : null, onclick:() => { if (k !== prod) changerProduit(k); }});
+        const ic = el('span',{class:'bp-ico'}); ic.innerHTML = PRODUITS[k].icone || ''; b.append(ic, el('span',{class:'bp-nom'}, trA(NOMS_COURTS[k] || PRODUITS[k].nom))); if (dans) b.append(el('i',{class:'bp-ok', title:L2('Dans le panier','في السلة')}, '✓')); return b; })));
+    return box; };
+  const msgPanier = el('p',{class:'pa-msg', role:'status'});
+  const btnPanier = el('button',{type:'button', class:'btn btn-panier-ajout'});
+  const majBtnPanier = () => { btnPanier.textContent = Panier.edition ? L2('Mettre à jour le panier','تحديث السلة') : L2('Ajouter au panier','أضف إلى السلة'); };
+  btnPanier.onclick = () => {
+    if (!e.quantite) { msgPanier.textContent = L2('Choisissez d’abord la quantité, juste au-dessus.','اختر الكمية أولاً، في الأعلى.'); return; }
+    const n = Panier.mettre({prod, design:e.design.id, couleur:e.couleur, metier:e.metier, quantite:e.quantite, reglages:Panier.reglagesDe(e)}, Panier.edition);
+    Object.entries(e.extras || {}).forEach(([k, x]) => { if (!x.actif) return; const c = ctxExtra(e, k, x); Panier.mettre({prod:k, design:c.design.id, couleur:e.couleur, metier:e.metier, quantite:x.q, reglages:Panier.reglagesDe(c)}); });
+    Panier.edition = n.id; majBtnPanier();
+    panneau.querySelector('.barre-produits')?.replaceWith(barreProduits());
+    msgPanier.replaceChildren(L2('Ajouté au panier. ','أضيف إلى السلة. '), el('button',{type:'button', class:'lien', onclick:() => ouvrirPanier()}, L2('Voir le panier','عرض السلة')),
+      L2(' — ou touchez un autre produit en haut pour le modifier.',' — أو المس منتجاً آخر في الأعلى لتعديله.'));
+  };
+  majBtnPanier();
+  const blocPanier = el('div',{class:'ajout-panier'}, btnPanier, el('small',{}, L2('Ajoutez plusieurs imprimés, puis commandez le tout en une fois.','أضف عدة مطبوعات ثم اطلبها كلها مرة واحدة.')), msgPanier);
   const etapes = [
     {t:'Design', resume:()=> e.design.nom, corps:()=>{ const grille = el('div',{class:'choix-designs'});
       const vue = 'IntersectionObserver' in window ? new IntersectionObserver((es) => es.forEach(x => { if (!x.isIntersecting) return; const b = x.target; vue.unobserve(b); b.querySelector('.mini').replaceChildren(noeud(dessin(prod, b._d, e, 'recto'))); }), {rootMargin:'200px'}) : null;
@@ -1354,11 +1579,11 @@ function ouvrirStudio(design, couleur, met, shared){
     ...(estEco(e) ? [{t:'Police', resume:()=> nomPolice(ECO.fr, ECO_FR) + ' · ' + nomPolice(ECO.ar, ECO_AR), corps:()=>[
       el('p',{class:'etiquette'}, 'Français'), choixPolice(ECO_FR, 'fr'), el('p',{class:'etiquette'}, 'Arabe'), choixPolice(ECO_AR, 'ar'),
       el('p',{class:'note'}, 'La police choisie passe sur tous vos imprimés du pack médical éco : carte, en-tête, enveloppe, ordonnance…')]}] : []),
-    {t:'Vos textes et logo', resume:()=> (e.champs[P.principal]||'').trim() || 'Exemple', corps:()=>[ el('p',{class:'partout'}, el('b',{},'Écrit une fois, repris partout.'), ' Vos textes et votre logo passent automatiquement sur la carte, l’en-tête, l’enveloppe et tous les autres imprimés.'), el('div',{class:'champs'}, P.champs.map(c => champ(c))), champsArEnv, ...(e.design.arabe ? [champsAr] : []), zoneLogo ]},
+    {t:'Vos textes et logo', resume:()=> (e.champs[P.principal]||'').trim() || 'Exemple', corps:()=>[ el('p',{class:'partout'}, el('b',{},'Écrit une fois, repris partout.'), ' Vos textes et votre logo passent automatiquement sur la carte, l’en-tête, l’enveloppe et tous les autres imprimés.'), el('div',{class:'champs'}, P.champs.map(c => champ(c))), blocPropres(), champsArEnv, ...(e.design.arabe ? [champsAr] : []), zoneLogo ]},
     {t:'Police et écriture', resume:()=> [TYPO.fr !== 'auto' ? nomPolice(TYPO.fr, TYPO_FR) : '', TYPO.ar !== 'auto' ? nomPolice(TYPO.ar, TYPO_AR) : '', ({1:'', 1.2:'Grande', 1.4:'Très grande'})[memo.taille] || '', TYPO.gras ? 'Gras' : '', TYPO.ital ? 'Italique' : ''].filter(Boolean).join(' · ') || 'Celle du modèle', corps:()=>[ reglagesTypo(),
       el('p',{class:'note'}, 'Vos réglages passent sur tous vos imprimés. Un texte trop long est resserré pour rester dans le cadre.')]},
     ...(prod === 'cartes' ? [{t:'Verso', resume:()=> VERSOS[e.verso].nom, corps:()=>[ choix(Object.entries(VERSOS).map(([v,x]) => [v, x.nom, v==='blanc'?'−10 DT / 1 000':null]), 'verso', () => { champsAr.hidden = e.verso!=='arabe' && !e.design.arabe; }), e.design.arabe ? null : champsAr ]}] : []),
-    {t:'Quantité', resume:()=> { const T = totalCommande(prod, e); return e.quantite ? (T.L.length > 1 ? T.L.length+' produits · ' : nb(e.quantite)+' · ')+dt(T.total)+' HT' : ''; }, corps:()=>[ qte, el('p',{class:'note'}, P.note(e)), blocExtras ]},
+    {t:'Quantité', resume:()=> { const T = totalCommande(prod, e); return e.quantite ? (T.L.length > 1 ? T.L.length+' produits · ' : nb(e.quantite)+' · ')+dt(T.total)+' HT' : ''; }, corps:()=>[ qte, el('p',{class:'note'}, P.note(e)), blocExtras, blocPanier ]},
     {t:'Envoyer', resume:()=> '', corps:()=>[ formulaire(prod, e) ]},
   ];
   champsAr.hidden = !e.design.arabe;
@@ -1384,7 +1609,7 @@ function ouvrirStudio(design, couleur, met, shared){
   // fiche du produit en tête du panneau : résumé d'une ligne, détail en un geste
   const FP = FICHES_PRODUIT[prod], ficheDet = FP ? el('details',{class:'fiche-studio'}, el('summary',{}, el('b',{}, 'Le produit'), el('span',{}, FP.l.slice(0, 3).map(x => x[1]).join(' · '))), ficheProduit(prod, true)) : null;
   if (ficheDet && matchMedia('(min-width:960px)').matches) ficheDet.open = true;
-  panneau.replaceChildren(...(ficheDet ? [ficheDet] : []), ...blocs.map(b => b.el));
+  panneau.replaceChildren(barreProduits(), ...(ficheDet ? [ficheDet] : []), ...blocs.map(b => b.el)); poserBoutonsPanier();
   // sur téléphone, « La même identité » descend dans le panneau : la colonne d'aperçu, collée en haut, reste basse et laisse voir les étapes
   teintes.addEventListener('click', majEtapes);
   ouvert = Math.max(0, etapes.findIndex(x => x.t === 'Vos textes et logo'));   // on ouvre directement « Vos textes et logo »
@@ -1696,7 +1921,7 @@ function formulaire(prod, e){
     const client = {nom:v.nom.trim(), societe:v.societe.trim(), email:v.email.trim(), telephone:v.telephone.trim(), adresse:v.adresse.trim(), ville:v.ville.trim(), mf:v.mf.trim().toUpperCase()};
     const lignes = auDesigner ? [] : lignesDevis(prod, e), F = fiscal(lignes);
     const coord = `Client : ${client.nom}${client.societe ? ' (' + client.societe + ')' : ''}\nE-mail : ${client.email}\nTéléphone : ${client.telephone || '—'}\nAdresse de livraison : ${[client.adresse, client.ville].filter(Boolean).join(', ') || '—'}\nMatricule fiscal : ${client.mf || '—'}`;
-    const resume = `${auDesigner ? 'À AMÉLIORER PAR LE DESIGNER' : 'DEMANDE ' + numero + ' du ' + quand + ' — BAT à envoyer par e-mail pour validation avant impression'}\n\n${coord}\n\n${quoi}\nMétier : ${METIERS[e.metier].nom} · Couleur : ${e.couleur}\n${e.quantite ? 'Total : '+dt(prix)+' HT'+devisTxt + (auDesigner ? '' : ` + livraison ${dt(LIVRAISON)} HT = ${dt(F.ht)} HT · ${dt(F.ttc)} TTC (devis joint)`) : 'Quantité : à définir'}\n\n${lesTextes}${texteCert}${v.remarques.trim() ? '\n\nRemarques : '+v.remarques.trim() : ''}${estLogoBase(e.logo) ? (() => { const {id, compo, mono} = lireLogoBase(e.logo), L = LOGO_PAR_ID[id]; return `\n\nLogo : logo de base n° ${id.slice(1)} (${L ? NOMS_STYLES[L.famille] + ', ' + L.nom : ''} · ${COMPOS[compo]}), ${mono ? 'en une seule couleur (couleur principale du modèle)' : 'bicolore, aux couleurs du modèle'} ; fichiers SVG et PNG joints.`; })() : e.logo ? '\n\nLogo : fourni par le client (fichier joint).' : '\n\nLogo : aucun, l’emplacement reste vide sur les fichiers.'}${auDesigner ? '' : '\n\nSources vectorielles privées pour l’atelier. Sortie quadri avec profil ICC, fond perdu de 5 mm par côté pour les supports recoupés. Contrôle des encres et du BAT avant impression.'}`;
+    const resume = `${auDesigner ? 'À AMÉLIORER PAR LE DESIGNER' : 'DEMANDE ' + numero + ' du ' + quand + ' — BAT à envoyer par e-mail pour validation avant impression'}\n\n${coord}\n\n${quoi}\nMétier : ${METIERS[e.metier].nom} · Couleur : ${e.couleur}\n${e.quantite ? 'Total : '+dt(prix)+' HT'+devisTxt + (auDesigner ? '' : ` + livraison ${dt(LIVRAISON)} HT = ${dt(F.ht)} HT · ${dt(F.ttc)} TTC (devis joint)`) : 'Quantité : à définir'}\n\n${lesTextes}${textePropres(prod)}${texteCert}${v.remarques.trim() ? '\n\nRemarques : '+v.remarques.trim() : ''}${estLogoBase(e.logo) ? (() => { const {id, compo, mono} = lireLogoBase(e.logo), L = LOGO_PAR_ID[id]; return `\n\nLogo : logo de base n° ${id.slice(1)} (${L ? NOMS_STYLES[L.famille] + ', ' + L.nom : ''} · ${COMPOS[compo]}), ${mono ? 'en une seule couleur (couleur principale du modèle)' : 'bicolore, aux couleurs du modèle'} ; fichiers SVG et PNG joints.`; })() : e.logo ? '\n\nLogo : fourni par le client (fichier joint).' : '\n\nLogo : aucun, l’emplacement reste vide sur les fichiers.'}${auDesigner ? '' : '\n\nSources vectorielles privées pour l’atelier. Sortie quadri avec profil ICC, fond perdu de 5 mm par côté pour les supports recoupés. Contrôle des encres et du BAT avant impression.'}`;
     const fd = new FormData();
     fd.append('form-name','conception'); fd.append('bot-field',''); fd.append('langue', document.documentElement.lang || 'fr'); fd.append('mode', auDesigner ? 'designer' : 'commande');
     for (const k of ['nom','societe','email','telephone','adresse','ville','mf']) fd.append(k, client[k]);
@@ -1792,3 +2017,6 @@ function vitrine(){
   else if (pr || me || st) requestAnimationFrame(() => $('#catalogue').scrollIntoView());
 })();
 if (memo.logo) preparerMasque(memo.logo).then(() => { if (studio.classList.contains('ouvert') && window.rerendreStudio) window.rerendreStudio(); else galerie(); });
+
+/* 12 déc. 2026 : boutons du panier dans l'en-tête */
+try { poserBoutonsPanier(); } catch(_) {}
