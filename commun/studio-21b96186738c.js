@@ -577,6 +577,29 @@ function textes(metier, champs, logoClient){
   f.logo = logoClient || null;
   return f;
 }
+/* 13 déc. 2026 — Fichiers envoyés à l'atelier : jamais de texte d'exemple.
+   Un champ que le client n'a pas rempli reste vide (le modèle ne dessine rien à sa place). */
+function viderExemples(f, champs){ const c = champs || {};
+  for (const k of Object.keys(f)) if (k !== 'picto' && k !== 'logo' && typeof f[k] === 'string' && !(typeof c[k] === 'string' && c[k].trim())) f[k] = '';
+  return f; }
+const CHAMPS_CONTENU = ['evenement','tirage','lots','prix_billet','carte','texte','valeur','produit_nom','titre_doc'];
+/* Champs indispensables avant de commander : le nom principal du produit et ses textes de contenu */
+function champsManquants(prod, champs){
+  const P = PRODUITS[prod]; if (!P) return [];
+  const pr = (memo.propres && memo.propres[prod] && memo.propres[prod].textes) || {}, c = champs || {};
+  const req = [P.principal].concat((P.champs || []).filter(k => CHAMPS_CONTENU.includes(k)));
+  return [...new Set(req)].filter(k => k && !String(c[k] || '').trim() && !String(pr[k] || '').trim());
+}
+/* Nom lisible d'une couleur (#1B3A8A -> « bleu (#1B3A8A) ») pour les récapitulatifs et WhatsApp */
+function nomCouleur(hex){ const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || '').trim()); if (!m) return String(hex || '');
+  const n = parseInt(m[1], 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+  let nom;
+  if (l < .13) nom = 'noir'; else if (l > .93) nom = 'blanc'; else if (d < .08 || d / (1 - Math.abs(2 * l - 1)) < .12) nom = l < .45 ? 'gris foncé' : 'gris';
+  else { let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360;
+    nom = h < 15 || h >= 345 ? 'rouge' : h < 40 ? 'orange' : h < 55 ? (l < .45 ? 'brun doré' : 'doré') : h < 70 ? 'jaune' : h < 160 ? 'vert' : h < 195 ? 'turquoise' : h < 255 ? 'bleu' : h < 295 ? 'violet' : 'rose';
+    if (l < .36 && nom === 'bleu') nom = 'bleu marine'; else if (l < .3 && nom !== 'brun doré') nom += ' foncé'; }
+  return nom + ' (#' + m[1].toUpperCase() + ')'; }
+const nomsCouleurs = (c) => String(c || '').split('|').filter(Boolean).map(nomCouleur).join(' + ');
 
 /* ============ 12 déc. 2026 — Textes propres à un produit ============
    Masquer ou changer une ligne sur un seul produit (ex. pas d'e-mail sur l'enveloppe),
@@ -697,7 +720,7 @@ function dessinModele(prod, design, e, face){
 }
 function dessinBrut(prod, design, e, face){
   ECH_TEXTE = +(memo.taille || 1); ECH_REEL = 1;
-  const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo); appliquerPropres(prod, f); f.sansLogo = !!memo.sansLogo;
+  const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo); if (e.sansExemples) viderExemples(f, e.champs); appliquerPropres(prod, f); f.sansLogo = !!memo.sansLogo;
   f.teinte = e.couleur;
   if (IMPS[prod]) return dessinImp(prod, design, e, face, f);
   if (prod === 'cartes' && e.sens === 'v') { const [c,a] = e.couleur.split('|'); return {W:MOTEUR_VERTICAL.W, H:MOTEUR_VERTICAL.H, svg: face === 'verso' ? MOTEUR_VERTICAL.verso(e.verso, design, f, c, a) : MOTEUR_VERTICAL.recto(design, f, c, a)}; }
@@ -1203,13 +1226,16 @@ function commanderPanier(corps, pied, dlg){
   corps.replaceChildren(el('p',{class:'pa-recap'}, a.length + L2(' article' + (a.length > 1 ? 's' : '') + ' · Total ',' منتج · المجموع ') + dt(T.total) + ' HT'), f);
   const envoyer = el('button',{type:'button', class:'btn'}, L2('Envoyer ma commande','أرسل طلبيتي') + ' →');
   pied.replaceChildren(el('button',{type:'button', class:'btn btn-ligne', onclick:() => ouvrirPanierDans(dlg)}, L2('← Panier','← السلة')), envoyer);
-  const resumeTexte = () => {
+  const resumeTexte = (numero, quand, client, v, F) => {
     const lignes = a.map((it, i) => { const p = prixArticle(it), P = PRODUITS[it.prod];
-      return `${i + 1}. ${nomArticle(it)} — couleur ${it.couleur} — ${nb(it.quantite)} ${P.unite} — ${p == null ? 'sur devis' : dt(p) + ' HT'}\n   ${quoiArticle(it)}${textePropres(it.prod).replace(/\n/g, '\n   ')}`; });
+      return `${i + 1}. ${nomArticle(it)} — couleur ${nomsCouleurs(it.couleur)} — ${nb(it.quantite)} ${P.unite} — ${p == null ? 'sur devis' : dt(p) + ' HT'}\n   ${quoiArticle(it)}${textePropres(it.prod).replace(/\n/g, '\n   ')}`; });
     const tx = Object.entries(memo.champs || {}).filter(([k, v]) => typeof v === 'string' && v.trim() && CHAMPS[k]).map(([k, v]) => `${CHAMPS[k]} : ${v.trim()}`);
+    const vides = [...new Set(a.flatMap(it => PRODUITS[it.prod].champs || []))].filter(k => CHAMPS[k] && !String((memo.champs || {})[k] || '').trim()).map(k => CHAMPS[k]);
     const logo = estLogoBase(memo.logo) ? (() => { const {id} = lireLogoBase(memo.logo); return 'logo de base n° ' + id.slice(1); })() : memo.logo ? 'fourni par le client (fichier joint)' : 'aucun';
-    return `PANIER — ${a.length} article(s)\n\n${lignes.join('\n\n')}\n\n${T.pack ? 'Pack identité : − ' + dt(T.remise) + '\n' : ''}TOTAL : ${dt(T.total)} HT${T.devis ? ' (hors articles sur devis)' : ''}\nLivraison : ${T.total >= FRANCO ? 'offerte' : dt(LIVRAISON) + ' HT'}\n\nTEXTES DU CLIENT (communs à tous les produits)\n${tx.length ? tx.join('\n') : '(textes d’exemple non remplacés)'}\nLogo : ${logo}`;
+    const coord = `Client : ${client.nom}${client.societe ? ' (' + client.societe + ')' : ''}\nE-mail : ${client.email}\nTéléphone : ${client.telephone}\nAdresse de livraison : ${[client.adresse, client.ville].filter(Boolean).join(', ')}\nMatricule fiscal : ${client.mf || '—'}${(v.remarques || '').trim() ? '\nRemarques : ' + v.remarques.trim() : ''}`;
+    return `${numero ? 'DEMANDE ' + numero + ' du ' + quand + ' — PANIER, BAT à envoyer par e-mail pour validation avant impression' : 'PANIER du ' + quand + ' — commande envoyée par WhatsApp (le site n’a pas pu l’enregistrer)'}\n\n${coord}\n\nPANIER — ${a.length} article(s)\n\n${lignes.join('\n\n')}\n\n${T.pack ? 'Pack identité : − ' + dt(T.remise) + '\n' : ''}TOTAL : ${dt(T.total)} HT${T.devis ? ' (hors articles sur devis)' : ''} + livraison ${T.total >= FRANCO ? 'offerte' : dt(LIVRAISON) + ' HT'} = ${dt(F.ht)} HT · ${dt(F.ttc)} TTC${numero ? ' (devis joint)' : ''}\n\nTEXTES DU CLIENT (communs à tous les produits)\n${tx.length ? tx.join('\n') : '(aucun)'}${vides.length ? '\nLaissés vides (rien d’imprimé) : ' + vides.join(', ') : ''}\nLogo : ${logo}`;
   };
+  const bouton = (t) => { envoyer.disabled = false; envoyer.textContent = t || L2('Envoyer ma commande','أرسل طلبيتي') + ' →'; };
   envoyer.onclick = async () => {
     const v = Object.fromEntries(new FormData(f)), err = f.querySelector('.erreur'); err.textContent = '';
     const manque = [];
@@ -1218,31 +1244,64 @@ function commanderPanier(corps, pied, dlg){
     if (!telTunisien(v.telephone)) manque.push(L2('un numéro tunisien à 8 chiffres','رقم تونسي من 8 أرقام'));
     if (!(v.ville || '').trim()) manque.push(L2('la ville','المدينة'));
     if (!(v.adresse || '').trim()) manque.push(L2('l’adresse de livraison','عنوان التسليم'));
+    if (!VALIDE.mf(v.mf || '')) manque.push(L2('un matricule fiscal au format 1234567A/A/M/000 (ou laissez vide)','معرف جبائي بالشكل 1234567A/A/M/000 (أو اتركه فارغاً)'));
     if (manque.length) { err.textContent = L2('Il manque : ','ينقص: ') + manque.join(', ') + '.'; return; }
-    memo.contact = {nom:v.nom.trim(), email:v.email.trim(), telephone:v.telephone.trim()}; sauverMemo();
-    envoyer.disabled = true; envoyer.textContent = L2('Envoi en cours…','جارٍ الإرسال…');
-    const resume = resumeTexte(), fd = new FormData();
-    fd.append('form-name', 'commande-panier'); fd.append('langue', ar ? 'ar' : 'fr');
-    for (const k of ['nom','email','telephone','ville','adresse','mf','remarques']) fd.append(k, (v[k] || '').trim());
-    fd.append('panier', resume); fd.append('total_ht', String(T.total)); fd.append('bot-field', v['bot-field'] || '');
-    try {
-      for (const [i, it] of a.entries()) { const c = ctxArticle(it), d = designArticle(it), faces = it.prod === 'cartes' ? ['recto','verso'] : ['recto'];
-        for (const fc of faces) fd.append('fichiers[]', await apercuJpg(dessin(it.prod, d, c, fc), `${String(i + 1).padStart(2, '0')}-${it.prod}-${d.id.slice(1)}${faces.length > 1 ? '-' + fc : ''}.jpg`)); }
-      if (memo.logoFichier instanceof File) fd.append('fichiers[]', memo.logoFichier);
-      else if (memo.logo && /^data:image\//.test(memo.logo)) { const bl = await (await fetch(memo.logo)).blob(); fd.append('fichiers[]', new File([bl], 'logo-client.' + ((bl.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg')), {type:bl.type})); }
-    } catch(_) {}
-    let ok = false, erreurs = null;
-    try { const rep = await fetch('/envoi.php', {method:'POST', body:fd, headers:{Accept:'application/json'}}); const j = await rep.json().catch(() => ({})); ok = rep.ok && !!j.ok; erreurs = j.erreurs || null; } catch(_) {}
-    if (erreurs) { err.textContent = Object.values(erreurs).join(' '); envoyer.disabled = false; envoyer.textContent = L2('Envoyer ma commande','أرسل طلبيتي') + ' →'; return; }
-    const wa = 'https://wa.me/21624678721?text=' + encodeURIComponent((ok ? L2('Bonjour, je viens de passer commande sur le Design studio (panier).\n','مرحباً، أرسلت طلبية من استوديو التصميم (السلة).\n') : '') + resume.split('\n\nTEXTES DU CLIENT')[0] + '\n\n' + v.nom.trim() + ' · ' + v.telephone.trim());
-    if (ok) Panier.vider();
+    /* 13 déc. 2026 : jamais de texte d'exemple imprimé — le nom principal et les textes de contenu sont obligatoires */
+    const manqA = [...new Set(a.flatMap(it => champsManquants(it.prod, memo.champs)))];
+    if (manqA.length) { err.textContent = L2('Avant de commander, remplissez dans le studio (bouton « Modifier » d’un article) : ','قبل الطلب، املأ في الاستوديو (زر « تعديل »): ') + manqA.map(k => trA(CHAMPS[k] || k)).join(', ') + L2('. Nous n’imprimons jamais les textes d’exemple.','. لا نطبع أبداً النصوص النموذجية.'); return; }
+    memo.contact = {...memo.contact, nom:v.nom.trim(), email:v.email.trim(), telephone:v.telephone.trim(), ville:v.ville.trim(), adresse:v.adresse.trim(), mf:(v.mf || '').trim()}; sauverMemo();
+    envoyer.disabled = true; envoyer.textContent = L2('Préparation de vos fichiers et de votre devis…','جارٍ تحضير ملفاتك وعرض السعر…');
+    const quand = new Date().toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'});
+    const client = {nom:v.nom.trim(), societe:String((memo.champs || {}).societe || '').trim(), email:v.email.trim(), telephone:v.telephone.trim(), adresse:v.adresse.trim(), ville:v.ville.trim(), mf:(v.mf || '').trim().toUpperCase()};
+    const lignes = lignesPanier(a, T), F = fiscal(lignes);
+    /* Même circuit que la commande d'un seul produit : numéro WEB réservé, fichiers vectoriels, aperçus filigranés et devis PDF */
+    let cle = ''; try { cle = sessionStorage.getItem('tc-panier-cle') || Array.from(crypto.getRandomValues(new Uint8Array(24)), n => n.toString(16).padStart(2, '0')).join(''); sessionStorage.setItem('tc-panier-cle', cle); } catch(_) {}
+    const numero = cle ? await reserverNumero(cle) : null;
+    let resume = resumeTexte(numero, quand, client, v, F), ok = false, erreurs = null;
+    if (numero) {
+      const fd = new FormData();
+      fd.append('form-name', 'conception'); fd.append('bot-field', v['bot-field'] || ''); fd.append('langue', ar ? 'ar' : 'fr'); fd.append('mode', 'commande'); fd.append('origine', 'panier');
+      for (const k of ['nom','societe','email','telephone','adresse','ville','mf']) fd.append(k, client[k]);
+      fd.append('demande', resume); fd.append('numero', numero); fd.append('total_ttc', f3(F.ttc)); fd.append('cle', cle);
+      try {
+        const fi = await fichiersItems(a.map(it => [it.prod, designArticle(it), ctxArticle(it)]), numero);
+        fd.append('planches', JSON.stringify(fi.planches)); fi.sources.forEach(x => fd.append('sources[]', x));
+        fi.apercus.forEach(x => fd.append('apercus[]', x));
+        fd.append('devis', await pdfDevis({numero, date:quand, client, lignes, fiscal:F}));
+        await joindreLogo(fd, ctxArticle(a[0]));
+        const blobs = () => Array.from(fd.values()).filter(x => x instanceof Blob), taille = () => blobs().reduce((t, x) => t + x.size, 0);
+        if (blobs().length > 38) { err.textContent = L2('Votre panier est trop grand pour un seul envoi. Commandez-le en deux fois.','سلتك كبيرة جداً لإرسال واحد. اطلبها على مرتين.'); bouton(); return; }
+        if (taille() > 10485760) { err.textContent = L2('Les fichiers dépassent 10 Mo. Commandez le panier en deux fois ou réduisez le logo.','الملفات تتجاوز 10 ميغا. اطلب السلة على مرتين أو صغّر الشعار.'); bouton(); return; }
+        const tImp = fi.imprimables.reduce((t, x) => t + x.size, 0);
+        let noteImp = '\n\nFICHIERS D’IMPRESSION : ';
+        if (fi.imprimables.length && taille() + tImp <= 10485760 && blobs().length + fi.imprimables.length <= 38) { fi.imprimables.forEach(x => fd.append('fichiers[]', x)); noteImp += fi.imprimables.length + ' PDF vectoriel(s) joint(s) — format fini + fond perdu 5 mm (sauf enveloppes), traits de coupe, textes vectorisés.'; }
+        else noteImp += !fi.imprimables.length ? 'non générés : à préparer à l’atelier.' : 'trop lourds ou trop nombreux pour le mail : à générer depuis le dossier de la commande.';
+        if (fi.alertes.length) noteImp += '\nÀ VÉRIFIER :\n- ' + [...new Set(fi.alertes)].join('\n- ');
+        fd.set('demande', resume + noteImp);
+        envoyer.textContent = L2('Envoi en cours…','جارٍ الإرسال…');
+        const rep = await posterJson(fd); ok = rep.ok; erreurs = rep.erreurs || null;
+      } catch(x) { console.error(x); }
+    } else resume = resumeTexte(null, quand, client, v, F);
+    if (erreurs) { err.textContent = Object.values(erreurs).join(' '); bouton(); return; }
+    if (ok) { Panier.vider(); try { sessionStorage.removeItem('tc-panier-cle'); } catch(_) {} }
+    /* WhatsApp de secours : la commande complète (référence, coordonnées, articles, couleurs, textes) */
+    const wa = 'https://wa.me/21624678721?text=' + encodeURIComponent(ok
+      ? L2('Bonjour, je viens de passer commande sur le Design studio (panier), référence ','مرحباً، أرسلت طلبية من استوديو التصميم (السلة)، المرجع ') + numero + '.\n' + client.nom + ' · ' + client.telephone
+      : L2('Bonjour, voici ma commande du Design studio (panier). L’envoi par le site n’a pas abouti.\n\n','مرحباً، هذه طلبيتي من استوديو التصميم (السلة). لم يتم الإرسال عبر الموقع.\n\n') + resume);
     corps.replaceChildren(el('div',{class:'pa-fin'},
       el('b',{}, ok ? L2('Commande envoyée, merci !','تم إرسال الطلبية، شكراً!') : L2('L’envoi n’a pas abouti.','لم يتم الإرسال.')),
-      el('p',{}, ok ? L2('Notre atelier vérifie vos fichiers et vous envoie le BAT par e-mail pour validation avant impression.','نراجع ملفاتك ونرسل لك نسخة الإثبات بالبريد الإلكتروني للموافقة قبل الطباعة.')
-        : L2('Envoyez-nous votre panier sur WhatsApp : le message est prêt. Votre panier reste enregistré.','أرسل لنا سلتك عبر واتساب: الرسالة جاهزة. سلتك تبقى محفوظة.')),
+      el('p',{}, ok ? L2('Commande ' + numero + ' reçue. Vous recevez l’aperçu et le devis par e-mail ; notre atelier vous enverra le BAT pour validation avant impression.','تم استلام الطلبية ' + numero + '. تصلك المعاينة وعرض السعر بالبريد، ثم نسخة الإثبات للموافقة قبل الطباعة.')
+        : L2('Envoyez-nous votre panier sur WhatsApp : le message complet est prêt. Votre panier reste enregistré.','أرسل لنا سلتك عبر واتساب: الرسالة كاملة جاهزة. سلتك تبقى محفوظة.')),
       el('a',{class:'btn btn-ligne', href:wa, target:'_blank', rel:'noopener'}, ok ? L2('Prévenir aussi sur WhatsApp','أعلمنا أيضاً عبر واتساب') : L2('Envoyer sur WhatsApp','أرسل عبر واتساب'))));
     pied.replaceChildren(el('button',{type:'button', class:'btn', onclick:() => dlg.close()}, L2('Fermer','إغلاق')));
   };
+}
+/* Lignes du devis d'un panier (même présentation que pour un seul produit) */
+function lignesPanier(a, T){
+  const lignes = a.map(it => { const p = prixArticle(it); return {qte:it.quantite, pu: p == null ? null : p / it.quantite, total:p, des:quoiArticle(it)}; });
+  if (T.pack && T.remise) lignes.push({qte:1, des:'Remise pack identité (cartes, en-têtes et enveloppes)', pu:-T.remise, total:-T.remise});
+  { const f = fraisLivraison(T.total); lignes.push({qte:1, des: f ? 'Livraison (Grand Tunis)' : 'Livraison offerte (commande à partir de ' + FRANCO + ' DT HT)', pu:f, total:f}); }
+  return lignes;
 }
 function ouvrirPanierDans(dlg){ dlg.close(); ouvrirPanier(); }
 window.addEventListener('storage', (ev) => { if (ev.key === Panier.CLE) majBoutonsPanier(); });
@@ -1852,6 +1911,12 @@ async function reserverNumero(cle){
 /* Tous les fichiers de la commande, en restant sous 10 Mo (qualité baissée si besoin) */
 async function fichiersCommande(prod, e, numero){
   const items = [[prod, e.design, e]].concat(Object.entries(e.extras || {}).filter(([k, x]) => x.actif && assorti(k, e.design)).map(([k, x]) => [k, assorti(k, e.design), ctxExtra(e, k, x)]));
+  return fichiersItems(items, numero);
+}
+/* Fichiers d'une liste d'articles [produit, modèle, réglages] : commande seule ou panier (13 déc. 2026).
+   Les textes d'exemple ne partent jamais : sansExemples vide les champs que le client n'a pas remplis. */
+async function fichiersItems(items0, numero){
+  const items = items0.map(([k, d, s]) => [k, d, {...s, sansExemples:true}]);
   const sources=[],planches=[],imprimables=[],alertes=[];
   let imp=null; try { imp = await import('/commun/impression/impression.mjs?v=21c'); } catch(err) { console.error(err); alertes.push('Module d’impression indisponible : fichiers PDF à préparer à l’atelier.'); }
   for(const [k,design,state] of items){
@@ -1873,6 +1938,14 @@ async function fichiersCommande(prod, e, numero){
   }
   const apercus = []; for (const [k, d, ee] of items) for (const fc of facesImprimees(k, ee)) apercus.push(await apercuClient(k, d, ee, fc, numero));
   return {sources,planches,apercus,imprimables,alertes};
+}
+/* Logo du client joint à la commande (logo de base en SVG + PNG, ou fichier fourni) */
+async function joindreLogo(fd, e){
+    if (estLogoBase(e.logo)) { try { const {id, compo, mono} = lireLogoBase(e.logo), [c, a] = e.couleur.split('|'), dl = logoBase(id, compo, viderExemples(textes(e.metier, e.champs, null), e.champs), c, a || c, mono);
+        const st = await policesIntegrees(dl.svg); fd.append('logo_svg', new File([`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dl.W} ${dl.H}" width="${f2(dl.W/dl.H*30)}mm" height="30mm">${st}${dl.svg}</svg>`], `logo-base-${id}.svg`, {type:'image/svg+xml'}));
+        const cv = await enCanvas({W:dl.W, H:dl.H, svg:dl.svg}, 1200 / (dl.W / 25.4)); fd.append('logo', new File([await new Promise(r => cv.toBlob(r, 'image/png'))], `logo-base-${id}.png`, {type:'image/png'})); } catch(err) { console.error(err); } }
+    else if (memo.logoFichier && e.logo===memo.logo) fd.append('logo', memo.logoFichier, 'logo-'+memo.logoFichier.name);
+    else if (e.logo) { try { const bl = await (await fetch(e.logo)).blob(); fd.append('logo', bl, 'logo.' + ((bl.type.split('/')[1] || 'png').replace('jpeg','jpg').replace('svg+xml','svg'))); } catch(err) {} }
 }
 /* Contrôles du formulaire (les mêmes que côté serveur, dans envoi.php) */
 const VALIDE = {
@@ -1906,11 +1979,13 @@ function formulaire(prod, e){
     msg.textContent = '';
     if (!controler(auDesigner)) { msg.textContent = 'Vérifiez les champs signalés.'; return; }
     if (!auDesigner && !e.quantite) { msg.textContent = 'Choisissez la quantité (étape « Quantité »).'; return; }
+    if (!auDesigner) { const manq = [...new Set([prod].concat(Object.entries(e.extras || {}).filter(([, x]) => x.actif).map(([k]) => k)).flatMap(k => champsManquants(k, e.champs)))];
+      if (manq.length) { msg.textContent = L2('Remplissez d’abord, à l’étape « Vos textes et logo » : ', 'املأ أولاً، في خطوة « نصوصك وشعارك »: ') + manq.map(k => trA(CHAMPS[k] || k)).join(', ') + L2('. Nous n’imprimons jamais les textes d’exemple.', '. لا نطبع أبداً النصوص النموذجية.'); return; } }
     const P = PRODUITS[prod], f = textes(e.metier, e.champs, null);
     const T = totalCommande(prod, e), prix = e.quantite ? T.total : null;
     const devisTxt = T.devis ? ' (+ articles sur devis)' : '';
     const quoi = [P.quoi(e) + typoResume() + (e.quantite ? ' · ' + nb(e.quantite) + ' ' + P.unite : '')].concat(Object.entries(e.extras).filter(([,x]) => x.actif).map(([k,x]) => PRODUITS[k].quoi(ctxExtra(e, k, x)) + ' · ' + nb(x.q) + ' ' + PRODUITS[k].unite)).join('\n') + (T.pack ? '\nPack identité appliqué' : '');
-    const lesTextes = P.champs.concat(prod==='cartes' && e.verso==='arabe' ? ['nom_ar','fonction_ar','societe_ar','adresse_ar'] : []).concat(P.ar && (e.design.bilingue || P.bilingue) ? P.ar : []).map(c => `${CHAMPS[c]} : ${(e.champs[c]||'').trim() || '(exemple non remplacé : '+(f[c]||'')+')'}`).join('\n');
+    const lesTextes = P.champs.concat(prod==='cartes' && e.verso==='arabe' ? ['nom_ar','fonction_ar','societe_ar','adresse_ar'] : []).concat(P.ar && (e.design.bilingue || P.bilingue) ? P.ar : []).map(c => `${CHAMPS[c]} : ${(e.champs[c]||'').trim() || '(vide : rien d’imprimé)'}`).join('\n');
     const certOn = prod === 'certificats' || e.extras.certificats?.actif, enArC = (prod === 'certificats' ? e.champs.cert_langue : (e.extras.certificats?.opts?.cert_langue || e.champs.cert_langue)) === 'ar';
     const texteCert = certOn ? `\n\nCERTIFICAT MÉDICAL — texte en ${enArC ? 'ARABE' : 'FRANÇAIS'} (une seule langue ; en-tête du modèle inchangé)` + (e.champs.cert_mode === 'libre' ? `\nTexte écrit par le client :\n${((enArC ? e.champs.cert_ar : e.champs.cert_fr) || '').trim() || '(aucun)'}` : '\nTexte proposé, à compléter à la main') : '';
     const quand = new Date().toLocaleString('fr-FR', {dateStyle:'short', timeStyle:'short'});
@@ -1927,7 +2002,7 @@ function formulaire(prod, e){
     const client = {nom:v.nom.trim(), societe:v.societe.trim(), email:v.email.trim(), telephone:v.telephone.trim(), adresse:v.adresse.trim(), ville:v.ville.trim(), mf:v.mf.trim().toUpperCase()};
     const lignes = auDesigner ? [] : lignesDevis(prod, e), F = fiscal(lignes);
     const coord = `Client : ${client.nom}${client.societe ? ' (' + client.societe + ')' : ''}\nE-mail : ${client.email}\nTéléphone : ${client.telephone || '—'}\nAdresse de livraison : ${[client.adresse, client.ville].filter(Boolean).join(', ') || '—'}\nMatricule fiscal : ${client.mf || '—'}`;
-    const resume = `${auDesigner ? 'À AMÉLIORER PAR LE DESIGNER' : 'DEMANDE ' + numero + ' du ' + quand + ' — BAT à envoyer par e-mail pour validation avant impression'}\n\n${coord}\n\n${quoi}\nMétier : ${METIERS[e.metier].nom} · Couleur : ${e.couleur}\n${e.quantite ? 'Total : '+dt(prix)+' HT'+devisTxt + (auDesigner ? '' : ` + livraison ${dt(LIVRAISON)} HT = ${dt(F.ht)} HT · ${dt(F.ttc)} TTC (devis joint)`) : 'Quantité : à définir'}\n\n${lesTextes}${textePropres(prod)}${texteCert}${v.remarques.trim() ? '\n\nRemarques : '+v.remarques.trim() : ''}${estLogoBase(e.logo) ? (() => { const {id, compo, mono} = lireLogoBase(e.logo), L = LOGO_PAR_ID[id]; return `\n\nLogo : logo de base n° ${id.slice(1)} (${L ? NOMS_STYLES[L.famille] + ', ' + L.nom : ''} · ${COMPOS[compo]}), ${mono ? 'en une seule couleur (couleur principale du modèle)' : 'bicolore, aux couleurs du modèle'} ; fichiers SVG et PNG joints.`; })() : e.logo ? '\n\nLogo : fourni par le client (fichier joint).' : '\n\nLogo : aucun, l’emplacement reste vide sur les fichiers.'}${auDesigner ? '' : '\n\nSources vectorielles privées pour l’atelier. Sortie quadri avec profil ICC, fond perdu de 5 mm par côté pour les supports recoupés. Contrôle des encres et du BAT avant impression.'}`;
+    const resume = `${auDesigner ? 'À AMÉLIORER PAR LE DESIGNER' : 'DEMANDE ' + numero + ' du ' + quand + ' — BAT à envoyer par e-mail pour validation avant impression'}\n\n${coord}\n\n${quoi}\nMétier : ${METIERS[e.metier].nom} · Couleur : ${nomsCouleurs(e.couleur)}\n${e.quantite ? 'Total : '+dt(prix)+' HT'+devisTxt + (auDesigner ? '' : ` + livraison ${dt(LIVRAISON)} HT = ${dt(F.ht)} HT · ${dt(F.ttc)} TTC (devis joint)`) : 'Quantité : à définir'}\n\n${lesTextes}${textePropres(prod)}${texteCert}${v.remarques.trim() ? '\n\nRemarques : '+v.remarques.trim() : ''}${estLogoBase(e.logo) ? (() => { const {id, compo, mono} = lireLogoBase(e.logo), L = LOGO_PAR_ID[id]; return `\n\nLogo : logo de base n° ${id.slice(1)} (${L ? NOMS_STYLES[L.famille] + ', ' + L.nom : ''} · ${COMPOS[compo]}), ${mono ? 'en une seule couleur (couleur principale du modèle)' : 'bicolore, aux couleurs du modèle'} ; fichiers SVG et PNG joints.`; })() : e.logo ? '\n\nLogo : fourni par le client (fichier joint).' : '\n\nLogo : aucun, l’emplacement reste vide sur les fichiers.'}${auDesigner ? '' : '\n\nSources vectorielles privées pour l’atelier. Sortie quadri avec profil ICC, fond perdu de 5 mm par côté pour les supports recoupés. Contrôle des encres et du BAT avant impression.'}`;
     const fd = new FormData();
     fd.append('form-name','conception'); fd.append('bot-field',''); fd.append('langue', document.documentElement.lang || 'fr'); fd.append('mode', auDesigner ? 'designer' : 'commande');
     for (const k of ['nom','societe','email','telephone','adresse','ville','mf']) fd.append(k, client[k]);
@@ -1957,11 +2032,7 @@ function formulaire(prod, e){
         else fd.append('fichiers[]', await enPng(dessin(prod, e.design, e), prod+'-'+e.design.id+'.png'));
       } catch(err) {}
     }
-    if (estLogoBase(e.logo)) { try { const {id, compo, mono} = lireLogoBase(e.logo), [c, a] = e.couleur.split('|'), dl = logoBase(id, compo, textes(e.metier, e.champs, null), c, a || c, mono);
-        const st = await policesIntegrees(dl.svg); fd.append('logo_svg', new File([`<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dl.W} ${dl.H}" width="${f2(dl.W/dl.H*30)}mm" height="30mm">${st}${dl.svg}</svg>`], `logo-base-${id}.svg`, {type:'image/svg+xml'}));
-        const cv = await enCanvas({W:dl.W, H:dl.H, svg:dl.svg}, 1200 / (dl.W / 25.4)); fd.append('logo', new File([await new Promise(r => cv.toBlob(r, 'image/png'))], `logo-base-${id}.png`, {type:'image/png'})); } catch(err) { console.error(err); } }
-    else if (memo.logoFichier && e.logo===memo.logo) fd.append('logo', memo.logoFichier, 'logo-'+memo.logoFichier.name);
-    else if (e.logo) { try { const bl = await (await fetch(e.logo)).blob(); fd.append('logo', bl, 'logo.' + ((bl.type.split('/')[1] || 'png').replace('jpeg','jpg').replace('svg+xml','svg'))); } catch(err) {} }
+    await joindreLogo(fd, e);
     if(Array.from(fd.values()).reduce((n,v)=>n+(v instanceof Blob?v.size:0),0)>10485760)return retry('Les pièces dépassent 10 Mo. Réduisez le logo ou séparez les supports.');
     msg.textContent = 'Envoi en cours…';
     const rep = await posterJson(fd);

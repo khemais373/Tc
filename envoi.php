@@ -136,6 +136,7 @@ if ($nom_form === 'numero') {
 if (!isset(FORMULAIRES[$nom_form])) reponse(false, 400);
 [$destinataire, $objet] = FORMULAIRES[$nom_form];
 if ($nom_form === 'conception' && ($_POST['mode'] ?? '') === 'designer') $objet = 'Design studio — à améliorer par le designer';
+if ($nom_form === 'conception' && ($_POST['mode'] ?? '') === 'commande' && ($_POST['origine'] ?? '') === 'panier') $objet = 'Commande panier — Design studio';   // 13 déc. 2026 : le panier passe par le circuit complet (numéro, fichiers, devis)
 
 /* Robots : un champ piège rempli = on fait semblant d'avoir envoyé */
 foreach (['bot-field', 'bot-field-devis', 'bot-field-scandar', 'bot-field-sc'] as $piege) {
