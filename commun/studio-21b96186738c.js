@@ -263,7 +263,7 @@ const DESSINS_IMP = {
 function dessinImp(prod, design, e, face, f){
   const I = IMPS[prod], [c0, a0] = String(e.couleur || '#1B3A8A|#C9A45C').split('|'), mono = I.mono || e.encre === 'mono', c = c0, a = mono ? c0 : (a0 || c0);
   const {W, H} = I.format(e); ECH_REEL = W <= H ? W / 210 : H / 148;
-  const r = DESSINS_IMP[prod](f, c, a, design.cfg || {}, e, face || I.faces?.[0] || 'recto'); ECH_REEL = 1;
+  const r = (design.gabarit && window.FLYERS_PHOTO ? window.FLYERS_PHOTO.dessin : DESSINS_IMP[prod])(f, c, a, design.cfg || {}, {...e, design}, face || I.faces?.[0] || 'recto'); ECH_REEL = 1;
   const k = W / r.Z.W, svg = `<rect width="${W}" height="${H}" fill="#fff"/><g transform="scale(${k})">${r.svg}</g>`;
   return {W, H, svg: mono ? monochrome(svg, c) : svg};
 }
@@ -357,6 +357,8 @@ const IMP_PRODUITS = Object.fromEntries(Object.entries(IMPS).map(([k, I]) => { c
     quoi:(e) => I.quoi(e) + ` · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`, icone:iconeImp(F.W, F.H, k === 'pochettes' ? '#0B7F71' : '#0BA894')}]; }));
 
 Object.assign(PRODUITS, IMP_PRODUITS);
+/* 13 déc. 2026 — flyers avec photo (commun/flyers-photo.js) en tête de la galerie des flyers */
+if (window.FLYERS_PHOTO) PRODUITS.flyers.designs.unshift(...window.FLYERS_PHOTO.designs);
 const nomPolice = (k, L) => (L.find(x => x[0] === k) || [k, k])[1];
 const NOTE_ECO = {
   cartes:(e) => 'Pack médical éco : couché 350 g, 1 couleur, sans pelliculage. ' + (e.verso === 'blanc' ? 'Recto seul.' : 'Recto-verso.'),
@@ -830,10 +832,10 @@ const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.
 /* Ce que le client a tapé (textes, logo, colonnes, coordonnées) : repris sur tous les produits et gardé sur l'appareil */
 const CLE_MEMO = 'tc-conception-v1';
 const memo = (() => { const m = {champs:{}, logo:null, logoFichier:null, cols:null, taille:1, contact:{nom:'', email:'', telephone:''}, propres:{}};
-  try { const d = JSON.parse(localStorage.getItem(CLE_MEMO) || 'null'); if (d) { Object.assign(m.champs, d.champs || {}); if (d.police) Object.assign(ECO, d.police); if (d.typo) for (const k in TYPO_DEF) if (d.typo[k] !== undefined) TYPO[k] = d.typo[k]; m.logo = d.logo || null; m.cols = d.cols || null; m.taille = [1, 1.2, 1.4].includes(+d.taille) ? +d.taille : 1; Object.assign(m.contact, d.contact || {}); if (d.propres && typeof d.propres === 'object') m.propres = d.propres; } } catch(err) {}
+  try { const d = JSON.parse(localStorage.getItem(CLE_MEMO) || 'null'); if (d) { Object.assign(m.champs, d.champs || {}); if (d.police) Object.assign(ECO, d.police); if (d.typo) for (const k in TYPO_DEF) if (d.typo[k] !== undefined) TYPO[k] = d.typo[k]; m.logo = d.logo || null; m.cols = d.cols || null; m.taille = [1, 1.2, 1.4].includes(+d.taille) ? +d.taille : 1; Object.assign(m.contact, d.contact || {}); if (d.propres && typeof d.propres === 'object') m.propres = d.propres; if (typeof d.photoPerso === 'string') m.photoPerso = d.photoPerso; } } catch(err) {}
   return m; })();
 function sauverMemo(){
-  const d = {champs:memo.champs, propres:memo.propres, cols:memo.cols, taille:memo.taille, contact:memo.contact, logo:memo.logo, police:{...ECO}, typo:{...TYPO}};
+  const d = {champs:memo.champs, propres:memo.propres, photoPerso:memo.photoPerso || null, cols:memo.cols, taille:memo.taille, contact:memo.contact, logo:memo.logo, police:{...ECO}, typo:{...TYPO}};
   try { localStorage.setItem(CLE_MEMO, JSON.stringify(d)); } catch(err) { try { localStorage.setItem(CLE_MEMO, JSON.stringify({...d, logo:null})); } catch(err2) {} }
   majRappel();
 }
@@ -927,7 +929,7 @@ function galerie(){
   window.TCAtelier?.rendreCoupDoeil(produit);
   vitrine();
   vitrineException();
-  const pert = (d) => (specialite && d.specialites && d.specialites.includes(specialite) ? 2 : 0) + (metier!=='tous' && d.metiers.includes(metier) ? 1 : 0) + (d.vedette ? .5 : 0);
+  const pert = (d) => (specialite && d.specialites && d.specialites.includes(specialite) ? 2 : 0) + (metier!=='tous' && d.metiers.includes(metier) ? 1 : 0) + (d.vedette ? .5 : 0) + (d.photo ? .6 : 0);   // 13 déc. 2026 : flyers avec photo mis en avant
   const search = $('#tcSearch');
   const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const query = normalize(search.value);
@@ -974,7 +976,7 @@ function galerie(){
     const action = document.documentElement.lang === 'ar' ? 'خصّص النموذج' : 'Personnaliser le modèle';
     return el('div',{class:'tuile atelier-model'},
       el('button',{type:'button',class:'atelier-model-open','data-modele':d.id,'aria-label':action+' '+d.nom,onclick:ouvrir}),
-      d.vedette ? el('span',{class:'vedette'},'Exception') : null,
+      d.vedette ? el('span',{class:'vedette'},'Exception') : d.photo ? el('span',{class:'vedette vedette-photo'}, L2('Avec photo','بالصورة')) : null,
       metier!=='tous' && d.metiers.includes(metier) ? el('span',{class:'conseille'},'Conseillé') : null,
       ap, P.styles ? el('span',{class:'num'}, d.id.slice(1)) : null, coeurTuile(d), el('div',{class:'survol'}, el('span',{},'Personnaliser')), el('div',{class:'tx'}, el('b',{}, d.nom), past));
   });
@@ -1178,7 +1180,7 @@ function ouvrirPanier(){
 }
 async function apercuJpg(d, nom){
   const st = await policesIntegrees(d.svg);
-  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(enSvg({...d, svg: st + d.svg}, 1)); await im.decode();
+  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(enSvg({...d, svg: st + (window.photosIntegrees ? await window.photosIntegrees(d.svg) : d.svg)}, 1)); await im.decode();
   const k = 1600 / Math.max(d.W, d.H), cv = document.createElement('canvas'); cv.width = Math.round(d.W * k); cv.height = Math.round(d.H * k);
   const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
   return new File([await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.86))], nom, {type:'image/jpeg'});
@@ -1575,6 +1577,7 @@ function ouvrirStudio(design, couleur, met, shared){
       ...(IMPS[prod].options || []).flatMap((o, i) => [i ? el('div',{style:'height:10px'}) : null, el('p',{class:'etiquette'}, o.titre), choix(o.choix, o.cle, () => { rendreQte(); rendreExtras(); })]),
       P.numerote ? el('label',{class:'champ', style:'margin-top:10px'}, el('span',{},'N° de départ'), el('input',{inputmode:'numeric', placeholder:'0001', value:e.numero, oninput:(ev)=>{ e.numero = ev.target.value.replace(/\D/g, '').slice(0, 6); rendu(); majEtapes(); }})) : null,
       el('p',{class:'note'}, P.note(e))]}] : []),
+    ...(e.design.gabarit && window.FLYERS_PHOTO ? [{t:'Photo', resume:()=> window.FLYERS_PHOTO.resume(e), corps:()=>[window.FLYERS_PHOTO.panneau(e, () => { rendu(); majEtapes(); })]}] : []),
     {t:'Couleur', resume:()=> estEco(e) ? '1 encre' : '', pastille:true, corps:()=>[teintes, estEco(e) ? el('p',{class:'note'}, 'Pack médical éco : tout le modèle, logo compris, est imprimé dans cette seule encre, en aplat.') : null]},
     ...(estEco(e) ? [{t:'Police', resume:()=> nomPolice(ECO.fr, ECO_FR) + ' · ' + nomPolice(ECO.ar, ECO_AR), corps:()=>[
       el('p',{class:'etiquette'}, 'Français'), choixPolice(ECO_FR, 'fr'), el('p',{class:'etiquette'}, 'Arabe'), choixPolice(ECO_AR, 'ar'),
@@ -1637,7 +1640,7 @@ async function policesIntegrees(svg){
 }
 async function enPng(d, nom){
   const st = await policesIntegrees(d.svg);
-  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(enSvg({...d, svg: st + d.svg}, 1)); await im.decode();
+  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(enSvg({...d, svg: st + (window.photosIntegrees ? await window.photosIntegrees(d.svg) : d.svg)}, 1)); await im.decode();
   const dpi = Math.max(d.W, d.H) < 100 ? 600 : 300, ech = dpi / 25.4, cv = document.createElement('canvas'); cv.width = Math.round(d.W*ech); cv.height = Math.round(d.H*ech);
   const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
   return new File([await new Promise(r => cv.toBlob(r, 'image/png'))], nom, {type:'image/png'});
@@ -1663,7 +1666,7 @@ const FONDPERDU = 5;   // mm
 /* Dessin -> canvas à la résolution voulue, polices intégrées */
 async function enCanvas(d, dpi){
   const st = await policesIntegrees(d.svg);
-  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(enSvg({...d, svg: st + d.svg}, 1)); await im.decode();
+  const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(enSvg({...d, svg: st + (window.photosIntegrees ? await window.photosIntegrees(d.svg) : d.svg)}, 1)); await im.decode();
   const ech = dpi / 25.4, cv = document.createElement('canvas'); cv.width = Math.round(d.W*ech); cv.height = Math.round(d.H*ech);
   const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
   return cv;
