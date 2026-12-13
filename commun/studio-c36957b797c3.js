@@ -69,12 +69,12 @@ function identite(f, c, a, cfg, Z, o={}){
   let svg = o.decor === false || !cfg.orn ? '' : cfg.orn(c, a, f, {W:Z.W, H:Z.H, M});
   const bande = o.decor !== false && cfg.tete === 'bande' && cfg.bande;
   const t = o.centre ? 'centre' : bande ? 'bande' : (cfg.tete === 'droite' ? 'droite' : cfg.tete === 'centre' ? 'centre' : 'gauche');
-  const y0 = Math.max(o.y0 ?? ((cfg.y0 || 16) + z.h), o.decor !== false && cfg.bande && t !== 'bande' ? cfg.bande + 6 : 0);   // sous le bandeau du modèle
+  let y0 = Math.max(o.y0 ?? ((cfg.y0 || 16) + z.h), o.decor !== false && cfg.bande && t !== 'bande' ? cfg.bande + 6 : 0);   // sous le bandeau du modèle
   let bas;
-  if (t === 'bande') { const yy = cfg.bande/2; svg += logo(f, x0, yy - 9*s, 18*s, c, c) + tc(x0 + 23*s, yy + 0.5*s, nom, 6*s, {ff, w:700, fill:'#fff', max:x1-x0-25*s}) + tc(x0 + 23*s, yy + (5.8 + DY_TX())*s, f.activite, 3*s, {fill:'#ffffffcc', max:x1-x0-25*s}); bas = cfg.bande + 6; }
-  else if (t === 'centre') { const mid = (x0 + x1)/2; svg += logo(f, mid - 11*s, y0, 22*s, c) + tc(mid, y0 + 31*s, nom, 6.4*s, {ff, w:700, fill:c, anchor:'middle', max:x1-x0, ls:cfg.maj ? 0.8 : 0}) + tc(mid, y0 + (37 + DY_TX())*s, f.activite, 3.1*s, {anchor:'middle', fill:aT, max:x1-x0}); bas = y0 + (41 + DY_TX())*s; }
+  if (t === 'bande') { const yy = cfg.bande/2; const dl = f.sansLogo ? 0 : 23*s; svg += logo(f, x0, yy - 9*s, 18*s, c, c) + tc(x0 + dl, yy + 0.5*s, nom, 6*s, {ff, w:700, fill:'#fff', max:x1-x0-25*s}) + tc(x0 + dl, yy + (5.8 + DY_TX())*s, f.activite, 3*s, {fill:'#ffffffcc', max:x1-x0-25*s}); bas = cfg.bande + 6; }
+  else if (t === 'centre') { const mid = (x0 + x1)/2; if (f.sansLogo) y0 -= 20*s; svg += logo(f, mid - 11*s, y0, 22*s, c) + tc(mid, y0 + 31*s, nom, 6.4*s, {ff, w:700, fill:c, anchor:'middle', max:x1-x0, ls:cfg.maj ? 0.8 : 0}) + tc(mid, y0 + (37 + DY_TX())*s, f.activite, 3.1*s, {anchor:'middle', fill:aT, max:x1-x0}); bas = y0 + (41 + DY_TX())*s; }
   else if (t === 'droite') { svg += logo(f, x1 - 20*s, y0, 20*s, c) + tc(x0, y0 + 8.5*s, nom, 6.4*s, {ff, w:700, fill:c, max:x1-x0-25*s}) + tc(x0, y0 + (14.2 + DY_TX())*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-25*s}); bas = y0 + 24*s; }
-  else { svg += logo(f, x0, y0, 20*s, c) + tc(x0 + 25*s, y0 + 8.5*s, nom, 6.2*s, {ff, w:700, fill:c, max:x1-x0-27*s}) + tc(x0 + 25*s, y0 + (14.2 + DY_TX())*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-27*s}); bas = y0 + 24*s; }
+  else { const dl = f.sansLogo ? 0 : 25*s; svg += logo(f, x0, y0, 20*s, c) + tc(x0 + dl, y0 + 8.5*s, nom, 6.2*s, {ff, w:700, fill:c, max:x1-x0-27*s}) + tc(x0 + dl, y0 + (14.2 + DY_TX())*s, f.activite, 3.1*s, {fill:aT, max:x1-x0-27*s}); bas = y0 + 24*s; }
   return {svg, bas, x0, x1, ff, aT};
 }
 /* Pied : bande de couleur du modèle si elle existe, sinon filet + coordonnées */
@@ -358,7 +358,7 @@ const IMP_PRODUITS = Object.fromEntries(Object.entries(IMPS).map(([k, I]) => { c
 
 Object.assign(PRODUITS, IMP_PRODUITS);
 /* 13 déc. 2026 — flyers avec photo (commun/flyers-photo.js) en tête de la galerie des flyers */
-if (window.FLYERS_PHOTO) PRODUITS.flyers.designs.unshift(...window.FLYERS_PHOTO.designs);
+if (window.FLYERS_PHOTO) for (const [k, L] of Object.entries(window.FLYERS_PHOTO.parProduit)) if (PRODUITS[k]) PRODUITS[k].designs.unshift(...L);
 const nomPolice = (k, L) => (L.find(x => x[0] === k) || [k, k])[1];
 const NOTE_ECO = {
   cartes:(e) => 'Pack médical éco : couché 350 g, 1 couleur, sans pelliculage. ' + (e.verso === 'blanc' ? 'Recto seul.' : 'Recto-verso.'),
@@ -699,7 +699,7 @@ function dessinModele(prod, design, e, face){
 }
 function dessinBrut(prod, design, e, face){
   ECH_TEXTE = +(memo.taille || 1); ECH_REEL = 1;
-  const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo); appliquerPropres(prod, f);
+  const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo); appliquerPropres(prod, f); f.sansLogo = !!memo.sansLogo;
   f.teinte = e.couleur;
   if (IMPS[prod]) return dessinImp(prod, design, e, face, f);
   if (prod === 'cartes' && e.sens === 'v') { const [c,a] = e.couleur.split('|'); return {W:MOTEUR_VERTICAL.W, H:MOTEUR_VERTICAL.H, svg: face === 'verso' ? MOTEUR_VERTICAL.verso(e.verso, design, f, c, a) : MOTEUR_VERTICAL.recto(design, f, c, a)}; }
@@ -832,10 +832,10 @@ const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.
 /* Ce que le client a tapé (textes, logo, colonnes, coordonnées) : repris sur tous les produits et gardé sur l'appareil */
 const CLE_MEMO = 'tc-conception-v1';
 const memo = (() => { const m = {champs:{}, logo:null, logoFichier:null, cols:null, taille:1, contact:{nom:'', email:'', telephone:''}, propres:{}};
-  try { const d = JSON.parse(localStorage.getItem(CLE_MEMO) || 'null'); if (d) { Object.assign(m.champs, d.champs || {}); if (d.police) Object.assign(ECO, d.police); if (d.typo) for (const k in TYPO_DEF) if (d.typo[k] !== undefined) TYPO[k] = d.typo[k]; m.logo = d.logo || null; m.cols = d.cols || null; m.taille = [1, 1.2, 1.4].includes(+d.taille) ? +d.taille : 1; Object.assign(m.contact, d.contact || {}); if (d.propres && typeof d.propres === 'object') m.propres = d.propres; if (typeof d.photoPerso === 'string') m.photoPerso = d.photoPerso; } } catch(err) {}
+  try { const d = JSON.parse(localStorage.getItem(CLE_MEMO) || 'null'); if (d) { Object.assign(m.champs, d.champs || {}); if (d.police) Object.assign(ECO, d.police); if (d.typo) for (const k in TYPO_DEF) if (d.typo[k] !== undefined) TYPO[k] = d.typo[k]; m.logo = d.logo || null; m.cols = d.cols || null; m.taille = [1, 1.2, 1.4].includes(+d.taille) ? +d.taille : 1; Object.assign(m.contact, d.contact || {}); if (d.propres && typeof d.propres === 'object') m.propres = d.propres; if (typeof d.photoPerso === 'string') m.photoPerso = d.photoPerso; m.sansLogo = !!d.sansLogo; } } catch(err) {}
   return m; })();
 function sauverMemo(){
-  const d = {champs:memo.champs, propres:memo.propres, photoPerso:memo.photoPerso || null, cols:memo.cols, taille:memo.taille, contact:memo.contact, logo:memo.logo, police:{...ECO}, typo:{...TYPO}};
+  const d = {champs:memo.champs, propres:memo.propres, sansLogo:!!memo.sansLogo, photoPerso:memo.photoPerso || null, cols:memo.cols, taille:memo.taille, contact:memo.contact, logo:memo.logo, police:{...ECO}, typo:{...TYPO}};
   try { localStorage.setItem(CLE_MEMO, JSON.stringify(d)); } catch(err) { try { localStorage.setItem(CLE_MEMO, JSON.stringify({...d, logo:null})); } catch(err2) {} }
   majRappel();
 }
@@ -1503,6 +1503,12 @@ function ouvrirStudio(design, couleur, met, shared){
     box.append(el('summary',{}, el('b',{}, L2('Sur ce produit seulement','في هذا المنتج فقط')), resume), corps);
     if (memo.propres[prod]) box.open = true;
     r(); majResume(); return box; };
+  /* 13 déc. 2026 — Logo : avec emplacement ou sans logo (choix valable pour tous les imprimés) */
+  const modeLogo = () => { const box = el('div',{class:'choix-logo'});
+    const r = () => { box.replaceChildren(el('p',{class:'etiquette'}, L2('Logo','الشعار')), el('div',{class:'choix'}, ...[[false, L2('Avec mon logo','مع شعاري'), L2('Un emplacement est prévu sur chaque imprimé','مكان مخصص في كل مطبوع')], [true, L2('Sans logo','بدون شعار'), L2('Le nom seul, sans emplacement','الاسم فقط بدون مكان للشعار')]].map(([v, l, d]) =>
+      el('button',{type:'button', 'aria-pressed':String(!!memo.sansLogo === v), onclick:() => { memo.sansLogo = v; sauverMemo(); r(); rendu(); try { rendreAutres(); } catch(_) {} majEtapes(); }}, l, el('small',{}, d)))));
+      if (typeof zoneLogo !== 'undefined' && zoneLogo) zoneLogo.hidden = !!memo.sansLogo; };
+    r(); return box; };
   /* 12 déc. 2026 — Passer d'un produit à l'autre en un clic, sans quitter le studio (même modèle, mêmes textes, même logo) */
   const changerProduit = (k) => { const d2 = assorti(k, e.design); if (!d2) return; produit = k; try { rendreSelecteurs(); } catch(_) {} Panier.edition = null; ouvrirStudio(d2, e.couleur, e.metier); };
   const barreProduits = () => {
@@ -1582,7 +1588,7 @@ function ouvrirStudio(design, couleur, met, shared){
     ...(estEco(e) ? [{t:'Police', resume:()=> nomPolice(ECO.fr, ECO_FR) + ' · ' + nomPolice(ECO.ar, ECO_AR), corps:()=>[
       el('p',{class:'etiquette'}, 'Français'), choixPolice(ECO_FR, 'fr'), el('p',{class:'etiquette'}, 'Arabe'), choixPolice(ECO_AR, 'ar'),
       el('p',{class:'note'}, 'La police choisie passe sur tous vos imprimés du pack médical éco : carte, en-tête, enveloppe, ordonnance…')]}] : []),
-    {t:'Vos textes et logo', resume:()=> (e.champs[P.principal]||'').trim() || 'Exemple', corps:()=>[ el('p',{class:'partout'}, el('b',{},'Écrit une fois, repris partout.'), ' Vos textes et votre logo passent automatiquement sur la carte, l’en-tête, l’enveloppe et tous les autres imprimés.'), el('div',{class:'champs'}, P.champs.map(c => champ(c))), blocPropres(), champsArEnv, ...(e.design.arabe ? [champsAr] : []), zoneLogo ]},
+    {t:'Vos textes et logo', resume:()=> (e.champs[P.principal]||'').trim() || 'Exemple', corps:()=>[ el('p',{class:'partout'}, el('b',{},'Écrit une fois, repris partout.'), ' Vos textes et votre logo passent automatiquement sur la carte, l’en-tête, l’enveloppe et tous les autres imprimés.'), el('div',{class:'champs'}, P.champs.map(c => champ(c))), blocPropres(), champsArEnv, ...(e.design.arabe ? [champsAr] : []), modeLogo(), zoneLogo ]},
     {t:'Police et écriture', resume:()=> [TYPO.fr !== 'auto' ? nomPolice(TYPO.fr, TYPO_FR) : '', TYPO.ar !== 'auto' ? nomPolice(TYPO.ar, TYPO_AR) : '', ({1:'', 1.2:'Grande', 1.4:'Très grande'})[memo.taille] || '', TYPO.gras ? 'Gras' : '', TYPO.ital ? 'Italique' : ''].filter(Boolean).join(' · ') || 'Celle du modèle', corps:()=>[ reglagesTypo(),
       el('p',{class:'note'}, 'Vos réglages passent sur tous vos imprimés. Un texte trop long est resserré pour rester dans le cadre.')]},
     ...(prod === 'cartes' ? [{t:'Verso', resume:()=> VERSOS[e.verso].nom, corps:()=>[ choix(Object.entries(VERSOS).map(([v,x]) => [v, x.nom, v==='blanc'?'−10 DT / 1 000':null]), 'verso', () => { champsAr.hidden = e.verso!=='arabe' && !e.design.arabe; }), e.design.arabe ? null : champsAr ]}] : []),

@@ -4,9 +4,11 @@
    Le client change la photo, le cadrage, ou met sa propre photo, dans l'étape « Photo » du studio.
    Dessin sur la page virtuelle 210 × 297,9 des imprimés de métier, réduite ensuite au format A5. */
 (function(){
-const V = {W:210, H:297.9}, M = 14;
-const FICHIERS = ["architecte-lieu", "architecte-outil", "architecte-resultat", "assurance-lieu", "assurance-outil", "assurance-resultat", "avocat-lieu", "avocat-outil", "avocat-resultat", "batiment-lieu", "batiment-outil", "batiment-resultat", "bijouterie-lieu", "bijouterie-produit", "bijouterie-service", "coiffure-lieu", "coiffure-outil", "coiffure-resultat", "comptable-lieu", "comptable-outil", "comptable-resultat", "dattes-lieu", "dattes-produit", "dattes-resultat", "demenagement-lieu", "demenagement-outil", "demenagement-resultat", "dentiste-lieu", "dentiste-outil", "dentiste-resultat", "electricien-lieu", "electricien-outil", "electricien-service", "epicerie-lieu", "epicerie-produit", "epicerie-service", "fleuriste-lieu", "fleuriste-outil", "fleuriste-resultat", "formation-lieu", "formation-outil", "formation-service", "garage-mecanique-lieu", "garage-mecanique-outil", "garage-mecanique-service", "hotel-buffet-petit-dejeuner", "hotel-chambre", "hotel-piscine", "hotel-plage", "hotel-reception", "hotel-restaurant", "hotel-spa", "hotel-terrasse-vue-mer", "huileolive-lieu", "huileolive-produit", "huileolive-resultat", "immobilier-facade", "immobilier-interieur", "immobilier-produit", "informatique-telephonie-lieu", "informatique-telephonie-produit", "informatique-telephonie-resultat", "institut-beaute-lieu", "institut-beaute-outil", "institut-beaute-resultat", "kine-lieu", "kine-outil", "kine-resultat", "laboratoire-lieu", "laboratoire-outil", "laboratoire-resultat", "lavage-auto-lieu", "lavage-auto-outil", "lavage-auto-service", "livraison-lieu", "livraison-outil", "livraison-resultat", "medecin-lieu", "medecin-outil", "medecin-resultat", "menuiserie-aluminium-lieu", "menuiserie-aluminium-produit", "menuiserie-aluminium-resultat", "miel-lieu", "miel-produit", "miel-resultat", "opticien-lieu", "opticien-produit", "opticien-service", "pediatre-lieu", "pediatre-outil", "pediatre-resultat", "peinture-decoration-lieu", "peinture-decoration-outil", "peinture-decoration-resultat", "pepiniere-jardinage-lieu", "pepiniere-jardinage-produit", "pepiniere-jardinage-resultat", "pharmacie-lieu", "pharmacie-produit", "pharmacie-service", "photographe-lieu", "photographe-produit", "photographe-resultat", "pieces-auto-pneus-lieu", "pieces-auto-pneus-produit", "pieces-auto-pneus-service", "plombier-lieu", "plombier-outil", "plombier-resultat", "radiologie-lieu", "radiologie-outil", "radiologie-resultat", "resto-buffet-traiteur", "resto-burger-double-cheddar", "resto-cappuccino-dessin-mousse", "resto-cheesecake-fruits-rouges", "resto-comptoir-expresso", "resto-couscous-agneau", "resto-couscous-poisson", "resto-croissant-cafe", "resto-cuisine-en-action", "resto-daurade-grillee-citron", "resto-grillades-mixtes", "resto-jus-orange-et-smoothie", "resto-livreur-scooter-tunis", "resto-ojja-merguez", "resto-pates-fruits-de-mer", "resto-patisseries-tunisiennes", "resto-pizza-margherita", "resto-plateau-petit-dejeuner", "resto-salle-restaurant-chic", "resto-table-de-fete", "resto-tacos-grille", "resto-terrasse-cafe", "resto-vitrine-patisserie", "resto-wrap-chawarma", "salle-sport-lieu", "salle-sport-outil", "salle-sport-service", "transit-lieu", "transit-outil", "transit-resultat", "transport-lieu", "transport-outil", "transport-resultat", "vetements-lieu", "vetements-produit", "vetements-service", "veterinaire-lieu", "veterinaire-outil", "veterinaire-resultat", "voyages-medina", "voyages-plage", "voyages-sahara"];
-const de = (...pref) => pref.flatMap(p => FICHIERS.filter(n => n === p || n.startsWith(p + '-')));
+let V = {W:210, H:297.9}; const M = 14;
+const FICHIERS_EXT = ["accroche-bougainvilliers.jpg", "accroche-dunes.jpg", "accroche-femme-de-chambre.jpg", "accroche-geometrie-or.jpg", "accroche-jasmin.jpg", "accroche-lune-etoiles.jpg", "accroche-oreiller-drap.jpg", "accroche-palmier-coucher-soleil.jpg", "accroche-porte-sidi-bou-said.jpg", "accroche-vagues.jpg", "architecte-lieu.jpg", "architecte-outil.jpg", "architecte-resultat.jpg", "assurance-lieu.jpg", "assurance-outil.jpg", "assurance-resultat.jpg", "avocat-lieu.jpg", "avocat-outil.jpg", "avocat-resultat.jpg", "batiment-lieu.jpg", "batiment-outil.jpg", "batiment-resultat.jpg", "bijouterie-lieu.jpg", "bijouterie-produit.jpg", "bijouterie-service.jpg", "cadeau-art-deco.jpg", "cadeau-beaute.jpg", "cadeau-confettis-dores.jpg", "cadeau-eucalyptus.jpg", "cadeau-feuilles-or.jpg", "cadeau-fleurs-pastel.jpg", "cadeau-kraft-ficelle.jpg", "cadeau-marbre-rose.jpg", "cadeau-petales-rose.jpg", "cadeau-ruban-dore.jpg", "cal-01-sidi-bou-said.jpg", "cal-02-medina-tunis.jpg", "cal-03-dougga.jpg", "cal-04-kairouan.jpg", "cal-05-carthage.jpg", "cal-06-hammamet.jpg", "cal-07-djerba.jpg", "cal-08-tabarka.jpg", "cal-09-el-jem.jpg", "cal-10-tozeur-oasis.jpg", "cal-11-douz-dunes.jpg", "cal-12-chenini.jpg", "coiffure-lieu.jpg", "coiffure-outil.jpg", "coiffure-resultat.jpg", "comptable-lieu.jpg", "comptable-outil.jpg", "comptable-resultat.jpg", "dattes-lieu.jpg", "dattes-produit.jpg", "dattes-resultat.jpg", "demenagement-lieu.jpg", "demenagement-outil.jpg", "demenagement-resultat.jpg", "dentiste-lieu.jpg", "dentiste-outil.jpg", "dentiste-resultat.jpg", "electricien-lieu.jpg", "electricien-outil.jpg", "electricien-service.jpg", "epicerie-lieu.jpg", "epicerie-produit.jpg", "epicerie-service.jpg", "etiquette-abeille-alveoles.jpg", "etiquette-dattes.jpg", "etiquette-epis-ble.jpg", "etiquette-figue-barbarie.jpg", "etiquette-flacon-parfum.jpg", "etiquette-fleurs-oranger.jpg", "etiquette-gateau-cuillere.jpg", "etiquette-harissa-piments.jpg", "etiquette-olivier.jpg", "etiquette-plants-pot.jpg", "fete-aid.jpg", "fete-ete.jpg", "fete-nouvel-an.jpg", "fete-ramadan.jpg", "fete-rentree-scolaire.jpg", "fete-saint-valentin.jpg", "fleuriste-lieu.jpg", "fleuriste-outil.jpg", "fleuriste-resultat.jpg", "fond-ardoise.jpg", "fond-beton-clair.jpg", "fond-bois-clair.jpg", "fond-bois-fonce.jpg", "fond-marbre-blanc.jpg", "fond-marbre-noir.jpg", "fond-nappe-lin.jpg", "fond-papier-kraft.jpg", "fond-terre-cuite.jpg", "fond-zellige-tunisien.jpg", "formation-lieu.jpg", "formation-outil.jpg", "formation-service.jpg", "garage-mecanique-lieu.jpg", "garage-mecanique-outil.jpg", "garage-mecanique-service.jpg", "hotel-buffet-petit-dejeuner.jpg", "hotel-chambre.jpg", "hotel-piscine.jpg", "hotel-plage.jpg", "hotel-reception.jpg", "hotel-restaurant.jpg", "hotel-spa.jpg", "hotel-terrasse-vue-mer.jpg", "huileolive-lieu.jpg", "huileolive-produit.jpg", "huileolive-resultat.jpg", "immobilier-facade.jpg", "immobilier-interieur.jpg", "immobilier-produit.jpg", "informatique-telephonie-lieu.jpg", "informatique-telephonie-produit.jpg", "informatique-telephonie-resultat.jpg", "institut-beaute-lieu.jpg", "institut-beaute-outil.jpg", "institut-beaute-resultat.jpg", "kine-lieu.jpg", "kine-outil.jpg", "kine-resultat.jpg", "laboratoire-lieu.jpg", "laboratoire-outil.jpg", "laboratoire-resultat.jpg", "lavage-auto-lieu.jpg", "lavage-auto-outil.jpg", "lavage-auto-service.jpg", "livraison-lieu.jpg", "livraison-outil.jpg", "livraison-resultat.jpg", "medecin-lieu.jpg", "medecin-outil.jpg", "medecin-resultat.jpg", "menuiserie-aluminium-lieu.jpg", "menuiserie-aluminium-produit.jpg", "menuiserie-aluminium-resultat.jpg", "miel-lieu.jpg", "miel-produit.jpg", "miel-resultat.jpg", "opticien-lieu.jpg", "opticien-produit.jpg", "opticien-service.jpg", "pediatre-lieu.jpg", "pediatre-outil.jpg", "pediatre-resultat.jpg", "peinture-decoration-lieu.jpg", "peinture-decoration-outil.jpg", "peinture-decoration-resultat.jpg", "pepiniere-jardinage-lieu.jpg", "pepiniere-jardinage-produit.jpg", "pepiniere-jardinage-resultat.jpg", "pharmacie-lieu.jpg", "pharmacie-produit.jpg", "pharmacie-service.jpg", "photographe-lieu.jpg", "photographe-produit.jpg", "photographe-resultat.jpg", "pieces-auto-pneus-lieu.jpg", "pieces-auto-pneus-produit.jpg", "pieces-auto-pneus-service.jpg", "plat-bowl-salade-composee.webp", "plat-brik-oeuf.webp", "plat-brochettes-agneau.webp", "plat-burger-double-cheddar.webp", "plat-cappuccino-dessin-mousse.webp", "plat-casse-croute-thon-harissa.webp", "plat-cheesecake-fruits-rouges.webp", "plat-chorba-frik.webp", "plat-cornet-frites-maison.webp", "plat-coupe-glace.webp", "plat-couscous-agneau.webp", "plat-couscous-poisson.webp", "plat-crepes.webp", "plat-croissant-cafe.webp", "plat-daurade-grillee-citron.webp", "plat-entrecote-pommes-de-terre.webp", "plat-fondant-chocolat-glace.webp", "plat-grillades-mixtes.webp", "plat-jus-orange-et-smoothie.webp", "plat-kafteji.webp", "plat-lablabi.webp", "plat-lasagnes.webp", "plat-mloukhia.webp", "plat-ojja-merguez.webp", "plat-pates-fruits-de-mer.webp", "plat-pates-tomate-basilic.webp", "plat-patisseries-tunisiennes.webp", "plat-pizza-margherita.webp", "plat-pizza-quatre-fromages.webp", "plat-plateau-petit-dejeuner.webp", "plat-plateau-sushis.webp", "plat-poulet-roti.webp", "plat-salade-mechouia.webp", "plat-tacos-grille.webp", "plat-tarte-citron-meringuee.webp", "plat-tenders-poulet-frites.webp", "plat-the-menthe-pignons.webp", "plat-toast-avocat-oeuf-poche.webp", "plat-veloute-legumes.webp", "plat-wrap-chawarma.webp", "plombier-lieu.jpg", "plombier-outil.jpg", "plombier-resultat.jpg", "qr-arches-mauresques.jpg", "qr-grains-cafe.jpg", "qr-palmiers.jpg", "radiologie-lieu.jpg", "radiologie-outil.jpg", "radiologie-resultat.jpg", "resto-buffet-traiteur.jpg", "resto-burger-double-cheddar.jpg", "resto-cappuccino-dessin-mousse.jpg", "resto-cheesecake-fruits-rouges.jpg", "resto-comptoir-expresso.jpg", "resto-couscous-agneau.jpg", "resto-couscous-poisson.jpg", "resto-croissant-cafe.jpg", "resto-cuisine-en-action.jpg", "resto-daurade-grillee-citron.jpg", "resto-grillades-mixtes.jpg", "resto-jus-orange-et-smoothie.jpg", "resto-livreur-scooter-tunis.jpg", "resto-ojja-merguez.jpg", "resto-pates-fruits-de-mer.jpg", "resto-patisseries-tunisiennes.jpg", "resto-pizza-margherita.jpg", "resto-plateau-petit-dejeuner.jpg", "resto-salle-restaurant-chic.jpg", "resto-table-de-fete.jpg", "resto-tacos-grille.jpg", "resto-terrasse-cafe.jpg", "resto-vitrine-patisserie.jpg", "resto-wrap-chawarma.jpg", "salle-sport-lieu.jpg", "salle-sport-outil.jpg", "salle-sport-service.jpg", "set-agrumes-illustration.jpg", "set-cafe-croissants-photo.jpg", "set-ceramique-nabeul-illustration.jpg", "set-couscous-tabouna-olives-photo.jpg", "set-epices-photo.jpg", "set-olivier-trait.jpg", "set-pizza-burger-frites-trait.jpg", "set-theiere-trait.jpg", "set-ustensiles-trait.jpg", "set-zellige-trait.jpg", "tombola-ballons-confettis.jpg", "tombola-coffre-cadeau.jpg", "tombola-etoiles-serpentins.jpg", "tombola-feux-artifice.jpg", "tombola-lanternes-ramadan.jpg", "tombola-panier-garni.jpg", "tombola-roue-fortune.jpg", "tombola-tickets-envol.jpg", "tombola-trophee.jpg", "tombola-voiture-noeud.jpg", "transit-lieu.jpg", "transit-outil.jpg", "transit-resultat.jpg", "transport-lieu.jpg", "transport-outil.jpg", "transport-resultat.jpg", "vetements-lieu.jpg", "vetements-produit.jpg", "vetements-service.jpg", "veterinaire-lieu.jpg", "veterinaire-outil.jpg", "veterinaire-resultat.jpg", "voyages-medina.jpg", "voyages-plage.jpg", "voyages-sahara.jpg"];
+const BASES = FICHIERS_EXT.map(n => n.replace(/\.(jpg|webp)$/, '')), FICHIERS = BASES;
+const EXT = Object.fromEntries(FICHIERS_EXT.map(n => [n.replace(/\.(jpg|webp)$/, ''), n.slice(n.lastIndexOf('.'))]));
+const de = (...pref) => pref.flatMap(p => BASES.filter(n => n === p || n.startsWith(p + '-')));
 const FAMILLES = {
   medical: de('medecin','dentiste','kine','laboratoire','pediatre','radiologie','pharmacie','opticien','veterinaire'),
   restaurant: de('resto','hotel'),
@@ -54,17 +56,18 @@ const ar = () => document.documentElement.lang === 'ar';
 const T = (fr, a) => ar() ? a : fr;
 const memoire = () => { try { return memo; } catch(_) { return {}; } };
 function nomPhoto(e, rang){
-  const L = photosPour(e.metier, speActuelle()), g = ((e.design && e.design.gabarit) || 1) - 1;
+  const prod = (e.design && e.design.pp) || 'flyers', L = poolDe(prod, e), d0 = e.design && e.design.defaut;
+  const g = d0 && L.includes(d0) ? L.indexOf(d0) : ((e.design && e.design.gabarit) || 1) - 1;
   if (rang === 0 && e.photo === 'perso' && memoire().photoPerso) return 'perso';
   if (rang === 0 && e.photo && FICHIERS.includes(e.photo)) return e.photo;
   const i = e.photo && L.includes(e.photo) ? L.indexOf(e.photo) : g;
   return L[(i + rang) % L.length];
 }
-const urlDe = (n) => n === 'perso' ? memoire().photoPerso : '/commun/flyers/' + n + '.jpg';
+const urlDe = (n) => n === 'perso' ? memoire().photoPerso : '/commun/flyers/' + n + (EXT[n] || '.jpg');
 let N = 0; const uid = (p) => 'fp' + p + (++N) + Math.random().toString(36).slice(2, 5);
 /* Photo découpée dans une forme (rectangle arrondi, arche, cercle, polygone) ; cadrage choisi par le client */
 function photo(e, x, y, w, h, o = {}){
-  const cl = uid('c'), par = {haut:'xMidYMin', centre:'xMidYMid', bas:'xMidYMax'}[e.cadrage || 'centre'] || 'xMidYMid';
+  const cl = uid('c'), par = o.par || {haut:'xMidYMin', centre:'xMidYMid', bas:'xMidYMax'}[e.cadrage || 'centre'] || 'xMidYMid';
   const forme = o.forme || `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}"/>`;
   return `<defs><clipPath id="${cl}">${forme}</clipPath></defs><image href="${urlDe(nomPhoto(e, o.rang || 0))}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="${par} slice" clip-path="url(#${cl})"/>`;
 }
@@ -110,7 +113,7 @@ const RECTOS = {
   1:(f, c, a, cfg, e, ff) => { const tx = '#fff';
     const t = paragraphe(M, 186, V.W - 2*M, f.slogan, 15, {ff, w:800, fill:tx, lignes:3, interligne:1.12});
     return photo(e, 0, 0, V.W, V.H) + voile(0, 92, V.W, V.H - 92, fonce(c, .35), 0, .96) + voile(0, 0, V.W, 56, '#000000', .5, 0)
-      + logo(f, M, M, 24, c, c) + tc(M + 31, M + 11, nom(f, cfg), 7.2, {ff, w:700, fill:'#fff', max:150}) + tc(M + 31, M + 19, f.activite, 4.2, {fill:'#ffffffd9', max:150})
+      + logo(f, M, M, 24, c, c) + tc(M + dl(f, 31), M + 11, nom(f, cfg), 7.2, {ff, w:700, fill:'#fff', max:150}) + tc(M + dl(f, 31), M + 19, f.activite, 4.2, {fill:'#ffffffd9', max:150})
       + `<rect x="${M}" y="${176}" width="26" height="2.2" fill="${a}"/>` + t.svg
       + paragraphe(M, t.y + 3, V.W - 2*M, intro(f), 5, {fill:'#ffffffe6', lignes:3}).svg
       + appel(f, M, 258, 104, 26, a, surFond(a), ff) + tc(V.W - M, 268, f.site || f.email, 4.2, {fill:'#ffffffcc', anchor:'end', max:70}) + tc(V.W - M, 277, f.adresse, 3.8, {fill:'#ffffffb3', anchor:'end', max:70}); },
@@ -156,7 +159,7 @@ const RECTOS = {
     const arche = `<path d="M${x} ${y + h} V${y + w/2} A${w/2} ${w/2} 0 0 1 ${x + w} ${y + w/2} V${y + h} Z"/>`;
     return `<rect width="${V.W}" height="${V.H}" fill="${fond}"/>` + `<path d="M${x - 5} ${y + h + 5} V${y + w/2} A${w/2 + 5} ${w/2 + 5} 0 0 1 ${x + w + 5} ${y + w/2} V${y + h + 5} Z" fill="none" stroke="${a}" stroke-width="1.2"/>`
       + photo(e, x, y, w, h, {forme:arche})
-      + logo(f, M, M, 18, c) + tc(M + 23, M + 8.5, nom(f, cfg), 6, {ff, w:700, fill:c, max:150}) + tc(M + 23, M + 14.5, f.activite, 3.5, {fill:lisible(a), max:150})
+      + logo(f, M, M, 18, c) + tc(M + dl(f, 23), M + 8.5, nom(f, cfg), 6, {ff, w:700, fill:c, max:150}) + tc(M + dl(f, 23), M + 14.5, f.activite, 3.5, {fill:lisible(a), max:150})
       + paragraphe(M + 4, 216, V.W - 2*M - 8, f.slogan, 12.5, {ff, w:800, fill:c, anchor:'middle', lignes:2, interligne:1.1}).svg
       + tc(m, 244, blocs(f).slice(0, 3).map(b => b.t).join('   •   '), 4.6, {w:600, fill:fonce(c, .1), anchor:'middle', max:180})
       + appel(f, m - 46, 254, 92, 24, c, surFond(c), ff, 12) + tc(m, 288, coord(f), 3.6, {fill:'#555', anchor:'middle', max:180}); },
@@ -181,7 +184,7 @@ const RECTOS = {
       + appel(f, V.W - M - 72, V.H - 70, 64, 24, c, surFond(c), ff) + contacts(f, M + 8, V.H - 26, V.W - 2*M - 16, '#444', lisible(a), 3.6); },
   /* 9 · Bandes : identité, photo, message */
   9:(f, c, a, cfg, e, ff) => { const tx = surFond(c);
-    return `<rect width="${V.W}" height="56" fill="${c}"/>` + logo(f, M, 14, 26, c, c) + tc(M + 34, 27, nom(f, cfg), 8, {ff, w:700, fill:tx, max:140}) + tc(M + 34, 35.5, f.activite, 4.2, {fill:tx, max:140})
+    return `<rect width="${V.W}" height="56" fill="${c}"/>` + logo(f, M, 14, 26, c, c) + tc(M + dl(f, 34), 27, nom(f, cfg), 8, {ff, w:700, fill:tx, max:140}) + tc(M + dl(f, 34), 35.5, f.activite, 4.2, {fill:tx, max:140})
       + photo(e, 0, 56, V.W, 128) + `<rect y="184" width="${V.W}" height="3" fill="${a}"/>`
       + paragraphe(M, 206, V.W - 2*M, f.slogan, 12.5, {ff, w:800, fill:c, lignes:2, interligne:1.1}).svg
       + paragraphe(M, 238, V.W - 2*M, intro(f), 4.8, {fill:'#333', lignes:3}).svg
@@ -190,7 +193,7 @@ const RECTOS = {
   /* 10 · Pastille : photo, titre en carte blanche, pastille ronde d'appel */
   10:(f, c, a, cfg, e, ff) => { const cx = V.W - 44, cy = 196;
     return `<rect width="${V.W}" height="${V.H}" fill="${pale(c, .94)}"/>` + photo(e, 0, 0, V.W, 210)
-      + voile(0, 0, V.W, 46, '#000000', .42, 0) + logo(f, M, 11, 20, c, c) + tc(M + 26, 20, nom(f, cfg), 7, {ff, w:700, fill:'#fff', max:120}) + tc(M + 26, 27, f.activite, 4, {fill:'#ffffffd9', max:120})
+      + voile(0, 0, V.W, 46, '#000000', .42, 0) + logo(f, M, 11, 20, c, c) + tc(M + dl(f, 26), 20, nom(f, cfg), 7, {ff, w:700, fill:'#fff', max:120}) + tc(M + dl(f, 26), 27, f.activite, 4, {fill:'#ffffffd9', max:120})
       + (() => { const t = paragraphe(M + 9, 188, 100, f.slogan, 9.6, {ff, w:800, fill:c, lignes:3, interligne:1.1}), h = Math.max(30, t.y - 172 + 4), q = paragraphe(M + 9, t.y + 1, 98, intro(f), 4, {fill:'#444', lignes:Math.max(0, Math.floor((236 - t.y) / 5.7))});
           return `<rect x="${M}" y="172" width="116" height="${Math.max(h, q.y - 172 + 3)}" rx="4" fill="#fff"/>` + `<rect x="${M}" y="172" width="3" height="${Math.max(h, q.y - 172 + 3)}" fill="${c}"/>` + t.svg + q.svg; })()
       + `<circle cx="${cx}" cy="${cy}" r="31" fill="${a}"/>` + `<circle cx="${cx}" cy="${cy}" r="27" fill="none" stroke="${surFond(a)}" stroke-width="0.6" stroke-dasharray="1.4 1.2"/>`
@@ -203,7 +206,7 @@ function verso(f, c, a, cfg, e, ff){
   const tx = surFond(c), g = (e.design && e.design.gabarit) || 1, B = blocs(f).slice(0, 4);
   let svg = (g % 2 ? `<rect width="${V.W}" height="${V.H}" fill="#fff"/>` : `<rect width="${V.W}" height="${V.H}" fill="${pale(c, .95)}"/>`)
     + photo(e, 0, 0, V.W, 78, {rang:1}) + voile(0, 0, V.W, 78, fonce(c, .3), .25, .85)
-    + logo(f, M, 14, 20, c, c) + tc(M + 26, 23, nom(f, cfg), 7, {ff, w:700, fill:'#fff', max:150}) + tc(M + 26, 30, f.activite, 4, {fill:'#ffffffd9', max:150})
+    + logo(f, M, 14, 20, c, c) + tc(M + dl(f, 26), 23, nom(f, cfg), 7, {ff, w:700, fill:'#fff', max:150}) + tc(M + dl(f, 26), 30, f.activite, 4, {fill:'#ffffffd9', max:150})
     + lab(M, 66, 'Nos services', 'خدماتنا', 11, {ff, w:800, fill:'#fff'}) + `<rect x="${M}" y="70" width="24" height="2" fill="${a}"/>`;
   let y = 98;
   B.forEach((b, i) => { const n = String(i + 1).padStart(2, '0');
@@ -227,15 +230,14 @@ const FAMS = Object.keys(FAMILLES);
 const designs = NOMS.map((n, i) => ({id:'FP' + String(i + 1).padStart(2, '0'), nom:n, style:'metier', metiers:FAMS, gabarit:i + 1, photo:true, cfg:{ff:POLICE[i]}}));
 
 function dessin(f, c, a, cfg, e, face){
-  const ff = POLICES[cfg.ff] || MS, g = (e.design && e.design.gabarit) || 1;
-  const svg = face === 'verso' ? verso(f, c, a, cfg, e, ff) : RECTOS[g](f, c, a, cfg, e, ff);
-  return {Z:V, svg};
+  const ff = POLICES[cfg.ff] || MS, g = (e.design && e.design.gabarit) || 1, prod = (e.design && e.design.pp) || 'flyers';
+  return RENDUS[prod](f, c, a, cfg, e, face, ff, g) || DESSINS_IMP[prod](f, c, a, {}, e, face);
 }
 
 /* ---------- Étape « Photo » du studio ---------- */
 const LIBELLES = {lieu:'Le lieu', outil:'Le métier', resultat:'Le résultat', produit:'Le produit', service:'Le service', facade:'La façade', interieur:'L’intérieur'};
 const libelle = (n) => n === 'perso' ? T('Ma photo', 'صورتي') : n.replace(/-(lieu|outil|resultat|produit|service|facade|interieur)$/, ' · $1').replace(/^resto-/, '').replace(/-/g, ' ');
-function resume(e){ const n = nomPhoto(e, 0); return n === 'perso' ? T('Ma photo', 'صورتي') : T('Photo du métier', 'صورة المهنة'); }
+function resume(e){ const n = nomPhoto(e, 0), prod = (e.design && e.design.pp) || 'flyers'; return n === 'perso' ? T('Ma photo', 'صورتي') : METIER.includes(prod) ? T('Photo du métier', 'صورة المهنة') : joli(n); }
 function reduire(fichier, max = 1800){
   return new Promise((ok, ko) => { const r = new FileReader(); r.onerror = ko; r.onload = () => { const im = new Image(); im.onerror = ko; im.onload = () => {
     const k = Math.min(1, max / Math.max(im.width, im.height)), cv = document.createElement('canvas'); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
@@ -246,9 +248,9 @@ function panneau(e, apres){
   const vign = (n, actuel) => { const b = el('button', {type:'button', class:'fp-vign', 'aria-pressed':String(actuel === n), title:libelle(n), 'aria-label':libelle(n), onclick:() => { e.photo = n; r(); apres(); }});
     b.append(el('img', {src: n === 'perso' ? memoire().photoPerso : `/commun/flyers/mini/${n}.jpg`, alt:'', loading:'lazy', decoding:'async'})); return b; };
   const r = () => {
-    const actuel = nomPhoto(e, 0), L = photosPour(e.metier, speActuelle());
+    const prod = (e.design && e.design.pp) || 'flyers', actuel = nomPhoto(e, 0), L = poolDe(prod, e), TT = toutesDe(prod).filter(n => !L.includes(n)), metierP = METIER.includes(prod);
     const grille = el('div', {class:'fp-grille'}, ...(memoire().photoPerso ? [vign('perso', actuel)] : []), ...L.map(n => vign(n, actuel)));
-    const autres = tout ? el('div', {class:'fp-grille fp-toutes'}, ...FICHIERS.filter(n => !L.includes(n)).map(n => vign(n, actuel))) : null;
+    const autres = tout && TT.length ? el('div', {class:'fp-grille fp-toutes'}, ...TT.map(n => vign(n, actuel))) : null;
     const fichier = el('input', {type:'file', accept:'image/jpeg,image/png,image/webp', hidden:true, onchange:async (ev) => { const fi = ev.target.files && ev.target.files[0]; if (!fi) return;
       msg.textContent = T('Préparation de votre photo…', 'جارٍ تحضير صورتك…');
       try { const p = await reduire(fi); const m = memoire(); m.photoPerso = p.url; try { sauverMemo(); } catch(_) {} e.photo = 'perso';
@@ -257,8 +259,8 @@ function panneau(e, apres){
     const cadrage = el('div', {class:'choix'}, ...[['haut', T('Haut', 'أعلى')], ['centre', T('Centre', 'وسط')], ['bas', T('Bas', 'أسفل')]].map(([v, l]) =>
       el('button', {type:'button', 'aria-pressed':String((e.cadrage || 'centre') === v), onclick:() => { e.cadrage = v; r(); apres(); }}, l)));
     box.replaceChildren(
-      el('p', {class:'etiquette'}, T('Photos de votre métier', 'صور مهنتك')), grille,
-      el('button', {type:'button', class:'lien fp-plus', onclick:() => { tout = !tout; r(); }}, tout ? T('Masquer les autres photos', 'إخفاء الصور الأخرى') : T('Voir toutes les photos (' + FICHIERS.length + ')', 'عرض كل الصور (' + FICHIERS.length + ')')),
+      el('p', {class:'etiquette'}, metierP ? T('Photos de votre métier', 'صور مهنتك') : T('Images de ce produit', 'صور هذا المنتج')), grille,
+      TT.length ? el('button', {type:'button', class:'lien fp-plus', onclick:() => { tout = !tout; r(); }}, tout ? T('Masquer les autres photos', 'إخفاء الصور الأخرى') : T('Voir toutes les photos (' + (TT.length + L.length) + ')', 'عرض كل الصور (' + (TT.length + L.length) + ')')) : '',
       autres || '',
       el('div', {class:'fp-perso'}, el('button', {type:'button', class:'btn btn-ligne', onclick:() => fichier.click()}, T('Mettre ma propre photo', 'ضع صورتي الخاصة')), fichier,
         el('small', {}, T('JPG ou PNG, le plus grand possible. Elle reste sur votre appareil jusqu’à la commande.', 'JPG أو PNG بأكبر حجم ممكن. تبقى على جهازك حتى الطلب.'))), msg,
@@ -267,6 +269,250 @@ function panneau(e, apres){
   };
   r(); return box;
 }
+
+
+/* =====================================================================
+   13 déc. 2026 (suite) — les autres imprimés avec images
+   Chaque produit a sa réserve d'images (POOLS), ses modèles et son dessin.
+   ===================================================================== */
+const grp = (x, y, inner) => `<g transform="translate(${x} ${y})">${inner}</g>`;
+const TONS = {"accroche-bougainvilliers": "678999999", "accroche-dunes": "777888888", "accroche-femme-de-chambre": "667999999", "accroche-geometrie-or": "010000000", "accroche-jasmin": "889999999", "accroche-lune-etoiles": "110000000", "accroche-oreiller-drap": "899999999", "accroche-palmier-coucher-soleil": "777888888", "accroche-porte-sidi-bou-said": "548999999", "accroche-vagues": "888888888", "architecte-lieu": "877766654", "architecte-outil": "888676776", "architecte-resultat": "888677362", "assurance-lieu": "888665466", "assurance-outil": "888675576", "assurance-resultat": "888667545", "avocat-lieu": "888666554", "avocat-outil": "987676554", "avocat-resultat": "887677345", "batiment-lieu": "988876666", "batiment-outil": "888776555", "batiment-resultat": "888887444", "bijouterie-lieu": "765765754", "bijouterie-produit": "766766765", "bijouterie-service": "888746456", "cadeau-art-deco": "000000000", "cadeau-beaute": "788788688", "cadeau-confettis-dores": "999999999", "cadeau-eucalyptus": "799999997", "cadeau-feuilles-or": "001000000", "cadeau-fleurs-pastel": "999999899", "cadeau-kraft-ficelle": "676777777", "cadeau-marbre-rose": "899999899", "cadeau-petales-rose": "899999998", "cadeau-ruban-dore": "688788788", "cal-01-sidi-bou-said": "864854544", "cal-02-medina-tunis": "776865654", "cal-03-dougga": "775565455", "cal-04-kairouan": "776886676", "cal-05-carthage": "776666455", "cal-06-hammamet": "776665555", "cal-07-djerba": "664676566", "cal-08-tabarka": "664544445", "cal-09-el-jem": "655655555", "cal-10-tozeur-oasis": "875444334", "cal-11-douz-dunes": "778666555", "cal-12-chenini": "765555454", "coiffure-lieu": "766766765", "coiffure-outil": "776766766", "coiffure-resultat": "767626436", "comptable-lieu": "888875655", "comptable-outil": "788775577", "comptable-resultat": "888565333", "dattes-lieu": "765554565", "dattes-produit": "888535567", "dattes-resultat": "877544456", "demenagement-lieu": "899666335", "demenagement-outil": "888775533", "demenagement-resultat": "998566354", "dentiste-lieu": "888777667", "dentiste-outil": "888687777", "dentiste-resultat": "778777657", "electricien-lieu": "777776666", "electricien-outil": "787777665", "electricien-service": "666766665", "epicerie-lieu": "676644555", "epicerie-produit": "999888778", "epicerie-service": "877866765", "etiquette-abeille-alveoles": "989848979", "etiquette-dattes": "979848969", "etiquette-epis-ble": "989878989", "etiquette-figue-barbarie": "997799989", "etiquette-flacon-parfum": "989986989", "etiquette-fleurs-oranger": "989878989", "etiquette-gateau-cuillere": "989989999", "etiquette-harissa-piments": "879638957", "etiquette-olivier": "988978889", "etiquette-plants-pot": "998878989", "fete-aid": "665655755", "fete-ete": "887876777", "fete-nouvel-an": "777777666", "fete-ramadan": "776766766", "fete-rentree-scolaire": "887765866", "fete-saint-valentin": "777567666", "fleuriste-lieu": "677666545", "fleuriste-outil": "666666555", "fleuriste-resultat": "888767546", "fond-ardoise": "444444444", "fond-beton-clair": "777777777", "fond-bois-clair": "777777777", "fond-bois-fonce": "333333233", "fond-marbre-blanc": "999999988", "fond-marbre-noir": "222222222", "fond-nappe-lin": "777777777", "fond-papier-kraft": "777777777", "fond-terre-cuite": "555555555", "fond-zellige-tunisien": "888888888", "formation-lieu": "787676565", "formation-outil": "777875876", "formation-service": "788776443", "garage-mecanique-lieu": "556355454", "garage-mecanique-outil": "333333332", "garage-mecanique-service": "554543222", "hotel-buffet-petit-dejeuner": "776666467", "hotel-chambre": "666676575", "hotel-piscine": "765666656", "hotel-plage": "666676666", "hotel-reception": "764865775", "hotel-restaurant": "766665556", "hotel-spa": "666677666", "hotel-terrasse-vue-mer": "655655565", "huileolive-lieu": "777654554", "huileolive-produit": "888778667", "huileolive-resultat": "777766654", "immobilier-facade": "666567655", "immobilier-interieur": "666666655", "immobilier-produit": "888878866", "informatique-telephonie-lieu": "875774556", "informatique-telephonie-produit": "766434645", "informatique-telephonie-resultat": "888778777", "institut-beaute-lieu": "656567556", "institut-beaute-outil": "776656666", "institut-beaute-resultat": "666756656", "kine-lieu": "888687565", "kine-outil": "788664444", "kine-resultat": "888768666", "laboratoire-lieu": "888887778", "laboratoire-outil": "889677677", "laboratoire-resultat": "778767677", "lavage-auto-lieu": "766555454", "lavage-auto-outil": "667455456", "lavage-auto-service": "555554444", "livraison-lieu": "898535557", "livraison-outil": "898775344", "livraison-resultat": "898754323", "medecin-lieu": "787567455", "medecin-outil": "888788567", "medecin-resultat": "888677545", "menuiserie-aluminium-lieu": "676555565", "menuiserie-aluminium-produit": "666656545", "menuiserie-aluminium-resultat": "756767767", "miel-lieu": "666555443", "miel-produit": "999978767", "miel-resultat": "887876865", "opticien-lieu": "766766666", "opticien-produit": "888888888", "opticien-service": "777777677", "pediatre-lieu": "788677567", "pediatre-outil": "788676667", "pediatre-resultat": "888685645", "peinture-decoration-lieu": "777777666", "peinture-decoration-outil": "777677667", "peinture-decoration-resultat": "544554665", "pepiniere-jardinage-lieu": "998664664", "pepiniere-jardinage-produit": "788446655", "pepiniere-jardinage-resultat": "875555476", "pharmacie-lieu": "776776765", "pharmacie-produit": "888788777", "pharmacie-service": "886877776", "photographe-lieu": "887787788", "photographe-produit": "777434544", "photographe-resultat": "667666556", "pieces-auto-pneus-lieu": "634744544", "pieces-auto-pneus-produit": "666223556", "pieces-auto-pneus-service": "445334246", "plat-bowl-salade-composee": "999767778", "plat-brik-oeuf": "999878878", "plat-brochettes-agneau": "999867768", "plat-burger-double-cheddar": "999878867", "plat-cappuccino-dessin-mousse": "999878757", "plat-casse-croute-thon-harissa": "999877778", "plat-cheesecake-fruits-rouges": "999757766", "plat-chorba-frik": "999767878", "plat-cornet-frites-maison": "999888768", "plat-coupe-glace": "999867878", "plat-couscous-agneau": "999767867", "plat-couscous-poisson": "999767768", "plat-crepes": "999878767", "plat-croissant-cafe": "999767768", "plat-daurade-grillee-citron": "999878778", "plat-entrecote-pommes-de-terre": "999757768", "plat-fondant-chocolat-glace": "999878868", "plat-grillades-mixtes": "999767868", "plat-jus-orange-et-smoothie": "999877777", "plat-kafteji": "999878767", "plat-lablabi": "999767768", "plat-lasagnes": "999878878", "plat-mloukhia": "999657868", "plat-ojja-merguez": "999767656", "plat-pates-fruits-de-mer": "999778878", "plat-pates-tomate-basilic": "999757878", "plat-patisseries-tunisiennes": "999777878", "plat-pizza-margherita": "999767878", "plat-pizza-quatre-fromages": "999878878", "plat-plateau-petit-dejeuner": "999888777", "plat-plateau-sushis": "999878878", "plat-poulet-roti": "999757757", "plat-salade-mechouia": "999878757", "plat-tacos-grille": "999878888", "plat-tarte-citron-meringuee": "999888877", "plat-tenders-poulet-frites": "999767767", "plat-the-menthe-pignons": "999768767", "plat-toast-avocat-oeuf-poche": "999778867", "plat-veloute-legumes": "999778878", "plat-wrap-chawarma": "999887778", "plombier-lieu": "666556333", "plombier-outil": "776656655", "plombier-resultat": "777776665", "qr-arches-mauresques": "999999999", "qr-grains-cafe": "898999898", "qr-palmiers": "999999999", "radiologie-lieu": "787677677", "radiologie-outil": "887777776", "radiologie-resultat": "887767665", "resto-buffet-traiteur": "765655567", "resto-burger-double-cheddar": "777767755", "resto-cappuccino-dessin-mousse": "877777645", "resto-cheesecake-fruits-rouges": "777646644", "resto-comptoir-expresso": "655634444", "resto-couscous-agneau": "887756755", "resto-couscous-poisson": "888767557", "resto-croissant-cafe": "888766656", "resto-cuisine-en-action": "455444543", "resto-daurade-grillee-citron": "888767557", "resto-grillades-mixtes": "888757767", "resto-jus-orange-et-smoothie": "888876766", "resto-livreur-scooter-tunis": "755754753", "resto-ojja-merguez": "887656446", "resto-pates-fruits-de-mer": "888767766", "resto-patisseries-tunisiennes": "777666567", "resto-pizza-margherita": "888766766", "resto-plateau-petit-dejeuner": "788777667", "resto-salle-restaurant-chic": "746755755", "resto-table-de-fete": "777666457", "resto-tacos-grille": "777767777", "resto-terrasse-cafe": "963874555", "resto-vitrine-patisserie": "666655445", "resto-wrap-chawarma": "888877657", "salle-sport-lieu": "644655333", "salle-sport-outil": "444434432", "salle-sport-service": "767756645", "set-agrumes-illustration": "898999898", "set-cafe-croissants-photo": "688888886", "set-ceramique-nabeul-illustration": "888999888", "set-couscous-tabouna-olives-photo": "996995995", "set-epices-photo": "595798686", "set-olivier-trait": "999999889", "set-pizza-burger-frites-trait": "898999998", "set-theiere-trait": "999999799", "set-ustensiles-trait": "899999998", "set-zellige-trait": "888999888", "tombola-ballons-confettis": "899799999", "tombola-coffre-cadeau": "799799799", "tombola-etoiles-serpentins": "899899899", "tombola-feux-artifice": "899899999", "tombola-lanternes-ramadan": "899899799", "tombola-panier-garni": "899699699", "tombola-roue-fortune": "799799799", "tombola-tickets-envol": "899899899", "tombola-trophee": "999899899", "tombola-voiture-noeud": "899399699", "transit-lieu": "887985544", "transit-outil": "998777656", "transit-resultat": "888888446", "transport-lieu": "887875543", "transport-outil": "998765544", "transport-resultat": "998564543", "vetements-lieu": "776764555", "vetements-produit": "777756534", "vetements-service": "777776665", "veterinaire-lieu": "887667555", "veterinaire-outil": "788677555", "veterinaire-resultat": "888768426", "voyages-medina": "754765766", "voyages-plage": "777677788", "voyages-sahara": "776766555"};
+/* clarté d'une zone de l'image (grille 3 × 3, de 0 sombre à 9 clair) : h = haut, m = milieu, b = bas, g = gauche, d = droite, c = centre */
+function clarte(n, zone){ const t = TONS[n]; if (!t) return 7; const v = (i) => +t[i];
+  const Z = {h:[0,1,2], m:[3,4,5], b:[6,7,8], g:[0,3,6], d:[2,5,8], c:[4], hg:[0], hd:[2], bg:[6], bd:[8]}[zone] || [4];
+  return Z.reduce((s, i) => s + v(i), 0) / Z.length; }
+const texteSur = (n, zone, c) => n === 'perso' ? null : clarte(n, zone) < 5 ? '#FFFFFF' : c;
+const POOLS = {
+  sets: de('set'), accroches: de('accroche'), boncadeaux: de('cadeau'), tombola: de('tombola'), etiquettes: de('etiquette'),
+  minimenus: [...de('fond'), ...de('qr')], chevalets: [...de('qr'), ...de('fond')], sousmain: de('cal'), calpoche: de('cal'),
+  menus: [...de('resto'), ...de('hotel-restaurant', 'hotel-buffet-petit-dejeuner')], portecartes: de('hotel'),
+};
+const METIER = ['flyers', 'affiches', 'depliants'];
+const toutesMetier = () => BASES.filter(n => !/^(fond|plat|cal|set|accroche|cadeau|tombola|etiquette|qr)-/.test(n));
+function poolDe(prod, e){ if (METIER.includes(prod)) return photosPour(e.metier, speActuelle()); return POOLS[prod] || photosPour(e.metier, speActuelle()); }
+function toutesDe(prod){ if (METIER.includes(prod)) return toutesMetier(); if (prod === 'menus') return [...toutesMetier().filter(n => /^(resto|hotel)/.test(n))]; return POOLS[prod] || []; }
+/* Teinte d'un dessin au trait (noir sur blanc) dans la couleur du client : le blanc devient transparent */
+function teinte(col){ const [r, g, b] = rgb(col), id = uid('t');
+  return {id, def:`<defs><filter id="${id}" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 ${r.toFixed(3)} 0 0 0 0 ${g.toFixed(3)} 0 0 0 0 ${b.toFixed(3)} -0.2126 -0.7152 -0.0722 0 1"/></filter></defs>`}; }
+function image(e, x, y, w, h, o = {}){
+  const s = photo(e, x, y, w, h, o);
+  if (!o.teinte) return s;
+  const t = teinte(o.teinte); return t.def + s.replace('<image ', `<image filter="url(#${t.id})" `);
+}
+const dl = (f, d) => f.sansLogo ? 0 : d;
+const sousTitre = (x, y, fr, a, size, col, o = {}) => lab(x, y, fr, a, size, {w:600, fill:col, ...o});
+
+/* ---------- Affiches A3 : les 10 mises en page des flyers, au format A3 ---------- */
+
+/* ---------- Dépliants 3 volets (extérieur : rabat | dos | couverture ; intérieur : 3 colonnes) ---------- */
+const DP = {W:209.3, H:148}, PV = 69.8;
+function depliant(f, c, a, cfg, e, face, ff, g){
+  const tx = surFond(c), B = blocs(f), m = PV/2, p = (x, inner) => grp(x, 0, inner);
+  if (face === 'verso') {
+    const col = (i) => { const b = B[i] || {t:'', r:''}, x0 = 7, w = PV - 14;
+      let s = image(e, 0, 0, PV, 62, {rang:i + 1}) + `<rect y="62" width="${PV}" height="1.4" fill="${i % 2 ? a : c}"/>`
+        + tc(x0, 75, b.t, 5.2, {ff, w:700, fill:c, max:w}) + `<rect x="${x0}" y="77.5" width="9" height="0.7" fill="${a}"/>` + paragraphe(x0, 86, w, b.r, 3.4, {fill:'#333', lignes:i === 2 ? 5 : 14}).svg;
+      if (i === 2) s += `<rect x="${x0}" y="${DP.H - 34}" width="${w}" height="24" rx="3" fill="${c}"/>` + lab(x0 + 5, DP.H - 26, 'Appelez-nous', 'اتصلوا بنا', 3.2, {w:600, fill:tx}) + icTel(x0 + 5, DP.H - 23, 5.5, a) + tc(x0 + 12.5, DP.H - 17.6, f.tel, 5, {ff, w:800, fill:tx, max:w - 15});
+      return s; };
+    return {Z:DP, svg: p(0, col(0)) + p(PV, col(1)) + p(2*PV, col(2)) + pliV(PV, DP.H) + pliV(2*PV, DP.H)};
+  }
+  /* rabat intérieur : photo et premier paragraphe */
+  const rabat = image(e, 0, 0, PV, 76, {rang:4}) + `<rect y="76" width="${PV}" height="1.4" fill="${a}"/>` + lab(7, 90, 'L’essentiel', 'باختصار', 5.2, {ff, w:700, fill:c}) + puces(f, 7, 102, PV - 14, '#222', c, 3.6, 4, 2.4)
+    + paragraphe(7, DP.H - 22, PV - 14, f.slogan, 3.6, {ff, w:700, fill:lisible(a), lignes:3}).svg;
+  /* dos : identité, contacts, appel */
+  const dos = `<rect width="${PV}" height="${DP.H}" fill="${pale(c, .93)}"/>` + logo(f, m - 9, 22, 18, c) + tc(m, f.sansLogo ? 34 : 50, nom(f, cfg), 5.2, {ff, w:700, fill:c, anchor:'middle', max:PV - 12}) + tc(m, f.sansLogo ? 40 : 56, f.activite, 3, {fill:lisible(a), anchor:'middle', max:PV - 12})
+    + `<rect x="${m - 6}" y="${f.sansLogo ? 45 : 61}" width="12" height="0.8" fill="${a}"/>`
+    + paragraphe(8, 78, PV - 16, [f.adresse, f.email, f.site].filter(Boolean).join('\n'), 3, {fill:'#444', anchor:'middle', lignes:6}).svg
+    + `<rect x="8" y="${DP.H - 34}" width="${PV - 16}" height="22" rx="11" fill="${c}"/>` + tc(m, DP.H - 25.5, T('Appelez-nous', 'اتصلوا بنا'), 3, {w:600, fill:tx, anchor:'middle'}) + tc(m, DP.H - 18, f.tel, 4.6, {ff, w:800, fill:tx, anchor:'middle', max:PV - 22});
+  let couv;
+  if (g === 1) couv = image(e, 0, 0, PV, DP.H) + voile(0, 60, PV, 88, fonce(c, .3), 0, .95) + voile(0, 0, PV, 30, '#000000', .45, 0)
+    + logo(f, 7, 7, 14, c, c) + tc(7 + dl(f, 18), 13, nom(f, cfg), 4.4, {ff, w:700, fill:'#fff', max:PV - 25}) + tc(7 + dl(f, 18), 18, f.activite, 2.6, {fill:'#ffffffd9', max:PV - 25})
+    + `<rect x="7" y="100" width="12" height="1.2" fill="${a}"/>` + paragraphe(7, 110, PV - 14, f.slogan, 7.4, {ff, w:800, fill:'#fff', lignes:3, interligne:1.1}).svg;
+  else if (g === 2) couv = image(e, 0, 0, PV, 90) + `<rect y="90" width="${PV}" height="58" fill="${c}"/>` + `<rect y="88.6" width="${PV}" height="1.4" fill="${a}"/>`
+    + logo(f, 7, 7, 14, c, c) + paragraphe(7, 104, PV - 14, f.slogan, 6.4, {ff, w:800, fill:tx, lignes:3, interligne:1.1}).svg + tc(7, DP.H - 14, nom(f, cfg), 4.2, {ff, w:700, fill:tx, max:PV - 14}) + tc(7, DP.H - 9, f.activite, 2.6, {fill:tx, max:PV - 14});
+  else if (g === 3) { const x = 9, w = PV - 18, y = 26, h = 66, arche = `<path d="M${x} ${y + h} V${y + w/2} A${w/2} ${w/2} 0 0 1 ${x + w} ${y + w/2} V${y + h} Z"/>`;
+    couv = `<rect width="${PV}" height="${DP.H}" fill="${pale(c, .9)}"/>` + `<path d="M${x - 2.5} ${y + h + 2.5} V${y + w/2} A${w/2 + 2.5} ${w/2 + 2.5} 0 0 1 ${x + w + 2.5} ${y + w/2} V${y + h + 2.5} Z" fill="none" stroke="${a}" stroke-width="0.6"/>` + image(e, x, y, w, h, {forme:arche})
+      + logo(f, m - 6, 6, 12, c) + tc(m, f.sansLogo ? 14 : 23, nom(f, cfg), 3.8, {ff, w:700, fill:c, anchor:'middle', max:PV - 12})
+      + paragraphe(7, 106, PV - 14, f.slogan, 6, {ff, w:800, fill:c, anchor:'middle', lignes:3, interligne:1.1}).svg + tc(m, DP.H - 9, f.activite, 2.8, {fill:lisible(a), anchor:'middle', max:PV - 14}); }
+  else { const cx = m, cy = 62, r = 27;
+    couv = `<rect width="${PV}" height="${DP.H}" fill="${c}"/>` + `<circle cx="${cx}" cy="${cy}" r="${r + 2.2}" fill="${a}"/>` + image(e, cx - r, cy - r, 2*r, 2*r, {forme:`<circle cx="${cx}" cy="${cy}" r="${r}"/>`})
+      + logo(f, 7, 7, 13, c, c) + tc(7 + dl(f, 16), 12.5, nom(f, cfg), 3.8, {ff, w:700, fill:tx, max:PV - 24}) + tc(7 + dl(f, 16), 17, f.activite, 2.4, {fill:tx, max:PV - 24})
+      + paragraphe(7, 104, PV - 14, f.slogan, 6.2, {ff, w:800, fill:tx, anchor:'middle', lignes:3, interligne:1.1}).svg; }
+  return {Z:DP, svg: p(0, rabat) + p(PV, dos) + p(2*PV, couv) + pliV(PV, DP.H) + pliV(2*PV, DP.H)};
+}
+
+/* ---------- Sets de table A3 : image du lot 6 en fond, identité au centre ---------- */
+function setTable(f, c, a, cfg, e, face, ff, g){
+  const Z = {W:209.3, H:148}, n = nomPhoto(e, 0), trait = /-trait$/.test(n) || (e.encre === 'mono'), mono = e.encre === 'mono';
+  const droite = n === 'set-couscous-tabouna-olives-photo', cx = droite ? 66 : Z.W/2, w = 96;
+  const fondImg = image(e, 0, 0, Z.W, Z.H, {teinte: trait ? c : null});
+  const carte = g % 2 ? `<rect x="${cx - w/2}" y="34" width="${w}" height="${f.sansLogo ? 62 : 80}" rx="5" fill="#fff" fill-opacity=".9"/>` : `<circle cx="${cx}" cy="70" r="46" fill="#fff" fill-opacity=".88"/><circle cx="${cx}" cy="70" r="43" fill="none" stroke="${mono ? c : a}" stroke-width="0.5"/>`;
+  const y0 = f.sansLogo ? 48 : 40;
+  return {Z, svg: fondImg + carte + logo(f, cx - 9, y0, 18, c) + tc(cx, y0 + dl(f, 28) + 0, nom(f, cfg), 7.4, {ff, w:700, fill:c, anchor:'middle', max:w - 12})
+    + tc(cx, y0 + dl(f, 28) + 6.5, f.activite, 3.4, {fill:mono ? c : lisible(a), anchor:'middle', max:w - 12})
+    + paragraphe(cx - w/2 + 8, y0 + dl(f, 28) + 17, w - 16, f.slogan, 4.6, {ff, w:600, fill:c, anchor:'middle', lignes:2}).svg
+    + lab(cx, y0 + dl(f, 28) + 32, 'Bon appétit', 'شهية طيبة', 4.2, {w:700, fill:mono ? c : lisible(a), anchor:'middle'})
+    + `<rect x="${Z.W/2 - 70}" y="${Z.H - 15}" width="140" height="9" rx="4.5" fill="#fff" fill-opacity=".9"/>` + tc(Z.W/2, Z.H - 9.2, [f.tel, f.adresse, f.site].filter(Boolean).join('   ·   '), 3, {fill:c, anchor:'middle', max:132})}; }
+
+/* ---------- Accroche-portes : illustration du lot 7 en fond ; recto « Ne pas déranger », verso « Chambre à faire » ---------- */
+function accroche(f, c, a, cfg, e, face, ff){
+  const Z = {W:210, H:513}, n = nomPhoto(e, 0), ver = face === 'verso', tx = texteSur(n, 'b', c) || c;
+  const trou = repere(`<circle cx="105" cy="78" r="40" fill="#fff" stroke="#9AA0A8" stroke-width="0.6" stroke-dasharray="3 2"/><path d="M137 54L196 0" stroke="#9AA0A8" stroke-width="0.6" stroke-dasharray="3 2"/>`);
+  const [l1, l2, en, arb] = ver ? ['CHAMBRE', 'À FAIRE', 'Please make up the room', 'الرجاء تنظيف الغرفة'] : ['NE PAS', 'DÉRANGER', 'Do not disturb', 'الرجاء عدم الإزعاج'];
+  const bandeau = tx === '#FFFFFF' ? '' : `<rect x="14" y="262" width="182" height="210" rx="10" fill="#fff" fill-opacity=".78"/>`;
+  return {Z, svg: image(e, 0, 0, Z.W, Z.H) + trou + bandeau
+    + tc(105, 312, l1, 26, {ff, w:700, fill:tx, anchor:'middle', ls:2, max:176}) + tc(105, 344, l2, 26, {ff, w:700, fill:tx, anchor:'middle', ls:2, max:176})
+    + `<rect x="80" y="358" width="50" height="1.2" fill="${tx === '#FFFFFF' ? '#fff' : a}"/>` + tc(105, 380, en, 11, {fill:tx, anchor:'middle', max:176}) + txtAr(105, 406, arb, 15, {bold:true, fill:tx, anchor:'middle', max:176})
+    + logo(f, 92, 424, 26, c, tx === '#FFFFFF' ? c : null) + tc(105, f.sansLogo ? 440 : 462, nom(f, cfg), 9, {ff, w:700, fill:tx, anchor:'middle', max:176})}; }
+
+/* ---------- Bons cadeaux : fond du lot 7 ; le verso reste celui des modèles classiques ---------- */
+function bonCadeau(f, c, a, cfg, e, face, ff, g){
+  if (face === 'verso') return null;
+  const Z = {W:310.8, H:148}, n = nomPhoto(e, 0), sombre = clarte(n, 'c') < 5, tx = sombre ? '#fff' : c, ac = sombre ? a : lisible(a);
+  const x0 = g % 2 ? 40 : Z.W/2 - 115, w = 230, carte = sombre ? '' : `<rect x="${x0}" y="22" width="${w}" height="104" rx="6" fill="#fff" fill-opacity=".86"/>`;
+  return {Z, svg: image(e, 0, 0, Z.W, Z.H) + carte + logo(f, x0 + 14, 34, 20, c, sombre ? c : null)
+    + tc(x0 + 14 + dl(f, 26), 44, nom(f, cfg), 7, {ff, w:700, fill:tx, max:w - 50}) + tc(x0 + 14 + dl(f, 26), 51, f.activite, 3.6, {fill:sombre ? '#ffffffcc' : ac, max:w - 50})
+    + tc(x0 + 14, 84, T('BON CADEAU', ''), 20, {ff, w:700, fill:tx, ls:2, max:w - 28}) + txtAr(x0 + w - 14, ar() ? 84 : 62, 'قسيمة هدية', ar() ? 20 : 9, {bold:true, fill:ac, max:90})
+    + `<rect x="${x0 + 14}" y="91" width="28" height="1.4" fill="${a}"/>`
+    + lab(x0 + 14, 110, 'Valeur', 'القيمة', 6, {w:600, fill:ac}) + tc(x0 + 44, 112, f.valeur, 15, {ff, w:800, fill:tx, max:w - 120})
+    + numeroImp(txt(x0 + w - 14, 112, 'N° ' + String(e.numero || '0001').padStart(4, '0'), 6.4, {bold:true, anchor:'end', fill:'#C0392B'}))}; }
+
+/* ---------- Tombola : illustration du lot 8 dans le billet ; la souche reste la même ---------- */
+function tombola(f, c, a, cfg, e, face, ff){
+  const base = DESSINS_IMP.tombola(f, c, a, cfg, e, face), Z = base.Z, B = {W:301, H:148}, num = String(e.numero || '0001').padStart(4, '0');
+  const billet = image(e, 0, 0, B.W, B.H, {par:'xMinYMid'}) + voile(110, 0, 191, 148, '#ffffff', 0, .92, false)
+    + logo(f, 186, 14, 16, c) + tc(186 + dl(f, 20), 22, nom(f, cfg), 5.4, {ff, w:700, fill:c, max:96}) + tc(186 + dl(f, 20), 27.5, f.activite, 2.8, {fill:lisible(a), max:96})
+    + paragraphe(150, 52, 140, maj(f.evenement || 'Tombola'), 13, {ff, w:800, fill:c, anchor:'end', lignes:2, interligne:1.05}).svg
+    + tc(290, 82, f.tirage, 4.6, {fill:'#333', anchor:'end', max:140}) + paragraphe(170, 92, 120, f.lots, 3.8, {fill:'#444', anchor:'end', lignes:3}).svg
+    + `<rect x="230" y="${B.H - 32}" width="60" height="20" rx="3" fill="${c}"/>` + tc(260, B.H - 18.5, f.prix_billet, 8, {w:700, fill:surFond(c), anchor:'middle', max:54})
+    + numeroImp(txt(222, B.H - 18, 'N° ' + num, 7, {bold:true, anchor:'end', fill:'#C0392B'}));
+  const cache = `<rect x="110" y="0" width="${B.W}" height="${B.H}" fill="#fff"/>`;
+  return {Z, svg: base.svg + cache + grp(110, 0, billet) + pliV(110, 148)}; }
+
+/* ---------- Étiquettes produit 10 × 7 cm : dessin au trait du lot 8 ---------- */
+function etiquette(f, c, a, cfg, e, face, ff, g){
+  const Z = {W:211, H:148};
+  if (g % 2) return {Z, svg: `<rect width="${Z.W}" height="${Z.H}" fill="${pale(c, .95)}"/>` + `<rect x="6" y="6" width="${Z.W - 12}" height="${Z.H - 12}" rx="6" fill="none" stroke="${c}" stroke-width="0.8"/>`
+    + image(e, 12, 16, 92, 92, {r:46, forme:`<circle cx="58" cy="62" r="46"/>`}) + `<circle cx="58" cy="62" r="46" fill="none" stroke="${a}" stroke-width="1"/>`
+    + paragraphe(114, 46, 86, f.produit_nom, 11, {ff, w:800, fill:c, lignes:3, interligne:1.08}).svg + tc(114, 98, f.contenance, 8, {w:600, fill:lisible(a), max:86})
+    + logo(f, 114, 106, 14, c) + tc(114 + dl(f, 18), 113, nom(f, cfg), 4.6, {ff, w:700, fill:c, max:68}) + tc(114 + dl(f, 18), 118, f.activite, 2.8, {fill:'#555', max:68})
+    + tc(Z.W/2, Z.H - 12, [f.adresse, f.tel].filter(Boolean).join('   ·   '), 3.4, {fill:'#555', anchor:'middle', max:Z.W - 24})};
+  return {Z, svg: image(e, Z.W/2 - 40, 6, 80, 80) + `<rect x="14" y="86" width="${Z.W - 28}" height="0.6" fill="${a}"/>`
+    + paragraphe(16, 100, Z.W - 32, f.produit_nom, 10, {ff, w:800, fill:c, anchor:'middle', lignes:1}).svg + tc(Z.W/2, 112, f.contenance, 6.4, {w:600, fill:lisible(a), anchor:'middle'})
+    + tc(Z.W/2, 124, [nom(f, cfg), f.activite].filter(Boolean).join('  ·  '), 4.2, {ff, w:700, fill:c, anchor:'middle', max:Z.W - 30}) + tc(Z.W/2, 134, [f.adresse, f.tel].filter(Boolean).join('   ·   '), 3.2, {fill:'#555', anchor:'middle', max:Z.W - 30})}; }
+
+/* ---------- Mini-menus et chevalets QR : texture du lot 1 / 8 en fond, carte blanche au centre ---------- */
+function carteQR(f, c, a, cfg, ff, P, cx, y0, q){
+  return `<rect x="${cx - q/2 - 10}" y="${y0}" width="${q + 20}" height="${q + 56}" rx="6" fill="#fff" fill-opacity=".94"/>`
+    + tc(cx, y0 + 12, T('Scannez notre menu', 'امسح رمز القائمة'), q * 0.09, {ff, w:700, fill:c, anchor:'middle', max:q + 12}) + tc(cx, y0 + 17.5, 'Scan for our menu · Scannen Sie unser Menü', q * 0.04, {fill:lisible(a), anchor:'middle', max:q + 12})
+    + qrFactice(cx - q/2, y0 + 22, q, '#16181D') + txtAr(cx, y0 + q + 33, 'امسح الرمز لمشاهدة القائمة', q * 0.06, {bold:true, fill:c, anchor:'middle', max:q + 12})
+    + tc(cx, y0 + q + 46, nom(f, cfg), q * 0.08, {ff, w:700, fill:c, anchor:'middle', max:q + 12}); }
+function miniMenu(f, c, a, cfg, e, face, ff){
+  if (face === 'verso') return null;
+  const Z = {W:210, H:148}, n = nomPhoto(e, 0), clair = clarte(n, 'c') >= 5, tx = clair ? c : '#fff';
+  const couv = image(e, 0, 0, 105, 148) + `<rect x="16" y="22" width="73" height="104" rx="5" fill="#fff" fill-opacity=".92"/>` + logo(f, 43, 32, 19, c)
+    + tc(52.5, f.sansLogo ? 50 : 64, nom(f, cfg), 6, {ff, w:700, fill:c, anchor:'middle', max:64}) + tc(52.5, f.sansLogo ? 56 : 70, f.activite, 3, {fill:lisible(a), anchor:'middle', max:64})
+    + tc(52.5, 94, 'MENU', 14, {ff, w:700, fill:c, anchor:'middle', ls:3}) + txtAr(52.5, 108, 'قائمة الطعام', 6, {bold:true, fill:lisible(a), anchor:'middle'});
+  const dos = image(e, 0, 0, 105, 148, {rang:0}) + `<rect width="105" height="148" fill="${clair ? '#ffffff' : '#000000'}" fill-opacity=".55"/>`
+    + paragraphe(14, 64, 77, [f.adresse, f.tel, f.email, f.site].filter(Boolean).join('\n'), 3.6, {anchor:'middle', fill:tx, lignes:6}).svg
+    + lab(52.5, 120, 'Merci de votre visite', 'شكراً لزيارتكم', 4.6, {w:700, fill:tx, anchor:'middle'});
+  return {Z, svg: grp(0, 0, dos) + grp(105, 0, couv) + pliV(105, 148)}; }
+function chevalet(f, c, a, cfg, e, face, ff){
+  const Z = {W:210, H:651}, P = {W:210, H:294};
+  const faceQ = () => image(e, 0, 0, P.W, P.H) + logo(f, 92, 16, 26, c, c) + carteQR(f, c, a, cfg, ff, P, 105, f.sansLogo ? 40 : 56, 120);
+  return {Z, svg: tourne(210, 294, faceQ()) + grp(0, 294, faceQ()) + `<rect y="588" width="210" height="63" fill="#fff"/>` + pliH(294, 210) + pliH(588, 210)}; }
+
+/* ---------- Calendriers 2027 : sous-main et calendrier de poche avec les paysages de Tunisie (lot 3) ---------- */
+function sousMain(f, c, a, cfg, e, face, ff){
+  const Z = {W:197.33, H:148}, cx = Z.W/2;
+  let svg = `<rect width="${Z.W}" height="3" fill="${c}"/><rect y="${Z.H - 3}" width="${Z.W}" height="3" fill="${c}"/>`
+    + `<line x1="48.5" y1="8" x2="48.5" y2="${Z.H - 8}" stroke="${c}" stroke-opacity=".35" stroke-width=".3"/><line x1="148.8" y1="8" x2="148.8" y2="${Z.H - 8}" stroke="${c}" stroke-opacity=".35" stroke-width=".3"/>`;
+  for (let m = 0; m < 6; m++) svg += moisCal(6, 11 + m*22.3, 38, m, 1.85, c, a, cfg, ff) + moisCal(153.3, 11 + m*22.3, 38, m + 6, 1.85, c, a, cfg, ff);
+  svg += image(e, 53, 7, 91.3, 46, {r:2}) + voile(53, 33, 91.3, 20, '#000000', 0, .6)
+    + logo(f, 56, 10, 10, c, c) + tc(56 + dl(f, 13), 46, nom(f, cfg), 4.4, {ff, w:700, fill:'#fff', max:80}) + tc(56 + dl(f, 13), 50.5, f.activite, 2.2, {fill:'#ffffffd9', max:80})
+    + tc(141, 13, String(CAL_AN), 6, {ff, w:800, fill:'#fff', anchor:'end'})
+    + tc(cx, 62, 'NOTES  ·  RENDEZ-VOUS', 2.8, {w:700, ls:.8, fill:c, anchor:'middle'}) + txtAr(cx, 67, 'ملاحظات · مواعيد', 2.8, {bold:true, fill:c, anchor:'middle'});
+  for (let y = 75; y <= 131; y += 5.8) svg += `<line x1="55" y1="${y}" x2="142.3" y2="${y}" stroke="${c}" stroke-opacity=".3" stroke-width=".25"/>`;
+  svg += tc(cx, Z.H - 8, [f.tel, f.adresse, f.site || f.email].filter(Boolean).join('   ·   '), 2.4, {fill:'#555', anchor:'middle', max:88});
+  return {Z, svg}; }
+function calPoche(f, c, a, cfg, e, face, ff, g){
+  if (face === 'verso') return null;
+  const Z = {W:228.73, H:148}, tx = surFond(c);
+  if (g % 2) return {Z, svg: image(e, 0, 0, Z.W, Z.H) + voile(0, 60, Z.W, 88, fonce(c, .25), 0, .95)
+    + `<rect x="${Z.W - 66}" y="10" width="56" height="22" rx="11" fill="${a}"/>` + tc(Z.W - 38, 25.5, String(CAL_AN), 12, {ff, w:800, fill:surFond(a), anchor:'middle'})
+    + logo(f, 12, 100, 30, c, c) + tc(12 + dl(f, 38), 114, nom(f, cfg), 11, {ff, w:700, fill:'#fff', max:170}) + tc(12 + dl(f, 38), 124, f.activite, 6, {fill:'#ffffffd9', max:170})
+    + tc(12 + dl(f, 38), 137, [f.tel, f.site || f.email].filter(Boolean).join('   ·   '), 5, {fill:'#fff', max:170})};
+  return {Z, svg: image(e, 0, 0, Z.W, 96) + `<rect y="96" width="${Z.W}" height="52" fill="${c}"/>` + `<rect y="94.5" width="${Z.W}" height="1.5" fill="${a}"/>`
+    + tc(Z.W - 12, 24, String(CAL_AN), 16, {ff, w:800, fill:'#fff', anchor:'end'}) + logo(f, 12, 104, 34, c, c)
+    + tc(12 + dl(f, 42), 116, nom(f, cfg), 10, {ff, w:700, fill:tx, max:180}) + tc(12 + dl(f, 42), 125, f.activite, 5.4, {fill:tx, max:180}) + tc(12 + dl(f, 42), 137, [f.tel, f.site || f.email].filter(Boolean).join('   ·   '), 4.8, {fill:tx, max:180})}; }
+
+/* ---------- Menus A4 : couverture photo ; la carte (verso) reste celle des modèles classiques ---------- */
+function menuCouv(f, c, a, cfg, e, face, ff, g){
+  if (face === 'verso') return null;
+  const Z = {W:210, H:297}, m = Z.W/2;
+  if (g === 1) return {Z, svg: image(e, 0, 0, Z.W, Z.H) + voile(0, 0, Z.W, Z.H, fonce(c, .4), .15, .85) + `<rect x="14" y="14" width="${Z.W - 28}" height="${Z.H - 28}" fill="none" stroke="${a}" stroke-width="0.8"/>`
+    + logo(f, m - 14, 150, 28, c, c) + tc(m, f.sansLogo ? 170 : 196, nom(f, cfg), 13, {ff, w:700, fill:'#fff', anchor:'middle', max:170}) + tc(m, f.sansLogo ? 180 : 206, f.activite, 5, {fill:'#ffffffd9', anchor:'middle', max:170})
+    + tc(m, 238, 'MENU', 30, {ff, w:700, fill:'#fff', anchor:'middle', ls:6}) + txtAr(m, 258, 'قائمة الطعام', 12, {bold:true, fill:a, anchor:'middle'})
+    + tc(m, 278, [f.tel, f.adresse].filter(Boolean).join('   ·   '), 3.6, {fill:'#ffffffcc', anchor:'middle', max:170})};
+  if (g === 2) return {Z, svg: `<rect width="${Z.W}" height="${Z.H}" fill="${pale(c, .93)}"/>` + image(e, 0, 0, Z.W, 170) + `<rect y="170" width="${Z.W}" height="2" fill="${a}"/>`
+    + logo(f, m - 12, 186, 24, c) + tc(m, f.sansLogo ? 200 : 224, nom(f, cfg), 12, {ff, w:700, fill:c, anchor:'middle', max:170}) + tc(m, f.sansLogo ? 209 : 233, f.activite, 4.6, {fill:lisible(a), anchor:'middle', max:170})
+    + tc(m, 260, 'MENU', 22, {ff, w:700, fill:c, anchor:'middle', ls:5}) + txtAr(m, 276, 'قائمة الطعام', 9, {bold:true, fill:lisible(a), anchor:'middle'}) + tc(m, 289, [f.tel, f.adresse].filter(Boolean).join('   ·   '), 3.4, {fill:'#555', anchor:'middle', max:170})};
+  const cx = m, cy = 130, r = 74;
+  return {Z, svg: `<rect width="${Z.W}" height="${Z.H}" fill="${c}"/>` + `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="${a}" stroke-width="1.2"/>` + image(e, cx - r, cy - r, 2*r, 2*r, {forme:`<circle cx="${cx}" cy="${cy}" r="${r}"/>`})
+    + logo(f, m - 11, 16, 22, c, c) + tc(m, 232, nom(f, cfg), 12, {ff, w:700, fill:surFond(c), anchor:'middle', max:170}) + tc(m, 241, f.activite, 4.6, {fill:surFond(c), anchor:'middle', max:170})
+    + tc(m, 266, 'MENU', 20, {ff, w:700, fill:a, anchor:'middle', ls:5}) + txtAr(m, 280, 'قائمة الطعام', 8, {bold:true, fill:surFond(c), anchor:'middle'})}; }
+
+/* ---------- Porte-cartes clés d'hôtel : photo de l'hôtel sur la face ---------- */
+function porteCarte(f, c, a, cfg, e, face, ff){
+  const base = DESSINS_IMP.portecartes(f, c, a, cfg, e, face), P = {W:222, H:148}, m = P.W/2;
+  const faceP = image(e, 0, 0, P.W, 78) + voile(0, 40, P.W, 38, '#000000', 0, .55) + logo(f, 12, 10, 18, c, c)
+    + tc(14, 66, nom(f, cfg), 9, {ff, w:700, fill:'#fff', max:190}) + tc(14, 73, f.activite, 4.2, {fill:'#ffffffd9', max:190})
+    + tc(m, 92, 'VOTRE CHAMBRE  ·  YOUR ROOM', 4.4, {w:700, ls:1, fill:lisible(a), anchor:'middle'}) + txtAr(m, 102, 'غرفتكم', 6, {bold:true, fill:c, anchor:'middle'})
+    + `<rect x="${m - 38}" y="108" width="76" height="20" rx="3" fill="none" stroke="${c}" stroke-width="0.8"/>` + tc(m - 32, 121, 'N°', 6, {w:700, fill:c});
+  return {Z:base.Z, svg: base.svg + `<rect x="222" y="0" width="222" height="148" fill="#fff"/>` + grp(222, 0, faceP)}; }
+
+const ACC = [['couscous tabouna olives','couscous, tabouna et olives'],['pizza burger frites','pizza, burger et frites'],['cafe croissants','café et croissants'],['ceramique nabeul','céramique de Nabeul'],['epices','épices'],['theiere','théière'],
+  ['sidi bou said','Sidi Bou Saïd'],['medina tunis','médina de Tunis'],['tozeur oasis','oasis de Tozeur'],['douz dunes','dunes de Douz'],['el jem','El Jem'],['art deco','art déco'],['confettis dores','confettis dorés'],
+  ['geometrie or','géométrie or'],['petit dejeuner','petit-déjeuner'],['reception','réception'],['beton clair','béton clair'],['bois fonce','bois foncé'],['epis ble','épis de blé'],['gateau cuillere','gâteau'],
+  ['fleurs oranger','fleurs d’oranger'],['figue barbarie','figue de Barbarie'],['grains cafe','grains de café'],['feux artifice','feux d’artifice'],['roue fortune','roue de la fortune'],['voiture noeud','voiture et nœud'],
+  ['tickets envol','tickets envolés'],['trophee','trophée'],['lanternes ramadan','lanternes du ramadan'],['coucher soleil','coucher de soleil'],['porte sidi bou said','porte de Sidi Bou Saïd'],['oreiller drap','oreiller et drap'],
+  ['petales rose','pétales de rose'],['kraft ficelle','kraft et ficelle'],['abeille alveoles','abeille et alvéoles'],['harissa piments','harissa et piments'],['flacon parfum','flacon de parfum'],['plants pot','plants en pot'],
+  ['arches mauresques','arches mauresques'],['zellige tunisien','zellige tunisien'],['ballons confettis','ballons et confettis'],['etoiles serpentins','étoiles et serpentins'],['lune etoiles','lune et étoiles'],['fleurs pastel','fleurs pastel'],
+  ['nappe lin','nappe en lin'],['terre cuite','terre cuite'],['marbre blanc','marbre blanc'],['marbre noir','marbre noir'],['feuilles or','feuilles d’or'],['ruban dore','ruban doré'],['coffre cadeau','coffre-cadeau'],['panier garni','panier garni'],
+  ['beaute','beauté'],['terrasse vue mer','terrasse vue mer']];
+const joli = (n) => { let t = n.replace(/^(set|accroche|cadeau|tombola|etiquette|fond|qr|hotel)-/, '').replace(/^cal-\d+-/, '').replace(/-(trait|photo|illustration)$/, '').replace(/-/g, ' ');
+  for (const [x, y] of ACC) if (t === x || t.includes(x)) { t = t.replace(x, y); break; }
+  return t.charAt(0).toUpperCase() + t.slice(1); };
+/* ---------- Catalogue des modèles ---------- */
+const deux = (n) => String(n).padStart(2, '0');
+const tous = Object.keys(FAMILLES);
+const MODELES = {
+  affiches: NOMS.map((n, i) => [n, i + 1, POLICE[i]]),
+  depliants: [['Couverture photo', 1, 'montserrat'], ['Bandeau photo', 2, 'poppins'], ['Arche', 3, 'dmserif'], ['Cercle', 4, 'raleway'],
+              ['Couverture photo · serif', 1, 'playfair'], ['Bandeau · moderne', 2, 'josefin']],
+  sets: POOLS.sets.map((n, i) => [joli(n), i + 1, ['playfair', 'montserrat', 'dmserif', 'raleway', 'poppins'][i % 5], n]),
+  accroches: POOLS.accroches.map((n, i) => [joli(n), i + 1, ['montserrat', 'playfair', 'raleway', 'dmserif', 'josefin'][i % 5], n]),
+  boncadeaux: POOLS.boncadeaux.map((n, i) => [joli(n), i + 1, ['playfair', 'dmserif', 'cormorant', 'montserrat', 'raleway'][i % 5], n]),
+  tombola: POOLS.tombola.map((n, i) => [joli(n), i + 1, ['poppins', 'oswald', 'montserrat'][i % 3], n]),
+  etiquettes: POOLS.etiquettes.map((n, i) => [joli(n), i + 1, ['playfair', 'montserrat', 'dmserif', 'raleway'][i % 4], n]),
+  minimenus: POOLS.minimenus.slice(0, 10).map((n, i) => [joli(n), i + 1, ['playfair', 'montserrat', 'dmserif', 'raleway', 'cormorant'][i % 5], n]),
+  chevalets: POOLS.chevalets.slice(0, 10).map((n, i) => [joli(n), i + 1, ['montserrat', 'playfair', 'poppins', 'dmserif'][i % 4], n]),
+  sousmain: POOLS.sousmain.slice(0, 6).map((n, i) => [joli(n), i + 1, ['montserrat', 'playfair', 'raleway'][i % 3], n]),
+  calpoche: POOLS.calpoche.slice(0, 8).map((n, i) => [joli(n), i + 1, ['montserrat', 'playfair', 'poppins', 'raleway'][i % 4], n]),
+  menus: [['Couverture plein cadre', 1, 'playfair'], ['Bandeau photo', 2, 'montserrat'], ['Médaillon', 3, 'dmserif'], ['Plein cadre · moderne', 1, 'poppins']],
+  portecartes: POOLS.portecartes.slice(0, 4).map((n, i) => [joli(n), i + 1, ['playfair', 'montserrat', 'dmserif', 'raleway'][i % 4], n]),
+};
+const LETTRES = {affiches:'A', depliants:'V', sets:'S', accroches:'D', boncadeaux:'B', tombola:'T', etiquettes:'E', minimenus:'N', chevalets:'Q', sousmain:'X', calpoche:'Y', menus:'M', portecartes:'K'};
+const METIERS_DE = {sets:['restaurant'], accroches:['restaurant'], minimenus:['restaurant'], chevalets:['restaurant'], menus:['restaurant'], portecartes:['restaurant'], tombola:tous, boncadeaux:tous, etiquettes:tous, sousmain:tous, calpoche:tous, affiches:tous, depliants:tous};
+const parProduit = {flyers: designs};
+for (const [k, L] of Object.entries(MODELES)) parProduit[k] = L.map(([n, g, pol, ph], i) => ({id:LETTRES[k] + 'P' + deux(i + 1), nom:n.charAt(0).toUpperCase() + n.slice(1), style:'metier', metiers:METIERS_DE[k] || tous, gabarit:g, photo:true, pp:k, defaut:ph || null, cfg:{ff:pol}}));
+designs.forEach(d => { d.pp = 'flyers'; });
+const RENDUS = {
+  flyers:(f, c, a, cfg, e, face, ff, g) => ({Z:V, svg: face === 'verso' ? verso(f, c, a, cfg, e, ff) : RECTOS[g](f, c, a, cfg, e, ff)}),
+  affiches:(f, c, a, cfg, e, face, ff, g) => { const v0 = V; V = {W:210, H:297}; try { return {Z:V, svg: RECTOS[g](f, c, a, cfg, e, ff)}; } finally { V = v0; } },
+  depliants:depliant, sets:setTable, accroches:accroche, boncadeaux:bonCadeau, tombola, etiquettes:etiquette, minimenus:miniMenu, chevalets:chevalet,
+  sousmain:sousMain, calpoche:calPoche, menus:menuCouv, portecartes:porteCarte,
+};
 
 /* ---------- Photos intégrées dans les fichiers (PNG, PDF, aperçus envoyés) ---------- */
 const CACHE = new Map();
@@ -281,5 +527,5 @@ window.photosIntegrees = async function(svg){
   const D = Object.fromEntries(await Promise.all(urls.map(async u => [u, await enDataUrl(u)])));
   return svg.replace(/href="(\/commun\/flyers\/[^"]+)"/g, (z, u) => `href="${D[u] || u}"`);
 };
-window.FLYERS_PHOTO = {designs, dessin, panneau, resume, photosPour, nomPhoto, FICHIERS};
+window.FLYERS_PHOTO = {designs, parProduit, dessin, panneau, resume, photosPour, nomPhoto, FICHIERS:BASES, POOLS};
 })();

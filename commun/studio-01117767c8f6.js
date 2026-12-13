@@ -98,6 +98,7 @@ function emplacementLogo(x, y, w, h, col, rond) {
     + `<text x="${x+w/2}" y="${y+h/2+t*0.16}" font-family="Arial, sans-serif" font-size="${t*0.17}" font-weight="700" text-anchor="middle" fill="${col}" letter-spacing="${t*0.01}">LOGO ICI</text></g>`;
 }
 function logo(f, x, y, s, c, sur) {
+  if (f.sansLogo) return '';   // 13 déc. 2026 : le client a choisi « Sans logo »
   const inv = !!sur;
   if (estLogoBase(f.logo)) return (inv ? `<rect x="${x-s*0.08}" y="${y-s*0.08}" width="${s*1.16}" height="${s*1.16}" rx="${s*0.16}" fill="#fff"/>` : '') + logoBaseDans(f, x, y, s, s);
   if (f.logo) return (inv ? `<rect x="${x-s*0.08}" y="${y-s*0.08}" width="${s*1.16}" height="${s*1.16}" rx="${s*0.16}" fill="#fff"/>` : '') + `<image href="${f.logo}" x="${x}" y="${y}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet"/>`;
