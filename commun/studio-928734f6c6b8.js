@@ -10,7 +10,7 @@ const PRODUITS = {
     quoi:(e) => `En-têtes de lettre A4, offset 80 g · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="9" y="4" width="26" height="36" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="9" y="4" width="26" height="3" fill="#0D6E6E"/><rect x="12" y="10" width="5" height="5" rx="1" fill="#12151A"/><rect x="19" y="11" width="12" height="1.8" fill="#12151A"/><rect x="12" y="19" width="20" height="1.2" fill="#C8CCD2"/><rect x="12" y="22.5" width="20" height="1.2" fill="#C8CCD2"/><rect x="12" y="26" width="14" height="1.2" fill="#C8CCD2"/><rect x="12" y="35" width="20" height="1" fill="#9AA0A8"/></svg>'},
   enveloppes: {nom:'Enveloppes', unite:'enveloppes', parUnite:' / enveloppe', designs:ENVELOPPES, duo:true, styles:{...STYLES, bilingue:'Français + arabe'}, principal:'societe', champs:['societe','activite','adresse','tel','email'], ar:['societe_ar','activite_ar','adresse_ar'],
-    quantites:() => [1000,2000,3000,5000], prix:(e,q) => estEco(e) ? PRIX_ECO.enveloppes[q] : ({1000:200,2000:370,3000:540,5000:750})[q],
+    quantites:() => [1000,2000,3000,5000], prix:(e,q) => estEco(e) ? PRIX_ECO.enveloppes[q] : ({1000:200,2000:368,3000:510,5000:750})[q],
     note:() => '11 × 22 cm, blanches. Impression en 2 couleurs au plus, en aplat (enveloppes déjà fabriquées) ; votre logo est adapté à ces 2 couleurs par notre infographiste.',
     quoi:(e) => `Enveloppes 11 × 22 cm · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="3" y="11" width="38" height="22" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="6" y="14" width="4" height="4" rx=".8" fill="#0D6E6E"/><rect x="12" y="14.5" width="10" height="1.4" fill="#12151A"/><rect x="12" y="17.5" width="7" height="1" fill="#9AA0A8"/><rect x="24" y="24" width="13" height="1.2" fill="#C8CCD2"/><rect x="24" y="27" width="10" height="1.2" fill="#C8CCD2"/></svg>'},
@@ -956,9 +956,9 @@ function galerie(){
   search.oninput = () => { affiches = 24; galerie(); };
   const designs = [...P.designs].filter(d => !query || normalize(d.nom+' '+d.id).includes(query)).filter(d => style==='favoris' ? estFavori(produit, d) : visibleGalerie(P, d) && (!P.styles || style==='tous' || grp(d)===style)).sort((a,b) => pert(b) - pert(a));
   panacher(designs, (d) => Math.floor(pert(d)));   // la vedette (Exception) ne forme plus un bloc à part : elle se mêle aux autres styles
-  $('#tcCount').textContent = designs.length + (designs.length === 1 ? ' modèle' : ' modèles');
+  $('#tcCount').textContent = designs.length + ' نموذج';
   const sceneStyle = $('#atelierStyle');
-  const nomsScene = {classiques:'Papeterie sobre', elegants:'Papeterie de conseil', couleur:'Papeterie créative', metier:'Mise en situation métier', eco:'Papeterie médicale', exception:'Collection Exception'};
+  const nomsScene = {classiques:'مطبوعات بسيطة', elegants:'مطبوعات مكاتب الاستشارة', couleur:'مطبوعات إبداعية', metier:'مطبوعات حسب المهنة', eco:'مطبوعات طبية', exception:'المجموعة الاستثنائية'};
   const exemple = designs[0];
   sceneStyle.hidden = !(exemple && nomsScene[style]);
   if (!sceneStyle.hidden) {
@@ -966,7 +966,7 @@ function galerie(){
     const options = {metier:metier==='tous' ? exemple.metiers[0] : metier, couleur:teinteDe(exemple), verso:'assorti', sens, doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
     apercus.append(noeud(dessin(produit, exemple, options, 'recto')));
     if (produit==='cartes') apercus.append(noeud(dessin(produit, exemple, options, 'verso')));
-    const action = el('button',{type:'button',class:'btn btn-ligne',onclick:()=>ouvrirStudio(exemple, options.couleur, options.metier)}, 'Ouvrir ce modèle');
+    const action = el('button',{type:'button',class:'btn btn-ligne',onclick:()=>ouvrirStudio(exemple, options.couleur, options.metier)}, 'افتح هذا النموذج');
     sceneStyle.replaceChildren(apercus, el('div',{class:'atelier-style-copy'}, el('strong',{}, nomsScene[style]), el('p',{}, exemple.nom), action));
   }
   const pageSize = window.matchMedia("(max-width:650px)").matches ? 8 : 24;
