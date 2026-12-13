@@ -1,0 +1,23 @@
+# Technic Compo — règles Netlify (13 déc. 2026, suite à l'audit)
+# Fichiers internes : jamais servis, même s'ils sont déposés par erreur.
+# Le « ! » force la règle même quand le fichier existe.
+# Sur l'hébergement .tn, c'est le .htaccess qui fait la même chose.
+
+/outils/*                      /404.html  404!
+/atelier/*                     /404.html  404!
+/commun/prix-partenaires.php   /404.html  404!
+/envoi.php                     /404.html  404!
+/epreuve.php                   /404.html  404!
+/POUR-LE-PROGRAMMEUR.md        /404.html  404!
+/LISEZ-MOI.md                  /404.html  404!
+/REFONTE-CONTRASTE-STUDIO.md   /404.html  404!
+/REFONTE-DESIGN.md             /404.html  404!
+/REFONTE-METIERS-PRODUITS.md   /404.html  404!
+/REFONTE-STUDIO-V6.md          /404.html  404!
+/images/mini-site/LISEZ-MOI.txt  /404.html  404!
+/commun/impression/LISEZ-MOI.txt /404.html  404!
+/.htaccess                     /404.html  404!
+/.user.ini                     /404.html  404!
+/.gitignore                    /404.html  404!
+/partenaires/.htaccess         /404.html  404!
+/.git/*                        /404.html  404!

@@ -22,7 +22,7 @@ Options -Indexes
 RedirectMatch 404 ^/outils(/|$)
 RedirectMatch 404 ^/atelier(/|$)
 RedirectMatch 404 \.(md|py|orig|bak|log|sh|sql)$
-RedirectMatch 404 ^/_headers$
+RedirectMatch 404 ^/_(headers|redirects)$
 RedirectMatch 404 /\.(?!well-known/)
 
 # --- Page d'erreur ---
