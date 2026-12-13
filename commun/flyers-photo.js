@@ -509,8 +509,8 @@ function garantie(f, c, a, cfg, e, face, ff, g){
   const titre = (y) => tc(x1, y, 'CERTIFICAT', 11, {ff, w:700, fill:c, anchor:'end', ls:1}) + tc(x1, y + 13, 'DE GARANTIE', 11, {ff, w:700, fill:c, anchor:'end', ls:1}) + txtAr(x1, y + 27, 'شهادة ضمان', 8, {bold:true, fill:lisible(a), anchor:'end'});
   if (g === 2) svg += `<rect width="${Z.W}" height="${haut}" fill="${c}"/>` + logo(f, x0, 6, 18, c, c) + tc(x0 + dl(f, 23), 15, nom(f, cfg), 6, {ff, w:700, fill:surFond(c), max:150}) + tc(x0 + dl(f, 23), 22, f.activite, 3.2, {fill:surFond(c), max:150}) + titre(64);
   else svg += titre(48) + logo(f, x0, bas + 8, 18, c) + tc(x0 + dl(f, 23), bas + 17, nom(f, cfg), 6, {ff, w:700, fill:c, max:120}) + tc(x0 + dl(f, 23), bas + 23.5, f.activite, 3.2, {fill:lisible(a), max:120});
-  const y = g === 2 ? bas + 14 : bas + 38;
-  svg += numeroImp(txt(x1, g === 2 ? bas + 12 : bas + 17, 'N° ' + num, 6, {bold:true, anchor:'end', fill:'#C0392B'}));
+  const y = g === 2 ? bas + 22 : bas + 38;
+  svg += numeroImp(txt(x1, g === 2 ? bas + 11 : bas + 17, 'N° ' + num, 6, {bold:true, anchor:'end', fill:'#C0392B'}));
   svg += [['Client', 'الحريف'], ['Produit', 'المنتوج'], ['Marque et modèle', 'العلامة'], ['N° de série', 'الرقم التسلسلي'], ['Date d’achat', 'تاريخ الشراء'], ['Durée de garantie', 'مدة الضمان']].map(([fr, arb], i) => ligneRemplir(x0, x1, y + i*13, fr, arb, cfg, c, 1)).join('');
   const p = piedImp(f, c, a, cfg, Z, x0, x1), yc = Math.min(y + 6*13 + 2, p.haut - 32);
   svg += `<rect x="${x1 - 62}" y="${yc}" width="62" height="28" rx="3" fill="none" stroke="#9AA0A8" stroke-width="0.5" stroke-dasharray="2 1.5"/>` + tc(x1 - 31, yc + 7, 'Cachet et signature', 3.4, {fill:'#777', anchor:'middle'}) + p.svg;
@@ -549,7 +549,8 @@ function porteCarte(f, c, a, cfg, e, face, ff){
     + `<rect x="${m - 38}" y="108" width="76" height="20" rx="3" fill="none" stroke="${c}" stroke-width="0.8"/>` + tc(m - 32, 121, 'N°', 6, {w:700, fill:c});
   return {Z:base.Z, svg: base.svg + `<rect x="222" y="0" width="222" height="148" fill="#fff"/>` + grp(222, 0, faceP)}; }
 
-const ACC = [['couscous tabouna olives','couscous, tabouna et olives'],['pizza burger frites','pizza, burger et frites'],['cafe croissants','café et croissants'],['ceramique nabeul','céramique de Nabeul'],['epices','épices'],['theiere','théière'],
+const ACC = [['machine a laver','machine à laver'],['refrigerateur','réfrigérateur'],['televiseur','téléviseur'],['canape','canapé'],['outillage electrique','outillage électrique'],['guilloche bleu','guilloché bleu'],['sceau or coin','sceau or en coin'],['motif geometrique discret','motif géométrique discret'],['radio stylisee bleue','radio stylisée bleue'],['croix medicale motif','croix médicale'],['degrade bleu ciel','dégradé bleu ciel'],['lignes ecg douces','lignes ECG douces'],['molecules pastel','molécules pastel'],['coins art deco','coins art déco'],
+  ['couscous tabouna olives','couscous, tabouna et olives'],['pizza burger frites','pizza, burger et frites'],['cafe croissants','café et croissants'],['ceramique nabeul','céramique de Nabeul'],['epices','épices'],['theiere','théière'],
   ['sidi bou said','Sidi Bou Saïd'],['medina tunis','médina de Tunis'],['tozeur oasis','oasis de Tozeur'],['douz dunes','dunes de Douz'],['el jem','El Jem'],['art deco','art déco'],['confettis dores','confettis dorés'],
   ['geometrie or','géométrie or'],['petit dejeuner','petit-déjeuner'],['reception','réception'],['beton clair','béton clair'],['bois fonce','bois foncé'],['epis ble','épis de blé'],['gateau cuillere','gâteau'],
   ['fleurs oranger','fleurs d’oranger'],['figue barbarie','figue de Barbarie'],['grains cafe','grains de café'],['feux artifice','feux d’artifice'],['roue fortune','roue de la fortune'],['voiture noeud','voiture et nœud'],
