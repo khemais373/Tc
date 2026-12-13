@@ -74,7 +74,7 @@ def main():
             for i, im in enumerate(planche): P.paste(im, (0, 720 * i))
             P.save(os.path.join(os.environ.get('PLANCHE_DIR', '.'), 'planche_lot10.jpg'), quality=85)
         at = os.path.join(RACINE, 'commun/atelier-v9.js'); t = open(at, encoding='utf-8').read()
-        ajout = ','.join(f"{k}:['{LOT10_NOMS[k][0]}','{LOT10_NOMS[k][1]}']" for k in bilan['lot10'] if k != 'menus' and f'{k}:[' not in t)
+        ajout = ','.join(f"{k}:['{LOT10_NOMS[k][0]}','{LOT10_NOMS[k][1]}']" for k in bilan['lot10'] if k != 'menus' and not re.search(r'(?<![a-z])' + k + r':\[', t))
         if ajout:
             t = t.replace("tombola:['Carnet de tombola','دفتر يانصيب']", "tombola:['Carnet de tombola','دفتر يانصيب'],\n    /* 13 déc. 2026 : photos produits du lot 10 */\n    " + ajout, 1)
             open(at, 'w', encoding='utf-8').write(t)

@@ -2015,7 +2015,7 @@ function vitrine(){
   /* Depuis une page métier : activité et fonction pré-remplies (sans écraser ce que le client a déjà tapé) */
   let rempli = false;
   for (const k of ['activite', 'fonction', 'activite_ar', 'fonction_ar']) { const v = (q.get(k) || '').trim().slice(0, 80); if (v && !(memo.champs[k] || '').trim()) { memo.champs[k] = v; rempli = true; } }
-  if(pr && PRODUITS[pr] && !produitsUtiles(metier).includes(pr))tousProduits=true;
+  if(pr && PRODUITS[pr] && !(metier !== 'tous' ? produitsUtiles(metier) : POPULAIRES).includes(pr))tousProduits=true;
   if (rempli) sauverMemo();
   galerie(); majRappel();
   const d = mo && PRODUITS[produit].designs.find(x => x.id.slice(1) === mo.padStart(3, '0'));
