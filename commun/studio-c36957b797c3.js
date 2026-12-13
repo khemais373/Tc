@@ -297,17 +297,14 @@ const IMPS = {
     format:() => ({W:100, H:310}), ...grille({200:164, 500:376, 1000:683.5, 2000:1230}),
     note:() => 'Chevalet de table 10 × 14 cm par face (10 × 31 cm à plat), couché mat 350 g, quadri, pelliculé mat, rainé, livré à plat. Notre équipe pose le QR code de votre menu en ligne (Scandar, abonnement à part).',
     quoi:() => 'Chevalets QR code 10 × 14 cm par face, couché mat 350 g, quadri, pelliculés mat, rainés'},
-  minimenus:{nom:'Mini-menus QR code', unite:'mini-menus', lettre:'N', faces:['recto','verso'], legendes:{recto:'Extérieur', verso:'Intérieur'}, champs:['societe','activite','adresse','tel','email','site'],
-    format:() => ({W:210, H:148}), ...grille({50:142.5, 100:261, 250:594, 500:1069}),
-    note:() => 'A6 plié (21 × 14,8 cm ouvert), couché mat 350 g, couverture quadri pelliculée mat, QR code imprimé à l’intérieur. Notre équipe pose le QR code de votre menu en ligne (Scandar, abonnement à part).',
-    quoi:() => 'Mini-menus QR code A6 pliés, couché mat 350 g, extérieur quadri pelliculé mat, intérieur 1 couleur'},
   sets:{nom:'Sets de table', unite:'sets', lettre:'S', champs:['societe','activite','slogan','adresse','tel','site'], defauts:{encre:'quadri'},
     format:() => ({W:420, H:297}), options:[{cle:'encre', titre:'Impression', choix:[['quadri','Quadri','Toutes les couleurs du modèle'],['mono','1 couleur','La couleur principale seule']]}],
     quantites:() => [1000,2000,5000,10000], prix:(e, q) => (e.encre === 'mono' ? {1000:110, 2000:192, 5000:440, 10000:850} : {1000:217.5, 2000:399, 5000:906, 10000:1631})[q] ?? null,
     note:(e) => 'Set de table papier A3 (29,7 × 42 cm), offset 80 g, ' + (e.encre === 'mono' ? '1 couleur.' : 'quadri.'), quoi:(e) => `Sets de table A3, offset 80 g, ${e.encre === 'mono' ? '1 couleur' : 'quadri'}`},
-  menus:{nom:'Menus A4', unite:'menus', lettre:'M', faces:['recto','verso'], legendes:{recto:'Couverture', verso:'Votre carte'}, champs:['societe','activite','carte','adresse','tel','email'],
-    format:() => ({W:210, H:297}), ...grille({50:226.5, 100:415, 250:944, 500:1699}),
-    note:() => 'Carte menu A4 recto-verso, couché mat 350 g, quadri, pelliculée mat sur les 2 faces.', quoi:() => 'Menus A4 recto-verso, couché mat 350 g, quadri, pelliculés mat 2 faces'},
+  /* 13 déc. 2026 — un seul menu : le menu à emporter, A4 plié en 3 volets comme le dépliant, couché mat 170 g, au prix du dépliant (525 DT HT les 1 000) */
+  menus:{nom:'Menus à emporter', unite:'menus', lettre:'M', faces:['recto','verso'], legendes:{recto:'Extérieur', verso:'Votre carte'}, champs:['societe','activite','slogan','carte','adresse','tel','email','site'],
+    format:() => ({W:297, H:210}), ...grille({1000:525, 2000:955, 5000:2149}),
+    note:() => 'A4 plié en 3 volets, couché mat 170 g, quadri recto-verso, pliage compris. 525 DT HT les 1 000.', quoi:() => 'Menus à emporter A4 pliés en 3 volets, couché mat 170 g, quadri recto-verso, pliés'},
   depliants:{nom:'Dépliants 3 volets', unite:'dépliants', lettre:'V', faces:['recto','verso'], legendes:{recto:'Extérieur', verso:'Intérieur'}, champs:['societe','activite','slogan','texte','adresse','tel','email','site'],
     format:() => ({W:297, H:210}), ...grille({500:286.5, 1000:525, 2000:955, 5000:2149}),
     note:() => 'A4 plié en 3 volets, couché mat 170 g, quadri recto-verso, pliage compris.', quoi:() => 'Dépliants A4 3 volets, couché mat 170 g, quadri recto-verso, pliés'},
@@ -358,7 +355,8 @@ const IMP_PRODUITS = Object.fromEntries(Object.entries(IMPS).map(([k, I]) => { c
 
 Object.assign(PRODUITS, IMP_PRODUITS);
 /* 13 déc. 2026 — flyers avec photo (commun/flyers-photo.js) en tête de la galerie des flyers */
-if (window.FLYERS_PHOTO) for (const [k, L] of Object.entries(window.FLYERS_PHOTO.parProduit)) if (PRODUITS[k]) PRODUITS[k].designs.unshift(...L);
+/* 13 déc. 2026 (soir) — là où il existe des modèles avec photo, on ne garde QUE ceux-là (les anciens modèles sans illustration sont retirés) */
+if (window.FLYERS_PHOTO) for (const [k, L] of Object.entries(window.FLYERS_PHOTO.parProduit)) if (PRODUITS[k] && L.length) PRODUITS[k].designs = [...L];
 const nomPolice = (k, L) => (L.find(x => x[0] === k) || [k, k])[1];
 const NOTE_ECO = {
   cartes:(e) => 'Pack médical éco : couché 350 g, 1 couleur, sans pelliculage. ' + (e.verso === 'blanc' ? 'Recto seul.' : 'Recto-verso.'),
@@ -734,9 +732,8 @@ const FICHES_PRODUIT = {
   accroches:{usage:'« Ne pas déranger » d’un côté, « Chambre à faire » de l’autre.', l:[['Format','9 × 22 cm, découpé pour la poignée'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Découpe à la forme (forme facturée une fois, sur devis)'],['Quantité','À partir de 250']]},
   tombola:{usage:'Vos carnets de billets de tombola, avec souche.', l:[['Format','Billet 9 × 25 cm (souche + billet)'],['Pages','50 billets par carnet'],['Papier','Offset blanc 80 g, carton au dos'],['Impression','Quadri recto'],['Finition','Numérotés, perforés, agrafés'],['Quantité','À partir de 20 carnets']]},
   chevalets:{usage:'Le chevalet posé sur la table : vos clients scannent le QR code et lisent le menu.', l:[['Format','10 × 14 cm par face (10 × 31 cm à plat)'],['Papier','Couché mat 350 g'],['Impression','Quadri, avec le QR code de votre menu en ligne'],['Finition','Pelliculé mat, rainé, livré à plat prêt à monter'],['Quantité','À partir de 200']]},
-  minimenus:{usage:'Un petit menu plié : le QR code à l’intérieur ouvre votre carte en ligne.', l:[['Format','A6 plié (21 × 14,8 cm ouvert)'],['Papier','Couché mat 350 g'],['Impression','Extérieur quadri, intérieur 1 couleur avec le QR code'],['Finition','Pelliculé mat, rainé et plié'],['Quantité','À partir de 50']]},
   sets:{usage:'Le set de table en papier, à votre image.', l:[['Format','A3 · 29,7 × 42 cm'],['Papier','Offset blanc 80 g'],['Impression','Quadri ou 1 couleur'],['Quantité','À partir de 1 000']]},
-  menus:{usage:'Votre carte, solide et lavable, pour la salle.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Pelliculé mat sur les 2 faces'],['Quantité','À partir de 50']]},
+  menus:{usage:'Le menu que vos clients emportent à la maison : votre carte, vos prix et votre numéro de téléphone.', l:[['Format','A4 plié en 3 volets (environ 10 × 21 cm fermé)'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Finition','Pliage compris'],['Quantité','À partir de 1 000']]},
   depliants:{usage:'Le dépliant qui présente votre activité, vos services ou votre menu à emporter.', l:[['Format','A4 plié en 3 volets (environ 10 × 21 cm fermé)'],['Pages','6 faces imprimées'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Finition','Pliage compris'],['Quantité','À partir de 500']]},
   flyers:{usage:'Le flyer à distribuer ou à laisser sur le comptoir.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Quantité','À partir de 1 000']]},
   affiches:{usage:'L’affiche pour votre vitrine, une promotion ou un événement.', l:[['Format','A3 · 29,7 × 42 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto'],['Quantité','À partir de 50']]},
