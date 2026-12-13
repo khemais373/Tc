@@ -236,7 +236,9 @@ function dessin(f, c, a, cfg, e, face){
 
 /* ---------- Étape « Photo » du studio ---------- */
 const LIBELLES = {lieu:'Le lieu', outil:'Le métier', resultat:'Le résultat', produit:'Le produit', service:'Le service', facade:'La façade', interieur:'L’intérieur'};
-const libelle = (n) => n === 'perso' ? T('Ma photo', 'صورتي') : n.replace(/-(lieu|outil|resultat|produit|service|facade|interieur)$/, ' · $1').replace(/^resto-/, '').replace(/-/g, ' ');
+const LIB_AR = {lieu:'المكان', outil:'المهنة', resultat:'النتيجة', produit:'المنتج', service:'الخدمة', facade:'الواجهة', interieur:'الداخل'};
+/* 13 déc. 2026 : en arabe, un libellé arabe (et non l'identifiant français du fichier) pour les lecteurs d'écran */
+const libelle = (n) => n === 'perso' ? T('Ma photo', 'صورتي') : ar() ? 'صورة' + ((m) => m ? ' · ' + LIB_AR[m[1]] : '')(/-(lieu|outil|resultat|produit|service|facade|interieur)$/.exec(n)) : n.replace(/-(lieu|outil|resultat|produit|service|facade|interieur)$/, ' · $1').replace(/^resto-/, '').replace(/-/g, ' ');
 function resume(e){ const n = nomPhoto(e, 0), prod = (e.design && e.design.pp) || 'flyers'; return n === 'perso' ? T('Ma photo', 'صورتي') : METIER.includes(prod) ? T('Photo du métier', 'صورة المهنة') : joli(n); }
 function reduire(fichier, max = 1800){
   return new Promise((ok, ko) => { const r = new FileReader(); r.onerror = ko; r.onload = () => { const im = new Image(); im.onerror = ko; im.onload = () => {

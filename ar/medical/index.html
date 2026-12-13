@@ -186,7 +186,7 @@ html.lock,html.lock body{overflow:hidden}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/images/icone/favicon-32.png"><link rel="apple-touch-icon" href="/images/icone/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "تكنيك كومبو • طلب المطبوعات", "url": "https://techniccompo.tn/ar/medical/", "inLanguage": "ar-TN", "isPartOf": {"@type": "WebSite", "name": "Technic Compo", "url": "https://techniccompo.tn/ar/"}, "publisher": {"@type": "Organization", "name": "Technic Compo SARL", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "telephone": "+21624678721"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://techniccompo.tn/ar/"}, {"@type": "ListItem", "position": 2, "name": "المطبوعات الطبية", "item": "https://techniccompo.tn/ar/medical/"}]}, "description": "اطلب وصفاتك وشهائدك ورؤوس رسائلك وبطاقات زيارتك من هاتفك: صوّر نموذجك، اختر الكمية، والسعر فوري."}</script>
 </head>
-<body data-section="medical"><script src="/commun/ar-dico.js?v=21c"></script><script src="/commun/i18n.js?v=21"></script>
+<body data-section="medical"><script src="/commun/ar-dico.js?v=21d"></script><script src="/commun/i18n.js?v=21"></script>
 <header class="tete"><div class="page">
   <a class="logo" href="/ar/"><span class="badge">TC</span>Technic <em>Compo</em></a>
   <ul class="menu"><li><a href="/ar/metier/">المهن</a></li><li><a href="/ar/conception/">استوديو التصميم</a></li><li><a href="/ar/mini-site/">موقع مصغّر</a></li><li><a href="/ar/medical/" aria-current="page">الطبي</a></li><li><a href="/ar/tarifs/">الأسعار</a></li><li><a href="/ar/#contact">اتصل بنا</a></li></ul>
@@ -283,11 +283,11 @@ html.lock,html.lock body{overflow:hidden}
 <!-- Texte de la carte (Carte visite 1 couleur) -->
 <div class="hidden" id="cardtext-block">
 <label class="text-sm font-semibold mb-2 mt-6 block" for="card-text">نص بطاقتك</label>
-<textarea class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/50" id="card-text" placeholder="Nom, fonction, téléphone, adresse, email…" rows="3"></textarea>
+<textarea class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/50" id="card-text" placeholder="الاسم، الوظيفة، الهاتف، العنوان، البريد الإلكتروني…" rows="3"></textarea>
 </div>
 <!-- Notes -->
 <label class="text-sm font-semibold mb-2 mt-6 block" for="order-notes">توضيحات <span class="font-normal text-slate-400">(اختياري)</span></label>
-<textarea class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/50" id="order-notes" placeholder="Couleur, papier, délai souhaité…" rows="2"></textarea>
+<textarea class="w-full border border-slate-200 rounded-2xl px-4 py-3 text-sm bg-slate-50/50" id="order-notes" placeholder="اللون، الورق، الأجل المطلوب…" rows="2"></textarea>
 <!-- Photo(s) -->
 <label class="text-sm font-semibold mb-2 mt-6 block" id="photo-label">نموذجك أو تصميمك <span class="text-red-500">*</span> <span class="font-normal text-slate-400">(إجباري)</span></label>
 <a class="tc-studio petit" href="/ar/conception/?metier=medical" id="lien-studio">
@@ -414,7 +414,7 @@ html.lock,html.lock body{overflow:hidden}
 <canvas class="block touch-none" id="crop-canvas" style="max-width:100%; max-height:58vh"></canvas>
 </div>
 <div class="hidden mt-3 flex-shrink-0" id="crop-progress-wrap">
-<div class="flex justify-between text-[11px] text-slate-400 mb-1"><span><i class="fa-solid fa-microchip mr-1"></i>معالجة بدقة عالية…</span><span>≈300 DPI</span></div>
+<div class="flex justify-between text-[11px] text-slate-400 mb-1"><span><i class="fa-solid fa-microchip mr-1"></i>معالجة بدقة عالية…</span><span>≈300 نقطة في البوصة</span></div>
 <div class="h-2 bg-slate-700 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-[#0040C1] to-emerald-400 rounded-full transition-all" id="crop-progress" style="width:0%"></div></div>
 </div>
 <button class="mt-3 w-full py-3.5 bg-[#0040C1] text-white font-bold rounded-3xl flex items-center justify-center gap-x-2 flex-shrink-0" id="crop-confirm-btn" onclick="confirmCrop()">
