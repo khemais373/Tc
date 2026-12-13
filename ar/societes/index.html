@@ -495,10 +495,10 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 /* ═══════════ TARIFS HT UNITAIRES ═══════════ */
 const ENTETE={1:{1000:.210,2000:.189,3000:.182,5000:.175},   // même grille que le studio (29/11/2026)
               2:{1000:.210,2000:.189,3000:.182,5000:.175},
-              4:{1000:.330,2000:.300,3000:.285,5000:.275}};
+              4:{1000:.210,2000:.189,3000:.182,5000:.175}};   // quadri au même prix (choix du gérant, 13/12/2026)
 const CARTE ={44:{1000:.168,2000:.1545,3000:428/3000,5000:.133}};   // 168 / 309 / 428 / 665
-const ENVP  ={sf:{1000:.200,2000:.185,3000:.180,5000:.150},
-              af:{1000:.215,2000:.200,3000:.195,5000:.165}};
+const ENVP  ={sf:{1000:.200,2000:368/2000,3000:510/3000,5000:.150},
+              af:{1000:.215,2000:396/2000,3000:548/3000,5000:.165}};
 const CHEM  ={4:{1000:2.500,2000:2.300,3000:2.200}};
 const KBASE ={A5:{f:{2:3.000,3:2.900,4:3.700},n:{2:2.880,3:2.780,4:3.580}},
               A4:{f:{2:5.100,3:4.900,4:5.250},n:{2:4.980,3:4.780,4:5.130}}};
@@ -512,8 +512,8 @@ const KCOEF ={100:1,200:1,300:1,500:1,1000:1,2000:1};   // quantités proposées
 const USAGES=[{v:"Bon de livraison"},{v:"Bon de commande"},{v:"Facture"},{v:"Reçu"},{v:"Ordre de mission"},{v:"Autre imprimé"}];
 const PACKS=[
  {n:"Pack Démarrage",d:["1 000 en-têtes A4, 1 couleur","1 000 cartes de visite quadri R/V","1 000 enveloppes 11 × 22"],ref:578,p:455},
- {n:"Pack Société",  d:["2 000 en-têtes A4, 2 couleurs","2 000 cartes de visite quadri R/V","2 000 enveloppes à fenêtre"],ref:1087,p:905},
- {n:"Pack Complet",  d:["3 000 en-têtes A4, 2 couleurs","2 000 cartes quadri recto-verso","3 000 enveloppes à fenêtre"],ref:1440,p:1195}
+ {n:"Pack Société",  d:["2 000 en-têtes A4, 2 couleurs","2 000 cartes de visite quadri R/V","2 000 enveloppes à fenêtre"],ref:1083,p:905},
+ {n:"Pack Complet",  d:["3 000 en-têtes A4, 2 couleurs","2 000 cartes quadri recto-verso","3 000 enveloppes à fenêtre"],ref:1403,p:1195}
 ];
 const REM1 = 0;   // remise de première commande supprimée le 29/11/2026 (marge minimum 25 %)
 
