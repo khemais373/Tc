@@ -1,6 +1,6 @@
 /* ===================== Technic Compo — version arabe (RTL) =====================
    Polices arabes partout sauf dans les dessins (svg), et corrections des mises en page pensées de gauche à droite. */
-html[dir=rtl] body *:not(svg):not(svg *):not(code):not(pre):not(.ltr):not([dir=ltr]){font-family:'IBM Plex Sans Arabic','Instrument Sans',system-ui,sans-serif!important;letter-spacing:normal!important}
+html[dir=rtl] body *:not(svg):not(svg *):not(code):not(pre):not(.ltr):not([dir=ltr]):not(.fa):not(.fas):not(.fa-solid):not(.fab):not(.fa-brands){font-family:'IBM Plex Sans Arabic','Instrument Sans',system-ui,sans-serif!important;letter-spacing:normal!important}
 html[dir=rtl] body :is(h1,h2,h3,.sec-title,.reveal-print,.logo-titre,.titre):not(svg *){font-family:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif!important;letter-spacing:0!important;line-height:1.35}
 html[dir=rtl] body{text-align:right}
 /* Textes qui restent en caractères latins (numéros, e-mails, marques) : gauche à droite */
