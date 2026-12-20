@@ -333,9 +333,9 @@ const IMPS = {
   garanties:{nom:'Certificats de garantie', unite:'certificats', lettre:'G', numerote:true, champs:['societe','activite','adresse','tel','email','site'],
     format:() => ({W:105, H:148}), ...grille({250:109.5, 500:200.5, 1000:365, 2000:657}),
     note:() => 'A6 (10,5 × 14,8 cm), bristol 250 g, quadri recto, numérotés.', quoi:(e) => `Certificats de garantie A6, bristol 250 g, quadri recto, numérotés${e.numero ? ' dès n° ' + e.numero : ''}`},
-  attestations:{nom:'Attestations A4', unite:'attestations', lettre:'J', champs:['titre_doc','societe','activite'], principal:'titre_doc',
-    format:() => ({W:297, H:210}), ...grille({50:150, 100:176, 250:400, 500:720}),   // 20 déc. 2026 : 150 DT HT les 50 (décision du gérant)
-    note:() => 'A4, bristol 250 g, quadri recto ; le nom se remplit à la main ou à l’imprimante.', quoi:(e) => `Attestations A4 « ${(e.champs.titre_doc || COMMUN.titre_doc).trim()} », bristol 250 g, quadri recto`},
+  attestations:{nom:'Attestations et diplômes', unite:'attestations', lettre:'J', champs:['titre_doc','societe','activite'], principal:'titre_doc',
+    format:() => ({W:297, H:210}), ...grille({50:150}),   // 20 déc. 2026 : une seule quantité, 150 DT HT les 50 (décision du gérant)
+    note:() => 'A4, bristol 250 g, quadri recto ; le nom se remplit à la main ou à l’imprimante.', quoi:(e) => `Attestations et diplômes A4 « ${(e.champs.titre_doc || COMMUN.titre_doc).trim()} », bristol 250 g, quadri recto`},
   sousmain:{nom:'Sous-main calendrier 2027', unite:'sous-mains', lettre:'X', champs:['societe','activite','adresse','tel','email','site'],
     format:() => ({W:400, H:300}), ...grille({10:150, 25:300, 50:500}),   // 20 déc. 2026 : 15 / 12 / 10 DT HT l'unité (décision du gérant)
     note:() => 'Sous-main de bureau 40 × 30 cm : bloc de 50 feuilles détachables, offset 80 g, calendrier 2027 et zone de notes, quadri recto, collé en tête avec carton au dos. 15 DT HT l’unité par 10, 12 DT par 25, 10 DT par 50.',
@@ -766,7 +766,7 @@ const FICHES_PRODUIT = {
   colis:{usage:'L’étiquette d’expédition : expéditeur, destinataire, n° de suivi.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 1 000']]},
   boncadeaux:{usage:'Le bon cadeau à offrir, numéroté pour le suivi.', l:[['Format','21 × 10 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Numérotés'],['Quantité','À partir de 100']]},
   garanties:{usage:'Le certificat de garantie remis avec le produit vendu.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto'],['Finition','Numérotés'],['Quantité','À partir de 250']]},
-  attestations:{usage:'Attestations de formation, diplômes, certificats de participation.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto ; le nom se remplit à la main ou à l’imprimante'],['Quantité','À partir de 50']]},
+  attestations:{usage:'Attestations de formation, diplômes, certificats de participation.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto ; le nom se remplit à la main ou à l’imprimante'],['Quantité','50 attestations ou diplômes']]},
 };
 function ficheProduitGalerie(k){
   const F = FICHES_PRODUIT[k], P = PRODUITS[k]; if (!F) return null;
@@ -956,9 +956,9 @@ function galerie(){
   search.oninput = () => { affiches = 24; galerie(); };
   const designs = [...P.designs].filter(d => !query || normalize(d.nom+' '+d.id).includes(query)).filter(d => style==='favoris' ? estFavori(produit, d) : visibleGalerie(P, d) && (!P.styles || style==='tous' || grp(d)===style)).sort((a,b) => pert(b) - pert(a));
   panacher(designs, (d) => Math.floor(pert(d)));   // la vedette (Exception) ne forme plus un bloc à part : elle se mêle aux autres styles
-  $('#tcCount').textContent = designs.length + ' نموذج';
+  $('#tcCount').textContent = designs.length + (designs.length === 1 ? ' modèle' : ' modèles');
   const sceneStyle = $('#atelierStyle');
-  const nomsScene = {classiques:'مطبوعات بسيطة', elegants:'مطبوعات مكاتب الاستشارة', couleur:'مطبوعات إبداعية', metier:'مطبوعات حسب المهنة', eco:'مطبوعات طبية', exception:'المجموعة الاستثنائية'};
+  const nomsScene = {classiques:'Papeterie sobre', elegants:'Papeterie de conseil', couleur:'Papeterie créative', metier:'Mise en situation métier', eco:'Papeterie médicale', exception:'Collection Exception'};
   const exemple = designs[0];
   sceneStyle.hidden = !(exemple && nomsScene[style]);
   if (!sceneStyle.hidden) {
@@ -966,7 +966,7 @@ function galerie(){
     const options = {metier:metier==='tous' ? exemple.metiers[0] : metier, couleur:teinteDe(exemple), verso:'assorti', sens, doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
     apercus.append(noeud(dessin(produit, exemple, options, 'recto')));
     if (produit==='cartes') apercus.append(noeud(dessin(produit, exemple, options, 'verso')));
-    const action = el('button',{type:'button',class:'btn btn-ligne',onclick:()=>ouvrirStudio(exemple, options.couleur, options.metier)}, 'افتح هذا النموذج');
+    const action = el('button',{type:'button',class:'btn btn-ligne',onclick:()=>ouvrirStudio(exemple, options.couleur, options.metier)}, 'Ouvrir ce modèle');
     sceneStyle.replaceChildren(apercus, el('div',{class:'atelier-style-copy'}, el('strong',{}, nomsScene[style]), el('p',{}, exemple.nom), action));
   }
   const pageSize = window.matchMedia("(max-width:650px)").matches ? 8 : 24;

@@ -192,7 +192,7 @@ PRODUITS = {  # nom, nom AR, prix dès (HT), quantité de référence
  'colis': ('Étiquettes colis','ملصقات الطرود',79,'1 000 étiquettes','1000 ملصقة'),
  'boncadeaux': ('Bons cadeaux','قسائم هدايا',185,'100 bons','100 قسيمة'),
  'garanties': ('Certificats de garantie','شهائد ضمان',109.5,'250 certificats','250 شهادة'),
- 'attestations': ('Attestations A4','شهائد A4',150,'50 attestations','50 شهادة'),
+ 'attestations': ('Attestations et diplômes','شهائد وديبلومات',150,'50 attestations ou diplômes','50 شهادة أو ديبلوم'),
 }
 
 # ======================= Imprimés utiles par métier (29/11/2026) =======================
