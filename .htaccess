@@ -2,7 +2,7 @@
 #  TECHNIC COMPO — techniccompo.tn
 #  Fichier a deposer a la racine du site sur l'hebergement .tn
 #  (Apache ignore _redirects et _headers, qui servent a Netlify)
-#  Mise a jour : 20 dec. 2026 (V30)
+#  Mise a jour : 20 dec. 2026 (V31 : page Societes retiree)
 # ============================================================
 
 RewriteEngine On
@@ -18,6 +18,8 @@ RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 # --- Anciennes adresses ---
 RedirectMatch 301 ^/partenaires(/.*)?$ /conception/
 RedirectMatch 301 ^/ar/partenaires(/.*)?$ /ar/conception/
+RedirectMatch 301 ^/societes(/.*)?$ /conception/
+RedirectMatch 301 ^/ar/societes(/.*)?$ /ar/conception/
 RedirectMatch 301 ^/laboratoires/?$ /medical/?espace=labo
 RedirectMatch 301 ^/imagerie/?$ /medical/?espace=img
 RedirectMatch 301 ^/ar/laboratoires/?$ /ar/medical/?espace=labo

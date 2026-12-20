@@ -11,7 +11,7 @@ Aucune base de données, aucun compte utilisateur.
 
 | Adresse | Reçoit |
 |---|---|
-| `hello@techniccompo.tn` | accueil, médical, sociétés, Design studio |
+| `hello@techniccompo.tn` | accueil, médical, Design studio |
 | `hello@scandar.tn` | les deux pages Scandar |
 
 Prévoir SPF et DKIM sur les deux domaines. Sans eux, un domaine neuf part en spam
@@ -27,8 +27,6 @@ PHP et que l'adresse **hello@techniccompo.tn** existe, avec SPF et DKIM sur le d
 |---|---|---|---|
 | `demande-devis` | `/` | hello@techniccompo.tn | non |
 | `commande` | `/medical/` (médecins, laboratoires, imagerie) | hello@techniccompo.tn | **oui** — visuels |
-| `commande-societes` | `/societes/` | hello@techniccompo.tn | oui — logos, maquettes |
-| `devis-libre` | `/societes/` | hello@techniccompo.tn | oui |
 | `conception` | `/conception/` (panier du Design studio) | hello@techniccompo.tn | **oui** — PDF, aperçus, devis, logo |
 | `demande-scandar` | `/scandar/` | hello@scandar.tn | non |
 | `commande-scandar` | `/scandar/commander/` | hello@scandar.tn | non |
@@ -61,7 +59,6 @@ est construit en JavaScript et ouvert via `wa.me`, numéro **216 24 678 721**.
 | `/medical/` | écran de confirmation, et sur chaque commande de l'historique |
 | `/laboratoires/` | sous le formulaire |
 | `/imagerie/` | sous le formulaire |
-| `/societes/` | sous la barre de total, et sous le formulaire de devis libre |
 | `/conception/` | fin de commande du panier |
 | `/scandar/` | sous le formulaire |
 | `/scandar/commander/` | bouton WhatsApp du récapitulatif |
@@ -120,3 +117,10 @@ déclarer `https://techniccompo.tn/sitemap.xml` dans Google Search Console.
 - Les grilles de prix sont en dur dans chaque page (constantes en haut de script).
   **Ne jamais les modifier sans accord écrit du gérant.**
 - Aucune mention de matériel de production nulle part, y compris dans les attributs `alt`.
+
+---
+
+## Mise à jour du 20 déc. 2026 (V31)
+
+- Page **Sociétés** supprimée (`/societes/` et `/ar/societes/`) : redirection 301 vers le Design studio (`/conception/`), dans `.htaccess` et `_redirects`. **Supprimer les dossiers `societes/` et `ar/societes/` sur le serveur.**
+- Les formulaires `commande-societes` et `devis-libre` ne sont plus utilisés (envoi.php peut les garder, sans effet).

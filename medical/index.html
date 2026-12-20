@@ -581,9 +581,9 @@ const PRODUCTS = [
     icon:"fa-gift", desc:"Trois niveaux, de l'essentiel au cabinet équipé", format:"A5 (14,8 × 21 cm)", wcm:14.8, hcm:21, glueChoice:true, photos:2, badge:"OFFRE", img:"p-pack-medical", qtys:[1,2,3], prices:{1:229, 2:319, 3:419} },
   { pub:['labo'], name:"Enveloppes à fenêtre", img:"p-enveloppes-fenetre", icon:"fa-envelope-circle-check", desc:"Fenêtre transparente, résultats", format:"11 × 22 cm", wcm:11, hcm:22, qtys:[1000,2000,3000], prices:{1000:215, 2000:396, 3000:548} },
   /* « plein » = prix « séparément » : le total le moins cher en achetant les mêmes articles au catalogue
-     (au-delà de 3 000, combinaison de paliers : 4 000 = 3 000 + 1 000, 6 000 = 3 000 + 3 000). */
+     (4 000 = 3 000 + 1 000 ; 5 000 au palier 5 000 : 875 + 825 = 1 700 ; 6 000 = 5 000 + 1 000 : 1 085 + 1 040 = 2 125 — 20 déc. 2026). */
   { pub:['labo'], name:"Pack Laboratoire", defq:4000, uMul:2,
-    plein:{2000:774, 3000:1094, 4000:1519, 5000:1868, 6000:2188},
+    plein:{2000:774, 3000:1094, 4000:1519, 5000:1700, 6000:2125},
     detail:{
       2000:["2 000 en-têtes A4 — 0,125 l'unité","2 000 enveloppes à fenêtre — 0,125 l'unité"],
       3000:["3 000 en-têtes A4 — 0,110 l'unité","3 000 enveloppes à fenêtre — 0,110 l'unité"],
@@ -1660,7 +1660,7 @@ const COMPLEMENTS=[
   img:'p-fiches-patients',  desc:"500 fiches patients"},
  {cle:'cartes1000', produit:"Carte visite 4 couleurs", qte:1000, prix:100, plein:168,
   img:'p-cartes-quadri',    desc:"1 000 cartes de visite quadri"},
- {cle:'entetes1000',produit:"En-têtes de lettre",      qte:1000, prix:120, plein:150,
+ {cle:'entetes1000',produit:"En-têtes de lettre",      qte:1000, prix:120, plein:210,
   img:'p-entetes',          desc:"1 000 en-têtes A4"}
 ];
 function panierAUnPack(){ return cart.some(it => /pack|offre/i.test(it.product)); }

@@ -25,3 +25,8 @@
 # 20 déc. 2026 : espace partenaires supprimé (remplacé par les codes promo)
 /partenaires/*     /conception/     301
 /ar/partenaires/*  /ar/conception/  301
+# 20 déc. 2026 : page Sociétés supprimée (les pros commandent dans le Design studio)
+/societes/*        /conception/     301
+/ar/societes/*     /ar/conception/  301
+/societes          /conception/     301
+/ar/societes       /ar/conception/  301

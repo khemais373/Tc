@@ -213,7 +213,7 @@ html.lock,html.lock body{overflow:hidden}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "تكنيك كومبو • طلب المطبوعات", "url": "https://techniccompo.tn/ar/medical/", "inLanguage": "ar-TN", "isPartOf": {"@type": "WebSite", "name": "Technic Compo", "url": "https://techniccompo.tn/ar/"}, "publisher": {"@type": "Organization", "name": "Technic Compo SARL", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "telephone": "+21624678721"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://techniccompo.tn/ar/"}, {"@type": "ListItem", "position": 2, "name": "المطبوعات الطبية", "item": "https://techniccompo.tn/ar/medical/"}]}, "description": "اطلب وصفاتك وشهائدك ورؤوس رسائلك وبطاقات زيارتك من هاتفك: صوّر نموذجك، اختر الكمية، والسعر فوري."}</script>
 <script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": ["LocalBusiness", "Organization"], "@id": "https://techniccompo.tn/#entreprise", "name": "Technic Compo", "alternateName": ["Technic Compo SARL", "تكنيك كومبو", "Imprimerie Technic Compo"], "description": "مطبعة أوفست في باب الجديد، تونس: بطاقات زيارة، رؤوس رسائل، مطبوعات طبية، دفاتر بنسخ، مناشير ومطبوعات مكتبية تُصمَّم على الإنترنت.", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "image": "https://techniccompo.tn/images/tc-18-og-share.jpg", "telephone": "+216 24 678 721", "email": "hello@techniccompo.tn", "priceRange": "DT", "currenciesAccepted": "TND", "taxID": "1968566V/A/M/000", "address": {"@type": "PostalAddress", "streetAddress": "Coin Sidi Abdeljalil et Bkira, Bab Jedid", "addressLocality": "Tunis", "postalCode": "1008", "addressRegion": "Tunis", "addressCountry": "TN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:30"}], "contactPoint": [{"@type": "ContactPoint", "telephone": "+216 24 678 721", "contactType": "customer service", "availableLanguage": ["fr", "ar"]}, {"@type": "ContactPoint", "telephone": "+216 21 730 367", "contactType": "sales", "availableLanguage": ["fr", "ar"]}], "areaServed": {"@type": "Country", "name": "Tunisie"}, "knowsLanguage": ["fr", "ar"]}, {"@type": "WebSite", "@id": "https://techniccompo.tn/#site", "url": "https://techniccompo.tn/", "name": "Technic Compo", "inLanguage": ["fr-TN", "ar-TN"], "publisher": {"@id": "https://techniccompo.tn/#entreprise"}}]}</script>
 </head>
-<body data-section="medical"><script src="/commun/ar-dico.js?v=21d"></script><script src="/commun/i18n.js?v=21"></script>
+<body data-section="medical"><script src="/commun/ar-dico.js?v=31"></script><script src="/commun/i18n.js?v=21"></script>
 <header class="tete"><div class="page">
   <a class="logo" href="/ar/"><span class="badge">TC</span>Technic <em>Compo</em></a>
   <ul class="menu"><li><a href="/ar/metier/">المهن</a></li><li><a href="/ar/conception/">استوديو التصميم</a></li><li><a href="/ar/mini-site/">موقع مصغّر</a></li><li><a href="/ar/medical/" aria-current="page">الطبي</a></li><li><a href="/ar/tarifs/">الأسعار</a></li><li><a href="/ar/#contact">اتصل بنا</a></li></ul>
@@ -551,9 +551,9 @@ const PRODUCTS = [
     icon:"fa-gift", desc:"Trois niveaux, de l'essentiel au cabinet équipé", format:"A5 (14,8 × 21 cm)", wcm:14.8, hcm:21, glueChoice:true, photos:2, badge:"OFFRE", img:"p-pack-medical", qtys:[1,2,3], prices:{1:229, 2:319, 3:419} },
   { pub:['labo'], name:"Enveloppes à fenêtre", img:"p-enveloppes-fenetre", icon:"fa-envelope-circle-check", desc:"Fenêtre transparente, résultats", format:"11 × 22 cm", wcm:11, hcm:22, qtys:[1000,2000,3000], prices:{1000:215, 2000:396, 3000:548} },
   /* « plein » = prix « séparément » : le total le moins cher en achetant les mêmes articles au catalogue
-     (au-delà de 3 000, combinaison de paliers : 4 000 = 3 000 + 1 000, 6 000 = 3 000 + 3 000). */
+     (4 000 = 3 000 + 1 000 ; 5 000 au palier 5 000 : 875 + 825 = 1 700 ; 6 000 = 5 000 + 1 000 : 1 085 + 1 040 = 2 125 — 20 déc. 2026). */
   { pub:['labo'], name:"Pack Laboratoire", defq:4000, uMul:2,
-    plein:{2000:774, 3000:1094, 4000:1519, 5000:1868, 6000:2188},
+    plein:{2000:774, 3000:1094, 4000:1519, 5000:1700, 6000:2125},
     detail:{
       2000:["2 000 en-têtes A4 — 0,125 l'unité","2 000 enveloppes à fenêtre — 0,125 l'unité"],
       3000:["3 000 en-têtes A4 — 0,110 l'unité","3 000 enveloppes à fenêtre — 0,110 l'unité"],
@@ -1630,7 +1630,7 @@ const COMPLEMENTS=[
   img:'p-fiches-patients',  desc:"500 fiches patients"},
  {cle:'cartes1000', produit:"Carte visite 4 couleurs", qte:1000, prix:100, plein:168,
   img:'p-cartes-quadri',    desc:"1 000 cartes de visite quadri"},
- {cle:'entetes1000',produit:"En-têtes de lettre",      qte:1000, prix:120, plein:150,
+ {cle:'entetes1000',produit:"En-têtes de lettre",      qte:1000, prix:120, plein:210,
   img:'p-entetes',          desc:"1 000 en-têtes A4"}
 ];
 function panierAUnPack(){ return cart.some(it => /pack|offre/i.test(it.product)); }

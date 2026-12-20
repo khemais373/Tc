@@ -295,7 +295,7 @@ const IMPS = {
     quoi:(e) => `Carnets de tombola de 50 billets 9 × 25 cm, quadri recto, numérotés${e.numero ? ' dès n° ' + e.numero : ''} et perforés`},
   chevalets:{nom:'Chevalets QR code', unite:'chevalets', lettre:'Q', champs:['societe','activite'],
     format:() => ({W:100, H:310}), ...grille({200:164, 500:376, 1000:683.5, 2000:1230}),
-    note:() => 'Chevalet de table 10 × 14 cm par face (10 × 31 cm à plat), couché mat 350 g, quadri, pelliculé mat, rainé, livré à plat. Notre équipe pose le QR code de votre menu en ligne (Scandar, abonnement à part).',
+    note:() => 'Chevalet de table 10 × 14 cm par face (10 × 31 cm à plat), couché mat 350 g, quadri, pelliculé mat, rainé, livré à plat. Notre équipe pose le QR code de votre menu en ligne (Scandar, abonnement à part). Chevalet seul, sans abonnement.',
     quoi:() => 'Chevalets QR code 10 × 14 cm par face, couché mat 350 g, quadri, pelliculés mat, rainés'},
   sets:{nom:'Sets de table', unite:'sets', lettre:'S', champs:['societe','activite','slogan','adresse','tel','site'], defauts:{encre:'quadri'},
     format:() => ({W:420, H:297}), options:[{cle:'encre', titre:'Impression', choix:[['quadri','Quadri',localLabel('Palette du modèle','ألوان النموذج')],['mono','1 couleur',localLabel('10 encres au choix','١٠ ألوان حبر')]]}],
@@ -312,8 +312,8 @@ const IMPS = {
     format:() => ({W:148, H:210}), ...grille({1000:244, 2000:366, 5000:915, 10000:1830}),
     note:() => 'A5 recto-verso, couché mat 170 g, quadri.', quoi:() => 'Flyers A5 recto-verso, couché mat 170 g, quadri'},
   affiches:{nom:'Affiches A3', unite:'affiches', lettre:'A', champs:['societe','activite','slogan','texte','adresse','tel','email','site'],
-    format:() => ({W:297, H:420}), ...grille({50:100, 100:183.5, 250:416.5, 500:750}),
-    note:() => 'A3 (29,7 × 42 cm), couché mat 170 g, quadri recto.', quoi:() => 'Affiches A3, couché mat 170 g, quadri recto'},
+    format:() => ({W:297, H:420}), ...grille({50:250}),   // 20 déc. 2026 : une seule quantité, 50 à 250 DT HT
+    note:() => 'A3 (29,7 × 42 cm), couché mat 170 g, quadri recto. 250 DT HT les 50.', quoi:() => 'Affiches A3, couché mat 170 g, quadri recto'},
   etiquettes:{nom:'Étiquettes produit', unite:'étiquettes', lettre:'E', champs:['produit_nom','contenance','societe','activite','adresse','tel'], principal:'produit_nom',
     format:() => ({W:100, H:70}), ...grille({500:104, 1000:190.5, 2000:346.5, 5000:780}),
     note:() => 'Autocollant 10 × 7 cm, papier adhésif brillant, quadri, coupé à l’unité.', quoi:() => 'Étiquettes autocollantes 10 × 7 cm, adhésif brillant, quadri'},
@@ -333,12 +333,12 @@ const IMPS = {
   garanties:{nom:'Certificats de garantie', unite:'certificats', lettre:'G', numerote:true, champs:['societe','activite','adresse','tel','email','site'],
     format:() => ({W:105, H:148}), ...grille({250:109.5, 500:200.5, 1000:365, 2000:657}),
     note:() => 'A6 (10,5 × 14,8 cm), bristol 250 g, quadri recto, numérotés.', quoi:(e) => `Certificats de garantie A6, bristol 250 g, quadri recto, numérotés${e.numero ? ' dès n° ' + e.numero : ''}`},
-  attestations:{nom:'Attestations A4', unite:'attestations', lettre:'J', champs:['titre_doc','societe','activite'], principal:'titre_doc',
-    format:() => ({W:297, H:210}), ...grille({50:96, 100:176, 250:400, 500:720}),
-    note:() => 'A4, bristol 250 g, quadri recto ; le nom se remplit à la main ou à l’imprimante.', quoi:(e) => `Attestations A4 « ${(e.champs.titre_doc || COMMUN.titre_doc).trim()} », bristol 250 g, quadri recto`},
+  attestations:{nom:'Diplômes et attestations', unite:'attestations', lettre:'J', champs:['titre_doc','societe','activite'], principal:'titre_doc',
+    format:() => ({W:297, H:210}), ...grille({50:150}),   // 20 déc. 2026 : une seule quantité, 50 à 150 DT HT
+    note:() => 'A4, bristol 250 g, quadri recto ; le nom se remplit à la main ou à l’imprimante. 150 DT HT les 50.', quoi:(e) => `Diplômes et attestations A4 « ${(e.champs.titre_doc || COMMUN.titre_doc).trim()} », bristol 250 g, quadri recto`},
   sousmain:{nom:'Sous-main calendrier 2027', unite:'sous-mains', lettre:'X', champs:['societe','activite','adresse','tel','email','site'],
-    format:() => ({W:400, H:300}), ...grille({10:35, 25:80, 50:146, 100:262.5}),   // 35 DT HT les 10 (6 déc. 2026)
-    note:() => 'Sous-main de bureau 40 × 30 cm : bloc de 50 feuilles détachables, offset 80 g, calendrier 2027 et zone de notes, quadri recto, collé en tête avec carton au dos. 35 DT HT les 10 sous-mains.',
+    format:() => ({W:400, H:300}), ...grille({10:200, 50:750, 100:1200}),   // 20 déc. 2026 : 20 DT l'unité les 10, 15 DT les 50, 12 DT les 100
+    note:() => 'Sous-main de bureau 40 × 30 cm : bloc de 50 feuilles détachables, offset 80 g, calendrier 2027 et zone de notes, quadri recto, collé en tête avec carton au dos. 200 DT HT les 10 sous-mains.',
     quoi:() => 'Sous-mains calendrier 2027, 40 × 30 cm, blocs de 50 feuilles offset 80 g, quadri recto, collés en tête avec carton au dos'},
   calpoche:{nom:'Calendriers de poche 2027', unite:'calendriers', lettre:'Y', faces:['recto','verso'], legendes:{recto:'Votre identité', verso:'Les 12 mois'}, champs:['societe','activite','tel','email','site'],
     format:() => ({W:85, H:55}), ...grille({500:136.5, 1000:250, 2000:454.5, 5000:1022.5}),   // 250 DT HT les 1 000 (6 déc. 2026)
@@ -745,7 +745,7 @@ function noeud(d){ const b = document.createElement('div'); b.innerHTML = enSvg(
 
 /* ============ Fiche de chaque produit : ce que le client reçoit, affiché dès qu'il choisit le produit ============ */
 const FICHES_PRODUIT = {
-  sousmain:{usage:'Le grand calendrier de bureau à votre nom : votre client l’a sous les yeux toute l’année.', l:[['Format','40 × 30 cm, à l’italienne'],['Pages','Bloc de 50 feuilles détachables : les 12 mois de 2027 et une zone de notes'],['Papier','Offset blanc 80 g, carton gris au dos'],['Impression','Quadri recto'],['Finition','Collé en tête'],['Prix','35 DT HT les 10 sous-mains']]},
+  sousmain:{usage:'Le grand calendrier de bureau à votre nom : votre client l’a sous les yeux toute l’année.', l:[['Format','40 × 30 cm, à l’italienne'],['Pages','Bloc de 50 feuilles détachables : les 12 mois de 2027 et une zone de notes'],['Papier','Offset blanc 80 g, carton gris au dos'],['Impression','Quadri recto'],['Finition','Collé en tête'],['Prix','200 DT HT les 10 sous-mains (20 DT l’unité), 15 DT l’unité par 50, 12 DT l’unité par 100']]},
   calpoche:{usage:'Le petit calendrier 2027 au format carte, à glisser dans le portefeuille de vos clients.', l:[['Format','8,5 × 5,5 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso : votre identité au recto, les 12 mois au verso'],['Finition','Pelliculage mat'],['Prix','250 DT HT les 1 000 calendriers']]},
   cartes:{usage:'La carte que vous donnez à vos clients et à vos patients.', l:[['Format','8,5 × 5,5 cm, en horizontal ou en vertical'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso (ou recto seul)'],['Finition','Pelliculage mat ou brillant compris'],['Quantité','À partir de 1 000 cartes']]},
   entetes:{usage:'Le papier à lettre de vos courriers, factures et comptes rendus.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Offset blanc 80 g'],['Impression','Recto, 1 couleur ou quadri'],['Quantité','À partir de 1 000 feuilles']]},
@@ -766,14 +766,14 @@ const FICHES_PRODUIT = {
   menus:{usage:'Le menu que vos clients emportent à la maison : votre carte, vos prix et votre numéro de téléphone.', l:[['Format','A4 plié en 3 volets (environ 10 × 21 cm fermé)'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Finition','Pliage compris'],['Quantité','À partir de 1 000']]},
   depliants:{usage:'Le dépliant qui présente votre activité, vos services ou votre menu à emporter.', l:[['Format','A4 plié en 3 volets (environ 10 × 21 cm fermé)'],['Pages','6 faces imprimées'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Finition','Pliage compris'],['Quantité','À partir de 500']]},
   flyers:{usage:'Le flyer à distribuer ou à laisser sur le comptoir.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Quantité','À partir de 1 000']]},
-  affiches:{usage:'L’affiche pour votre vitrine, une promotion ou un événement.', l:[['Format','A3 · 29,7 × 42 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto'],['Quantité','À partir de 50']]},
+  affiches:{usage:'L’affiche pour votre vitrine, une promotion ou un événement.', l:[['Format','A3 · 29,7 × 42 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto'],['Prix','250 DT HT les 50 (une seule quantité)']]},
   etiquettes:{usage:'L’étiquette de vos bouteilles, pots, boîtes ou caisses.', l:[['Format','10 × 7 cm'],['Papier','Papier adhésif brillant'],['Impression','Quadri'],['Finition','Coupées à l’unité'],['Quantité','À partir de 500']]},
   autocollants:{usage:'Le petit autocollant « prochaine vidange » ou « dépannage » laissé chez le client.', l:[['Format','6 × 4 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 500']]},
   etiqcles:{usage:'L’étiquette accrochée aux clés des véhicules confiés à l’atelier.', l:[['Format','5 × 9 cm, percée'],['Papier','Bristol 300 g'],['Impression','1 couleur'],['Finition','Numérotées et percées'],['Quantité','À partir de 500']]},
   colis:{usage:'L’étiquette d’expédition : expéditeur, destinataire, n° de suivi.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 1 000']]},
   boncadeaux:{usage:'Le bon cadeau à offrir, numéroté pour le suivi.', l:[['Format','21 × 10 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Numérotés'],['Quantité','À partir de 100']]},
   garanties:{usage:'Le certificat de garantie remis avec le produit vendu.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto'],['Finition','Numérotés'],['Quantité','À partir de 250']]},
-  attestations:{usage:'Attestations de formation, diplômes, certificats de participation.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto ; le nom se remplit à la main ou à l’imprimante'],['Quantité','À partir de 50']]},
+  attestations:{usage:'Attestations de formation, diplômes, certificats de participation.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto ; le nom se remplit à la main ou à l’imprimante'],['Prix','150 DT HT les 50 (une seule quantité)']]},
 };
 function ficheProduitGalerie(k){
   const F = FICHES_PRODUIT[k], P = PRODUITS[k]; if (!F) return null;

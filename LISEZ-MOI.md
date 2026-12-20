@@ -10,7 +10,6 @@
 /medical/             imprimés médicaux (médecins, laboratoires, imagerie)
 /mini-site/           mini-site connecté par QR code
 /tarifs/              liste complète des prix
-/societes/            catalogue sociétés + devis hors catalogue
 /scandar/             présentation Scandar + bon de commande
 /merci/               confirmation après envoi
 /ar/…                 version arabe de toutes les pages
