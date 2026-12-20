@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>استوديو التصميم: صمّم مطبوعاتك على الإنترنت | تكنيك كومبو</title>
+<meta name="description" content="صمّم مجاناً بطاقة الزيارة ورأس الرسالة والمنشور والوصفة الطبية على الإنترنت: آلاف النماذج حسب المهنة، بالعربية والفرنسية، والسعر يظهر حالاً.">
+<meta content="استوديو التصميم لتكنيك كومبو: اختر نموذجاً، أضف شعارك مرة واحدة، وتجده على بطاقات الزيارة ورؤوس الرسائل والظروف والملفات والكنشات والمطبوعات الطبية. أو تحدث مع مصممنا." name="description"/>
+
+
+<link rel="preload" href="/commun/v24/fonts/InstrumentSans-VF.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/commun/polices.css?v=30"><noscript></noscript>
+<style>
+:root{
+  --paper:#F7F5EF; --paper2:#EFECE3; --card:#FFFFFF;
+  --ink:#12151A; --ink2:#3D434D; --ink3:#71767F;
+  --line:#E1DDD1; --line2:#D2CDBF;
+  --teal:#0D6E6E; --teal-dk:#0A5656; --teal-bg:#E6F6F3;
+  --titre:'Unbounded', system-ui, sans-serif;
+  --texte:'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--texte)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--teal-dk)}
+h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.muted{color:var(--ink3)}
+[hidden]{display:none!important}
+.cache{position:absolute;left:-9999px}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(247,245,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--titre);font-weight:600;font-size:15px}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#101418;color:#0DAF9B;font-style:normal;font-size:14px}
+.top nav{display:flex;gap:6px;margin-left:auto}
+.top nav a{padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;border:1px solid var(--line2);background:var(--card);white-space:nowrap}
+.top nav a.plein{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Ouverture : une phrase, deux portes */
+.ouverture{padding:26px 0 8px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between}
+.ouverture h1{font-size:clamp(26px,4.4vw,42px)}
+.ouverture p{margin:8px 0 0;color:var(--ink2);font-size:17px}
+.portes{display:flex;gap:10px;flex-wrap:wrap}
+.porte{display:flex;align-items:center;gap:10px;text-decoration:none;border-radius:14px;padding:12px 16px;font-weight:600;border:1px solid var(--line2);background:var(--card);color:var(--ink)}
+.porte.fonce{background:#101418;color:#fff;border-color:#101418}
+.porte small{display:block;font-weight:500;font-size:12px;opacity:.7}
+
+/* Sélecteurs */
+.produits{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 0;max-width:560px}
+.produits button{display:flex;align-items:center;gap:12px;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;cursor:pointer;font-weight:600;text-align:left}
+.produits button svg{flex:none;width:44px;height:44px}
+.produits button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 6px 18px rgba(18,21,26,.08)}
+.rangee{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:14px 0 0;scrollbar-width:thin}
+.rangee button{flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 14px 7px 8px;cursor:pointer;font-weight:500;font-size:14px;white-space:nowrap}
+.rangee button .pic{display:grid;place-items:center;width:26px;height:26px;border-radius:50%}
+.rangee button .pic svg{width:16px;height:16px}
+.rangee button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rangee.docs button{padding:7px 14px}
+.etiquette{font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 0}
+
+/* Galerie */
+.grille{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin:14px 0 0}
+.tuile{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:transform .15s,box-shadow .15s}
+.tuile:hover,.tuile:focus-visible{transform:translateY(-3px);box-shadow:0 14px 32px rgba(18,21,26,.12);outline:none}
+.tuile .ap{background:#ECE9E1;display:grid;place-items:center;aspect-ratio:1/1;padding:16px}
+.tuile .ap svg{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.tuile .ap.cartes{display:flex;flex-direction:column;gap:10px;justify-content:center;padding:14px 18px}
+.tuile .ap.cartes svg{width:100%;height:auto;max-height:none}
+.duo{display:grid;gap:16px;width:100%}
+.faces3{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;width:100%;max-width:520px;margin:0 auto;align-items:end}
+.faces3 figure{margin:0}
+.col-fiche{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px}.col-fiche>b{font-size:13px;display:block;margin:0 0 6px}
+.ajout-col{border:1.5px dashed var(--teal);background:var(--teal-bg);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;width:100%}
+.lien{background:none;border:0;color:#B3261E;font-weight:600;cursor:pointer;padding:6px 0 0}
+.faces3 figure.large{grid-column:1/-1}
+.faces3 svg{width:100%;height:auto;max-height:none!important;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.faces3 figcaption{text-align:center;font-size:11px;font-weight:600;color:var(--ink3);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+.duo figure{margin:0}
+.duo svg{width:100%;height:auto;max-height:none!important;background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.18)}
+.duo figcaption{text-align:center;font-size:12px;font-weight:600;color:var(--ink3);margin-top:6px;text-transform:uppercase;letter-spacing:.06em}
+@media(min-width:960px){.duo{max-width:min(460px, calc((100vh - 200px) * 1.4));margin:0 auto}}
+@media(max-width:959px){.duo{grid-template-columns:1fr 1fr;gap:10px}.duo figcaption{margin-top:3px;font-size:10px}}
+.tuile .tx{padding:10px 12px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tuile b{font-size:14.5px}
+.pastilles{display:flex;gap:5px}
+.pastilles span{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2);cursor:pointer}
+.pastilles span.on{box-shadow:0 0 0 2px var(--ink)}
+.conseille{position:absolute;top:10px;left:10px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px}
+.tuile .survol{position:absolute;inset:auto 0 52px 0;display:flex;justify-content:center;opacity:0;transition:opacity .15s}
+.tuile:hover .survol{opacity:1}
+.tuile .survol span{background:var(--ink);color:#fff;border-radius:999px;padding:7px 14px;font-weight:600;font-size:13px}
+.produits{grid-template-columns:repeat(4,1fr);max-width:none}
+@media(max-width:700px){.produits{grid-template-columns:1fr 1fr}}
+.trio-info{margin:12px 0 0;font-size:14px;color:var(--ink2)}
+.trio{margin:14px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.trio h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.trio .rang{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.trio button{border:1px solid var(--line2);background:#F3F1EB;border-radius:12px;padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.trio button .mini{height:64px;display:grid;place-items:center}
+.trio button .mini svg{height:60px;width:auto;max-width:100%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@media(max-width:959px){.trio{padding:8px;margin:8px 0 0}.trio h4{font-size:11px;margin:0 0 6px}.trio button .mini{display:none}.trio button{padding:7px 4px;font-size:12px}}
+@media(max-width:959px){.trio .rang.beaucoup{grid-template-columns:repeat(4,1fr)!important}.trio .rang.beaucoup button{font-size:11px;padding:6px 2px}.faces3{gap:8px 10px}.faces3 svg{height:22vh!important;width:auto!important;margin:0 auto;display:block}.faces3:has(.large) svg{height:14vh!important}.faces3 figcaption{font-size:9.5px;margin-top:3px}}
+.trio button[aria-pressed=true]{border-color:var(--teal);background:var(--teal-bg);box-shadow:inset 0 0 0 1px var(--teal)}
+.extras{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.extras h4{margin:0 0 4px;font-size:15px}
+.extras>p{margin:0 0 10px;font-size:13px;color:var(--ink3)}
+.extra{display:grid;grid-template-columns:auto 64px 1fr;gap:10px;align-items:center;border:1px solid var(--line2);border-radius:12px;padding:10px;margin:0 0 8px;cursor:pointer}
+.extra.on{border-color:var(--teal);background:var(--teal-bg)}
+.extra input[type=checkbox]{width:20px;height:20px;accent-color:var(--teal)}
+.extra .mini svg{max-width:64px;max-height:56px;width:auto;height:auto;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15);display:block;margin:auto}
+.extra b{display:block;font-size:14px}
+.extra>span:last-child{min-width:0}
+.extra select{max-width:100%;margin-top:4px;border:1px solid var(--line2);border-radius:8px;padding:5px 8px;background:#fff;font-size:13px}
+.total{background:#101418;color:#fff;border-radius:12px;padding:12px 14px;margin:10px 0 0;font-size:14px}
+.total div{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-variant-numeric:tabular-nums}
+.total .grand{font-size:17px;font-weight:700;border-top:1px solid #ffffff33;margin-top:6px;padding-top:8px}
+.total .pack{color:#3FA8A0;font-size:13px}
+.plus{border:1px solid var(--ink);background:var(--card);border-radius:999px;padding:12px 22px;font-weight:600;cursor:pointer}
+.tuile .num{position:absolute;top:10px;right:10px;font-size:11px;font-weight:600;color:var(--ink3);background:#fff;border-radius:6px;padding:2px 6px}
+.tuile.speciale{justify-content:center;align-items:center;text-align:center;padding:22px;gap:8px;background:var(--teal-bg);border:2px dashed #9FD9CD}
+.tuile.speciale.fonce{background:#101418;border:0;color:#fff}
+.tuile.speciale .ic{font-size:30px;line-height:1}
+.tuile.speciale b{font-family:var(--titre);font-size:16px}
+.tuile.speciale small{opacity:.75}
+
+/* Studio */
+.studio{position:fixed;inset:0;z-index:50;background:var(--paper);display:none;overflow:auto}
+.studio.ouvert{display:block}
+.barre-h{position:sticky;top:0;z-index:3;background:var(--card);border-bottom:1px solid var(--line)}
+.barre-h .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.barre-h b{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barre-h button{flex:none;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:600;white-space:nowrap}
+.barre-h .sp{flex:1}
+.atelier{display:grid;gap:18px;padding:18px 0 60px}
+@media(min-width:960px){.atelier{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.scene-col{position:sticky;top:74px}}
+@media(max-width:959px){.scene-col{position:sticky;top:56px;z-index:2;background:var(--paper);padding:8px 0}.scene{padding:12px!important;min-height:0!important}.scene svg{max-height:30vh!important}}
+.scene{background:#E4E1D8;border-radius:20px;padding:28px;display:grid;place-items:center;min-height:320px}
+.scene svg{width:100%;height:auto;max-height:64vh;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.18)}
+.faces{display:flex;gap:6px;justify-content:center;margin:10px 0 0}
+.faces button{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 16px;cursor:pointer;font-weight:600;font-size:14px}
+.faces button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.autres{display:flex;gap:8px;overflow-x:auto;margin:12px 0 0;padding:2px}
+.autres button{flex:none;width:74px;height:74px;border:1px solid var(--line2);border-radius:10px;background:#ECE9E1;padding:5px;cursor:pointer;display:grid;place-items:center}
+.autres button svg{max-width:100%;max-height:100%;width:auto;height:auto;background:#fff}
+.autres button[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 2px var(--teal)}
+@media(max-width:959px){.autres{display:none}}
+.panneau{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pas{border-bottom:1px solid var(--line)}
+.pas:last-child{border-bottom:0}
+.pas>button{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.pas>button .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--paper2);font-size:13px;font-weight:700;flex:none}
+.pas.fait>button .n{background:var(--teal);color:#fff}
+.pas>button b{flex:1;font-size:15px}
+.pas>button small{color:var(--ink3);font-size:13px;max-width:50%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pas .corps{display:none;padding:0 16px 16px}
+.pas.ouvert .corps{display:block}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix button{border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;line-height:1.25;text-align:left}
+.choix button small{display:block;color:var(--ink3);font-size:12px}
+.choix button[aria-pressed=true]{border-color:var(--teal);background:var(--teal-bg);box-shadow:inset 0 0 0 1px var(--teal)}
+.teintes{display:flex;gap:8px;flex-wrap:wrap}
+.teintes button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line2);cursor:pointer}
+.teintes button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.champs{display:grid;gap:8px}
+@media(min-width:560px){.champs{grid-template-columns:1fr 1fr}}
+.champ{display:block}
+.champ span{display:block;font-size:12.5px;font-weight:500;margin-bottom:3px;color:var(--ink3)}
+.champ input,.champ select,.champ textarea{width:100%;border:1px solid var(--line2);border-radius:10px;padding:9px 11px;background:var(--card)}
+.champ.large{grid-column:1/-1}
+.logo-zone{display:flex;gap:12px;align-items:center;border:2px dashed var(--line2);border-radius:14px;padding:12px;cursor:pointer;margin:12px 0 0}
+.logo-zone .vg{width:52px;height:52px;border-radius:10px;background:var(--paper2);display:grid;place-items:center;overflow:hidden;flex:none;font-size:22px}
+.logo-zone .vg img{max-width:100%;max-height:100%}
+.logo-zone b{color:var(--teal-dk)}
+.logo-zone{position:relative}
+.logo-zone input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.scene.sans-logo{cursor:pointer}
+.qte{display:grid;gap:6px}
+.qte button{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line2);background:var(--card);border-radius:10px;padding:10px 12px;cursor:pointer;font-variant-numeric:tabular-nums}
+.qte button span{color:var(--ink3);font-size:13px}
+.qte button[aria-pressed=true]{border-color:var(--teal);background:var(--teal-bg);box-shadow:inset 0 0 0 1px var(--teal)}
+.qte button b{font-weight:600}
+.actions{display:grid;gap:8px;margin:12px 0 0}
+.gros{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:13px 18px;font-weight:600;cursor:pointer;font-size:15.5px;text-align:center;text-decoration:none;display:block;width:100%}
+.gros:hover{background:var(--teal-dk)}
+.gros:disabled{opacity:.6}
+.gros.contour{background:var(--card);color:var(--ink);border:1px solid var(--ink)}
+.erreur{color:#B3261E;font-size:14px;margin:8px 0 0}
+.ok{background:var(--teal-bg);border-radius:14px;padding:16px}
+.ok p{margin:6px 0 12px}
+.note{font-size:12.5px;color:var(--ink3);margin:8px 0 0}
+
+/* Designer */
+.designer{margin:48px 0 0;display:grid;gap:18px;background:#101418;color:#E4E8EE;border-radius:24px;padding:24px}
+@media(min-width:900px){.designer{grid-template-columns:.8fr 1.2fr;padding:36px;align-items:center}}
+.designer h2{color:#fff;font-size:clamp(22px,3vw,28px)}
+.designer p{color:#C9D1DD;margin:10px 0 0}
+.designer .wa{display:inline-block;margin-top:14px;color:#3FA8A0;font-weight:600}
+.designer form{background:var(--card);color:var(--ink);border-radius:18px;padding:16px}
+.designer form .champs{margin:0 0 10px}
+.puces{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.puces li{border:1px solid #2F3640;border-radius:999px;padding:5px 12px;font-size:13px;color:#C9D1DD}
+.pied{margin:48px 0 0;background:#101418;color:#A7B0BD;padding:24px 0 36px;font-size:14px}
+.pied a{color:#C9D1DD}
+
+/* =================== Charte du site techniccompo.tn =================== */
+:root{--mono:'JetBrains Mono', ui-monospace, monospace;--cyan:#00AEEF;--magenta:#EC008C;--yellow:#FFD400;--night:#0B1019;--nmid:#8C97AB;--r:20px}
+body{font-family:var(--texte);-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.02em}
+.wrap{max-width:1280px;padding:0 28px}
+@media(max-width:700px){.wrap{padding:0 18px}}
+.cmyk{display:flex;height:5px;width:100%}.cmyk i{flex:1}.cmyk .c{background:var(--cyan)}.cmyk .m{background:var(--magenta)}.cmyk .y{background:var(--yellow)}.cmyk .k{background:var(--ink)}
+.reg{position:relative;width:14px;height:14px;flex-shrink:0;display:inline-block}
+.reg::before,.reg::after{content:'';position:absolute;background:currentColor}
+.reg::before{left:50%;top:0;width:1.4px;height:100%;transform:translateX(-50%)}
+.reg::after{top:50%;left:0;height:1.4px;width:100%;transform:translateY(-50%)}
+.reg u{position:absolute;inset:2.5px;border:1.4px solid currentColor;border-radius:50%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;color:var(--teal-dk);margin:0 0 18px;background:var(--card);border:1px solid var(--line);padding:8px 16px 8px 12px;border-radius:100px}
+.eyebrow.clair{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#3FA8A0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:100px;font-weight:600;font-size:.98rem;cursor:pointer;border:0;text-decoration:none;transition:transform .15s,box-shadow .25s,border-color .25s;white-space:nowrap}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(3px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(18,21,26,.45)}
+.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+.btn-line:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn.petit{padding:10px 18px;font-size:.9rem}
+.btn.plein{width:100%}
+.btn:active{transform:scale(.97)}
+
+/* En-tête du site */
+.top{background:rgba(247,245,239,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.top .wrap{height:68px;gap:28px}
+.logo{font-family:var(--texte);font-weight:700;font-size:16px;gap:11px}
+.logo em{font-style:normal;color:var(--teal-dk)}
+.logo .badge{width:34px;height:34px;background:var(--ink);color:var(--teal);border-radius:10px;display:grid;place-items:center;font-size:.78rem;font-weight:700;position:relative;overflow:hidden;flex:none}
+.logo .badge::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--cyan) 25%,var(--magenta) 25% 50%,var(--yellow) 50% 75%,var(--teal) 75%)}
+.liens{display:flex;gap:26px;margin-left:auto}
+.liens a{color:var(--ink2);text-decoration:none;font-size:.95rem;font-weight:500;position:relative;padding:6px 0}
+.liens a:hover{color:var(--ink)}
+.liens a[aria-current]{color:var(--ink);font-weight:600}
+.liens a[aria-current]::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--cyan) 25%,var(--magenta) 25% 50%,var(--yellow) 50% 75%,var(--teal) 75%)}
+@media(max-width:860px){.liens{display:none}.top .btn{margin-left:auto}}
+
+/* Ouverture */
+.hero{position:relative;padding:64px 0 56px;overflow:hidden}
+.halftone{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(18,21,26,.07) 1.2px,transparent 1.2px);background-size:20px 20px;-webkit-mask-image:radial-gradient(90% 70% at 80% 10%,#000 20%,transparent 70%);mask-image:radial-gradient(90% 70% at 80% 10%,#000 20%,transparent 70%)}
+.hero-in{position:relative;display:grid;gap:44px;align-items:center}
+@media(min-width:960px){.hero-in{grid-template-columns:1fr 1.02fr}}
+.hero h1{font-size:clamp(2.2rem,4.8vw,3.7rem);line-height:1.05;margin:0 0 22px}
+.hero h1 .t{color:var(--teal-dk)}
+.hero-sub{font-size:1.1rem;color:var(--ink2);line-height:1.65;max-width:46ch;margin:0 0 30px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 34px}
+.hero-specs{display:flex;gap:26px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--ink3);letter-spacing:.04em}
+.hero-specs b{display:block;font-size:1.05rem;color:var(--ink);font-weight:600;margin-bottom:2px}
+@media(max-width:700px){.hero{padding:36px 0 30px}.hero-cta .btn{flex:1}}
+.vitrine{position:relative;aspect-ratio:1.18/1;border-radius:26px;background:linear-gradient(150deg,#E9E5DA,#DCD7CA);border:1px solid var(--line);box-shadow:0 34px 80px -34px rgba(18,21,26,.34);overflow:hidden}
+.vitrine::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(18,21,26,.06) 1px,transparent 1px);background-size:14px 14px}
+.vitrine>div{position:absolute}
+.vitrine svg{display:block;width:100%;height:auto;background:#fff;box-shadow:0 18px 40px -14px rgba(18,21,26,.42),0 2px 6px rgba(18,21,26,.12)}
+.v-entete{width:40%;left:8%;top:7%;transform:rotate(-4deg)}
+.v-env{width:56%;right:5%;top:12%;transform:rotate(3deg)}
+.v-carte{width:38%}
+.v-carte.v1{right:16%;bottom:13%;transform:rotate(-7deg);z-index:2}
+.v-carte.v2{right:4%;bottom:27%;transform:rotate(5deg);z-index:1}
+.v-tag{position:absolute;left:18px;bottom:16px;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);background:rgba(255,255,255,.75);border-radius:100px;padding:6px 12px;backdrop-filter:blur(6px)}
+@media(max-width:959px){.vitrine{display:none}}
+
+/* Catalogue */
+.catalogue{padding-bottom:40px}
+.etape-titre{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:46px 0 16px;padding-top:22px;border-top:1px solid var(--line)}
+.etape-titre>span{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--teal-dk);letter-spacing:.1em}
+.etape-titre h2{font-size:clamp(1.25rem,2.4vw,1.6rem)}
+.etape-titre p{flex-basis:100%;margin:0;color:var(--ink3);font-size:.95rem}
+.catalogue>.etape-titre:first-of-type{margin-top:10px}
+.produits{display:grid;gap:12px;margin:0;grid-template-columns:repeat(5,1fr)}
+@media(max-width:1100px){.produits{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.produits{grid-template-columns:1fr 1fr;gap:8px}}
+.produits button{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;transition:transform .2s,border-color .2s,box-shadow .2s;overflow:hidden}
+.produits button:hover{transform:translateY(-2px);border-color:var(--ink2)}
+.produits button svg{width:40px;height:40px;flex:none;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:3px}
+.produits button span{display:flex;flex-direction:column;min-width:0}
+.produits button b{font-weight:600;font-size:.95rem;line-height:1.2}
+.produits button small{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--ink3);margin-top:3px;text-transform:uppercase}
+.produits button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 14px 30px -18px rgba(18,21,26,.45)}
+.produits button[aria-pressed=true]::after{content:'';position:absolute;left:14px;right:14px;top:0;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--cyan) 25%,var(--magenta) 25% 50%,var(--yellow) 50% 75%,var(--teal) 75%)}
+@media(max-width:700px){.produits button{padding:10px;gap:9px}.produits button svg{width:32px;height:32px}.produits button b{font-size:.86rem}}
+.trio-info{margin:14px 0 0;font-size:.92rem;color:var(--ink2)}
+.filtres{display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+.filtres>div{min-width:0}
+.rangee{flex-wrap:wrap}
+.etiquette{font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.14em;color:var(--ink3);margin:10px 0 0}
+.rangee{margin:8px 0 0;gap:8px}
+.rangee button{border:1.5px solid var(--line2);background:transparent;border-radius:100px;padding:8px 16px 8px 8px;font-size:.9rem;font-weight:500;transition:border-color .2s}
+.rangee button:hover{border-color:var(--ink)}
+.rangee.docs button{padding:8px 16px}
+.rangee button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+/* Rappel : infos enregistrées */
+.rappel{display:flex;align-items:center;gap:14px;margin:24px 0 0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:16px;padding:12px 16px}
+.rappel-ic{width:42px;height:42px;border-radius:10px;background:var(--teal-bg);display:grid;place-items:center;overflow:hidden;flex:none;color:var(--teal-dk);font-weight:700}
+.rappel-ic img{max-width:100%;max-height:100%}
+.rappel-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.rappel-tx b{font-size:.95rem}
+.rappel-tx small{color:var(--ink3);font-size:.84rem}
+.rappel-x{border:1.5px solid var(--line2);background:transparent;border-radius:100px;padding:7px 14px;font-weight:600;font-size:.85rem;cursor:pointer;flex:none}
+.rappel-x:hover{border-color:#B3261E;color:#B3261E}
+
+/* Galerie */
+.grille{gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin:6px 0 0}
+@media(max-width:560px){.grille{grid-template-columns:1fr 1fr;gap:10px}}
+.tuile{border:1px solid var(--line);border-radius:var(--r);transition:transform .28s,box-shadow .28s,border-color .28s}
+.tuile:hover,.tuile:focus-visible{transform:translateY(-5px);border-color:var(--ink);box-shadow:0 24px 50px -24px rgba(18,21,26,.34)}
+.tuile .ap{background:var(--paper2);background-image:radial-gradient(rgba(18,21,26,.05) 1px,transparent 1px);background-size:12px 12px;padding:18px}
+.tuile .ap svg{box-shadow:0 12px 26px -10px rgba(18,21,26,.38),0 1px 3px rgba(18,21,26,.1)}
+.tuile .ap.cartes{gap:12px;padding:16px 20px}
+.tuile .tx{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.tuile b{font-size:.94rem;font-weight:600}
+.tuile .num{top:12px;right:12px;font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--ink2);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:100px;padding:3px 9px}
+.tuile .vedette{position:absolute;top:12px;left:12px;z-index:2;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border-radius:100px;padding:4px 10px;background:linear-gradient(120deg,#9A7737,#EBD49B 42%,#B8914A 68%,#F2E1AC);color:#1E1708;box-shadow:0 3px 10px -3px rgba(120,90,30,.55)}
+.tuile .vedette ~ .conseille{top:42px}
+.vitrine-ex{position:relative;display:flex;align-items:center;gap:28px;margin:0 0 24px;padding:28px 32px;border-radius:var(--r);background:radial-gradient(120% 140% at 85% 20%,#1C2333 0%,#0B1019 62%);color:#F1EADB;overflow:hidden}
+.vitrine-ex::before{content:'';position:absolute;inset:9px;border:1px solid rgba(214,182,110,.42);border-radius:14px;pointer-events:none}
+.vitrine-ex .txt{position:relative;flex:1 1 auto;min-width:0}
+.vitrine-ex h3{margin:0 0 8px;font-family:'Bodoni Moda',Didot,'Times New Roman',serif;font-weight:500;font-size:clamp(1.35rem,2.4vw,1.85rem);letter-spacing:.04em;color:#E8D29A}
+.vitrine-ex p{margin:0 0 16px;max-width:58ch;color:#CDC6B6;font-size:.95rem;line-height:1.55}
+.vitrine-ex button{border:0;border-radius:100px;padding:11px 20px;font:600 .9rem/1 inherit;font-family:inherit;color:#1E1708;background:linear-gradient(120deg,#B48C46,#F0DDA5 45%,#C29B55);cursor:pointer;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.vitrine-ex button:active{transform:scale(.97)}
+.vitrine-ex .eventail{position:relative;flex:0 0 330px;height:170px}
+.vitrine-ex .eventail svg{position:absolute;width:190px;height:auto;border-radius:3px;box-shadow:0 18px 34px -14px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.35)}
+.vitrine-ex .eventail svg:nth-child(1){left:0;top:34px;transform:rotate(-9deg)}
+.vitrine-ex .eventail svg:nth-child(2){left:70px;top:14px;transform:rotate(-1deg);z-index:1}
+.vitrine-ex .eventail svg:nth-child(3){left:140px;top:30px;transform:rotate(8deg);z-index:2}
+@media(max-width:760px){.vitrine-ex{flex-direction:column;align-items:stretch;padding:24px 22px}.vitrine-ex .eventail{flex-basis:auto;height:150px;width:300px;max-width:100%;margin:0 auto}.vitrine-ex .eventail svg{width:165px}}
+.conseille{top:12px;left:12px;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;border-radius:100px;padding:4px 10px;background:var(--teal);color:#04201C}
+.tuile .survol{inset:auto 0 62px 0}
+.tuile .survol span{border-radius:100px;padding:9px 18px;font-size:.85rem}
+.pastilles span{width:17px;height:17px}
+.tuile.speciale{background:var(--card);border:1.5px dashed var(--line2);align-items:flex-start;text-align:left;justify-content:flex-end;padding:26px;gap:8px;min-height:260px}
+.tuile.speciale:hover{border-style:solid}
+.tuile.speciale .ic{width:46px;height:46px;border-radius:13px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;margin-bottom:auto}
+.tuile.speciale b{font-family:var(--titre);font-size:1.05rem;line-height:1.25}
+.tuile.speciale small{font-size:.9rem;opacity:1;color:var(--ink2);line-height:1.5}
+.tuile.speciale .go{margin-top:8px;font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-dk)}
+.tuile.speciale.fonce{background:var(--ink);border:1px solid var(--ink);color:var(--paper);overflow:hidden}
+.tuile.speciale.fonce::after{content:'';position:absolute;top:0;left:26px;right:26px;height:6px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--cyan) 25%,var(--magenta) 25% 50%,var(--yellow) 50% 75%,var(--teal) 75%)}
+.tuile.speciale.fonce .ic{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:var(--teal)}
+.tuile.speciale.fonce small{color:rgba(247,245,239,.72)}
+.tuile.speciale.fonce .go{color:var(--teal)}
+
+/* Designer */
+.designer{margin:70px 0 0;background:linear-gradient(135deg,#0E1B2E,#0A2A26);border:1px solid rgba(13,110,110,.3);border-radius:28px;padding:34px;gap:34px;position:relative;overflow:hidden}
+.designer::before{content:'';position:absolute;top:-140px;right:-140px;width:420px;height:420px;background:radial-gradient(50% 50% at 50% 50%,rgba(13,110,110,.22),transparent 70%);pointer-events:none}
+@media(min-width:900px){.designer{grid-template-columns:1fr 1fr;padding:52px;gap:52px}}
+@media(max-width:600px){.designer{padding:22px;border-radius:22px}}
+.designer h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15}
+.designer h2 .t{color:var(--teal)}
+.designer p{color:var(--nmid);line-height:1.7;font-size:1rem}
+.puces li{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;border-color:rgba(13,110,110,.35);color:#3FA8A0;padding:6px 12px}
+.designer form{position:relative;border-radius:20px;padding:22px}
+.designer form .champs{margin:0 0 14px}
+
+/* Champs (comme les formulaires du site) */
+.champ span{font-size:.8rem;font-weight:600;color:var(--ink2);margin-bottom:5px}
+.champ input,.champ select,.champ textarea{padding:12px 14px;border-radius:12px;border:1.5px solid var(--line2);background:var(--paper);transition:border-color .2s,box-shadow .2s}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,110,110,.15)}
+
+/* Pied de page */
+.pied{margin:0;background:var(--night);color:var(--nmid);padding:44px 0 0;font-size:.92rem}
+.pied-in{display:grid;gap:28px}
+@media(min-width:800px){.pied-in{grid-template-columns:1.3fr 1fr 1fr}}
+.pied-in>div{display:flex;flex-direction:column;gap:6px}
+.pied b{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#EEF2F7;margin-bottom:4px}
+.pied a{color:#C9D1DD;text-decoration:none}.pied a:hover{color:#fff}
+.logo.clair{color:#EEF2F7}.logo.clair em{color:var(--teal)}.logo.clair .badge{background:#EEF2F7;color:var(--night)}
+.pied-bas{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:#6B7690;padding-top:26px;padding-bottom:22px;margin-top:30px;border-top:1px solid #212B42}
+
+/* Studio */
+.studio{background:var(--paper)}
+.barre-h{background:rgba(247,245,239,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:0;box-shadow:0 1px 0 var(--line)}
+.barre-h::after{content:'';position:absolute;left:0;right:0;bottom:-4px;height:4px;background:linear-gradient(90deg,var(--cyan) 25%,var(--magenta) 25% 50%,var(--yellow) 50% 75%,var(--ink) 75%)}
+.barre-h .wrap{height:62px;gap:14px}
+.barre-h b{font-family:var(--titre);font-weight:600;font-size:1rem}
+.barre-h button{border:1.5px solid var(--line2);background:transparent;border-radius:100px;padding:9px 16px;font-weight:600}
+.barre-h button:hover{border-color:var(--ink)}
+.atelier{padding:28px 0 70px;gap:26px}
+.scene{background:var(--paper2);background-image:radial-gradient(rgba(18,21,26,.06) 1px,transparent 1px);background-size:14px 14px;border:1px solid var(--line);border-radius:24px;padding:36px}
+.scene svg,.duo svg,.faces3 svg{box-shadow:0 22px 46px -18px rgba(18,21,26,.45),0 2px 6px rgba(18,21,26,.1)!important}
+.duo figcaption,.faces3 figcaption{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;margin-top:10px}
+#astuceLogo{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;margin-top:12px}
+.trio{border-radius:20px;padding:16px;margin-top:16px}
+.trio h4{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;color:var(--ink3)}
+.trio button{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;transition:border-color .2s,transform .2s}
+.trio button:hover{border-color:var(--ink2);transform:translateY(-2px)}
+.trio button[aria-pressed=true]{border-color:var(--ink);background:var(--card);box-shadow:none}
+.autres button{border-radius:12px;background:var(--paper2)}
+.autres button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.panneau{border-radius:24px;box-shadow:0 24px 50px -34px rgba(18,21,26,.3)}
+.pas>button{padding:17px 20px}
+.pas>button .n{width:30px;height:30px;font-family:var(--mono);font-size:.78rem;font-weight:600;background:var(--paper);border:1px solid var(--line)}
+.pas.ouvert>button .n{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pas.fait>button .n{background:var(--teal);color:#04201C;border-color:var(--teal)}
+.pas>button b{font-size:1rem;font-weight:600}
+.pas.ouvert{background:linear-gradient(180deg,#FCFBF8,#fff)}
+.pas .corps{padding:0 20px 20px}
+.choix button{border:1.5px solid var(--line2);border-radius:12px;padding:10px 14px;transition:border-color .2s}
+.choix button:hover{border-color:var(--ink2)}
+.choix button[aria-pressed=true]{border-color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}
+.qte button{border:1.5px solid var(--line2);border-radius:12px;padding:12px 14px}
+.qte button[aria-pressed=true]{border-color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}
+.teintes button{width:34px;height:34px}
+.partout{margin:0 0 14px;background:var(--teal-bg);border-radius:12px;padding:10px 14px;font-size:.88rem;color:var(--ink2)}
+.partout b{color:var(--teal-dk)}
+.logo-zone{border:1.5px dashed var(--line2);border-radius:16px;background:var(--paper)}
+.logo-zone:hover{border-color:var(--teal)}
+.extra{border:1.5px solid var(--line);border-radius:14px}
+.extra.on{border-color:var(--ink);background:var(--card)}
+.total{background:var(--ink);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+.total::before{content:'';position:absolute;top:0;left:18px;right:18px;height:4px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--cyan) 25%,var(--magenta) 25% 50%,var(--yellow) 50% 75%,var(--teal) 75%)}
+.total div{font-family:var(--mono);font-size:.82rem}
+.total .grand{font-family:var(--texte);font-size:1.1rem}
+.gros{background:var(--ink);color:var(--paper);border-radius:100px;padding:15px 22px;font-size:1rem}
+.gros:hover{background:#000;transform:translateY(-1px)}
+.gros.contour{background:transparent;border:1.5px solid var(--line2)}
+.gros.contour:hover{border-color:var(--ink);background:transparent}
+.note{font-size:.82rem}
+
+.top nav.liens a{border:0;background:none;border-radius:0;padding:6px 0}
+.designer .eyebrow{font-size:.72rem;line-height:1.2}
+.tuile .tx b{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.logo{white-space:nowrap}
+@media(max-width:860px){.top nav.liens{display:none}.top .btn{margin-left:auto}}
+@media(max-width:560px){.tuile .tx{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px 12px}.tuile b{font-size:.86rem}.pastilles span{width:15px;height:15px}.tuile .ap{padding:12px}.tuile .ap.cartes{padding:10px 12px;gap:8px}.tuile.speciale{padding:18px;min-height:0}.tuile .survol{display:none}.top .btn.petit{padding:9px 14px;font-size:.82rem}}
+
+.top nav.liens{gap:28px}
+@media(hover:none){.produits button:hover{transform:none;border-color:var(--line)}.produits button[aria-pressed=true]:hover{border-color:var(--ink)}.tuile:hover{transform:none}}
+.bat{display:flex;gap:12px;align-items:flex-start;margin:14px 0 4px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:14px;background:#fff;font-size:.86rem;line-height:1.5;color:var(--ink2);cursor:pointer}
+.bat input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--ink)}
+.bat b{color:var(--ink)}
+.choix.polices button{font-size:1rem}
+.err-champ{display:block;min-height:0;color:#C2185B;font-size:.76rem;margin-top:3px}
+.err-champ:empty{display:none}
+.champ .aide{display:block;color:var(--ink3);font-size:.74rem;margin-top:3px}
+.invalide{border-color:#C2185B!important;box-shadow:0 0 0 3px rgba(194,24,91,.12)}
+.erreur.attente{color:var(--ink2)}
+.logotheque{margin-top:10px}
+.btn-base{width:100%;text-align:left;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--line2);background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.btn-base:hover{border-color:var(--ink)}.btn-base small{color:var(--ink3);font-size:.76rem}
+.lt-tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lt-x{border:none;background:none;font-size:1.4rem;cursor:pointer;color:var(--ink2)}
+.lt-puces{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px;scrollbar-width:thin}
+.lt-puces .puce{flex:none;border:1px solid var(--line2);background:#fff;border-radius:100px;padding:6px 11px;font:600 .76rem/1 'Instrument Sans',sans-serif;cursor:pointer;color:var(--ink2)}
+.lt-puces .puce[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lt-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;margin-top:6px}
+.lt-tuile{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+.lt-tuile svg{width:100%;height:auto;aspect-ratio:1}.lt-tuile small{font:600 .64rem/1 'JetBrains Mono',monospace;color:var(--ink3)}
+.lt-tuile[aria-pressed=true]{border:2px solid var(--ink);box-shadow:0 6px 16px -8px rgba(18,21,26,.4)}
+.lt-fichier{margin-top:12px;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.lt-apercu{flex:0 0 46%;display:flex;justify-content:center}.lt-apercu svg{max-width:100%;max-height:96px;height:auto}.lt-fichier small{color:var(--ink3);font-size:.76rem;line-height:1.35}
+.lien-x{margin-top:6px;border:none;background:none;color:#C2185B;font:600 .8rem 'Instrument Sans',sans-serif;cursor:pointer;padding:4px 0}
+.vg svg,.rappel-ic svg{width:100%;height:100%}
+.hero-logo{margin:-6px 0 18px;font-size:.92rem;color:var(--ink2)}.hero-logo b{color:var(--ink)}
+.outils-tete{display:flex;align-items:center;gap:8px;margin-inline-start:18px}
+@media(max-width:860px){.outils-tete{margin-inline-start:auto}.top .wrap .btn.petit{margin-left:0;margin-inline-start:8px}}
+@media(max-width:600px){.top .btn.petit{display:none}}
+.studio-barre{display:none}
+@media(max-width:760px){
+  .studio-barre{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(247,245,239,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .studio-barre button{min-height:50px;border:1px solid var(--line2);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-weight:600;font-size:.86rem;cursor:pointer;transition:transform .14s cubic-bezier(.23,1,.32,1)}
+  .studio-barre button:active{transform:scale(.96)}
+  .studio-barre .fort{background:var(--ink);color:#fff;border-color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  .studio-barre .fort small{font-size:.72rem;font-weight:500;opacity:.8}
+  .studio .atelier{padding-bottom:90px}
+  .studio{scroll-padding-bottom:96px;scroll-padding-top:70px}
+}
+.langue{text-decoration:none}
+.produits .tous-produits{border-style:dashed!important;background:transparent!important}
+
+.tuile .coeur{position:absolute;top:10px;right:10px;z-index:3;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.92);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.tuile .coeur svg{width:17px;height:17px;fill:none;stroke:var(--ink2);stroke-width:1.8}
+.tuile .coeur.on svg{fill:#EC008C;stroke:#EC008C}
+.tuile .coeur:active{transform:scale(.9)}
+.tuile:has(.coeur) .num{right:52px}
+#styles .btn-favoris{display:inline-flex;align-items:center;gap:6px}
+#styles .btn-favoris svg{width:15px;height:15px;fill:#EC008C;stroke:#EC008C;stroke-width:1.8}
+.vide-favoris{grid-column:1/-1;padding:34px 20px;text-align:center;color:var(--ink2);border:1px dashed var(--line);border-radius:18px}
+.coeur-studio{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 14px;font:inherit;font-size:.86rem;cursor:pointer;color:var(--ink)}
+.coeur-studio svg{width:16px;height:16px;fill:none;stroke:var(--ink2);stroke-width:1.8}
+.coeur-studio.on svg{fill:#EC008C;stroke:#EC008C}
+@media (max-width:640px){.coeur-studio span{display:none}.coeur-studio{padding:8px}}
+.tuile .ap.cartes.vertical{flex-direction:row;align-items:center;gap:10px}
+.tuile .ap.cartes.vertical svg{width:44%;height:auto}
+#sens .btn-sens{display:inline-flex;align-items:center;gap:8px}
+#sens .btn-sens i{display:inline-block;border:1.6px solid currentColor;border-radius:2px}
+#sens .btn-sens.h i{width:17px;height:11px}
+#sens .btn-sens.v i{width:11px;height:17px}
+#sens .btn-sens small{opacity:.6;font-size:.78em}
+.faces button{display:inline-flex;align-items:center;gap:8px}
+.faces button i{display:inline-block;border:1.6px solid currentColor;border-radius:2px}
+.faces .sens-h i{width:16px;height:10px}.faces .sens-v i{width:10px;height:16px}
+.fiche-produit{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0 4px}
+.fiche-produit .fp-tete b{font-size:1.05rem}.fiche-produit .fp-tete p{margin:4px 0 12px;color:var(--ink2)}
+.fiche-produit dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0;font-size:.93rem}
+.fiche-produit dt{color:var(--ink3)}.fiche-produit dd{margin:0;color:var(--ink);unicode-bidi:plaintext}
+.fiche-produit .fp-pied{margin:12px 0 0;font-size:.82rem;color:var(--ink3)}
+.fiche-produit.compact{margin:12px 0 0;padding:14px 16px;border-radius:14px}
+@media(max-width:560px){.fiche-produit dl{grid-template-columns:1fr;gap:0}.fiche-produit dd{margin:0 0 8px}}
+.choix-designs{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;max-height:min(62vh,560px);overflow-y:auto;padding:2px}
+.choix-designs button{border:1px solid var(--line2);background:#F3F1EB;border-radius:12px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;font-size:12px;color:var(--ink);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.choix-designs button:active{transform:scale(.97)}
+.choix-designs .mini{height:66px;width:100%;display:grid;place-items:center}
+.choix-designs .mini svg{max-height:64px;max-width:100%;width:auto;height:auto;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.14)}
+.choix-designs .nm{line-height:1.25;text-align:center}
+.choix-designs button[aria-pressed=true]{border-color:var(--teal);background:var(--teal-bg);box-shadow:inset 0 0 0 1px var(--teal)}
+.fiche-studio{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 12px}
+.fiche-studio>summary{cursor:pointer;list-style:none;padding:12px 16px;display:flex;flex-direction:column;gap:2px;font-size:.9rem}
+.fiche-studio>summary::-webkit-details-marker{display:none}
+.fiche-studio>summary span{color:var(--ink2);font-size:.85rem}
+.fiche-studio>summary b::after{content:' · détail';font-weight:400;color:var(--teal);font-size:.8rem}
+.fiche-studio[open]>summary b::after{content:''}.fiche-studio[open]>summary span{display:none}
+.fiche-studio .fiche-produit{border:0;margin:0;padding:0 16px 14px;border-radius:0}
+
+/* ---- Galerie : métier d'abord, produits du métier, outils du modèle (29/11/2026) ---- */
+.defile{position:relative;margin:0 -4px}
+.puces-metiers,.puces-produits{display:flex;flex-wrap:wrap;gap:8px;padding:4px}
+.puces-metiers button{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line2);background:transparent;border-radius:100px;padding:6px 15px 6px 6px;font:inherit;font-size:.9rem;font-weight:500;color:var(--ink);cursor:pointer;transition:border-color 160ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.puces-metiers button .pic{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:13px}
+.puces-metiers button .pic svg{width:16px;height:16px}
+.puces-metiers button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.puce-produit{display:inline-flex;align-items:center;gap:10px;min-width:0;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:8px 14px 8px 8px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;transition:border-color 160ms ease,transform 160ms cubic-bezier(.23,1,.32,1)}
+.puce-produit svg{flex:none;width:34px;height:34px;background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:2px}
+.puce-produit span{display:flex;flex-direction:column;min-width:0}
+.puce-produit b{font-weight:600;font-size:.9rem;line-height:1.2;white-space:nowrap}
+.puce-produit small{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;color:var(--ink3);margin-top:2px;text-transform:uppercase;white-space:nowrap}
+.puce-produit[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--teal)}
+.puce-produit.tous-produits{border-style:dashed;background:transparent;padding-left:14px}
+.puce-produit.tous-produits[aria-pressed=true]{box-shadow:none;border-color:var(--ink2)}
+.puces-metiers button:active,.puce-produit:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.puces-metiers button:hover,.puce-produit:hover{border-color:var(--ink2)}}
+.fiche-galerie{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:16px 0 0}
+.fiche-galerie>summary{list-style:none;cursor:pointer;padding:14px 18px;display:grid;gap:3px}
+.fiche-galerie>summary::-webkit-details-marker{display:none}
+.fiche-galerie .fg-nom{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.fiche-galerie .fg-nom b{font-size:1rem}.fiche-galerie .fg-nom span{color:var(--ink2);font-size:.92rem}
+.fiche-galerie .fg-resume{color:var(--ink3);font-size:.86rem}
+.fiche-galerie .fg-plus{color:var(--teal-dk);font-size:.82rem;font-weight:600}
+.fiche-galerie[open] .fg-resume,.fiche-galerie[open] .fg-plus{display:none}
+.fiche-galerie .fiche-produit{border:0;margin:0;padding:0 18px 16px;background:transparent}
+.outils-galerie{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.deroulant{position:relative}
+.deroulant>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line2);border-radius:100px;padding:8px 14px;cursor:pointer;font-size:.9rem;background:var(--card);user-select:none}
+.deroulant>summary::-webkit-details-marker{display:none}
+.deroulant>summary small{color:var(--ink3);font-size:.8rem}
+.deroulant>summary::after{content:'';width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform 160ms cubic-bezier(.23,1,.32,1)}
+.deroulant[open]>summary{border-color:var(--ink)}
+.deroulant[open]>summary::after{transform:translateY(1px) rotate(-135deg)}
+.deroulant .liste{position:absolute;z-index:15;top:calc(100% + 6px);inset-inline-start:0;min-width:240px;max-height:min(60vh,420px);overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 18px 40px -20px rgba(18,21,26,.45);transform-origin:top left}
+@starting-style{.deroulant[open] .liste{opacity:0;transform:scale(.97) translateY(-4px)}}
+.deroulant .liste{transition:opacity 180ms cubic-bezier(.23,1,.32,1),transform 180ms cubic-bezier(.23,1,.32,1)}
+.deroulant .liste button{display:flex;width:100%;justify-content:space-between;align-items:center;gap:14px;border:0;background:transparent;border-radius:9px;padding:10px 12px;font:inherit;font-size:.92rem;color:var(--ink);cursor:pointer;text-align:left}
+.deroulant .liste button small{font-family:var(--mono);font-size:.72rem;color:var(--ink3)}
+.deroulant .liste button[aria-pressed=true]{background:var(--ink);color:var(--paper)}.deroulant .liste button[aria-pressed=true] small{color:var(--paper)}
+@media (hover:hover) and (pointer:fine){.deroulant .liste button:hover{background:var(--paper)}.deroulant .liste button[aria-pressed=true]:hover{background:var(--ink)}}
+.btn-favoris{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line2);border-radius:100px;padding:8px 14px;font:inherit;font-size:.9rem;background:var(--card);color:var(--ink);cursor:pointer}
+.btn-favoris svg{width:15px;height:15px;fill:none;stroke:#EC008C;stroke-width:1.8}
+.btn-favoris[aria-pressed=true]{border-color:#EC008C;background:#FDE9F3}.btn-favoris[aria-pressed=true] svg{fill:#EC008C}
+.seg #sens{display:inline-flex;border:1.5px solid var(--line2);border-radius:100px;padding:3px;background:var(--card)}
+.seg #sens button{display:inline-flex;align-items:center;gap:7px;border:0;background:transparent;border-radius:100px;padding:6px 12px;font:inherit;font-size:.88rem;color:var(--ink2);cursor:pointer}
+.seg #sens button i{display:inline-block;border:1.6px solid currentColor;border-radius:2px}
+.seg #sens .h i{width:15px;height:10px}.seg #sens .v i{width:10px;height:15px}
+.seg #sens button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+@media(max-width:700px){
+  .defile{margin:0 -18px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+  .defile::-webkit-scrollbar{display:none}
+  .puces-metiers,.puces-produits{flex-wrap:nowrap;width:max-content;padding:4px 18px}
+  .puces-metiers button{padding:5px 13px 5px 5px;font-size:.86rem}
+  .puce-produit{padding:7px 12px 7px 7px}.puce-produit svg{width:30px;height:30px}
+  .catalogue .etape-titre{margin:26px 0 10px;padding-top:16px}
+  .trio-info{display:none}
+  .outils-galerie{gap:6px}
+  .deroulant>summary,.btn-favoris{padding:7px 12px;font-size:.86rem}
+  .deroulant .liste{position:fixed;left:12px;right:12px;top:auto;bottom:12px;min-width:0;max-height:60vh;border-radius:18px;padding:8px;transform-origin:bottom center;box-shadow:0 0 0 100vmax rgba(18,21,26,.38);z-index:40}
+  .deroulant .liste button{padding:13px 14px;font-size:.95rem}
+}
+</style>
+<link href="https://techniccompo.tn/conception/" hreflang="fr" rel="alternate"/><link href="https://techniccompo.tn/ar/conception/" hreflang="ar" rel="alternate"/><link href="https://techniccompo.tn/conception/" hreflang="x-default" rel="alternate"/>
+<link href="/commun/site.css?v=21" rel="stylesheet"/>
+<link href="/commun/rtl.css?v=22" rel="stylesheet"/><link rel="stylesheet" href="/commun/charte-energetique.css?v=29">
+<link rel="stylesheet" href="/commun/atelier-v9.css?v=29">
+<link rel="stylesheet" href="/commun/edition.css?v=21">
+<link rel="stylesheet" href="/commun/collection-v15.css?v=21">
+<link rel="stylesheet" href="/commun/produit-studio.css?v=21">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21e">
+<link rel="stylesheet" href="/commun/panier.css?v=29">
+<link rel="canonical" href="https://techniccompo.tn/ar/conception/">
+<link rel="alternate" hreflang="fr" href="https://techniccompo.tn/conception/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/conception/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/conception/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technic Compo">
+<meta property="og:locale" content="ar_TN">
+<meta property="og:locale:alternate" content="fr_TN">
+<meta property="og:title" content="استوديو التصميم: صمّم مطبوعاتك على الإنترنت | تكنيك كومبو">
+<meta property="og:description" content="صمّم مجاناً بطاقة الزيارة ورأس الرسالة والمنشور والوصفة الطبية على الإنترنت: آلاف النماذج حسب المهنة، بالعربية والفرنسية، والسعر يظهر حالاً.">
+<meta property="og:url" content="https://techniccompo.tn/ar/conception/">
+<meta property="og:image" content="https://techniccompo.tn/images/partage/conception-ar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="استوديو التصميم: صمّم مطبوعاتك على الإنترنت | تكنيك كومبو">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="استوديو التصميم: صمّم مطبوعاتك على الإنترنت | تكنيك كومبو">
+<meta name="twitter:description" content="صمّم مجاناً بطاقة الزيارة ورأس الرسالة والمنشور والوصفة الطبية على الإنترنت: آلاف النماذج حسب المهنة، بالعربية والفرنسية، والسعر يظهر حالاً.">
+<meta name="twitter:image" content="https://techniccompo.tn/images/partage/conception-ar.jpg">
+<meta name="theme-color" content="#12151A">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/images/icone/favicon-32.png"><link rel="apple-touch-icon" href="/images/icone/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "استوديو التصميم — صمّم مطبوعك على الخط | تكنيك كومبو", "url": "https://techniccompo.tn/ar/conception/", "inLanguage": "ar-TN", "isPartOf": {"@type": "WebSite", "name": "Technic Compo", "url": "https://techniccompo.tn/ar/"}, "publisher": {"@type": "Organization", "name": "Technic Compo SARL", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "telephone": "+21624678721"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://techniccompo.tn/ar/"}, {"@type": "ListItem", "position": 2, "name": "استوديو التصميم", "item": "https://techniccompo.tn/ar/conception/"}]}, "description": "استوديو التصميم لتكنيك كومبو: اختر نموذجاً، أضف شعارك مرة واحدة، وتجده على بطاقات الزيارة ورؤوس الرسائل والظروف والملفات والكنشات والمطبوعات الطبية. أو تحدث مع مصممنا."}</script>
+<link rel="stylesheet" href="/commun/atelier22.css?v=29">
+<link rel="stylesheet" href="/commun/carnets-v23.css?v=29">
+<link rel="stylesheet" href="/commun/v24/fonts.css">
+<link rel="stylesheet" href="/commun/v24/studio.css?v=29">
+<link rel="stylesheet" href="/commun/v25/encres.css?v=29">
+<link rel="stylesheet" href="/commun/v26/studio.css?v=29">
+<link rel="stylesheet" href="/commun/v28/collection.css?v=29"><script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": ["LocalBusiness", "Organization"], "@id": "https://techniccompo.tn/#entreprise", "name": "Technic Compo", "alternateName": ["Technic Compo SARL", "تكنيك كومبو", "Imprimerie Technic Compo"], "description": "مطبعة أوفست في باب الجديد، تونس: بطاقات زيارة، رؤوس رسائل، مطبوعات طبية، دفاتر بنسخ، مناشير ومطبوعات مكتبية تُصمَّم على الإنترنت.", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "image": "https://techniccompo.tn/images/tc-18-og-share.jpg", "telephone": "+216 24 678 721", "email": "hello@techniccompo.tn", "priceRange": "DT", "currenciesAccepted": "TND", "taxID": "1968566V/A/M/000", "address": {"@type": "PostalAddress", "streetAddress": "Coin Sidi Abdeljalil et Bkira, Bab Jedid", "addressLocality": "Tunis", "postalCode": "1008", "addressRegion": "Tunis", "addressCountry": "TN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:30"}], "contactPoint": [{"@type": "ContactPoint", "telephone": "+216 24 678 721", "contactType": "customer service", "availableLanguage": ["fr", "ar"]}, {"@type": "ContactPoint", "telephone": "+216 21 730 367", "contactType": "sales", "availableLanguage": ["fr", "ar"]}], "areaServed": {"@type": "Country", "name": "Tunisie"}, "knowsLanguage": ["fr", "ar"]}, {"@type": "WebSite", "@id": "https://techniccompo.tn/#site", "url": "https://techniccompo.tn/", "name": "Technic Compo", "inLanguage": ["fr-TN", "ar-TN"], "publisher": {"@id": "https://techniccompo.tn/#entreprise"}}]}</script>
+</head>
+<body data-section="conception" data-visite="conception"><a class="tc-skip" href="#contenu-principal">الانتقال إلى المحتوى</a><script defer src="/commun/ar-dico.js?v=21d"></script><script defer src="/commun/i18n.js?v=21"></script>
+<div aria-hidden="true" class="cmyk"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
+<header class="top">
+<div class="wrap">
+<a class="logo" href="/ar/"><span class="badge">TC</span><span>Technic <em>Compo</em></span></a>
+<nav aria-label="صفحات الموقع" class="liens"><a href="/ar/metier/">المهن</a><a href="/ar/conception/" aria-current="page">استوديو التصميم</a><a href="/ar/mini-site/">موقع مصغّر</a><a href="/ar/medical/">الطبي</a><a href="/ar/tarifs/">الأسعار</a><a href="/ar/#contact">اتصل بنا</a></nav>
+<span class="outils-tete"><button aria-label="ابحث عن مهنتك" class="btn-loupe" data-aide="اعثر على مطبوعات مهنتك (زر /)" data-ouvrir-recherche="" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><circle cx="10.5" cy="10.5" fill="none" r="6.5" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path></svg></button><a class="langue" data-aide="Version française — النسخة الفرنسية" data-langue="" href="/conception/" lang="fr">Français</a></span>
+<a class="btn btn-ligne petit" href="/ar/#envoyer-demande">اطلب عرض سعر</a><a class="btn btn-ink petit" data-aide="مصممنا يصمّم أو يعيد تصميم شعارك ومطبوعاتك، مع اقتراح وسعر بالبريد الإلكتروني" href="#designer">تحدث مع المصمم</a>
+</div>
+</header>
+<main tabindex="-1" id="contenu-principal">
+<section class="hero">
+<div aria-hidden="true" class="halftone"></div>
+<div class="wrap hero-in">
+<div>
+<p class="tc-label"><span class="tc-inks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>استوديو التصميم</p>
+ <h1>صمّم <span>مطبوعتك.</span></h1>
+ <p class="hero-sub">اختر المنتج والنموذج، أضف نصّك وشعارك ثم راجع النتيجة والسعر.</p>
+ <div class="hero-cta"><a class="btn btn-ink" href="#catalogue">اختر نموذجاً ←</a><a class="btn btn-line" href="#designer">لديّ ملف جاهز</a></div>
+ <button type="button" class="tc26-launch" data-tc26 aria-haspopup="dialog"><span class="tc26-icon" aria-hidden="true"></span>شاهد مجموعتي المتناسقة</button>
+ <p class="tc-facts" id="tc-facts">نماذج بالعربية والفرنسية</p>
+ </div>
+ <div aria-hidden="true" class="vitrine" id="vitrine"></div>
+</div>
+</section>
+<div class="wrap catalogue" id="catalogue"><ol class="tc-steps" aria-label="مراحل التصميم"><li><b>1</b><span>المنتج</span></li><li><b>2</b><span>النموذج</span></li><li><b>3</b><span>التخصيص</span></li><li><b>4</b><span>الطباعة</span></li><li><b>5</b><span>السلة</span></li></ol>
+<div class="rappel" hidden="" id="rappel"></div>
+<div class="etape-titre"><span>01</span><h2>مهنتك</h2><p>المنتجات والنماذج والنصوص المثال تتأقلم مع نشاطك.</p></div>
+<div class="defile defile-choix" data-aide="مهنتك: النماذج والأمثلة تتكيف معها" data-aide-etape="2"><div class="puces-metiers" id="metiers"></div></div>
+    <button type="button" class="selecteur" id="selMetier" aria-haspopup="dialog"></button>
+<div class="etape-titre"><span>02</span><h2>المنتج</h2><p id="produitsInfo"></p></div>
+<div class="defile defile-choix"><div class="puces-produits" data-aide="اختر المنتوج: بطاقة، رأس رسالة، وصفة…" data-aide-etape="1" id="produits"></div></div>
+    <button type="button" class="selecteur" id="selProduit" aria-haspopup="dialog"></button>
+<div class="atelier-studio-details"><div aria-live="polite" id="ficheProduit"></div><aside id="atelierProduit" class="atelier-studio-preview" hidden></aside></div>
+<p class="trio-info" id="trioInfo">كل نموذج مرقم موجود في <b>بطاقة زيارة</b>، <b>رأس رسالة</b>، <b>ظرف</b>، <b>ملف بلسان</b>، <b>كنش</b>، وللأطباء <b>وصفة طبية</b>، <b>شهادة طبية</b> و<b>ملف مريض</b>: نفس التصميم، نفس الألوان.</p>
+<div class="etape-titre"><span>03</span><h2>النموذج</h2><p>اضغط على نموذج لتخصيصه. الدوائر الملونة تغيّر اللون.</p></div>
+<label class="tc-search"><span>ابحث عن نموذج</span><input id="tcSearch" type="search" placeholder="الاسم أو الرقم"></label><p id="tcCount" role="status"></p><div id="tcCompare" hidden></div>
+<div class="outils-galerie" id="outilsGalerie">
+<details class="deroulant" id="blocStyles"><summary><small>الأسلوب</small><b id="styleChoisi">الكل</b></summary><div class="liste" id="styles"></div></details>
+<button class="btn-favoris" data-aide="النماذج التي وضعتَ عليها قلبًا" id="favBtn" type="button"></button>
+<details class="deroulant" hidden="" id="blocDocs"><summary><small>الوثيقة</small><b id="docChoisi">فاتورة</b></summary><div class="liste" id="docs"></div></details>
+<div class="seg" hidden="" id="blocSens"><div aria-label="اتجاه البطاقة" id="sens" role="group"></div></div>
+</div>
+<div class="vitrine-ex" hidden="" id="vitrineEx"></div>
+    <aside id="atelierStyle" class="atelier-style-scene" hidden></aside>
+<div class="grille" data-aide="اضغط على نموذج لتفتحه وتخصصه" data-aide-etape="3" id="grille"></div><div id="tc-services"></div>
+<div style="text-align:center;margin:28px 0 0"><button class="btn btn-line" hidden="" id="plus" type="button"></button></div>
+<section class="designer" id="designer">
+<div class="des-txt">
+<p class="eyebrow clair"><span class="reg"><u></u></span>مصممنا</p>
+<h2>تحدث مع مصممنا.<br/><span class="t">نساعدك في التصميم.</span></h2>
+<p>شعار تحب تعاود تعمله، نموذج تحب تكيّفه، مطبوع تحب تنسخه من صورة: صِف حاجتك. يرد عليك بالبريد الإلكتروني باقتراح وسعره.</p>
+<ul class="puces"><li>تصميم على المقاس</li><li>نقبل صورة المطبوع القديم</li><li>نسخة إثبات قبل الطباعة</li></ul>
+</div>
+<form id="formDesigner" novalidate="">
+<div class="champs">
+<label class="champ"><span>الاسم *</span><input autocomplete="name" name="nom"/></label>
+<label class="champ"><span>البريد الإلكتروني *</span><input autocomplete="email" name="email" type="email"/></label>
+<label class="champ large"><span>الهاتف (اختياري)</span><input autocomplete="tel" name="telephone" type="tel"/></label>
+<label class="champ large"><span>المنتوج</span><select name="produit"><option value="Cartes de visite">بطاقات زيارة</option><option value="En-têtes de lettre">رؤوس رسائل</option><option value="Enveloppes">ظروف</option><option value="Chemises à rabat">ملفات بلسان</option><option value="Blocs-notes">كنشات</option><option value="Ordonnances">وصفات طبية</option><option value="Certificats médicaux">شهائد طبية</option><option value="Fiches patients">ملفات المرضى</option><option value="Carnets autocopiants">دفاتر بنسخ</option><option value="Flyers, dépliants">معلقات صغيرة، مطويات</option><option value="Logo">شعار</option><option value="Autre">أخرى</option></select></label>
+<label class="champ large"><span>حاجتك</span><textarea name="message" placeholder="Ex. : refaire mon logo et l’appliquer sur cartes et en-têtes, couleur bleu nuit" rows="3"></textarea></label>
+<label class="champ large"><span>شعار أو صورة (اختياري)</span><input accept="image/*,application/pdf" multiple="" name="fichiers[]" type="file"/></label>
+</div>
+<input autocomplete="off" class="cache" name="bot-field" tabindex="-1"/>
+<button class="btn btn-ink plein" type="submit">أرسل إلى المصمم <span class="ar">←</span></button>
+<p class="erreur" role="alert"></p>
+</form>
+</section>
+</div>
+</main>
+<footer class="pied">
+<div class="wrap pied-in">
+<div><a class="logo clair" href="/ar/"><span class="badge">TC</span><span>Technic <em>Compo</em></span></a><p>مطبعة أوفست · باب الجديد، تونس</p></div>
+<div><b>اتصل بنا</b><a href="mailto:hello@techniccompo.tn">hello@techniccompo.tn</a><span>زاوية سيدي عبد الجليل وبقيرة، باب الجديد، تونس 1008</span></div>
+<div><b>الصفحات</b><a href="/ar/">الرئيسية</a><a href="/ar/conception/">استوديو التصميم</a><a href="/ar/produits/">مطبوعاتنا</a><a href="/ar/mini-site/">موقع مصغّر</a><a href="/ar/medical/">المطبوعات الطبية</a><a href="/ar/tarifs/">الأسعار</a></div>
+</div>
+<div class="wrap pied-bas">الأسعار دون الأداءات · FODEC 1 % والأداء على القيمة المضافة 19 % إضافية · نسخة إثبات قبل الطباعة</div>
+<div aria-hidden="true" class="cmyk"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
+</footer>
+<div aria-labelledby="studioTitre" aria-modal="true" class="studio" data-aide-groupe="studio" id="studio" role="dialog">
+<div class="barre-h"><div class="wrap"><button id="fermerStudio" type="button">→ النماذج</button><b id="studioTitre"></b><span class="sp"></span><button class="coeur-studio" id="studioCoeur" type="button"></button></div></div>
+<div class="wrap atelier"><ol class="tc-steps" aria-label="مراحل التصميم"><li><b>1</b><span>المنتج</span></li><li><b>2</b><span>النموذج</span></li><li><b>3</b><span>التخصيص</span></li><li><b>4</b><span>الطباعة</span></li><li><b>5</b><span>السلة</span></li></ol>
+<div class="scene-col"><div id="tc-tools"></div><div class="scene" data-aide="المعاينة تتغير وأنت تكتب. اضغط عليها لإضافة شعارك" data-aide-etape="1" id="scene"></div><div class="faces" id="faces"></div><p class="note" id="astuceLogo" style="text-align:center">اضغط على المعاينة لإضافة شعارك</p><div class="trio" id="trio"></div><div aria-label="تصاميم أخرى" class="autres" id="autres"></div></div>
+<div class="panneau" id="panneau"></div>
+</div>
+</div>
+<script defer src="/commun/selection.js?v=19"></script>
+<script defer src="/commun/bureaux.js?v=produit20"></script>
+<script defer src="/commun/atelier-v9.js?v=produit23"></script>
+<script defer src="/commun/logos-ia.js?v=21"></script>
+<script defer src="/commun/studio-fa6878d9f1fc.js"></script>
+<script defer src="/commun/flyers-photo.js?v=28"></script>
+<script defer src="/commun/v28/collections.js?v=28"></script>
+<script defer src="/commun/carnets-v23.js"></script>
+<script defer src="/commun/v24/studio.js?v=28"></script>
+<script defer src="/commun/v25/encres.js"></script>
+<script defer src="/commun/v26/zoom.js"></script>
+<script defer src="/commun/v26/studio.js"></script>
+<script defer src="/commun/promo.js?v=29"></script>
+<script defer src="/commun/editeur22-ar.js?v=29"></script>
+
+<script defer="" src="/commun/pictos.js?v=21"></script>
+<script defer="" src="/commun/metiers.js?v=21"></script>
+<script defer="" src="/commun/site.js?v=21d"></script>
+<script defer src="/commun/atelier22.js?v=22a"></script>
+</body>
+</html>

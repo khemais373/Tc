@@ -1,0 +1,104 @@
+/* 12 déc. 2026 — Design studio : barre des imprimés assortis, textes propres à un produit, panier */
+
+/* Bouton panier (en-tête du site et barre du studio) */
+.btn-panier{position:relative;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px 0 10px;border:1px solid var(--line2,#D2CDBF);border-radius:100px;background:#fff;color:var(--ink,#12151A);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.btn-panier svg{width:20px;height:20px;flex:none}
+.btn-panier .bp-n{min-width:19px;height:19px;padding:0 5px;border-radius:100px;background:var(--teal,#0D6E6E);color:#fff;font-size:11.5px;line-height:19px;text-align:center}
+.btn-panier:hover{border-color:var(--teal,#0D6E6E)}
+.btn-panier:focus-visible{outline:2px solid var(--teal,#0D6E6E);outline-offset:2px}
+.studio .barre-h .btn-panier{height:34px;margin-inline-end:8px}
+@media(max-width:640px){.btn-panier .bp-txt{display:none}.btn-panier{padding:0 9px}}
+
+/* Barre « Vos imprimés assortis », en tête du panneau du studio */
+.barre-produits{margin:0 0 14px;padding:12px;border:1px solid var(--line2,#D2CDBF);border-radius:14px;background:#fff}
+.barre-produits .bp-titre{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 9px}
+.barre-produits .bp-titre b{font-size:14px}
+.barre-produits .bp-titre small{color:#5C6169;font-size:12px}
+.bp-liste{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.bp-produit{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;padding:8px 4px 7px;border:1.5px solid var(--line2,#D2CDBF);border-radius:12px;background:#FAF8F4;font:inherit;font-size:11.5px;font-weight:600;line-height:1.2;color:var(--ink,#12151A);cursor:pointer;text-align:center}
+.bp-produit .bp-ico svg{width:34px;height:34px;display:block}
+.bp-produit:hover{border-color:var(--teal,#0D6E6E)}
+.bp-produit[aria-current="true"]{border-color:var(--teal,#0D6E6E);background:#E7F1F0;box-shadow:inset 0 0 0 1px var(--teal,#0D6E6E);cursor:default}
+.bp-produit .bp-ok{position:absolute;top:4px;inset-inline-end:5px;width:17px;height:17px;border-radius:50%;background:var(--teal,#0D6E6E);color:#fff;font-style:normal;font-size:11px;line-height:17px}
+.bp-produit:focus-visible{outline:2px solid var(--teal,#0D6E6E);outline-offset:2px}
+
+/* « Sur ce produit seulement » : masquer ou changer une ligne */
+details.propres{margin:12px 0 4px;border:1px dashed var(--line2,#D2CDBF);border-radius:12px;background:#FCFBF8}
+details.propres>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:11px 13px;cursor:pointer;list-style:none}
+details.propres>summary::-webkit-details-marker{display:none}
+details.propres>summary::before{content:'+';font-weight:800;color:var(--teal,#0D6E6E)}
+details.propres[open]>summary::before{content:'−'}
+details.propres>summary small{color:#5C6169}
+.propres-corps{padding:0 13px 12px}
+.propre-ligne{display:grid;grid-template-columns:minmax(90px,130px) auto 1fr;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #EEE9DF}
+.propre-ligne .propre-nom{font-size:13px;font-weight:600}
+.propre-ligne input{min-width:0;height:36px;padding:0 10px;border:1px solid var(--line2,#D2CDBF);border-radius:8px;font:inherit;font-size:13px;background:#fff}
+.propre-ligne.masque .propre-nom{text-decoration:line-through;color:#8A8F97}
+.propre-ligne.masque input{background:#F3F1EC}
+.propre-oeil{height:30px;padding:0 11px;border-radius:100px;border:1px solid var(--teal,#0D6E6E);background:#E7F1F0;color:var(--teal,#0D6E6E);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.propre-oeil[aria-pressed="false"]{background:#fff;border-color:#B8B2A6;color:#6B7079}
+@media(max-width:520px){.propre-ligne{grid-template-columns:1fr auto}.propre-ligne input{grid-column:1/-1}}
+
+/* Bouton « Ajouter au panier » dans l'étape Quantité */
+.ajout-panier{margin-top:14px;display:grid;gap:6px}
+.ajout-panier .btn-panier-ajout{width:100%;justify-content:center}
+.ajout-panier small{color:#5C6169;font-size:12px}
+.pa-msg{margin:0;font-size:13px;font-weight:600;color:var(--teal,#0D6E6E)}
+.pa-msg .lien,.pa-actions .lien{font:inherit;font-weight:700;color:var(--teal,#0D6E6E);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
+.extra-btn.fort{background:var(--teal,#0D6E6E);border-color:var(--teal,#0D6E6E);color:#fff}
+
+/* Fenêtre du panier */
+.feuille-panier{width:min(640px,100vw)}
+.pa-article{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #EEE9DF}
+.pa-mini{display:grid;place-items:center;width:96px;height:96px;background:#F3F1EC;border-radius:10px;overflow:hidden}
+.pa-mini svg{max-width:88px;max-height:88px;width:auto;height:auto;box-shadow:0 2px 6px rgba(0,0,0,.18);background:#fff}
+.pa-info{display:grid;gap:5px;min-width:0}
+.pa-info>b{font-size:14px;line-height:1.3}
+.pa-info>small{color:#5C6169;font-size:12px;line-height:1.35}
+.pa-info .pa-propre{color:var(--teal,#0D6E6E);font-weight:600}
+.pa-ligne{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pa-ligne select{height:36px;flex:1 1 170px;min-width:0;max-width:100%;border:1px solid var(--line2,#D2CDBF);border-radius:8px;padding:0 8px;font:inherit;font-size:13px;background:#fff}
+.pa-prix{font-size:15px}
+.pa-actions{display:flex;gap:8px}
+.pa-retirer{color:#9B2C2C}
+.pa-total{margin-top:12px}
+.pa-vide{font-weight:700;font-size:15px}
+.pa-recap{font-weight:700;margin:0 0 10px}
+.pa-form .champs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pa-form .champ{display:grid;gap:4px;font-size:13px;font-weight:600}
+.pa-form .champ.large{grid-column:1/-1}
+.pa-form input,.pa-form textarea{border:1px solid var(--line2,#D2CDBF);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px;background:#fff}
+.pa-form .erreur{color:#9B2C2C;font-weight:600;min-height:1em}
+.pa-form .cache{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:520px){.pa-form .champs{grid-template-columns:1fr}}
+.pa-fin{display:grid;gap:10px;padding:10px 0}
+.pa-fin b{font-size:17px}
+.pa-pied,.fe-pied .pa-pied{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.bp-produit,.btn-panier{transition:none}}
+
+/* 13 déc. 2026 — Flyers avec photo : étape « Photo » du studio */
+.fp-panneau{display:grid;gap:8px}
+.fp-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:7px}
+.fp-toutes{max-height:300px;overflow:auto;padding:2px}
+.fp-vign{position:relative;aspect-ratio:2/3;padding:0!important;min-height:0!important;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#EEE;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.fp-vign img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fp-vign:hover{border-color:#B8B2A6}
+.fp-vign[aria-pressed="true"]{border-color:var(--teal,#0D6E6E);box-shadow:0 0 0 2px var(--teal,#0D6E6E)}
+.fp-vign:focus-visible{outline:2px solid var(--teal,#0D6E6E);outline-offset:2px}
+.fp-plus{justify-self:start;font:inherit;font-size:13px;font-weight:700;color:var(--teal,#0D6E6E);background:none;border:0;padding:2px 0;text-decoration:underline;cursor:pointer}
+.fp-perso{display:grid;gap:4px;margin-top:6px}
+.fp-perso small{color:#5C6169;font-size:12px}
+.fp-msg{margin:0;color:var(--teal,#0D6E6E);font-weight:600}
+.vedette.vedette-photo{background:var(--teal,#0D6E6E);color:#fff}
+/* Code promo (20 déc. 2026) */
+.pa-promo{margin:12px 0 4px;padding:12px 14px;border:1px dashed #9cc9bf;border-radius:12px;background:#f3faf8;display:grid;gap:6px}
+.pa-promo.ok{border-style:solid;border-color:#0D6E6E;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#123b34;font-size:14px}
+.pa-promo-champ{display:grid;gap:6px;font-size:13px;font-weight:600;color:#123b34}
+.pa-promo-ligne-saisie{display:flex;gap:8px}
+.pa-promo input{flex:1;min-width:0;height:42px;border:1px solid #c5d6d1;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;text-transform:uppercase;letter-spacing:.04em;background:#fff}
+.pa-promo input:focus{outline:2px solid #0D6E6E;outline-offset:1px}
+.pa-promo .extra-btn{white-space:nowrap}
+.pa-promo-msg{margin:0;font-size:13px;min-height:0}
+.pa-promo-msg.erreur{color:#b3261e}
+.pa-promo-ligne span:last-child{color:#8be3d2;font-weight:700}
+.tc-livraison-note{margin:8px 0 0;font-size:13px;color:#4d5b58}

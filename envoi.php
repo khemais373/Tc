@@ -43,7 +43,7 @@ const FORMULAIRES = [
 /* Champs techniques à ne pas recopier dans le mail */
 const IGNORES = ['form-name', 'destinataire', 'bot-field', 'bot-field-devis',
                  'bot-field-scandar', 'bot-field-sc', 'access_key', 'subject',
-                 'from_name', 'replyto', 'redirect'];
+                 'from_name', 'replyto', 'redirect', 'cle', 'planches'];
 
 function veut_json() {
   $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
@@ -65,7 +65,28 @@ function json_sortie($donnees, $code = 200) {
   echo json_encode($donnees, JSON_UNESCAPED_UNICODE);
   exit;
 }
-/* Numéro de devis du site, propre au site (WEB-AAAA-xxxx), compteur verrouillé hors du dossier public si possible */
+/* Numéro de devis du Design studio (20 déc. 2026) : WEB-AAAA-XXXXXXXXXXXXXXXX (16 hexa).
+   Calculé à partir de la clé de session envoyée par la page : un nouvel essai d'envoi garde le même numéro. */
+function numero_studio($cle) {
+  $cle = strtolower(trim((string)$cle));
+  $graine = preg_match('/^[0-9a-f]{32,96}$/', $cle) ? 'tc-num:' . $cle : bin2hex(random_bytes(16));
+  return 'WEB-' . date('Y') . '-' . strtoupper(substr(hash('sha256', $graine), 0, 16));
+}
+/* Code promo : vérifié ici contre la liste de /commun/promo.js (empreintes SHA-256), jamais cru sur parole */
+function verifier_promo($code, $remise) {
+  $code = strtoupper(preg_replace('/\s+/', '', (string)$code));
+  if ($code === '') return '';
+  $js = @file_get_contents(__DIR__ . '/commun/promo.js');
+  if ($js === false) return "CODE PROMO $code : liste introuvable sur le serveur, à vérifier à la main.";
+  $h = hash('sha256', 'tc-promo:' . $code);
+  if (!preg_match("/'" . $h . "'\s*:\s*\{pct:(\d+),\s*fin:'([0-9-]{10})'/", $js, $m))
+    return "⚠ CODE PROMO $code INCONNU — la remise ne doit PAS être accordée.";
+  if ($m[2] < date('Y-m-d')) return "⚠ CODE PROMO $code EXPIRÉ depuis le {$m[2]} — la remise ne doit pas être accordée.";
+  $annonce = (int)preg_replace('/\D/', '', (string)$remise);
+  if ($annonce && $annonce !== (int)$m[1]) return "⚠ CODE PROMO $code valable pour {$m[1]} %, mais la commande annonce $annonce % — vérifier le total.";
+  return "✔ Code promo $code vérifié : −{$m[1]} %, valable jusqu'au {$m[2]}.";
+}
+/* Ancien numéro séquentiel (WEB-AAAA-xxxx), gardé pour les formulaires qui n'envoient pas de clé */
 function numero_web() {
   $dossier = is_writable(dirname(__DIR__)) ? dirname(__DIR__) : __DIR__;
   $fichier = $dossier . '/.tc-compteur-devis-web.json';
@@ -124,7 +145,7 @@ $nom_form = $_POST['form-name'] ?? '';
 /* Design studio : réservation du numéro de devis */
 if ($nom_form === 'numero') {
   if (!empty($_POST['bot-field'])) json_sortie(['ok' => false], 400);
-  json_sortie(['ok' => true, 'numero' => numero_web()]);
+  json_sortie(['ok' => true, 'numero' => !empty($_POST['cle']) ? numero_studio($_POST['cle']) : numero_web()]);
 }
 if (!isset(FORMULAIRES[$nom_form])) reponse(false, 400);
 [$destinataire, $objet] = FORMULAIRES[$nom_form];
@@ -149,7 +170,8 @@ if ($nom_form === 'conception') {
     if (!mf_tunisien($_POST['mf'] ?? '')) $erreurs['mf'] = 'Format attendu : 1234567A/A/M/000.';
   }
   if ($erreurs) json_sortie(['ok' => false, 'erreurs' => $erreurs], 422);
-  if ($studio_commande && !preg_match('/^WEB-\d{4}-\d{4}$/', (string)($_POST['numero'] ?? ''))) $_POST['numero'] = numero_web();
+  if ($studio_commande && !preg_match('/^WEB-\d{4}-([0-9A-F]{16}|\d{4})$/', (string)($_POST['numero'] ?? '')))
+    $_POST['numero'] = !empty($_POST['cle']) ? numero_studio($_POST['cle']) : numero_web();
 }
 
 /* Corps du mail : tous les champs, dans l'ordre du formulaire */
@@ -166,6 +188,8 @@ foreach ($_POST as $cle => $valeur) {
 }
 $ref = propre($_POST['reference'] ?? $_POST['etablissement'] ?? $_POST['nom'] ?? $_POST['client'] ?? '');
 $sujet = $objet . ($studio_commande ? ' — ' . $_POST['numero'] : '') . ($ref !== '' ? ' — ' . mb_substr($ref, 0, 80) : '');
+$promo = verifier_promo($_POST['code_promo'] ?? '', $_POST['remise_promo'] ?? '');
+if ($promo !== '') array_unshift($lignes, $promo, '');
 $texte = $sujet . "\n" . str_repeat('-', 40) . "\n\n" . implode("\n", $lignes)
        . "\n\n--\nEnvoyé depuis techniccompo.tn le " . date('d/m/Y à H:i') . "\n";
 

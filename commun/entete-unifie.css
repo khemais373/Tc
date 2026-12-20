@@ -1,0 +1,23 @@
+/* En-tête unifié du site pour les pages qui avaient l'ancienne barre (tarifs, sociétés, Scandar, partenaires, merci) — 6 déc. 2026.
+   Toutes les règles sont limitées à .tete pour ne pas toucher au reste de ces pages. */
+.tete{--t-ink:#12151A;--t-ink2:#3D434D;--t-line:#E1DDD1;--t-teal:#0D6E6E;--t-teal-dk:#0A5656;
+  position:sticky;top:0;z-index:300;background:rgba(247,245,239,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--t-line);font-family:'Instrument Sans','IBM Plex Sans Arabic',system-ui,sans-serif;color:var(--t-ink)}
+[dir=rtl] .tete{font-family:'IBM Plex Sans Arabic','Instrument Sans',system-ui,sans-serif}
+.tete .page{max-width:1160px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:20px;height:66px;box-sizing:border-box}
+.tete .logo{display:flex;align-items:center;gap:10px;margin:0;padding:0;font:600 1.02rem 'Instrument Sans',system-ui,sans-serif;color:var(--t-ink);text-decoration:none;white-space:nowrap;direction:ltr;letter-spacing:0}
+.tete .logo .badge{display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;border-radius:10px;background:var(--t-ink);color:#fff;font:700 .78rem 'Unbounded',sans-serif;box-shadow:inset 0 -3px 0 var(--t-teal);letter-spacing:0}
+.tete .logo em{font-style:normal;color:var(--t-teal-dk)}
+.tete .menu{display:flex;gap:24px;margin:0;margin-inline-start:auto;padding:0;list-style:none;font-size:.9rem;font-weight:500;color:var(--t-ink2)}
+.tete .menu li{margin:0;padding:0}
+.tete .menu a{padding:6px 0;color:inherit;text-decoration:none}
+.tete .menu a[aria-current]{color:var(--t-ink);box-shadow:inset 0 -2px 0 var(--t-ink)}
+@media (hover:hover) and (pointer:fine){.tete .menu a:hover{color:var(--t-ink)}}
+.tete .outils{display:flex;align-items:center;gap:8px}
+.tete .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 16px;border-radius:100px;font-weight:600;font-size:.84rem;border:1.5px solid transparent;cursor:pointer;text-decoration:none;white-space:nowrap}
+.tete .btn-ink{background:var(--t-ink);color:#fff}
+.tete .langue{display:inline-grid;place-items:center;min-width:40px;height:38px;padding:0 10px;border:1px solid var(--t-line);border-radius:100px;background:#fff;color:var(--t-ink);font-weight:600;font-size:.86rem;text-decoration:none}
+.tete .btn-loupe{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--t-line);border-radius:100px;background:#fff;color:var(--t-ink);cursor:pointer;padding:0}
+.tete .btn-loupe svg{width:17px;height:17px}
+@media(max-width:900px){.tete .menu{display:none}.tete .outils .btn{display:none}.tete .outils{margin-inline-start:auto}}
+@media(max-width:420px){.tete .page{padding:0 14px;gap:10px}}

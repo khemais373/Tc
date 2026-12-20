@@ -1,0 +1,45 @@
+/* Vitrine interactive */
+html body[data-section=accueil] .hero .atelier-showcase .atelier-showcase-tabs{gap:4px!important}
+html body[data-section=accueil] .hero .atelier-showcase-tabs button{padding-inline:clamp(7px,.65vw,12px)!important;font-size:.87rem!important;flex:1 0 auto!important}
+html body[data-section=accueil] .hero .atelier-showcase-tabs button[aria-pressed=true]{background:#f5fbfb!important;color:#0f5454!important;box-shadow:0 3px 10px #03103344!important}
+html body[data-section=accueil] #contenu-principal .hero[data-metier]{background:radial-gradient(ellipse at 82% 90%,var(--wash,#0d6b6b),transparent 58%),linear-gradient(116deg,#050f27 2%,#0a1a3d 68%,#102559)!important}
+.hero[data-metier="1"]{--wash:#13636a}.hero[data-metier="2"]{--wash:#97412e}.hero[data-metier="3"]{--wash:#594733}.hero[data-metier="4"]{--wash:#0d6f6f}.hero[data-metier="5"]{--wash:#366452}
+.v24-film{position:relative;aspect-ratio:8/5;isolation:isolate;border-radius:22px;overflow:hidden;background:#0f5454 url(suite.webp) center/cover;box-shadow:0 22px 60px -20px #000a,0 0 0 1px #adc5ff38;direction:ltr}
+.v24-film video{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.v24-end video,.v24-end .v24-progress{visibility:hidden}
+.v24-pins a,.v24-control{position:absolute;display:grid;place-items:center;width:44px;height:44px;color:white!important;cursor:pointer;padding:0;border:none;background:none!important}
+.v24-pins a{transform:translate(-50%,-50%);text-decoration:none!important}
+.v24-pins b,.v24-control svg{display:grid;place-items:center;font:500 19px/1 Arial;background:#0e7373;color:white;border:2px solid white;border-radius:50%;width:29px;height:29px;box-shadow:0 3px 12px #00143f55}
+.v24-control{bottom:6px;right:6px}
+.v24-control svg{padding:8px;width:35px;height:35px;background:#041337e6;border:1px solid #b3cbff7a}
+.v24-pins a span{position:absolute;bottom:90%;background:#071942;color:#fff;opacity:0;pointer-events:none;font-size:.85rem;font-weight:650;white-space:nowrap;padding:6px 9px;border-radius:7px}
+.v24-pins a:is(:focus-visible,:hover) span{opacity:1}
+.v24-pins a:is(:focus-visible,:hover) b{transform:scale(1.15);background:#105d5d}
+.v24-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:#b3e6e6;transform:scaleX(0);transform-origin:left;transition:transform .25s linear}
+html body[data-section] .hero .atelier-scene-image{aspect-ratio:8/5!important}
+html body[data-section] .hero .atelier-scene-copy{min-height:72px}
+.v24-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:28px 0}
+.v24-process figure{margin:0;min-width:0}
+.v24-process img{border-radius:15px;display:block;width:100%;aspect-ratio:1.6;height:auto;object-fit:cover}
+.v24-process figcaption{display:grid;grid-template-columns:auto 1fr;gap:9px;margin-top:17px;align-items:center;color:#112043}
+.v24-process b{font-size:1.07rem;font-weight:720;line-height:1.25}
+.v24-process small{color:#0d7272;background:#f0f9f9;padding:4px 7px;border-radius:7px;font-weight:700;font-variant-numeric:tabular-nums}
+.v24-process span{grid-column:1/-1;font-size:.96rem;line-height:1.5;color:#445572}
+@media(max-width:1060px){.v24-process{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ html body[data-section=accueil] #contenu-principal .hero .in{gap:18px!important}
+ html body[data-section=accueil] .hero .atelier-showcase .atelier-showcase-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px!important;margin-bottom:8px!important}
+ html body[data-section=accueil] .hero .atelier-showcase .atelier-showcase-tabs button{min-height:38px!important;font-size:.82rem!important;padding:5px 1px!important;white-space:normal}
+ .v24-process{grid-template-columns:1fr;gap:21px}
+ .v24-process figure{display:grid;grid-template-columns:31% 1fr;gap:14px}
+ .v24-process img{height:100%;min-height:106px}
+ .v24-process figcaption{margin:0;gap:6px}
+ .v24-process span{font-size:.9rem}.v24-process b{font-size:.99rem}
+ .v24-film{border-radius:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .v24-pins b{animation:tc-pin .35s ease-out both;transition:transform .22s}
+ .atelier-scene:not([hidden]) .atelier-scene-image{animation:tc-in .47s ease-out}
+ @keyframes tc-pin{from{opacity:0;translate:0 8px}}
+ @keyframes tc-in{from{transform:translateY(10px);opacity:.2}}
+}

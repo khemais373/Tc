@@ -1,0 +1,12 @@
+.produit-scene{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:5/3;overflow:hidden;background:#e1d8cc center/cover no-repeat;isolation:isolate}
+.produit-papier{position:relative;display:block;transform:rotate(-3deg);background:white;box-shadow:2px 6px 12px #241d1855;line-height:0}
+html body .produit-papier>svg{display:block;width:100%!important;height:auto!important;max-width:none;max-height:none;box-shadow:none}
+[data-produit=cartes]>.produit-papier{box-shadow:1px 2px #f3f1ef,2px 4px #d3cfc9,3px 6px #f1efeb,4px 9px 12px #241d1855}
+[data-produit=enveloppes]>.produit-papier{transform:rotate(3deg)}
+[data-produit=chemises]>.produit-papier{box-shadow:2px 1px #d5d1cc,4px 3px #f6f4ee,6px 8px 14px #241d1855}
+[data-produit=blocs]>.produit-papier{box-shadow:0 2px #deddd6,0 4px #fff,0 6px #d7d4cb,0 8px #b4a995,2px 10px 12px #241d1850}
+#vitrine.produit-scene{padding:0;background-size:cover;overflow:hidden}
+.family-row{display:flex;direction:ltr;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-block:8px}
+.family-row .tc-share{flex:1;min-width:150px}.family-thumb{display:grid;gap:3px;justify-items:start;padding:4px;border:1px solid #c1cabe;background:#fff;color:#19372d;border-radius:8px;cursor:zoom-in;font:600 .77rem system-ui}.family-thumb img{width:88px;height:auto;border-radius:4px}.family-thumb[hidden]{display:none}
+#tcFamilyDialog{width:min(92vw,880px);max-height:90vh;box-sizing:border-box;background:#fff;padding:12px;border:0;border-radius:12px;text-align:center}#tcFamilyDialog::backdrop{background:#111b1dcc}#tcFamilyDialog img{display:block;width:100%;max-height:72vh;object-fit:contain;margin-bottom:10px}
+#studio #trio,#studio #autres{display:none!important}
