@@ -186,7 +186,7 @@ html.lock,html.lock body{overflow:hidden}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/images/icone/favicon-32.png"><link rel="apple-touch-icon" href="/images/icone/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "تكنيك كومبو • طلب المطبوعات", "url": "https://techniccompo.tn/ar/medical/", "inLanguage": "ar-TN", "isPartOf": {"@type": "WebSite", "name": "Technic Compo", "url": "https://techniccompo.tn/ar/"}, "publisher": {"@type": "Organization", "name": "Technic Compo SARL", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "telephone": "+21624678721"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://techniccompo.tn/ar/"}, {"@type": "ListItem", "position": 2, "name": "المطبوعات الطبية", "item": "https://techniccompo.tn/ar/medical/"}]}, "description": "اطلب وصفاتك وشهائدك ورؤوس رسائلك وبطاقات زيارتك من هاتفك: صوّر نموذجك، اختر الكمية، والسعر فوري."}</script>
 </head>
-<body data-section="medical"><script src="/commun/ar-dico.js?v=21d"></script><script src="/commun/i18n.js?v=21"></script>
+<body data-section="medical"><script src="/commun/ar-dico.js?v=21e"></script><script src="/commun/i18n.js?v=21"></script>
 <header class="tete"><div class="page">
   <a class="logo" href="/ar/"><span class="badge">TC</span>Technic <em>Compo</em></a>
   <ul class="menu"><li><a href="/ar/metier/">المهن</a></li><li><a href="/ar/conception/">استوديو التصميم</a></li><li><a href="/ar/mini-site/">موقع مصغّر</a></li><li><a href="/ar/medical/" aria-current="page">الطبي</a></li><li><a href="/ar/tarifs/">الأسعار</a></li><li><a href="/ar/#contact">اتصل بنا</a></li></ul>
@@ -524,9 +524,9 @@ const PRODUCTS = [
     icon:"fa-gift", desc:"Trois niveaux, de l'essentiel au cabinet équipé", format:"A5 (14,8 × 21 cm)", wcm:14.8, hcm:21, glueChoice:true, photos:2, badge:"OFFRE", img:"p-pack-medical", qtys:[1,2,3], prices:{1:229, 2:319, 3:419} },
   { pub:['labo'], name:"Enveloppes à fenêtre", img:"p-enveloppes-fenetre", icon:"fa-envelope-circle-check", desc:"Fenêtre transparente, résultats", format:"11 × 22 cm", wcm:11, hcm:22, qtys:[1000,2000,3000], prices:{1000:215, 2000:396, 3000:548} },
   /* « plein » = prix « séparément » : le total le moins cher en achetant les mêmes articles au catalogue
-     (au-delà de 3 000, combinaison de paliers : 4 000 = 3 000 + 1 000, 6 000 = 3 000 + 3 000). */
+     (4 000 = 3 000 + 1 000, 5 000 = palier 5 000, 6 000 = 5 000 + 1 000 ; corrigé le 20 déc. 2026). */
   { pub:['labo'], name:"Pack Laboratoire", defq:4000, uMul:2,
-    plein:{2000:774, 3000:1094, 4000:1519, 5000:1868, 6000:2188},
+    plein:{2000:774, 3000:1094, 4000:1519, 5000:1700, 6000:2125},
     detail:{
       2000:["2 000 en-têtes A4 — 0,125 l'unité","2 000 enveloppes à fenêtre — 0,125 l'unité"],
       3000:["3 000 en-têtes A4 — 0,110 l'unité","3 000 enveloppes à fenêtre — 0,110 l'unité"],
@@ -1600,11 +1600,11 @@ function addToCart(){
    par le catalogue, et paie moins cher qu'à l'unité. */
 const COMPLEMENTS=[
  {cle:'fiches500',  produit:"Fiches patients",        qte:500,  prix:90,  plein:120,
-  img:'p-fiches-patients',  desc:"500 fiches patients"},
+  img:'p-fiches-patients',  desc:"500 ملف مريض"},
  {cle:'cartes1000', produit:"Carte visite 4 couleurs", qte:1000, prix:100, plein:168,
-  img:'p-cartes-quadri',    desc:"1 000 cartes de visite quadri"},
- {cle:'entetes1000',produit:"En-têtes de lettre",      qte:1000, prix:120, plein:150,
-  img:'p-entetes',          desc:"1 000 en-têtes A4"}
+  img:'p-cartes-quadri',    desc:"1000 بطاقة زيارة بالألوان الأربعة"},
+ {cle:'entetes1000',produit:"En-têtes de lettre",      qte:1000, prix:120, plein:210,
+  img:'p-entetes',          desc:"1000 رأس رسالة A4"}
 ];
 function panierAUnPack(){ return cart.some(it => /pack|offre/i.test(it.product)); }
 function renderSuggestions(){
@@ -1614,16 +1614,16 @@ function renderSuggestions(){
   const libres = COMPLEMENTS.filter(c => !cart.some(it => it.complement === c.cle));
   if (!libres.length){ zone.innerHTML=''; return; }
   zone.innerHTML = `<div class="text-[11px] mono tracking-wider text-slate-400 uppercase mb-1">
-      Ajoutez à prix réduit</div>` + libres.map(c => `
+      أضف بسعر مخفّض</div>` + libres.map(c => `
     <button type="button" onclick="ajouterComplement('${c.cle}')"
       class="w-full flex items-center gap-3 bg-white border border-[#E7E7DE] rounded-2xl p-2.5 text-left">
       <img src="/images/${c.img}.webp" alt="" class="w-11 h-11 rounded-xl object-cover flex-none">
       <div class="flex-1 min-w-0">
         <div class="font-semibold text-[13.5px] leading-tight">${c.desc}</div>
         <div class="text-[12px] mt-0.5">
-          <span class="font-bold text-[#EC008C] mono">${c.prix} DT</span>
+          <span class="font-bold text-[#EC008C] mono">${c.prix} د.ت</span>
           <span class="text-slate-400 line-through mono ml-1.5">${c.plein}</span>
-          <span class="text-slate-500 ml-1">${u3(c.prix/c.qte)} DT/u · ${c.plein-c.prix} DT de moins</span>
+          <span class="text-slate-500 ml-1">${u3(c.prix/c.qte)} د.ت للوحدة · ${c.plein-c.prix} د.ت أقل</span>
         </div>
       </div>
       <span class="w-9 h-9 rounded-full bg-[#003087] text-white flex items-center justify-center flex-none">
@@ -1646,8 +1646,8 @@ const DELIVERY_FEE = 20, FRANCO_LIV = 400;   /* 6 déc. 2026 : livraison 20 DT, 
 const FODEC = 0.01, TVA = 0.19, TIMBRE = 1;
 const dt3 = v => v.toLocaleString('fr-FR',{minimumFractionDigits:3, maximumFractionDigits:3});
 function taxes(ht){
-  const fodec = ht * FODEC, tva = (ht + fodec) * TVA;
-  return { fodec, tva, timbre: TIMBRE, ttc: ht + fodec + tva + TIMBRE };
+  const fodec = Math.round(ht * FODEC * 1000) / 1000, tva = Math.round((ht + fodec) * TVA * 1000) / 1000;
+  return { fodec, tva, timbre: TIMBRE, ttc: Math.round((ht + fodec + tva + TIMBRE) * 1000) / 1000 };
 }
 function deliveryFee(s){ return (s == null ? cartTotal() : s) >= FRANCO_LIV ? 0 : DELIVERY_FEE; }
 function texteLivraison(s){ const ar = document.documentElement.lang === 'ar', f = deliveryFee(s);
@@ -1680,19 +1680,21 @@ function renderCartSheet(){
   renderSuggestions();
   // Récapitulatif : sous-total, livraison, total
   {
-    const sub = cartTotal();
-    const t = taxes(sub);
+    const sub = cartTotal(), liv = deliveryFee(sub), ht = sub + liv;   /* 20 déc. 2026 : livraison comprise, comme dans la commande envoyée */
+    const t = taxes(ht);
     document.getElementById('cart-summary').innerHTML = `
-      <div class="flex justify-between items-center pt-2 border-t border-slate-200">
-        <span class="font-semibold">Total <span class="text-[11px] font-bold text-slate-400">HT</span></span>
-        <span class="font-bold text-[17px]">${sub} <span class="text-[12px]">TND</span></span>
+      <div class="flex justify-between text-[13px] text-slate-500 pt-2 border-t border-slate-200"><span>المجموع</span><span class="mono">${dt3(sub)}</span></div>
+      <div class="flex justify-between text-[13px] text-slate-500"><span>التوصيل</span><span class="mono">${liv ? dt3(liv) : 'مجاني'}</span></div>
+      <div class="flex justify-between items-center">
+        <span class="font-semibold">المجموع <span class="text-[11px] font-bold text-slate-400">دون الأداءات</span></span>
+        <span class="font-bold text-[17px]">${dt3(ht)} <span class="text-[12px]">د.ت</span></span>
       </div>
       <div class="flex justify-between text-[13px] text-slate-500"><span>FODEC 1 %</span><span class="mono">${dt3(t.fodec)}</span></div>
-      <div class="flex justify-between text-[13px] text-slate-500"><span>TVA 19 %</span><span class="mono">${dt3(t.tva)}</span></div>
-      <div class="flex justify-between text-[13px] text-slate-500"><span>Timbre fiscal</span><span class="mono">${dt3(TIMBRE)}</span></div>
+      <div class="flex justify-between text-[13px] text-slate-500"><span>الأداء على القيمة المضافة 19 %</span><span class="mono">${dt3(t.tva)}</span></div>
+      <div class="flex justify-between text-[13px] text-slate-500"><span>الطابع الجبائي</span><span class="mono">${dt3(TIMBRE)}</span></div>
       <div class="flex justify-between items-center pt-2 border-t border-slate-200">
-        <span class="font-semibold">Total <span class="text-[11px] font-bold text-slate-400">TTC</span></span>
-        <span class="heading text-2xl text-[#003087]">${dt3(t.ttc)} <span class="text-sm">TND</span></span>
+        <span class="font-semibold">المجموع <span class="text-[11px] font-bold text-slate-400">بالأداءات</span></span>
+        <span class="heading text-2xl text-[#003087]">${dt3(t.ttc)} <span class="text-sm">د.ت</span></span>
       </div>
       <p class="text-[12.5px] text-slate-600 pt-2"><i class="fa-solid fa-truck mr-1"></i>${texteLivraison(sub)}</p>`;
   }

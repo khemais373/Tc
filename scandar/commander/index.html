@@ -338,7 +338,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
   <!-- 3. SUPPORT QR -->
   <section class="blk">
     <div class="step">Étape 3 — Vos supports QR</div>
-    <h2>Deux gammes. Une seule pose.</h2>
+    <h2>Trois gammes. Une seule pose.</h2>
     <p class="sub">Le QR ne change jamais : vous posez une fois, votre contenu évolue en ligne.</p>
 
     <div class="grid">
@@ -423,9 +423,9 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
         plus vous en commandez, plus la gratuité est longue. Le QR reste le même — vous ne réimprimez jamais.</p>
       <div class="grid two" style="gap:8px">
         <label class="seg-b"><input type="radio" name="chevaletQ" value="100" data-prix="350"
-          data-offre="Offre Restaurant — 6 mois d'abonnement Standard offerts"><span>100 chevalets<b>350 DT</b><i>3,500 DT / u</i><em class="gift">🎁 Offre Resto · 6 mois Standard offerts</em></span></label>
+          data-offre="Offre Restaurant — 6 mois d'abonnement Essentiel offerts"><span>100 chevalets<b>350 DT</b><i>3,500 DT / u</i><em class="gift">🎁 Offre Resto · 6 mois Essentiel offerts</em></span></label>
         <label class="seg-b"><input type="radio" name="chevaletQ" value="250" data-prix="500"
-          data-offre="Offre Restaurant — 1 an d'abonnement Standard offert"><span>250 chevalets<b>500 DT</b><i>2,000 DT / u</i><em class="gift">🎁 Offre Resto · 1 an Standard offert</em></span></label>
+          data-offre="Offre Restaurant — 1 an d'abonnement Essentiel offert"><span>250 chevalets<b>500 DT</b><i>2,000 DT / u</i><em class="gift">🎁 Offre Resto · 1 an Essentiel offert</em></span></label>
         <label class="seg-b"><input type="radio" name="chevaletQ" value="500" data-prix="750" checked
           data-offre="Offre Hôtel — 6 mois d'abonnement Premium offerts"><span>500 chevalets<b>750 DT</b><i>1,500 DT / u</i><em class="gift">🎁 Offre Hôtel · 6 mois Premium offerts</em></span></label>
         <label class="seg-b"><input type="radio" name="chevaletQ" value="1000" data-prix="1200"
@@ -563,7 +563,8 @@ function recalc(){
   /* Pages × langues */
   const pages   = Math.max(0, parseInt($('#pages').value)   || 0);
   const langues = Math.max(0, parseInt($('#langues').value) || 0);
-  const suppTot = pages * langues * PRIX_PAGE_LANGUE;
+  /* 20 déc. 2026 : une page ajoutée se paie aussi sans langue en plus (au moins 1 langue) ; une langue seule se paie aussi (5 DT la page ou la langue) */
+  const suppTot = (pages > 0 ? pages * Math.max(1, langues) : langues) * PRIX_PAGE_LANGUE;
   $('#suppCalc').textContent = pl(pages,'page') + ' × ' + pl(langues,'langue') + ' × 5 DT';
   $('#suppTot').textContent  = dt0(suppTot);
 

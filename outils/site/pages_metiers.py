@@ -160,7 +160,7 @@ def textes(ar):
         tous_p='اختر مهنتك لترى المطبوعات التي تحتاجها، جاهزة للتخصيص على الخط.',
         pied_p='مطبعة أوفست بباب الجديد، تونس. دفاتر بنسخ، مطبوعات طبية، بطاقات زيارة ومطبوعات إدارية.',
         adresse='زاوية سيدي عبد الجليل وبقيرة، باب الجديد، تونس 1008', liens='روابط', joindre='اتصل بنا', droits='© 2026 تكنيك كومبو ش.ذ.م.م',
-        eco_p='<b>الباقة الطبية الاقتصادية</b>: وصفات وشهائد بلون واحد ابتداءً من 50 د.ت للألف، وبطاقات ابتداءً من 50 د.ت.', eco_b='اكتشف الباقة الاقتصادية',
+        eco_p='<b>الباقة الطبية الاقتصادية</b>: وصفات وشهائد بلون واحد ابتداءً من 61 د.ت للألف، وبطاقات ابتداءً من 50 د.ت.', eco_b='اكتشف الباقة الاقتصادية',
         ht='', langue='Français', langue_href='fr')
     return dict(
         metiers='Métiers', studio='Design studio', tarifs='Tarifs', contact='Contact', devis='Demander un devis', accueil='Accueil',
@@ -184,7 +184,7 @@ def faq(ar, nom, famille_cle):
              ('هل أرى النتيجة قبل الطباعة؟', 'نعم. ترى كل مطبوع في الاستوديو، وتتحصل على نسخة بالبريد الإلكتروني (BAT). لا نطبع شيئاً قبل أن يتصل بك مكتبنا التجاري للتأكيد.'),
              ('هل يمكن أن تكون المطبوعات بالعربية؟', 'نعم. أغلب النماذج تقبل النص بالفرنسية والعربية، والوصفات والشهائد الطبية بلغتين.'),
              ('ما هي آجال التسليم؟', 'عادةً من 48 إلى 72 ساعة بعد تأكيد الطلب، مع التوصيل لكامل تراب الجمهورية.')]
-        if famille_cle == 'medical': q.insert(1, ('هل عندكم عرض اقتصادي؟', 'نعم، الباقة الطبية الاقتصادية: وصفات وشهائد بلون واحد ابتداءً من 50 د.ت للألف، وبطاقات زيارة ابتداءً من 50 د.ت.'))
+        if famille_cle == 'medical': q.insert(1, ('هل عندكم عرض اقتصادي؟', 'نعم، الباقة الطبية الاقتصادية: وصفات وشهائد بلون واحد ابتداءً من 61 د.ت للألف، وبطاقات زيارة ابتداءً من 50 د.ت.'))
         return q
     q = [(f'Combien coûtent les imprimés pour {nom_l} ?', 'Les cartes de visite commencent à 168 DT HT les 1 000 et les en-têtes à 210 DT HT les 1 000. Le prix exact s’affiche dans le studio dès que vous choisissez la quantité. Livraison : 20 DT.'),
          ('Je n’ai pas de logo, comment faire ?', 'Dans le studio, touchez « Je n’ai pas de logo : choisir un logo de base ». Vous choisissez un symbole dessiné pour votre métier ; il prend votre nom et les couleurs du modèle. Inclus avec votre commande.'),

@@ -176,7 +176,7 @@ PRODUITS = {  # nom, nom AR, prix dès (HT), quantité de référence
  'carnets': ('Carnets autocopiants','دفاتر بنسخ',None,'devis selon format','حسب المقاس'),
  # Imprimés de métier (studio, 29/11/2026) : prix de la plus petite quantité
  'pochettes': ('Pochettes d’imagerie','حافظات التصوير الطبي',260,'500 pochettes','500 حافظة'),
- 'bandes': ('Bandes de toilette','أشرطة المراحيض',150,'1 000 bandes','1000 شريط'),
+ 'bandes': ('Bandes de toilette','أشرطة المراحيض',750,'5 000 bandes','5000 شريط'),   # minimum 5 000 (corrigé le 20 déc. 2026)
  'portecartes': ('Porte-cartes clés','حافظات بطاقات المفاتيح',159,'500 porte-cartes','500 حافظة'),
  'accroches': ('Accroche-portes','معلقات الأبواب',212,'250 accroche-portes','250 معلقة'),
  'tombola': ('Carnets de tombola','دفاتر تومبولا',165.5,'20 carnets','20 دفتر'),
