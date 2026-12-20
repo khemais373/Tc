@@ -11,7 +11,7 @@ Aucune base de données, aucun compte utilisateur.
 
 | Adresse | Reçoit |
 |---|---|
-| `hello@techniccompo.tn` | accueil, médical, sociétés, partenaires |
+| `hello@techniccompo.tn` | accueil, médical, sociétés, Design studio |
 | `hello@scandar.tn` | les deux pages Scandar |
 
 Prévoir SPF et DKIM sur les deux domaines. Sans eux, un domaine neuf part en spam
@@ -29,7 +29,7 @@ PHP et que l'adresse **hello@techniccompo.tn** existe, avec SPF et DKIM sur le d
 | `commande` | `/medical/` (médecins, laboratoires, imagerie) | hello@techniccompo.tn | **oui** — visuels |
 | `commande-societes` | `/societes/` | hello@techniccompo.tn | oui — logos, maquettes |
 | `devis-libre` | `/societes/` | hello@techniccompo.tn | oui |
-| `devenir-partenaire` | `/partenaires/` | hello@techniccompo.tn | non |
+| `conception` | `/conception/` (panier du Design studio) | hello@techniccompo.tn | **oui** — PDF, aperçus, devis, logo |
 | `demande-scandar` | `/scandar/` | hello@scandar.tn | non |
 | `commande-scandar` | `/scandar/commander/` | hello@scandar.tn | non |
 
@@ -62,7 +62,7 @@ est construit en JavaScript et ouvert via `wa.me`, numéro **216 24 678 721**.
 | `/laboratoires/` | sous le formulaire |
 | `/imagerie/` | sous le formulaire |
 | `/societes/` | sous la barre de total, et sous le formulaire de devis libre |
-| `/partenaires/` | bouton d'envoi principal, et écran d'accès partenaire |
+| `/conception/` | fin de commande du panier |
 | `/scandar/` | sous le formulaire |
 | `/scandar/commander/` | bouton WhatsApp du récapitulatif |
 | `/merci/` | lien de contact |
@@ -77,26 +77,42 @@ WhatsApp, et le client les joint lui-même.
 
 ---
 
-## 3. Espace partenaire
+## 3. Mise à jour V30 (20 déc. 2026)
 
-`/partenaires/` affiche un écran de code (stocké uniquement en empreinte
-SHA-256 dans la constante `EMPREINTE`). **C'est un rideau, pas une serrure** : la page
-est déjà chargée derrière.
+**Espace partenaire supprimé.** Les dossiers `/partenaires/` et `/ar/partenaires/` n'existent plus ;
+l'ancienne adresse est redirigée vers le Design studio (`.htaccess`). Supprimer aussi
+`/commun/prix-partenaires.php` s'il est encore sur le serveur. Les remises passent désormais
+par des **codes promo**.
 
-La vraie protection est `partenaires/.htaccess` : quatre lignes à décommenter après
-avoir créé le fichier `.htpasswd`. À faire à la mise en ligne — cette page contient
-des tarifs qui ne doivent pas être visibles des clients ordinaires.
+**Codes promo.** Liste dans `/commun/promo.js`, uniquement sous forme d'empreintes SHA-256
+de `tc-promo:CODE` (le code en clair n'est jamais dans le site). Chaque commande envoie
+`code_promo` et `remise_promo` ; `envoi.php` **revérifie le code** contre cette liste et écrit
+en tête du mail « ✔ Code promo vérifié » ou « ⚠ CODE PROMO INCONNU / EXPIRÉ ».
 
-`/partenaires/` est exclu de `robots.txt` et du sitemap, mais il est désormais **lié depuis le menu
-du site** à la demande du gérant. Le verrou serveur devient donc indispensable : sans lui, n'importe
-quel visiteur atteint la page et n'a plus que l'écran de code entre lui et les tarifs partenaires.
+**Numéros de devis du Design studio.** Format `WEB-AAAA-XXXXXXXXXXXXXXXX` (16 caractères
+hexadécimaux), calculé à partir de la clé de session `cle` envoyée par la page : un nouvel essai
+d'envoi garde le même numéro. L'ancien format séquentiel `WEB-AAAA-0001` reste accepté.
+
+**Partage d'un design : `epreuve.php`.** Le bouton « Partager ce design » envoie une épreuve
+filigranée (JPEG/PNG/WebP, 3 Mo max). Elle est rangée hors du dossier public si l'hébergement
+le permet (`../tc-epreuves/`), sinon dans `epreuves-donnees/` protégé par son `.htaccess`, et
+effacée après 14 jours. Le dossier doit être accessible en écriture par PHP.
+
+**Mode essai retiré.** Plus de `test-guard.js` : les formulaires envoient vraiment.
+Le site est ouvert à Google (robots.txt, plus de noindex sauf 404 et `/merci/`).
+
+**Polices** hébergées sur le site (`/commun/polices.css`) : plus d'appel à Google Fonts.
+
+**Référencement.** Pages produits `/produits/…` et `/ar/produits/…`, sitemap complet,
+données structurées (entreprise locale, fil d'Ariane, FAQ, produits). À la mise en ligne :
+déclarer `https://techniccompo.tn/sitemap.xml` dans Google Search Console.
 
 ---
 
 ## 4. Divers
 
 - La page `/tarifs/` est volontairement sans JavaScript : ne pas la convertir.
-- `.htaccess` racine : HTTPS forcé, redirection www, compression, cache images.
+- `.htaccess` racine : HTTPS forcé, redirection www, anciennes adresses, fichiers internes bloqués, compression, cache.
 - `_headers` ne sert que sur Netlify ; les deux fichiers peuvent cohabiter.
 - Images du site dans `/images/`, celles du bon de commande Scandar dans
   `/scandar/commander/images/`. Ne pas renommer.

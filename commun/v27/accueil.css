@@ -1,0 +1,66 @@
+/* Les plans métier et les imprimés occupent le même cadre, sans recadrage. */
+#tc-scene-cartes .tc27-scene{
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16 / 9;
+  width:100%;margin:0;border-radius:clamp(14px,1.6vw,23px);direction:ltr;
+  background:#0e244c url(depart.webp) center/cover;
+  box-shadow:0 22px 58px -20px #000a,0 0 0 1px #adc5ff38;
+  container-type:inline-size;
+}
+.tc27-scene :is(video,.tc27-still,.tc27-products){display:block;position:absolute;inset:0;width:100%;height:100%}
+.tc27-scene :is(video,.tc27-still){pointer-events:none;object-fit:contain;user-select:none}
+.tc27-scene video{opacity:0}
+.tc27-scene.tc27-running video{opacity:1}
+.tc27-scene .tc27-still{opacity:0}
+.tc27-scene[data-phase=products] .tc27-still{opacity:1}
+.tc27-scene[data-phase=products] video{opacity:0}
+.tc27-scene video::-webkit-media-controls{display:none!important}
+html body #tc-scene-cartes [hidden]{display:none!important}
+.tc27-products{z-index:1}
+.tc27-scene[data-phase=intro] .tc27-products{visibility:hidden}
+html body #tc-scene-cartes .tc27-products a{
+  color:white!important;position:absolute;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+  padding:6px 11px 6px 7px;min-height:30px;line-height:1.22;font-size:clamp(11px,2.7cqw,14px);
+  font-weight:650;background:#071841ee;border:1px solid #ffffffae;border-radius:30px;
+  text-decoration:none;box-shadow:0 2px 9px #0015303a,0 8px 17px -6px #0a1f4e55;
+  -webkit-tap-highlight-color:transparent
+}
+.tc27-products a::before{content:'';position:absolute;inset:-7px -2px}
+.tc27-products i{position:relative;width:17px;height:17px;display:block;border-radius:50%;background:#0e7676}
+.tc27-products i::before,.tc27-products i::after{content:'';position:absolute;width:9px;height:1.6px;left:4px;top:7.7px;background:#fff;border-radius:2px}
+.tc27-products i::after{transform:rotate(90deg)}
+.tc27-entetes{left:23%;top:24%;--delay:0s}
+.tc27-cartes{left:47.5%;top:55%;--delay:.09s}
+.tc27-enveloppes{left:25%;top:81%;--delay:.18s}
+.tc27-carnets{left:76%;top:54%;--delay:.27s}
+html body #tc-scene-cartes .tc27-products a:is(:focus-visible,:hover){background:#0e7373;box-shadow:0 4px 18px #00217066;outline:2px solid white;outline-offset:2px;z-index:2}
+html body #tc-scene-cartes .tc27-products a:is(:focus-visible,:hover) i{background:#fff3}
+#tc-scene-cartes .tc27-caption>:is(button,a){
+  font:650 .86rem/1.3 'Instrument Sans',Arial,sans-serif;
+  color:#cceeee;background:none;min-height:40px;padding:0;cursor:pointer;border:none;text-align:start
+}
+#tc-scene-cartes .tc27-caption button:is(:focus-visible,:hover){text-decoration:underline;color:#fff}
+#tc-scene-cartes .tc27-caption>div{padding-block:2px}
+@container(max-width:390px){
+  html body #tc-scene-cartes .tc27-products a{padding:5px 8px 5px 5px;gap:4px;min-height:28px;font-size:11px}
+  .tc27-cartes{left:46%}
+  .tc27-carnets{left:77%}
+}
+@container(max-width:295px){
+  html body #tc-scene-cartes .tc27-products a{padding:4px 7px;gap:3px;min-height:27px;font-size:10px}
+  .tc27-products i{display:none}
+}
+@media(max-width:600px){
+  html body[data-section] #tc-scene-cartes .tc27-caption{display:grid!important;align-content:start;gap:2px;min-height:96px}
+  #tc-scene-cartes .tc27-caption>:is(button,a){justify-self:start;min-height:37px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .tc27-products a{animation:tc27-reveal .42s var(--delay) cubic-bezier(.2,.8,.3,1) backwards;transition:background .22s,box-shadow .22s}
+  @keyframes tc27-reveal{from{opacity:0;translate:0 8px;scale:.96}}
+}
+@media(prefers-reduced-motion:reduce){#tc-scene-cartes .tc27-scene{background-image:none}}
+
+/* 20 déc. 2026 : titres de l'accueil dans la même police que le studio, les métiers et le médical */
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(/commun/v24/fonts/Unbounded-VF.woff2) format('woff2')}
+html:not([dir=rtl]) body[data-section] #contenu-principal .hero h1{font-family:'Unbounded',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.045em!important;font-size:clamp(2.2rem,3.4vw,3.6rem)!important;line-height:1.08!important}
+html:not([dir=rtl]) body[data-barre="accueil"] :is(.sec-title,h2){font-family:'Unbounded',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:-.04em!important}

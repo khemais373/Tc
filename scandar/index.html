@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
+<head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Scandar — vos documents par QR code | Technic Compo</title>
-<meta name="description" content="Scandar : menus, cartes, règlements et programmes accessibles par QR code, en plusieurs langues, mis à jour sans réimprimer. Par Technic Compo, Tunis.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@1,500;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Scandar : menus et documents par QR code | Technic Compo</title>
+<meta name="description" content="Menus, cartes, règlements et programmes accessibles par QR code, en plusieurs langues, pour hôtels, restaurants et entreprises. Une page modifiable à tout moment.">
+
+
+<link rel="preload" href="/commun/v24/fonts/InstrumentSans-VF.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/commun/polices.css?v=30">
 <style>
 :root{
   --paper:#0A0B0D; --surf:#131519; --surf-2:#1B1E24; --ink:#F4F5F7; --ink-2:#A3AAB5; --ink-3:#6B727D;
@@ -99,67 +98,47 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
   display:grid;place-items:center;font-family:'Unbounded',sans-serif;font-size:9.5px;font-weight:700}
 .tcnav a.on{color:var(--nv-ink);font-weight:600}
 </style>
+
+<link rel="stylesheet" href="/commun/site.css?v=21">
+<link rel="stylesheet" href="/commun/charte-energetique.css?v=29">
+<link rel="stylesheet" href="/commun/atelier-v9.css?v=29">
+<link rel="stylesheet" href="/commun/edition.css?v=21">
+<link rel="stylesheet" href="/commun/collection-v15.css?v=21">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21e">
+<link rel="stylesheet" href="/commun/entete-unifie.css?v=21d">
+<link rel="canonical" href="https://techniccompo.tn/scandar/">
+<link rel="alternate" hreflang="fr" href="https://techniccompo.tn/scandar/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/scandar/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/scandar/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Technic Compo">
+<meta property="og:locale" content="fr_TN">
+<meta property="og:locale:alternate" content="ar_TN">
+<meta property="og:title" content="Scandar : menus et documents par QR code | Technic Compo">
+<meta property="og:description" content="Menus, cartes, règlements et programmes accessibles par QR code, en plusieurs langues, pour hôtels, restaurants et entreprises. Une page modifiable à tout moment.">
+<meta property="og:url" content="https://techniccompo.tn/scandar/">
+<meta property="og:image" content="https://techniccompo.tn/images/partage/mini-site-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scandar : menus et documents par QR code | Technic Compo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Scandar : menus et documents par QR code | Technic Compo">
+<meta name="twitter:description" content="Menus, cartes, règlements et programmes accessibles par QR code, en plusieurs langues, pour hôtels, restaurants et entreprises. Une page modifiable à tout moment.">
+<meta name="twitter:image" content="https://techniccompo.tn/images/partage/mini-site-fr.jpg">
+<meta name="theme-color" content="#12151A">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/images/icone/favicon-32.png"><link rel="apple-touch-icon" href="/images/icone/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Scandar — vos documents par QR code | Technic Compo", "url": "https://techniccompo.tn/scandar/", "inLanguage": "fr-TN", "isPartOf": {"@type": "WebSite", "name": "Technic Compo", "url": "https://techniccompo.tn/"}, "publisher": {"@type": "Organization", "name": "Technic Compo SARL", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "telephone": "+21624678721"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://techniccompo.tn/"}, {"@type": "ListItem", "position": 2, "name": "Scandar", "item": "https://techniccompo.tn/scandar/"}]}, "description": "Scandar : menus, cartes, règlements et programmes accessibles par QR code, en plusieurs langues, mis à jour sans réimprimer. Par Technic Compo, Tunis."}</script>
+<script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": ["LocalBusiness", "Organization"], "@id": "https://techniccompo.tn/#entreprise", "name": "Technic Compo", "alternateName": ["Technic Compo SARL", "تكنيك كومبو", "Imprimerie Technic Compo"], "description": "Imprimerie offset à Bab Jedid, Tunis : cartes de visite, papier à en-tête, imprimés médicaux, carnets autocopiants, flyers et papeterie, à créer en ligne.", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "image": "https://techniccompo.tn/images/tc-18-og-share.jpg", "telephone": "+216 24 678 721", "email": "hello@techniccompo.tn", "priceRange": "DT", "currenciesAccepted": "TND", "taxID": "1968566V/A/M/000", "address": {"@type": "PostalAddress", "streetAddress": "Coin Sidi Abdeljalil et Bkira, Bab Jedid", "addressLocality": "Tunis", "postalCode": "1008", "addressRegion": "Tunis", "addressCountry": "TN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:30"}], "contactPoint": [{"@type": "ContactPoint", "telephone": "+216 24 678 721", "contactType": "customer service", "availableLanguage": ["fr", "ar"]}, {"@type": "ContactPoint", "telephone": "+216 21 730 367", "contactType": "sales", "availableLanguage": ["fr", "ar"]}], "areaServed": {"@type": "Country", "name": "Tunisie"}, "knowsLanguage": ["fr", "ar"]}, {"@type": "WebSite", "@id": "https://techniccompo.tn/#site", "url": "https://techniccompo.tn/", "name": "Technic Compo", "inLanguage": ["fr-TN", "ar-TN"], "publisher": {"@id": "https://techniccompo.tn/#entreprise"}}]}</script>
 </head>
-<body>
-<nav class="tcnav" style="--nv-bg:#131519;--nv-line:#22262C;--nv-ink:#F4F5F7;--nv-mut:#8B92A0">
-  <a class="home" href="/"><span class="bdg">TC</span> techniccompo.tn</a>
-  <a href="/medical/">Médical</a>
-  <a href="/medical/?espace=img">Imagerie</a>
-  <a href="/medical/?espace=labo">Laboratoires</a>
-  <a href="/societes/">Sociétés</a>
-  <a href="/scandar/" class="on">Scandar</a>
-  <a href="/scandar/commander/">Scandar Hôtel</a>
-  <a href="/tarifs/">Tarifs</a>
-  <a href="/partenaires/">Partenaires</a>
-</nav>
-
-<style>
-/* ====== CALAGE PRESSE — transition de page ====== */
-.tcload{position:fixed;inset:0;z-index:9999;background:var(--lo-bg);display:flex;align-items:center;
-  justify-content:center;transition:opacity .5s ease,visibility .5s}
-.tcload.done{opacity:0;visibility:hidden;pointer-events:none}
-.tcload .lpass{position:absolute;inset:0;transform:translateX(-102%);mix-blend-mode:var(--lo-blend);pointer-events:none}
-.tcload .lpass.c{background:var(--lo-a);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .05s forwards}
-.tcload .lpass.m{background:var(--lo-b);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .19s forwards}
-.tcload .lpass.y{background:var(--lo-c);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .33s forwards}
-.tcload .lpass.k{background:var(--lo-ink);animation:tclpass .5s cubic-bezier(.6,0,.3,1) .47s forwards;mix-blend-mode:normal}
-@keyframes tclpass{0%{transform:translateX(-102%)}100%{transform:translateX(102%)}}
-.tcload .lcore{position:relative;text-align:center;z-index:2}
-.tcload .lbadge{position:relative;width:58px;height:58px;margin:0 auto 16px;background:var(--lo-ink);
-  color:var(--lo-bg);border-radius:16px;display:flex;align-items:center;justify-content:center;
-  font-family:'Instrument Sans',system-ui,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.02em;overflow:hidden}
-.tcload .lbadge::after{content:'';position:absolute;bottom:0;left:0;right:0;height:6px;
-  background:linear-gradient(90deg,var(--lo-a) 33%,var(--lo-b) 33% 66%,var(--lo-c) 66%)}
-.tcload .lt{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.7rem;font-weight:600;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--lo-mut)}
-.tcload .ld{display:flex;gap:8px;justify-content:center;margin-top:14px}
-.tcload .ld i{width:10px;height:10px;border-radius:2px;opacity:0;animation:tcldot .3s forwards}
-.tcload .ld i:nth-child(1){background:var(--lo-a);animation-delay:.12s}
-.tcload .ld i:nth-child(2){background:var(--lo-b);animation-delay:.26s}
-.tcload .ld i:nth-child(3){background:var(--lo-c);animation-delay:.40s}
-.tcload .ld i:nth-child(4){background:var(--lo-ink);animation-delay:.54s}
-@keyframes tcldot{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.tcload{display:none}}
-</style>
-<div class="tcload" id="tcload" aria-hidden="true"
-     style="--lo-bg:#0A0B0D;--lo-ink:#F4F5F7;--lo-mut:#6B727D;--lo-a:#22C8F5;--lo-b:#FFD400;--lo-c:#FF3D9A;--lo-blend:screen">
-  <span class="lpass c"></span><span class="lpass m"></span><span class="lpass y"></span><span class="lpass k"></span>
-  <div class="lcore">
-    <div class="lbadge">TC</div>
-    <div class="lt">Scandar</div>
-    <div class="ld"><i></i><i></i><i></i><i></i></div>
+<body data-section="scandar">
+<div class="tete" role="banner"><div class="page">
+  <a class="logo" href="/"><span class="badge">TC</span>Technic <em>Compo</em></a>
+  <ul class="menu"><li><a href="/metier/">Métiers</a></li><li><a href="/conception/">Design studio</a></li><li><a href="/mini-site/">Mini-site</a></li><li><a href="/medical/">Médical</a></li><li><a href="/tarifs/">Tarifs</a></li><li><a href="/#contact">Contact</a></li></ul>
+  <div class="outils">
+    <button type="button" class="btn-loupe" data-ouvrir-recherche aria-label="Rechercher votre métier" data-aide="Trouvez les imprimés de votre métier (touche /)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="langue" data-langue href="/ar/scandar/" lang="ar" data-aide="Version arabe — النسخة العربية">عربي</a>
+    <a class="btn btn-ink btn-petit" href="/#envoyer-demande" data-aide="Un prix ferme sous 2 h, sans engagement">Demander un devis</a>
   </div>
-</div>
-<noscript><style>.tcload{display:none}</style></noscript>
-<script>
-(function(){
-  var l=document.getElementById('tcload'); if(!l) return;
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ l.style.display='none'; return; }
-  setTimeout(function(){ l.classList.add('done'); }, 950);
-  setTimeout(function(){ l.style.display='none'; }, 1500);
-})();
-</script>
-
+</div></div>
 
 <div class="cmjn"><i class="c"></i><i class="m"></i><i class="y"></i><i class="k"></i></div>
 <div class="top"><div class="top-in">
@@ -243,8 +222,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
     <a class="out" href="https://scandar.tn/" target="_blank" rel="noopener">Ouvrir scandar.tn</a>
   </div>
 
-  <form class="card" id="sForm" name="demande-scandar" method="POST" action="/envoi.php"
-        data-netlify="true" netlify-honeypot="bot-field-scandar">
+  <form class="card" id="sForm" name="demande-scandar" method="POST" action="/envoi.php" netlify-honeypot="bot-field-scandar">
     <input type="hidden" name="form-name" value="demande-scandar">
     <input type="hidden" name="destinataire" value="hello@scandar.tn">
     <p class="hp"><label>Ne pas remplir <input name="bot-field-scandar"></label></p>
@@ -255,30 +233,30 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
     <div class="sep"></div>
 
     <span class="lab">Établissement</span>
-    <input class="inp" name="etablissement" required placeholder="Hôtel, restaurant, maison d'hôtes…">
+    <input aria-label="Hôtel, restaurant, maison d&#x27;hôtes…" class="inp" name="etablissement" required placeholder="Hôtel, restaurant, maison d'hôtes…">
 
     <span class="lab">Vous êtes</span>
-    <input class="inp" name="type" placeholder="Hôtel, restaurant, café, autre">
+    <input aria-label="Hôtel, restaurant, café, autre" class="inp" name="type" placeholder="Hôtel, restaurant, café, autre">
 
     <span class="lab">Formule souhaitée</span>
-    <input class="inp" name="formule" placeholder="Essentiel, Premium, ou vous hésitez">
+    <input aria-label="Essentiel, Premium, ou vous hésitez" class="inp" name="formule" placeholder="Essentiel, Premium, ou vous hésitez">
 
     <span class="lab">Langues souhaitées</span>
-    <input class="inp" name="langues" placeholder="Français, anglais, arabe, allemand…">
+    <input aria-label="Français, anglais, arabe, allemand…" class="inp" name="langues" placeholder="Français, anglais, arabe, allemand…">
 
     <span class="lab">Interlocuteur</span>
-    <input class="inp" name="contact" required>
+    <input aria-label="Contact" class="inp" name="contact" required>
 
     <div class="row" style="margin-top:14px">
-      <div><span class="lab" style="margin-top:0">Téléphone</span><input class="inp n" name="telephone" inputmode="tel" required></div>
-      <div><span class="lab" style="margin-top:0">Ville</span><input class="inp" name="ville" required></div>
+      <div><span class="lab" style="margin-top:0">Téléphone</span><input aria-label="Telephone" class="inp n" name="telephone" inputmode="tel" required></div>
+      <div><span class="lab" style="margin-top:0">Ville</span><input aria-label="Ville" class="inp" name="ville" required></div>
     </div>
 
     <span class="lab">E-mail</span>
-    <input class="inp" type="email" name="email" required>
+    <input aria-label="Email" class="inp" type="email" name="email" required>
 
     <span class="lab">Votre message</span>
-    <textarea class="inp" name="message" placeholder="Ce que vous voulez mettre derrière le QR code, vos questions…"></textarea>
+    <textarea aria-label="Ce que vous voulez mettre derrière le QR code, vos questions…" class="inp" name="message" placeholder="Ce que vous voulez mettre derrière le QR code, vos questions…"></textarea>
 
     <div class="err" id="sErr"></div>
     <button class="go" type="submit" id="sBtn">Envoyer ma demande</button>
@@ -322,5 +300,8 @@ $('sForm').addEventListener('submit',e=>{
   setTimeout(()=>{ bt.disabled=false; bt.textContent="Envoyer ma demande"; },12000);
 });
 </script>
+<script src="/commun/pictos.js?v=21" defer></script>
+<script src="/commun/metiers.js?v=21" defer></script>
+<script src="/commun/site.js?v=21d" defer></script>
 </body>
 </html>

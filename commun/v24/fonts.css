@@ -1,0 +1,67 @@
+@font-face{font-family:'Almarai';font-style:normal;font-weight:700;font-display:swap;src:url(/commun/v24/fonts/Almarai-Bold.woff2) format('woff2')}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:800;font-display:swap;src:url(/commun/v24/fonts/Almarai-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:300;font-display:swap;src:url(/commun/v24/fonts/Almarai-Light.woff2) format('woff2')}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Almarai-Regular.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:700;font-display:swap;src:url(/commun/v24/fonts/Amiri-Bold.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-style:italic;font-weight:700;font-display:swap;src:url(/commun/v24/fonts/Amiri-BoldItalic.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-style:italic;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Amiri-Italic.woff2) format('woff2')}
+@font-face{font-family:'Amiri';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Amiri-Regular.woff2) format('woff2')}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:700;font-display:swap;src:url(/commun/v24/fonts/ArefRuqaa-Bold.woff2) format('woff2')}
+@font-face{font-family:'Aref Ruqaa';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/ArefRuqaa-Regular.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:400 900;font-display:swap;src:url(/commun/v24/fonts/BodoniModa-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(/commun/v24/fonts/BodoniModa-VF.woff2) format('woff2')}
+@font-face{font-family:'Cairo';font-style:normal;font-weight:200 1000;font-display:swap;src:url(/commun/v24/fonts/Cairo-VF.woff2) format('woff2')}
+@font-face{font-family:'Changa';font-style:normal;font-weight:200 800;font-display:swap;src:url(/commun/v24/fonts/Changa-VF.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url(/commun/v24/fonts/Cinzel-VF.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(/commun/v24/fonts/CormorantGaramond-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(/commun/v24/fonts/CormorantGaramond-VF.woff2) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-style:italic;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/DMSerifDisplay-Italic.woff2) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/DMSerifDisplay-Regular.woff2) format('woff2')}
+@font-face{font-family:'El Messiri';font-style:normal;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/ElMessiri-VF.woff2) format('woff2')}
+@font-face{font-family:'Gilda Display';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/GildaDisplay-Regular.woff2) format('woff2')}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:700;font-display:swap;src:url(/commun/v24/fonts/Harmattan-Bold.woff2) format('woff2')}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:500;font-display:swap;src:url(/commun/v24/fonts/Harmattan-Medium.woff2) format('woff2')}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Harmattan-Regular.woff2) format('woff2')}
+@font-face{font-family:'Harmattan';font-style:normal;font-weight:600;font-display:swap;src:url(/commun/v24/fonts/Harmattan-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:italic;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/InstrumentSans-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/InstrumentSans-VF.woff2) format('woff2')}
+@font-face{font-family:'Italiana';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Italiana-Regular.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:italic;font-weight:100 800;font-display:swap;src:url(/commun/v24/fonts/JetBrainsMono-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:100 800;font-display:swap;src:url(/commun/v24/fonts/JetBrainsMono-VF.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:italic;font-weight:100 700;font-display:swap;src:url(/commun/v24/fonts/JosefinSans-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url(/commun/v24/fonts/JosefinSans-VF.woff2) format('woff2')}
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Lalezar-Regular.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/LibreBaskerville-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/LibreBaskerville-VF.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/Lora-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/Lora-VF.woff2) format('woff2')}
+@font-face{font-family:'Marcellus';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Marcellus-Regular.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:100 900;font-display:swap;src:url(/commun/v24/fonts/Montserrat-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:100 900;font-display:swap;src:url(/commun/v24/fonts/Montserrat-VF.woff2) format('woff2')}
+@font-face{font-family:'Noto Kufi Arabic';font-style:normal;font-weight:100 900;font-display:swap;src:url(/commun/v24/fonts/NotoKufiArabic-VF.woff2) format('woff2')}
+@font-face{font-family:'Noto Naskh Arabic';font-style:normal;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/NotoNaskhArabic-VF.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:200 700;font-display:swap;src:url(/commun/v24/fonts/Oswald-VF.woff2) format('woff2')}
+@font-face{font-family:'Pinyon Script';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/PinyonScript-Regular.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400 900;font-display:swap;src:url(/commun/v24/fonts/PlayfairDisplay-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;src:url(/commun/v24/fonts/PlayfairDisplay-VF.woff2) format('woff2')}
+@font-face{font-family:'Poiret One';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/PoiretOne-Regular.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url(/commun/v24/fonts/Poppins-Bold.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url(/commun/v24/fonts/Poppins-BoldItalic.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Poppins-Italic.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;src:url(/commun/v24/fonts/Poppins-Light.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:300;font-display:swap;src:url(/commun/v24/fonts/Poppins-LightItalic.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url(/commun/v24/fonts/Poppins-Medium.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:500;font-display:swap;src:url(/commun/v24/fonts/Poppins-MediumItalic.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Poppins-Regular.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url(/commun/v24/fonts/Poppins-SemiBold.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:600;font-display:swap;src:url(/commun/v24/fonts/Poppins-SemiBoldItalic.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-style:italic;font-weight:100 900;font-display:swap;src:url(/commun/v24/fonts/Raleway-Italic-VF.woff2) format('woff2')}
+@font-face{font-family:'Raleway';font-style:normal;font-weight:100 900;font-display:swap;src:url(/commun/v24/fonts/Raleway-VF.woff2) format('woff2')}
+@font-face{font-family:'Reem Kufi';font-style:normal;font-weight:400 700;font-display:swap;src:url(/commun/v24/fonts/ReemKufi-VF.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:swap;src:url(/commun/v24/fonts/Tajawal-Bold.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:swap;src:url(/commun/v24/fonts/Tajawal-ExtraBold.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:300;font-display:swap;src:url(/commun/v24/fonts/Tajawal-Light.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:swap;src:url(/commun/v24/fonts/Tajawal-Medium.woff2) format('woff2')}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/Tajawal-Regular.woff2) format('woff2')}
+@font-face{font-family:'Tenor Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/commun/v24/fonts/TenorSans-Regular.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(/commun/v24/fonts/Unbounded-VF.woff2) format('woff2')}

@@ -1,0 +1,292 @@
+/* Technic Compo — direction visuelle et parcours, français et arabe */
+html body[data-section]{
+ --tc:#0e7676;--night:#081633;--soft:#f5fbfb;--rule:#dae2ef;
+ --ink:var(--night);--ink2:#364667;--ink3:#536282;--line:var(--rule);--line2:#c6d0e2;
+ --paper:#fff;--paper2:var(--soft);--teal:#0e7373;--atelier-accent:#0d7171;
+ --atelier-ink:var(--night);--atelier-muted:#536282;--atelier-rule:var(--rule);
+ background:#fff!important;color:var(--night);
+}
+body[data-section] :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid #75d1d1!important;outline-offset:3px}
+html body[data-section] :is(#nav,header.top){background:#fff!important;border-bottom:1px solid #e4e9f3!important;color:var(--night)!important}
+html body[data-section] :is(#nav,header.top) .logo{color:#081633!important}
+html body[data-section] :is(#nav,header.top) .logo em{color:#0e7474!important}
+html body[data-section] :is(#nav,header.top) .badge{background:var(--night)!important;color:white!important;border-radius:9px!important}
+html body[data-section] :is(#nav,header.top) :is(.btn,.langue,.btn-loupe){border-radius:10px!important}
+html body[data-section] :is(#nav,header.top) .btn-ligne{background:white!important;color:var(--night)!important;border:1px solid #cbd6e9!important}
+html body[data-section] :is(#nav,header.top) .liens a:is(:hover,[aria-current=page]){color:var(--tc)!important}
+html body[data-section] :is(#nav,header.top) a.btn-ink,html body[data-section] .barre-mob a.fort,html body[data-section] #contenu-principal .btn.btn-ink,html body[data-section] #studio .btn.btn-ink{color:white!important;background:var(--tc)!important;border:1px solid var(--tc)!important;box-shadow:0 5px 14px -7px #153eca80!important}
+html body[data-section] #contenu-principal .hero{
+ position:relative;isolation:isolate;overflow:hidden;border:none!important;
+ background:radial-gradient(ellipse at 83% 110%,#0d6b6b 0,transparent 48%),linear-gradient(116deg,#050f27 2%,#0a1a3d 68%,#102559)!important;
+ color:white!important;padding:clamp(30px,4vw,66px) 0!important;margin:0!important;
+}
+#contenu-principal .hero .halftone{display:none}
+html body[data-section] #contenu-principal .hero::after{
+ display:block!important;content:""!important;position:absolute!important;pointer-events:none;z-index:-1;
+ width:85vw!important;height:82vw!important;inset:auto 20vw -70vw auto!important;
+ border:1px solid #719aff36;border-radius:50%!important;transform:rotate(-17deg) scaleX(1.7);
+ background:none!important;box-shadow:0 0 0 28px #4a7eff0b,0 0 0 66px #4a7eff08
+}
+html body[data-section] #contenu-principal .hero::before{content:none!important}
+html body[data-section] .hero :is(.in,.hero-in){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:clamp(24px,4.4vw,74px)!important;align-items:center!important;min-height:0!important;padding-block:0!important}
+html body[data-section] .hero :is(.in,.hero-in)>div:first-child{min-width:0}
+.tc-label{display:flex;align-items:center;gap:13px;margin:0 0 21px!important;color:#e6f5f5!important;font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.15em}
+.tc-inks{display:inline-flex;gap:3px;direction:ltr}
+.tc-inks i{background:#00c9ff;display:block;width:10px;height:10px;border-radius:2px}
+.tc-inks i:nth-child(2){background:#ff348c}.tc-inks i:nth-child(3){background:#ffe140}.tc-inks i:last-child{background:white}
+html body[data-section] #contenu-principal .hero h1{font-size:clamp(2.6rem,4.65vw,4.9rem)!important;font-weight:740!important;line-height:1.055!important;letter-spacing:-.057em!important;color:#fff!important;max-width:none!important;margin:0!important;text-wrap:balance}
+html body[data-section] #contenu-principal .hero h1 span{color:#ace3e3!important;display:inline!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+html body[data-section] #contenu-principal .hero h1 span::after{content:none!important}
+html body[data-section] #contenu-principal .hero :is(.chapeau,.hero-sub){font-size:clamp(1rem,1.25vw,1.17rem)!important;line-height:1.56!important;color:#d5f1f1!important;margin:20px 0 0!important;max-width:46ch;text-wrap:pretty}
+html body[data-section] #contenu-principal .hero .hero-cta{display:flex!important;align-items:center;flex-wrap:wrap;gap:11px!important;margin:26px 0 0!important}
+html body[data-section] #contenu-principal .hero .hero-cta .btn{border-radius:11px!important;font-size:.96rem!important;font-weight:670!important;min-height:51px!important;padding:12px 19px!important;transition:transform .18s ease,box-shadow .18s ease!important}
+html body[data-section] #contenu-principal .hero .hero-cta .btn:not(.btn-ink){background:#fff!important;color:var(--night)!important;border-color:white!important}
+html body[data-section] #contenu-principal .hero .hero-cta .btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #345fd557!important}
+html body[data-section] #contenu-principal .hero .garanties,html body[data-section] .tc-facts{display:flex!important;flex-wrap:wrap!important;gap:6px 17px!important;margin:22px 0 0!important;font-size:.84rem!important;color:#dcf2f2!important;list-style:none;padding:0}
+html body[data-section] #contenu-principal .hero .garanties li{color:inherit!important;display:flex;align-items:center;gap:6px;background:none!important;padding:0!important;font-size:inherit!important}
+html body[data-section] #contenu-principal .hero .garanties li::before{content:"✓"!important;width:auto!important;height:auto!important;background:none!important;color:#b4e6e6!important;font-weight:800;border:0!important;position:static!important;transform:none!important}
+html body[data-section] .hero .atelier-showcase{display:flex!important;flex-direction:column;gap:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;margin:0!important;overflow:visible!important;min-width:0}
+html body[data-section] .atelier-showcase .atelier-scene[hidden]{display:none!important}
+html body[data-section] .atelier-showcase .atelier-scene-image{border-radius:22px!important;overflow:hidden;aspect-ratio:1.63!important;box-shadow:0 18px 42px -12px #0008!important;border:1px solid #ffffff24!important;background:#172543!important}
+html body[data-section] .atelier-showcase .atelier-scene-image img{width:100%!important;height:100%!important;object-fit:cover!important;transform:translate(var(--px,0px),var(--py,0px)) scale(1.035);transition:transform .38s ease-out}
+html body[data-section] .atelier-showcase .atelier-scene-copy{display:flex!important;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 10px;padding:16px 1px 0!important;background:none!important;border:0!important}
+html body[data-section] .atelier-showcase .atelier-scene-copy strong{color:white!important;font-size:1.04rem!important}
+html body[data-section] .atelier-showcase .atelier-scene-copy div>span{color:#bbe8e8!important}
+html body[data-section] .atelier-showcase .atelier-scene-copy a{color:#c4ebeb!important;background:none!important;border:0!important;padding:0!important;font-weight:650}
+html body[data-section] .atelier-showcase .atelier-showcase-tabs{display:flex!important;gap:3px!important;background:none!important;border:0!important;margin-bottom:12px!important;justify-content:start;flex-wrap:wrap}
+html body[data-section] .atelier-showcase .atelier-showcase-tabs button{position:relative;flex:none!important;min-height:40px!important;padding:7px 14px!important;background:none!important;color:#d5f1f1!important;border:0!important;border-radius:10px!important;font-size:.88rem!important}
+html body[data-section] .atelier-showcase .atelier-showcase-tabs button[aria-pressed=true]{color:white!important;background:#ffffff20!important;box-shadow:inset 0 0 0 1px #ffffff30!important}
+html body[data-section] .atelier-showcase .atelier-showcase-tabs button::after{content:none!important}
+html body[data-section] #produits.sec{background:white!important;overflow:visible!important;padding-block:clamp(30px,3.55vw,58px)!important}
+#produits.sec .tete-sec{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+html body[data-section] #produits.sec h2{font-size:clamp(1.7rem,2.65vw,2.6rem)!important;line-height:1.12!important;letter-spacing:-.045em!important;font-weight:720!important;margin:0!important;color:var(--night)!important}
+.tc-find{position:relative;z-index:5;min-width:min(100%,360px);color:#687999;flex:0 1 auto;width:380px;max-width:100%}
+.tc-find>svg{position:absolute;inset-inline-start:16px;top:16px}
+#tc-find{box-sizing:border-box;background:white;display:block;width:100%;border:1px solid #c8d4e7;color:var(--night);border-radius:12px;height:52px;font:inherit;font-size:1rem;padding:0 14px;padding-inline-start:47px}
+#tc-find::placeholder{color:#576687}
+#tc-matches{position:absolute;inset:calc(100% + 7px) 0 auto;box-shadow:0 22px 45px #07163824;background:white;border:1px solid var(--rule);border-radius:14px;max-height:min(42vh,340px);overflow:auto;padding:5px}
+#tc-matches a{padding:13px 12px;color:var(--night);font-weight:650;display:flex;align-items:center;gap:8px;justify-content:space-between;border-radius:8px;text-decoration:none}
+#tc-matches a:is(:hover,[aria-selected=true]){background:#f3fbfb;color:var(--tc)}
+#tc-matches a small{font-weight:500;color:#526283}
+html body[data-section] #produits .grille-p{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:20px!important}
+html body[data-section] #produits .grille-p .pr{border:1px solid #dce3f0!important;border-radius:16px!important;background:white!important;overflow:hidden;box-shadow:none!important}
+html body[data-section] #produits .grille-p .pr .img{overflow:hidden;aspect-ratio:1.52!important}
+html body[data-section] #produits .grille-p .pr .img img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;filter:none!important;transition:transform .5s}
+html body[data-section] #produits .grille-p .pr:hover img{transform:scale(1.055)}
+html body[data-section] #produits .grille-p .pr .tx{background:white!important;color:var(--night)!important;padding:14px 15px 18px!important}
+html body[data-section] #produits .grille-p .pr b{font-weight:700!important;line-height:1.3}
+html body[data-section] #produits .grille-p .pr small{color:#526281!important}
+.tc-catalog{width:fit-content;display:block;margin:24px auto 0;padding:12px 20px;color:var(--tc);text-decoration:none;font-weight:700;border-radius:11px;border:1px solid #d5f1f1}
+.tc-catalog:hover{background:#f5fbfb}
+html body[data-section] :is(#metiers.sec,#atelier.sec,#comment.sec){background:var(--soft)!important}
+html body[data-section] #contenu-principal .lien-fort{color:#0d7272!important}
+html[dir=rtl] body[data-section] #contenu-principal :is(h1,h2,.tc-label){letter-spacing:normal!important;line-height:1.35!important}
+/* Studio */
+html body[data-section=conception] #contenu-principal .hero{padding-block:32px!important}
+html body[data-section=conception] .hero .hero-in{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}
+html body[data-section=conception] #contenu-principal .hero h1{font-size:clamp(2.4rem,4vw,4.2rem)!important}
+#vitrine{border-radius:20px!important;overflow:hidden!important;max-height:330px!important;width:100%!important;align-self:center}
+html body[data-section=conception] #catalogue{padding-top:18px!important;scroll-margin-top:76px}
+.tc-steps{list-style:none;padding:0;margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;grid-column:1/-1;width:100%;font-weight:640;font-size:.87rem;color:#586a88;counter-reset:step}
+.tc-steps li{flex:auto;display:flex;gap:9px;align-items:center;min-height:44px;white-space:nowrap}
+.tc-steps li:last-child{flex:0 1 auto}
+.tc-steps li:not(:last-child)::after{content:"";flex:1;height:1px;background:#d6dfed;margin-inline-start:6px}
+.tc-steps li b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eef9f9;color:#344768}
+.tc-steps li[aria-current],.tc-steps li.tc-done{color:#0d7272}
+.tc-steps li[aria-current] b{background:var(--tc);color:white}
+.tc-steps li.tc-done b{background:#e6f5f5;color:#0d7272}
+html body[data-section] #catalogue .etape-titre{margin-block:28px 13px!important}
+html body[data-section] #catalogue .etape-titre>span{background:#f0f9f9!important;color:#0d7171!important;border-radius:9px!important}
+html body[data-section] #catalogue .etape-titre h2{font-weight:715!important;font-size:clamp(1.4rem,2.05vw,2rem)!important;color:var(--night)!important}
+html body[data-section] #catalogue :is(#metiers,#produits,#sens,#styles) button[aria-pressed=true],html body[data-section] #studio :is(.choix,.qte,.faces) button[aria-pressed=true]{background:#f0f9f9!important;border-color:#0e7676!important;color:#0d6e6e!important;box-shadow:inset 0 0 0 1px #0e7676!important}
+html body[data-section] #catalogue :is(#metiers,#produits,#sens,#styles) button[aria-pressed=true] :is(small,b),html body[data-section] #studio :is(.choix,.qte,.faces) button[aria-pressed=true] :is(b,span,small){color:#0d6e6e!important}
+html body[data-section] #catalogue :is(.selecteur,.deroulant>summary,.btn-favoris,.puce-produit,#metiers button,#tcSearch){border-radius:12px!important}
+html body[data-section] #catalogue #grille{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+html body[data-section] #catalogue #grille .tuile{border:1px solid #dbe4f0!important;border-radius:17px!important;overflow:hidden;box-shadow:0 12px 23px -19px #08246845!important}
+html body[data-section] #catalogue #grille .tuile .survol span{background:var(--tc)!important;border-radius:10px!important}
+html body[data-section] #catalogue #grille .tuile .tx{background:white!important;color:var(--night)!important}
+#tc-services{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding-top:22px}
+html body[data-section] #catalogue #tc-services button.tuile{width:auto!important;min-height:48px!important;aspect-ratio:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;padding:11px 19px!important;background:#f5fbfb!important;color:#0d7171!important;border:1px solid var(--rule)!important;box-shadow:none!important;border-radius:12px!important;gap:10px!important}
+html body[data-section] #catalogue #tc-services button :is(b,.ic){background:none!important;display:inline!important;margin:0!important;font-size:.96rem!important;color:inherit!important;width:auto;height:auto;border:none!important}
+#tc-services button small{display:none}
+#designer{scroll-margin-top:90px}
+html body[data-section] #studio{background:#f4fbfb!important;--paper:#fff;--card:white;--line:var(--rule);--teal:var(--tc);--ink:#081633}
+html body[data-section] #studio>.barre-h{background:#fff!important;border-bottom:1px solid var(--rule)!important;color:var(--night)!important;z-index:20}
+html body[data-section] #studio .barre-h :is(button,b){color:var(--night)!important}
+html body[data-section] #studio .atelier{padding-top:12px!important;padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;gap:18px 28px!important}
+#studio .tc-steps{margin:0}
+#studio #panneau{border-radius:17px!important;background:white!important;box-shadow:0 16px 34px -26px #06225936!important}
+#studio #panneau .pas{scroll-margin-top:85px}
+#studio #panneau .pas.ouvert>button .n{color:white!important;background:var(--tc)!important}
+#studio #panneau .pas.ouvert>button b{color:#0d7070!important}
+#studio #panneau .pas .corps :is(input:not([type=checkbox],[type=radio],[type=color]),textarea,select){border-radius:10px!important;border-color:#cbd5e9!important}
+#tc-tools{display:flex;gap:12px;align-items:center;justify-content:space-between;color:var(--night);min-height:48px;font-size:.92rem}
+#tc-tools b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#tc-tools button,.tc-zoom button{appearance:none;cursor:pointer;min-height:40px;padding:6px 14px;border-radius:10px;color:#0d7272;border:1px solid #dff3f3;background:white;font:inherit;font-weight:650;white-space:nowrap}
+html body[data-section] #studio #scene{background:radial-gradient(ellipse at 12% 12%,#f2fafa,#dbe3f0)!important;border:1px solid var(--rule)!important;border-radius:18px!important;min-height:0!important;padding:20px!important}
+#studio #scene .duo{gap:13px;max-width:none!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center}
+#studio #scene .duo figure{min-width:0}
+#studio #scene .duo svg{width:100%!important;height:auto!important;max-height:33vh!important}
+#studio #scene figcaption{color:#34476b!important}
+#studio #scene>svg,#studio #scene .faces3 svg{max-height:41vh!important;max-width:100%!important}
+html body[data-section] #studio .studio-barre{position:fixed!important;inset:auto 0 0!important;display:flex!important;align-items:center;gap:12px;padding:12px max(18px,calc((100vw - 1190px) / 2)) calc(12px + env(safe-area-inset-bottom))!important;border-top:1px solid #dce3ef;background:#fff!important;box-shadow:0 -12px 25px -21px #0b21464d;z-index:40}
+html body[data-section] #studio .studio-barre button{cursor:pointer;padding:10px 18px!important;min-height:48px!important;border-radius:11px!important;border:1px solid #d6deeb!important;color:#126565!important;background:white!important;font:inherit;font-weight:650;font-size:.96rem!important}
+html body[data-section] #studio .studio-barre button.fort{color:#fff!important;background:var(--tc)!important;border-color:var(--tc)!important}
+html body[data-section] #studio .studio-barre>small{display:flex;flex-wrap:wrap;align-items:center;justify-content:end;gap:2px 12px;margin-inline-start:auto;color:#53658a;font-weight:600;font-size:.85rem;line-height:1.3}
+html body[data-section] #studio .studio-barre>small b{font-size:1.07rem;color:#0b2146;white-space:nowrap}
+#studio .studio-barre>small .tc-delivery{flex:0 0 100%;text-align:end;font-size:.75rem}
+#studio .tc-zoom{position:fixed;inset:0;margin:auto;width:min(96vw,980px);max-height:96dvh;border-radius:20px;background:#f4fbfb;border:0;padding:18px;color:var(--night)}
+.tc-zoom::backdrop{background:#061128ce;backdrop-filter:blur(4px)}
+.tc-zoom-nav,.tc-sides{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.tc-sides{justify-content:center;flex-wrap:wrap;margin:16px 0 8px}
+.tc-zoom .tc-sides button[aria-pressed=true]{background:var(--night);color:white}
+.tc-zoom .tc-art{display:grid;place-items:center;padding:14px;overflow:hidden;border-radius:12px;background:#e6f5f5}
+.tc-zoom .tc-art svg{width:100%!important;height:auto!important;max-height:60dvh!important;background:white;filter:drop-shadow(0 8px 9px #06153627);animation:tc-in .24s ease-out}
+.tc-zoom p{font-size:.84rem;text-align:center;color:#566586}
+@keyframes tc-in{from{opacity:.35;transform:perspective(900px) rotateY(-8deg) translateY(6px)}to{opacity:1;transform:none}}
+@media(min-width:960px){
+ html body[data-section] #studio .atelier{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;align-items:start!important}
+ #studio .scene-col{position:sticky!important;top:70px!important}
+}
+@media(max-width:959px){
+ html body[data-section] #contenu-principal .hero :is(.in,.hero-in){grid-template-columns:minmax(0,1fr)!important;gap:25px!important}
+ html body[data-section] #contenu-principal .hero h1{font-size:clamp(2.5rem,7vw,4rem)!important}
+ html body[data-section] .hero .atelier-showcase{width:100%;max-width:680px!important}
+ html body[data-section] #produits .grille-p{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+ #vitrine{max-height:240px!important;max-width:460px;justify-self:center}
+ #studio .atelier{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+ #studio .scene-col{background:#f4fbfb!important;position:sticky!important;top:55px!important;z-index:6;box-shadow:0 8px 8px -9px #13234948;padding:3px 0 6px!important}
+ html body[data-section] #studio #scene{padding:9px!important}
+ html body[data-section] #studio #scene svg{max-height:16dvh!important;width:auto!important;height:auto!important;max-width:100%!important;margin-inline:auto}
+ #studio #scene .faces3{max-height:21dvh;overflow:auto}
+ #studio #scene .faces3 figure{min-width:0}
+ #studio #astuceLogo{display:none!important}
+ #studio #panneau .pas,#studio #panneau input{scroll-margin-top:calc(220px + 18dvh);scroll-margin-bottom:112px}
+ #tc-tools{min-height:42px;font-size:.82rem}
+ #tc-tools button{min-height:36px;font-size:.84rem}
+ #studio #faces{margin:4px 0 0!important}
+ #studio #faces button{min-height:34px!important;padding:3px 12px!important}
+ .tc-steps{gap:7px;font-size:.82rem}.tc-steps li{gap:5px}
+ .tc-steps li:not([aria-current]) span{display:none}
+ html body[data-section] #catalogue #grille{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+ html body[data-section] #studio .studio-barre{gap:7px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important}
+ html body[data-section] #studio .studio-barre button{font-size:.86rem!important;padding:6px 11px!important}
+}
+@media(max-width:650px){
+ html body[data-section] #contenu-principal .hero{padding:29px 0 26px!important}
+ html body[data-section] #contenu-principal .hero h1{font-size:clamp(1.98rem,8.8vw,3.2rem)!important;letter-spacing:-.048em!important;line-height:1.1!important}
+ html body[data-section] #contenu-principal .hero :is(.chapeau,.hero-sub){font-size:.98rem!important;line-height:1.47!important;margin-top:14px!important}
+ .tc-label{font-size:.68rem;letter-spacing:.12em;margin-bottom:15px!important}
+ html body[data-section] #contenu-principal .hero .hero-cta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:19px!important}
+ html body[data-section] #contenu-principal .hero .hero-cta .btn{width:100%!important;min-width:0!important;padding:9px 5px!important;min-height:48px!important;font-size:clamp(.76rem,3.45vw,.95rem)!important;white-space:normal!important;text-align:center!important;line-height:1.28!important;gap:3px!important}
+ html body[data-section] #contenu-principal .hero .garanties,html body[data-section] .tc-facts{font-size:.74rem!important;margin-top:14px!important;gap:5px 10px!important}
+ html body[data-section] .atelier-showcase .atelier-showcase-tabs{justify-content:space-between;flex-wrap:nowrap!important;gap:0!important}
+ html body[data-section] .atelier-showcase .atelier-showcase-tabs button{font-size:clamp(.69rem,3.2vw,.87rem)!important;padding:6px 8px!important;min-width:0!important}
+ html body[data-section] .atelier-showcase .atelier-scene-copy{padding-top:11px!important}
+ html body[data-section] .atelier-showcase .atelier-scene-copy a{min-height:37px;font-size:.82rem!important}
+ html body[data-section] #produits .grille-p .pr .tx{padding:10px!important}
+ html body[data-section] #produits .grille-p .pr b{font-size:.93rem!important}
+ html body[data-section] #produits .grille-p .pr small{font-size:.77rem!important}
+ html body[data-section] #produits.sec h2{font-size:1.54rem!important}
+ #vitrine{display:none!important}
+ html body[data-section] #catalogue #grille{gap:10px!important}
+ html body[data-section] #studio .studio-barre{display:grid!important;grid-template-columns:1fr 1.15fr 2fr!important;gap:5px!important}
+ html body[data-section] #studio .studio-barre>small{grid-row:1;grid-column:1/-1;justify-content:space-between;margin:0;font-size:.78rem;min-height:19px}
+ html body[data-section] #studio .studio-barre>small b{font-size:.89rem}
+ html body[data-section] #studio .studio-barre>small .tc-delivery{display:none}
+ html body[data-section] #studio .studio-barre button{padding:5px!important;font-size:.81rem!important;line-height:1.25!important}
+ #tc-services{gap:8px}
+ html body[data-section] #catalogue #tc-services button.tuile{width:100%!important}
+ html body[data-section] #studio .atelier{padding-bottom:calc(128px + env(safe-area-inset-bottom))!important}
+ #studio #panneau input,#studio #panneau textarea{font-size:16px!important}
+ .tc-steps{gap:3px}.tc-steps li{gap:3px;font-size:.78rem}.tc-steps li b{width:24px;height:24px}.tc-steps li:not(:last-child)::after{margin-inline-start:1px}
+}
+@media(max-height:690px) and (max-width:959px){
+ html body[data-section] #studio .scene-col{position:static!important}
+ #studio #panneau .pas,#studio #panneau input{scroll-margin-top:70px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ body[data-section] *,body[data-section] *::before,body[data-section] *::after{animation:none!important;transition:none!important}
+}
+/* Ajustements vérifiés sur les formats compacts */
+html body[data-section] #contenu-principal .hero h1 span{font-family:inherit!important;font-weight:inherit!important;font-style:normal!important;letter-spacing:inherit!important}
+html body[data-section] #produits .grille-p .pr .tx::after{background:#f2fafa!important;color:#0d7171!important}
+html[dir=rtl] body[data-section] #produits .grille-p .pr .tx::after{content:'تخصيص ↖'!important}
+html body[data-section] #studio .barre-h{box-shadow:0 3px 14px #1223430d!important;border-bottom:1px solid #d6dfef!important}
+html body[data-section] #studio .barre-h::after{display:none!important}
+html body[data-section] #studio .scene-col{min-width:0;box-sizing:border-box}
+html body[data-section] #studio #scene{box-shadow:inset 0 1px 3px #0f237117!important}
+html body[data-section] #studio #panneau .partout{background:#f3fbfb!important;color:#344466!important}
+html body[data-section] #studio #panneau .partout b{color:#0d7171!important}
+#studio .tc-accord{background:#fbfdfd;padding:0 15px;border-top:1px solid var(--rule)}
+#studio .tc-accord summary{cursor:pointer;padding:17px 0;font-size:.95rem;font-weight:650;color:#0d7171}
+#studio .tc-review:empty{display:none}
+#studio .tc-review{padding:16px 19px;border-radius:13px;background:#f3fafa;margin:0 0 14px;font-size:.88rem;color:#126767}
+#studio .tc-review strong{font-size:1.03rem}
+#studio .tc-review p{margin:5px 0 11px;color:#126767}
+#studio .tc-review>div{display:flex;gap:8px;justify-content:space-between;padding-block:3px}
+#studio .tc-review>div:last-child{margin-top:7px;padding-top:9px;border-top:1px solid #c0eaea;color:#0d7070;font-weight:720}
+#studio .tc-review b{white-space:nowrap}
+html body[data-section] #catalogue #grille .tuile .tx b{display:block;max-width:100%;white-space:normal!important;overflow-wrap:anywhere;line-height:1.2!important}
+html body[data-section] #catalogue #grille .tuile .tx{min-width:0}
+html body[data-section] #catalogue .atelier-studio-details{min-width:0}
+html body[data-section] #catalogue .tc-steps{margin-bottom:8px}
+html body[data-section] #catalogue .etape-titre{margin-top:19px!important}
+html body[data-section] #catalogue .tuile button.atelier-model-open:focus-visible{outline-offset:-4px!important}
+html body[data-section] #studio .tc-zoom .tc-art svg{background:transparent}
+html body[data-section] #studio .barre-h .wrap{gap:7px!important}
+html body[data-section] #studio .barre-h button{min-height:40px}
+html body[data-section] #studio #studioTitre{flex:1;min-width:0}
+#studio .barre-h .sp{display:none}
+html body[data-section] #studio #panneau .pas>button .n{display:none!important}
+@media(max-width:959px){
+ html body[data-section] #studio .wrap.atelier{width:calc(100% - 28px)!important;margin-inline:auto!important;gap:8px!important;padding-top:5px!important}
+ html body[data-section] #studio .scene-col{top:61px!important;padding:0 0 5px!important}
+ html body[data-section] #studio #panneau .partout{font-size:.83rem!important;margin:0 0 11px!important;padding:8px 12px!important}
+ html body[data-section] #studio #panneau .partout b{display:none}
+ html body[data-section] #studio #panneau .pas .corps{padding-inline:12px!important}
+ html body[data-section] #studio #panneau .pas>button{padding:13px!important}
+ html body[data-section] #studio #panneau .pas>button small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30%}
+ html body[data-section] #studio .tc-steps{margin:0!important}
+ html body[data-section] #studio .tc-steps li{min-height:34px}
+ html body[data-section] #studio #scene .duo{gap:8px!important}
+ #studio #tc-tools{min-height:40px}
+ html body[data-section] #studio .barre-h .wrap{width:calc(100% - 20px)!important}
+ html body[data-section] #studio .barre-h .wrap button{padding:5px 9px!important;font-size:.85rem!important}
+ html body[data-section] #studio #studioTitre{font-size:.81rem;line-height:1.2;white-space:normal;max-height:2.5em;text-overflow:ellipsis}
+ html body[data-section] #studio .barre-h .btn-panier{margin:0}
+ html body[data-section] #catalogue #grille .tuile .tx{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;padding:11px!important}
+ html body[data-section] #catalogue #grille .tuile .tx b{font-size:.9rem!important;min-height:2.4em}
+}
+@media(max-width:400px){
+ html body[data-section] #studio #panneau .pas>button small{max-width:75px}
+ html body[data-section] #studio .studio-barre button{min-width:0}
+ html body[data-section] #studio .tc-steps li{font-size:.74rem!important}
+ html body[data-section] #studio .tc-steps li b{width:21px;height:21px}
+ html body[data-section] #studio .tc-steps li:not(:last-child)::after{min-width:0}
+ html body[data-section] :is(header.top,#nav) .logo{gap:5px!important;font-size:.95rem!important}
+ html body[data-section] :is(header.top,#nav) :is(.outils-tete,.actions,.nav-outils){gap:5px!important}
+}
+@media(max-width:359px){
+ html body[data-section] :is(header.top,#nav) .btn-loupe{display:none!important}
+ html body[data-section] #studio #studioTitre{display:none}
+ html body[data-section] #studio .barre-h .wrap{justify-content:space-between}
+ html body[data-section] #studio .barre-h #fermerStudio{margin-inline-end:auto}
+}
+#tc-variants:not([hidden]){display:inline-flex;align-items:center;min-height:42px;font:inherit;font-weight:650;font-size:.87rem;color:#0d7070;border:none;background:none;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:4px 0 9px}
+#tc-variants[aria-pressed=true]{color:#112756}
+@media (min-width:601px) and (max-width:900px){
+ html body[data-section] header.top .wrap .btn.btn-ligne.petit{display:none!important}
+ html body[data-section] header.top .wrap{gap:8px!important}
+}
+@media (min-width:901px) and (max-width:1130px){
+ html body[data-section] header.top .wrap{gap:10px!important}
+ html body[data-section] header.top .btn.btn-ligne.petit{display:none!important}
+ html body[data-section] header.top .liens{gap:10px!important}
+}
+@media (max-width:650px){
+ html body[data-section] #studio .studio-barre>small{letter-spacing:-.02em}
+ html body[data-section] #studio .studio-barre>small span{font-size:.75rem}
+ html body[data-section] #studio .tc-review>div{font-size:.84rem}
+}

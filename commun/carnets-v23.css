@@ -1,0 +1,52 @@
+/* Carnets autocopiants */
+#studio #panneau .ncr-config{color:#142446;display:flex;flex-direction:column;gap:0;min-width:0;padding:0 0 3px;text-align:start}
+#studio #panneau .ncr-config [hidden]{display:none!important}
+#studio #panneau .ncr-title{font:inherit;font-weight:720;font-size:.96rem;color:#0b1b3d;margin:22px 0 8px;line-height:1.35}
+#studio #panneau .ncr-title:first-child{margin-top:2px;margin-bottom:4px}
+#studio #panneau .ncr-hint{margin:0 0 11px;color:#53637e;font-size:.87rem;line-height:1.45}
+#studio #panneau .ncr-serial+.ncr-hint{margin:8px 0 0}
+#studio #panneau .ncr-options{display:flex;gap:7px;align-items:stretch;justify-content:stretch}
+#studio #panneau .ncr-options button,#studio #panneau .ncr-next{
+  display:flex;align-items:center;justify-content:center;gap:7px;flex:1 1 0%;min-width:0;min-height:46px;
+  padding:9px 6px;cursor:pointer;line-height:1.23;border:1px solid #ced8e9;background:#fff;color:#263a59;
+  font-family:inherit;font-size:.91rem;font-weight:660;border-radius:11px;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+#studio #panneau .ncr-options button:hover{border-color:#8cd9d9}
+html body[data-section] #studio #panneau .ncr-options button[aria-pressed=true]{
+  color:#0d7070!important;background:#f3fafa!important;border-color:#0e7676!important;box-shadow:inset 0 0 0 1px #0e7676!important;
+}
+#studio #panneau .ncr-stack{padding:0 13px;list-style:none;background:#f8fdfd;border:1px solid #dff3f3;border-radius:14px;margin:12px 0 0}
+#studio #panneau .ncr-stack li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;min-width:0;padding:10px 0;line-height:1.4}
+#studio #panneau .ncr-stack li+li{border-top:1px solid #dff3f3}
+#studio #panneau .ncr-stack .ncr-options{flex:1 0 224px;max-width:320px;gap:5px}
+#studio #panneau .ncr-stack .ncr-options button{font-size:.84rem;gap:5px;min-height:42px;padding:7px 4px}
+#studio #panneau .ncr-paper-name,#studio #panneau .ncr-fixed{display:flex;gap:9px;align-items:center;color:#32486c;font-size:.87rem;font-weight:650}
+#studio #panneau .ncr-paper-name b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;border:1px solid #d3f0f0;color:#0d6d6d;background:#fff;font-size:.79rem;font-variant-numeric:tabular-nums}
+#studio #panneau .ncr-dot,#studio #panneau .ncr-paper{display:inline-block;width:17px;height:17px;border-radius:50%;border:1px solid #1427472b;flex:none}
+#studio #panneau .ncr-paper{border-radius:3px;height:23px;box-shadow:1px 2px 2px #17386714;position:relative}
+#studio #panneau .ncr-paper::after{content:'';position:absolute;inset:5px 3px auto;border-top:1px solid #32456555;box-shadow:0 4px 0 #32456555,0 8px 0 #32456555}
+#studio #panneau .ncr-perf{display:flex;align-items:center;gap:10px;color:#0d7070;margin:11px 0 0;font-size:.86rem;font-weight:650;line-height:1.4}
+#studio #panneau .ncr-perf i{height:17px;width:23px;flex:none;border:1.5px solid #0e7575;border-radius:3px;position:relative}
+#studio #panneau .ncr-perf i::before{content:'';position:absolute;inset:0 auto 0 5px;border-inline-start:1.5px dashed #0e7575}
+#studio #panneau .ncr-serial{padding:13px;border-radius:13px;border:1px solid #e0f3f3;background:#f7fcfc;margin-top:10px}
+#studio #panneau .ncr-number,#studio #panneau .ncr-series{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap;color:#263b60;line-height:1.35;font-size:.9rem;font-weight:650}
+#studio #panneau .ncr-number input,#studio #panneau .ncr-config select{font:inherit;font-size:1rem;min-height:46px;border:1px solid #bae7e7!important;background:#fff;color:#122349;border-radius:11px;padding:9px 12px;width:100%;min-width:0;box-sizing:border-box}
+#studio #panneau .ncr-number #ncr-start{width:9ch;box-sizing:content-box;min-height:26px;font-size:1.05rem;font-weight:730;letter-spacing:.05em;text-align:center;font-variant-numeric:tabular-nums}
+#studio #panneau .ncr-series{margin:9px 0 3px;font-weight:500;font-size:.84rem}
+#studio #panneau .ncr-series b{font-variant-numeric:tabular-nums;color:#0d7171}
+#studio #panneau .ncr-serial small{color:#576788;font-size:.8rem;line-height:1.35;display:block;margin:6px 0 0}
+#studio #panneau .ncr-next{background:#0e7676;color:#fff;margin:18px 0 4px;min-height:49px}
+#studio #panneau .ncr-recap{font:inherit;font-size:.89rem;color:#105c5c;line-height:1.6;padding:12px 14px;margin:0 0 12px;background:#f3fafa;border-radius:11px;overflow-wrap:anywhere}
+#studio #panneau .tc-review .ncr-recap{border-block:1px solid #cfefef;padding:10px 0;margin:9px 0;border-radius:0}
+@media(max-width:650px){
+  #studio #panneau .ncr-stack{padding:0 10px}
+  #studio #panneau .ncr-stack .ncr-options{flex:0 0 100%;max-width:none}
+  #studio #panneau .ncr-options{gap:5px}
+  #studio #panneau .ncr-options button{font-size:clamp(.75rem,3.6vw,.92rem);padding-inline:3px}
+  #studio #panneau .ncr-stack .ncr-options button{min-height:44px;font-size:.83rem}
+  #studio #panneau .ncr-paper-name,#studio #panneau .ncr-fixed{font-size:.82rem;gap:7px}
+  #studio #panneau .ncr-serial{padding:10px}
+  #studio #panneau .ncr-number #ncr-start{width:7ch}
+}
+html body[data-section] #studio #panneau .pas.ncr-step>button small{max-width:49%;white-space:normal;line-height:1.3;text-align:end}

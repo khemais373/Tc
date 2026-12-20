@@ -1,0 +1,21 @@
+#tc28-themes{grid-column:1/-1;display:flex;flex-wrap:wrap;flex:1 0 100%;order:6;gap:6px;min-width:0;margin:6px 0 10px;padding:0;max-width:100%}
+#tc28-themes button{appearance:none;font:inherit;font-size:13px;font-weight:600;color:#126767;border:1px solid #d4deed;background:#fff;border-radius:22px;min-height:38px;padding:7px 15px;cursor:pointer;letter-spacing:normal;white-space:nowrap}
+#tc28-themes button[aria-pressed=true]{background:#0d7171;color:white;border-color:#0d7171}
+#tc28-themes button:focus-visible{outline:3px solid #e67732;outline-offset:2px}
+@media(hover:hover){#tc28-themes button:hover{border-color:#0d7171}}
+@media(max-width:650px){#tc28-themes{flex-wrap:nowrap;overflow:auto;padding:3px 1px 6px;scrollbar-width:thin}#tc28-themes button{font-size:12px;padding:7px 13px;min-height:40px}}
+html body[data-section] #catalogue #grille .tc28-card :is(.num,.vedette,.conseille){display:none!important}
+html body[data-section] #catalogue #grille .tc28-card .produit-scene{box-sizing:border-box;display:grid!important;place-items:center!important;aspect-ratio:4/5!important;height:auto!important;min-height:0!important;background-image:linear-gradient(132deg,#e7eaf0,#f2f4f7 48%,#d8dee7)!important;padding:14% 0 5%!important}
+html body[data-section] #catalogue #grille .tc28-card .produit-papier{width:72%!important;transform:none!important;box-shadow:0 1px 2px #10254924,0 8px 17px #0e213926}
+html body[data-section] #catalogue #grille .tc28-card:is(.tc28-depliants,.tc28-menus,.tc28-attestations,.tc28-boncadeaux,.tc28-etiquettes) .produit-scene{aspect-ratio:1.17!important;padding:14% 0 5%!important}
+html body[data-section] #catalogue #grille .tc28-card:is(.tc28-depliants,.tc28-menus,.tc28-attestations,.tc28-boncadeaux,.tc28-etiquettes) .produit-papier{width:88%!important}
+html body[data-section] #catalogue #grille .tc28-card .tx{position:relative;min-height:0!important;padding:12px 12px 14px!important;gap:7px!important}
+html body[data-section] #catalogue #grille .tc28-card .tx b{word-break:normal;line-height:1.25!important;font-size:14px!important}
+html body[data-section] #catalogue #grille .tc28-card .tc28-ref{position:absolute;right:10px;bottom:19px;font:600 10px system-ui;letter-spacing:.03em;color:#4a5870}
+html[dir=rtl] body #grille .tc28-card .tc28-ref{left:8px;right:auto!important}
+#tc28-themes{scroll-margin-top:100px}
+@media(max-width:650px){html body[data-section] #catalogue #grille .tc28-card .produit-scene{padding:23% 0 6%!important;aspect-ratio:3/4!important}
+html body[data-section] #catalogue #grille .tc28-card:is(.tc28-depliants,.tc28-menus,.tc28-attestations,.tc28-boncadeaux,.tc28-etiquettes) .produit-scene{padding:23% 0 6%!important;aspect-ratio:1.05!important}
+html body[data-section] #catalogue #grille .tc28-card .tx b{font-size:13px!important}}
+@media(max-width:405px){html body[data-section] #catalogue #grille .tc28-card .tc28-ref{position:static;display:block;margin:-2px 0 0;line-height:1}}
+
