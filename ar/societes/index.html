@@ -592,7 +592,7 @@ function drawPacks(){
     const r=Math.round((1-p.p/p.ref)*100);
     d.innerHTML='<div class="pn">'+p.n+'</div><ul>'+p.d.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
       +'<div class="pp"><b>'+dt(p.p)+'</b>'
-      +'<span class="pk-eco"><s>'+dt(p.ref)+' DT</s><i class="pk-rem">−'+r+' %</i></span></div>';
+      +'<span class="pk-eco"><s>'+dt(p.ref)+'</s><i class="pk-rem">−'+r+' %</i></span></div>';
     d.onclick=()=>{ add(p.n,p.d.join(" · "),p.p); d.classList.add('on'); setTimeout(()=>d.classList.remove('on'),700); };
     c.appendChild(d);
   });

@@ -1053,8 +1053,8 @@ function totalCommande(prod, e){
   Object.entries(e.extras || {}).forEach(([k,x]) => { if (x.actif) L.push([k, x.q, PRODUITS[k].prix(ctxExtra(e, k, x), x.q)]); });
   const somme = L.reduce((t,l) => t + (l[2] || 0), 0);
   const trois = ['cartes','entetes','enveloppes'].map(k => L.find(l => l[0] === k));
-  const pack = trois.every(l => l && l[1] === PACK.q);
-  const remise = pack ? trois.reduce((t,l) => t + l[2], 0) - PACK.prix : 0;
+  const brute = trois.every(l => l && l[1] === PACK.q) ? trois.reduce((t,l) => t + (l[2] || 0), 0) - PACK.prix : 0;
+  const remise = Math.max(0, brute), pack = remise > 0;   // 20 déc. 2026 : jamais de « remise » négative (pack éco moins cher que 455 DT)
   return {L, somme, total: somme - remise, pack, remise, devis: L.some(l => l[2] == null)};
 }
 
