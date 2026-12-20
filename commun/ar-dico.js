@@ -25,3 +25,5 @@ Object.assign(window.TC_AR,{"Grille de points":"شبكة نقاط","Téléphone 
 Object.assign(window.TC_AR,{"≈300 DPI":"≈300 نقطة في البوصة"});
 
 Object.assign(window.TC_AR,{"À partir de 5 000 bandes":"ابتداءً من 5000 شريط"});
+Object.assign(window.TC_AR,{"50 affiches":"50 معلقة"});
+Object.assign(window.TC_AR,{"15 DT HT l’unité par 10, 12 DT par 25, 10 DT par 50":"15 د.ت للوحدة دون الأداءات لـ10، 12 د.ت لـ25، 10 د.ت لـ50","Sous-main de bureau 40 × 30 cm : bloc de 50 feuilles détachables, offset 80 g, calendrier 2027 et zone de notes, quadri recto, collé en tête avec carton au dos. 15 DT HT l’unité par 10, 12 DT par 25, 10 DT par 50.":"لوح مكتب 40 × 30 سم: كتلة من 50 ورقة قابلة للنزع، أوفست 80 غ، رزنامة 2027 ومساحة للملاحظات، أربعة ألوان على وجه واحد، ملصقة من الأعلى مع كرتون في الظهر. 15 د.ت للوحدة دون الأداءات لـ10، 12 د.ت لـ25، 10 د.ت لـ50."});

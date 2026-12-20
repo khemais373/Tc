@@ -185,14 +185,14 @@ PRODUITS = {  # nom, nom AR, prix dès (HT), quantité de référence
  'menus': ('Menus à emporter','قوائم الطعام للأخذ',525,'1 000 menus','1000 قائمة'),
  'depliants': ('Dépliants 3 volets','مطويات بثلاث طيات',286.5,'500 dépliants','500 مطوية'),
  'flyers': ('Flyers A5','مناشير A5',244,'1 000 flyers','1000 منشور'),
- 'affiches': ('Affiches A3','معلقات A3',100,'50 affiches','50 معلقة'),
+ 'affiches': ('Affiches A3','معلقات A3',250,'50 affiches','50 معلقة'),
  'etiquettes': ('Étiquettes produit','ملصقات المنتجات',104,'500 étiquettes','500 ملصقة'),
  'autocollants': ('Petits autocollants','ملصقات صغيرة',36,'500 autocollants','500 ملصقة'),
  'etiqcles': ('Étiquettes porte-clés','بطاقات المفاتيح',62,'500 étiquettes','500 بطاقة'),
  'colis': ('Étiquettes colis','ملصقات الطرود',79,'1 000 étiquettes','1000 ملصقة'),
  'boncadeaux': ('Bons cadeaux','قسائم هدايا',185,'100 bons','100 قسيمة'),
  'garanties': ('Certificats de garantie','شهائد ضمان',109.5,'250 certificats','250 شهادة'),
- 'attestations': ('Attestations A4','شهائد A4',96,'50 attestations','50 شهادة'),
+ 'attestations': ('Attestations A4','شهائد A4',150,'50 attestations','50 شهادة'),
 }
 
 # ======================= Imprimés utiles par métier (29/11/2026) =======================
