@@ -143,7 +143,7 @@ const DESSINS_IMP = {
       + `<rect x="398" y="30" width="1.4" height="88" fill="${c}"/>` + tc(594, 74, 'DÉSINFECTÉ', 34, {ff, w:700, fill:c, anchor:'middle', ls:3, max:340}) + tc(594, 104, 'SANITIZED  ·  DESINFIZIERT  ·  DISINFETTATO', 9.5, {fill:c, anchor:'middle', max:340})
       + `<rect x="790" y="30" width="1.4" height="88" fill="${c}"/>` + arI(840, 86, 'معقّم', 30, cfg, {bold:true, fill:c, anchor:'middle'})}; },
   portecartes:(f, c, a, cfg) => { const Z = {W:444, H:148}, P = {W:222, H:148}, ff = POLICES[cfg.ff] || MS;
-    const dos = identite(f, c, a, cfg, P, {decor:false, y0:18}), pd = piedImp(f, c, a, cfg, P, dos.x0, dos.x1, {decor:false, quoi:['tel','email','site']});
+    const dos = identite(f, c, a, cfg, P, {decor:false, y0:18}), pd = piedImp(f, c, a, cfg, P, dos.x0, dos.x1, {decor:false, quoi:['tel','email','site'], s:2, bas:13});
     const verso = dos.svg + tc(P.W/2, 80, 'Bon séjour', 11, {ff, w:600, fill:c, anchor:'middle'}) + tc(P.W/2, 92, 'Enjoy your stay', 5, {fill:dos.aT, anchor:'middle'}) + arI(P.W/2, 106, 'إقامة طيبة', 7, cfg, {bold:true, fill:c, anchor:'middle'}) + pd.svg;
     const I = identite(f, c, a, cfg, P, {centre:true, y0:18});
     const face = I.svg + tc(P.W/2, I.bas + 16, 'VOTRE CHAMBRE  ·  YOUR ROOM', 4.4, {w:700, ls:1, fill:I.aT, anchor:'middle'}) + arI(P.W/2, I.bas + 26, 'غرفتكم', 6, cfg, {bold:true, fill:c, anchor:'middle'})
@@ -211,7 +211,7 @@ const DESSINS_IMP = {
   autocollants:(f, c, a, cfg, e) => { const Z = {W:222, H:148}, ff = POLICES[cfg.ff] || MS, dep = e.modele === 'depannage';
     const tete = logo(f, 14, 12, 30, c) + tc(52, 26, cfg.maj ? maj(f.societe) : f.societe, 10, {ff, w:700, fill:c, max:156}) + tc(52, 38, f.activite, 6, {fill:c, max:156}) + `<rect x="14" y="50" width="194" height="1" fill="${c}"/>`;
     if (dep) return {Z, svg: tete + tc(111, 78, 'DÉPANNAGE  7 j / 7', 13, {w:700, fill:c, anchor:'middle', max:194}) + tc(111, 112, f.tel, 22, {w:700, fill:c, anchor:'middle', max:194}) + arI(111, 134, 'للتدخل السريع', 9, cfg, {bold:true, fill:c, anchor:'middle'})};
-    return {Z, svg: tete + tc(111, 74, 'PROCHAINE VIDANGE', 13, {w:700, fill:c, anchor:'middle', max:194}) + ligneRemplir(14, 208, 100, 'Le', '', cfg, c, 2.4) + ligneRemplir(14, 208, 126, 'À', 'km', cfg, c, 2.4) + tc(111, 142, f.tel, 6.4, {w:600, fill:c, anchor:'middle'})}; },
+    return {Z, svg: tete + tc(111, 74, 'PROCHAINE VIDANGE', 13, {w:700, fill:c, anchor:'middle', max:194}) + ligneRemplir(14, 208, 97, 'Le', '', cfg, c, 2.4) + ligneRemplir(14, 208, 121, 'À', 'km', cfg, c, 2.4) + tc(111, 136.5, f.tel, 7, {w:600, fill:c, anchor:'middle'})}; },
   etiqcles:(f, c, a, cfg, e) => { const Z = {W:210, H:378}, ff = POLICES[cfg.ff] || MS, num = String(e.numero || '0001').padStart(4, '0');
     return {Z, svg: repere(`<circle cx="105" cy="34" r="14" fill="#fff" stroke="#9AA0A8" stroke-width="1" stroke-dasharray="3 2"/>`) + logo(f, 75, 66, 60, c) + tc(105, 156, cfg.maj ? maj(f.societe) : f.societe, 15, {ff, w:700, fill:c, anchor:'middle', max:180})
       + numeroImp(txt(105, 206, 'N° ' + num, 26, {bold:true, anchor:'middle', fill:'#C0392B'})) + ['Véhicule', 'Immatriculation', 'Date'].map((k, i) => ligneRemplir(16, 194, 252 + i*36, k, '', cfg, c, 3)).join('')}; },
@@ -252,7 +252,7 @@ const DESSINS_IMP = {
     svg += tc(cx, 139, [f.adresse, f.tel, f.email, f.site].filter(Boolean).join('   ·   '), 2.2, {fill:'#555', anchor:'middle', max:92});
     return {Z, svg}; },
   calpoche:(f, c, a, cfg, e, face) => { const Z = {W:228.73, H:148}, ff = POLICES[cfg.ff] || MS;
-    if (face === 'verso') { let svg = `<rect width="${Z.W}" height="17" fill="${c}"/>` + tc(Z.W/2, 12, String(CAL_AN), 9, {ff, w:700, fill:'#fff', anchor:'middle', ls:2});
+    if (face === 'verso') { let svg = `<rect width="${Z.W}" height="17" fill="${c}"/>` + tc(Z.W/2, 14.3, String(CAL_AN), 7.6, {ff, w:700, fill:'#fff', anchor:'middle', ls:2});
       for (let m = 0; m < 12; m++) svg += moisCal(9 + (m % 4)*54.2, 27 + Math.floor(m / 4)*40.3, 48, m, 3.25, c, a, cfg, ff);
       return {Z, svg}; }
     const I = identite(f, c, a, cfg, Z, {centre:true, y0:10, s:1.65}), m = Z.W/2;
@@ -2101,18 +2101,26 @@ async function fichiersCommande(prod, e, numero){
   const items = [[prod, e.design, e]].concat(Object.entries(e.extras || {}).filter(([k, x]) => x.actif && assorti(k, e.design)).map(([k, x]) => [k, assorti(k, e.design), ctxExtra(e, k, x)]));
   return fichiersItems(items, numero);
 }
+/* Tons directs : travaux à une encre (page.encre) et enveloppes à deux encres. Le noir seul reste du noir de quadri. */
+function encresDe(k, state, page){
+  if (page.encre) return /^#0{3,6}$/.test(page.encre) ? null : [{nom:TC25.pick(k,state)[1], hex:page.encre}];
+  if (k !== 'enveloppes') return null;
+  const vues = new Set(); for (const m of page.svg.matchAll(/\s(?:fill|stroke|stop-color)="(#[0-9a-f]{3,6})"/gi)) { let h = m[1].toUpperCase(); if (h.length === 4) h = '#' + [...h.slice(1)].map(x => x + x).join(''); if (h !== '#FFFFFF') vues.add(h); }
+  return vues.size && vues.size <= 2 && !/<image/.test(page.svg) ? [...vues].map(h => ({nom:'Encre ' + h.slice(1), hex:h})) : null;
+}
+window.encresDe = encresDe;
 /* Fichiers d'une liste d'articles [produit, modèle, réglages] : commande seule ou panier (13 déc. 2026).
    Les textes d'exemple ne partent jamais : sansExemples vide les champs que le client n'a pas remplis. */
 async function fichiersItems(items0, numero){
   await Promise.all([...new Set(items0.filter(([k,d,e])=>TC25.single(k,e,d)&&e.logo&&!estLogoBase(e.logo)).map(([, ,e])=>e.logo))].map(TC25.prepare));
   const items = items0.map(([k, d, s]) => [k, d, {...s, sansExemples:true}]);
   const sources=[],planches=[],imprimables=[],alertes=[];
-  let imp=null; try { imp = await import('/commun/impression/impression.mjs?v=21c'); } catch(err) { console.error(err); alertes.push('Module d’impression indisponible : fichiers PDF à préparer à l’atelier.'); }
+  let imp=null; try { imp = await import('/commun/impression/impression.mjs?v=32'); } catch(err) { console.error(err); alertes.push('Module d’impression indisponible : fichiers PDF à préparer à l’atelier.'); }
   for(const [k,design,state] of items){
     const fabrique=k==='enveloppes'||!!PRODUITS[k].fabrique;
     const bleed=fabrique?0:FONDPERDU;
     for(const face of facesImprimees(k,state)){
-      const page=pourPlaques(pourImpression(dessin(k,design,state,face)));
+      const page=pourPlaques(pourImpression(dessin(k,design,state,face))); page.encres=encresDe(k,state,page);
       const source='<svg xmlns="http://www.w3.org/2000/svg" width="'+page.W+'mm" height="'+page.H+'mm" viewBox="0 0 '+page.W+' '+page.H+'">'+page.svg+'</svg>';
       const file='face-'+sources.length+'.svg';
       sources.push(new File([source],file,{type:'image/svg+xml'}));
@@ -2120,7 +2128,7 @@ async function fichiersItems(items0, numero){
         ...(page.encre?{encre:page.encre,nomEncre:TC25.pick(k,state)[1]}:{}),separations:k==='enveloppes'||k==='carnets'||design.style==='eco'||state.encre==='mono'||IMPS[k]?.mono?'controle-encres':'quadri'});
       /* Fichier prêt à imprimer : PDF vectoriel, textes vectorisés, fond perdu réel et traits de coupe (6 déc. 2026) */
       if (imp) { try { const fc = face || 'recto', nom = `${numero || 'demande'}-${k}-${fc}`;
-        const r = await imp.fichiersImpression(page, {fondPerdu: bleed, nom, legende: `${numero || ''} · ${PRODUITS[k].nom}${page.encre?' · 1 encre '+TC25.pick(k,state)[1]+' '+page.encre:''} · modèle ${design.id} · ${fc} · format fini ${page.W} × ${page.H} mm${bleed ? ' · fond perdu ' + bleed + ' mm' : ' · sans fond perdu'}`});
+        const r = await imp.fichiersImpression(page, {fondPerdu: bleed, nom, legende: `${numero || ''} · ${PRODUITS[k].nom}${page.encres?' · '+page.encres.length+(page.encres.length>1?' encres : ':' encre : ')+page.encres.map(x=>x.nom+(page.encre?' '+x.hex:'')).join(' + '):page.encre?' · 1 encre : Noir':' · CMJN'} · modèle ${design.id} · ${fc} · format fini ${page.W} × ${page.H} mm${bleed ? ' · fond perdu ' + bleed + ' mm' : ' · sans fond perdu'}`});
         imprimables.push(r.pdf); r.alertes.forEach(a => alertes.push(`${PRODUITS[k].nom} (${fc}) : ${a}`));
       } catch(err) { console.error(err); alertes.push(`${PRODUITS[k].nom} (${face || 'recto'}) : PDF d’impression non généré, à préparer à l’atelier.`); } }
     }

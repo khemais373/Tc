@@ -414,7 +414,7 @@ function etiquette(f, c, a, cfg, e, face, ff, g){
   if (g % 2) return {Z, svg: `<rect width="${Z.W}" height="${Z.H}" fill="${pale(c, .95)}"/>` + `<rect x="6" y="6" width="${Z.W - 12}" height="${Z.H - 12}" rx="6" fill="none" stroke="${c}" stroke-width="0.8"/>`
     + image(e, 12, 16, 92, 92, {r:46, forme:`<circle cx="58" cy="62" r="46"/>`}) + `<circle cx="58" cy="62" r="46" fill="none" stroke="${a}" stroke-width="1"/>`
     + paragraphe(114, 46, 86, f.produit_nom, 11, {ff, w:800, fill:c, lignes:3, interligne:1.08}).svg + tc(114, 98, f.contenance, 8, {w:600, fill:lisible(a), max:86})
-    + logo(f, 114, 106, 14, c) + tc(114 + dl(f, 18), 113, nom(f, cfg), 4.6, {ff, w:700, fill:c, max:68}) + tc(114 + dl(f, 18), 118, f.activite, 2.8, {fill:'#555', max:68})
+    + logo(f, 114, 106, 14, c) + tc(114 + dl(f, 18), 113, nom(f, cfg), 4.6, {ff, w:700, fill:c, max:68}) + tc(114 + dl(f, 18), 118, f.activite, 3.5, {fill:'#444', max:68})
     + tc(Z.W/2, Z.H - 12, [f.adresse, f.tel].filter(Boolean).join('   ·   '), 3.4, {fill:'#555', anchor:'middle', max:Z.W - 24})};
   return {Z, svg: image(e, Z.W/2 - 40, 6, 80, 80) + `<rect x="14" y="86" width="${Z.W - 28}" height="0.6" fill="${a}"/>`
     + paragraphe(16, 100, Z.W - 32, f.produit_nom, 10, {ff, w:800, fill:c, anchor:'middle', lignes:1}).svg + tc(Z.W/2, 112, f.contenance, 6.4, {w:600, fill:lisible(a), anchor:'middle'})
@@ -530,7 +530,7 @@ function garantie(f, c, a, cfg, e, face, ff, g){
   const y = g === 2 ? bas + 22 : bas + 38;
   svg += numeroImp(txt(x1, g === 2 ? bas + 11 : bas + 17, 'N° ' + num, 6, {bold:true, anchor:'end', fill:'#C0392B'}));
   svg += [['Client', 'الحريف'], ['Produit', 'المنتوج'], ['Marque et modèle', 'العلامة'], ['N° de série', 'الرقم التسلسلي'], ['Date d’achat', 'تاريخ الشراء'], ['Durée de garantie', 'مدة الضمان']].map(([fr, arb], i) => ligneRemplir(x0, x1, y + i*13, fr, arb, cfg, c, 1)).join('');
-  const p = piedImp(f, c, a, cfg, Z, x0, x1), yc = Math.min(y + 6*13 + 2, p.haut - 32);
+  const p = piedImp(f, c, a, cfg, Z, x0, x1, {s:1.35}), yc = Math.min(y + 6*13 + 2, p.haut - 32);
   svg += `<rect x="${x1 - 62}" y="${yc}" width="62" height="28" rx="3" fill="none" stroke="#9AA0A8" stroke-width="0.5" stroke-dasharray="2 1.5"/>` + tc(x1 - 31, yc + 7, 'Cachet et signature', 3.4, {fill:'#777', anchor:'middle'}) + p.svg;
   return {Z, svg};
 }
@@ -562,7 +562,7 @@ window.TC_AR = Object.assign(window.TC_AR || {}, {'Menus à emporter':'قوائ�
 function porteCarte(f, c, a, cfg, e, face, ff){
   const base = DESSINS_IMP.portecartes(f, c, a, cfg, e, face), P = {W:222, H:148}, m = P.W/2;
   const faceP = image(e, 0, 0, P.W, 78) + voile(0, 40, P.W, 38, '#000000', 0, .55) + logo(f, 12, 10, 18, c, c)
-    + tc(14, 66, nom(f, cfg), 9, {ff, w:700, fill:'#fff', max:190}) + tc(14, 73, f.activite, 4.2, {fill:'#ffffffd9', max:190})
+    + tc(14, 66, nom(f, cfg), 9, {ff, w:700, fill:'#fff', max:190}) + tc(14, 73.5, f.activite, 5.6, {fill:'#fff', max:190})
     + tc(m, 92, 'VOTRE CHAMBRE  ·  YOUR ROOM', 4.4, {w:700, ls:1, fill:lisible(a), anchor:'middle'}) + txtAr(m, 102, 'غرفتكم', 6, {bold:true, fill:c, anchor:'middle'})
     + `<rect x="${m - 38}" y="108" width="76" height="20" rx="3" fill="none" stroke="${c}" stroke-width="0.8"/>` + tc(m - 32, 121, 'N°', 6, {w:700, fill:c});
   return {Z:base.Z, svg: base.svg + `<rect x="222" y="0" width="222" height="148" fill="#fff"/>` + grp(222, 0, faceP)}; }

@@ -323,7 +323,7 @@ function draw(f,c,a,cfg,e,face){
  T(199,y+12,f.adresse,4.3,82,txtcol,500,'end');T(199,y+24,info,4,83,txtcol,500,'end')
  }else if(b%3===1){
  C(105,y+14,join(f.action28,f.tel),7.5,186,txtcol);
- C(105,y+26,join(f.adresse,info),4.3,184,txtcol,450,body)
+ C(105,Math.min(y+26,292),join(f.adresse,info),4.3,184,txtcol,450,body)
  }else{
  T(11,y+13,f.adresse,4,94,txtcol,500);T(11,y+24,info,4,94,txtcol,500);
  R(110,y+5,90,25,a,9);
@@ -529,7 +529,7 @@ function draw(f,c,a,cfg,e,face){
  if(j===4){R(112,0,88,140,hue);im(116,24,80,80,5);brand(10,22,94,dk,5.6);cap(55,61,94,dk);weight(55,99)}
  if(j===5){R(0,0,72,140,c);im(6,31,75,75,6);brand(90,24,101);cap(140,61,99,dk);weight(140,99)}
  if(j===6){frame(5,dk,11);im(12,13,66,66,3);brand(88,24,97,dk,6);T(88,47,f.mention28,5.4,96,dk,500);weight(117,70);C(100,102,f.produit_nom,13.5,170,dk)}
- if(j===5)C(138,126,join(f.activite,f.adresse,f.tel),5.3,116,dk,500,body);else C(100,126,join(f.activite,f.adresse,f.tel),5.3,169,j===3?fg:dk,500,body);
+ if(j===5)C(135,126,join(f.activite,f.adresse,f.tel),5.3,113,dk,500,body);else C(100,126,join(f.activite,f.adresse,f.tel),5.3,169,j===3?fg:dk,500,body);
  return out(200,140)
  }
  if(k==='boncadeaux'){
