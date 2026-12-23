@@ -853,7 +853,7 @@ function renderOrders(){
                        : `<div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-print text-[#003087] text-sm"></i></div>`}
             <div class="flex-1 min-w-0">
               <div class="font-semibold text-[14px] leading-tight">${it.product}</div>
-              <div class="text-[12px] text-slate-500">${qtyText(it)}${itemUnitText(it) ? ' à '+itemUnitText(it) : ''}${it.color ? ' • '+it.color : ''}${it.glue ? ' • '+it.glue : ''} • ${it.total} TND HT</div>
+              <div class="text-[12px] text-slate-500">${qtyText(it).replace(' ex.',' نسخة').replace('Pack','باقة')}${itemUnitText(it) ? ' بسعر '+itemUnitText(it).replace('DT/u','د.ت للوحدة') : ''}${it.color ? ' • '+it.color : ''}${it.glue ? ' • '+it.glue : ''} • ${it.total} TND HT</div>
               ${itemPackLines(it).map(l => `<div class="text-[11px] text-slate-400 leading-snug">${l}</div>`).join('')}
               ${it.format ? `<div class="text-[12px] text-slate-400">${it.format}${itemPhotos(it).length>1 ? ' • '+itemPhotos(it).length+' visuels' : ''}</div>` : ''}
               ${it.cardText ? `<div class="text-[12px] text-slate-400 truncate"><i class="fa-solid fa-font text-[10px]"></i> ${it.cardText}</div>` : ''}
@@ -1723,7 +1723,7 @@ function renderCartSheet(){
       <img src="${it.photo || imageArticle(it)}" class="w-12 h-12 rounded-xl object-cover bg-white flex-shrink-0" alt="">
       <div class="flex-1 min-w-0">
         <div class="font-semibold text-sm leading-tight">${it.product}</div>
-        <div class="text-[12px] text-slate-500">${qtyText(it)}${itemUnitText(it) ? ' à '+itemUnitText(it) : ''}${it.color ? ' • '+it.color : ''}${it.glue ? ' • '+it.glue : ''} • <b class="text-[#003087]">${it.total} TND HT</b></div>
+        <div class="text-[12px] text-slate-500">${qtyText(it).replace(' ex.',' نسخة').replace('Pack','باقة')}${itemUnitText(it) ? ' بسعر '+itemUnitText(it).replace('DT/u','د.ت للوحدة') : ''}${it.color ? ' • '+it.color : ''}${it.glue ? ' • '+it.glue : ''} • <b class="text-[#003087]">${it.total} TND HT</b></div>
         ${itemPackLines(it).map(l => `<div class="text-[11px] text-slate-400 leading-snug">${l}</div>`).join('')}
         ${it.format ? `<div class="text-[11px] text-slate-400">${it.format}${itemPhotos(it).length>1 ? ' • '+itemPhotos(it).length+' visuels' : ''}</div>` : ''}
       </div>
@@ -1740,15 +1740,15 @@ function renderCartSheet(){
       <div class="flex justify-between text-[13px] text-slate-600 pt-2 border-t border-slate-200"><span>${AR ? 'المطبوعات' : 'Imprimés'}</span><span class="mono">${dt3(sub)}</span></div>
       <div class="flex justify-between text-[13px] text-slate-600"><span>${AR ? 'التوصيل إلى تونس الكبرى' : 'Livraison Grand Tunis'}</span><span class="mono">${liv ? dt3(liv) : (AR ? 'مجاني' : 'offerte')}</span></div>
       <div class="flex justify-between items-center">
-        <span class="font-semibold">Total <span class="text-[11px] font-bold text-slate-500">HT</span></span>
-        <span class="font-bold text-[17px]">${fmtDT(sub + liv)} <span class="text-[12px]">TND</span></span>
+        <span class="font-semibold">المجموع <span class="text-[11px] font-bold text-slate-500">دون الأداءات</span></span>
+        <span class="font-bold text-[17px]">${fmtDT(sub + liv)} <span class="text-[12px]">د.ت</span></span>
       </div>
       <div class="flex justify-between text-[13px] text-slate-500"><span>FODEC 1 %</span><span class="mono">${dt3(t.fodec)}</span></div>
       <div class="flex justify-between text-[13px] text-slate-500"><span>TVA 19 %</span><span class="mono">${dt3(t.tva)}</span></div>
-      <div class="flex justify-between text-[13px] text-slate-500"><span>Timbre fiscal</span><span class="mono">${dt3(TIMBRE)}</span></div>
+      <div class="flex justify-between text-[13px] text-slate-500"><span>الطابع الجبائي</span><span class="mono">${dt3(TIMBRE)}</span></div>
       <div class="flex justify-between items-center pt-2 border-t border-slate-200">
-        <span class="font-semibold">Total <span class="text-[11px] font-bold text-slate-400">TTC</span></span>
-        <span class="heading text-2xl text-[#003087]">${dt3(t.ttc)} <span class="text-sm">TND</span></span>
+        <span class="font-semibold">المجموع <span class="text-[11px] font-bold text-slate-400">شامل الأداءات</span></span>
+        <span class="heading text-2xl text-[#003087]">${dt3(t.ttc)} <span class="text-sm">د.ت</span></span>
       </div>
       <p class="text-[12.5px] text-slate-600 pt-2"><i class="fa-solid fa-truck mr-1"></i>${texteLivraison(sub)}</p>`;
   }

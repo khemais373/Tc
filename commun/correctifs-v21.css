@@ -166,3 +166,5 @@ dialog.feuille:has(.fe-cherche){height:min(86vh,780px)}
   body.a-barre-mob:has(>footer:not([hidden])),body.a-barre-mob:has(>.pied){padding-bottom:0}
   body.a-barre-mob>footer,body.a-barre-mob>.pied{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 }
+
+html body[data-barre="accueil"] footer .logo .badge{color:#fff!important}
