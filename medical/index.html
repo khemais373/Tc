@@ -184,11 +184,11 @@ html.lock,html.lock body{overflow:hidden}
 
 <link rel="stylesheet" href="/commun/site.css?v=21">
 <link rel="stylesheet" href="/commun/charte-energetique.css?v=29">
-<link rel="stylesheet" href="/commun/atelier-v9.css?v=29">
+<link rel="stylesheet" href="/commun/atelier-v9.css?v=33">
 <link rel="stylesheet" href="/commun/edition.css?v=21">
 <style>.med-item{display:flex;flex-direction:column;min-width:0}.med-item a{color:inherit;text-decoration:none}.med-item .app-card{flex:1}.med-action{display:block;margin:5px 0;color:#00458b;font-weight:700;font-size:13px}.med-direct{align-self:flex-start;margin-inline-start:12px;padding:7px 4px;text-decoration:underline;color:#384b61;font-size:12px}</style><link rel="stylesheet" href="/commun/collection-v15.css?v=21">
 <link rel="stylesheet" href="/commun/tete-site.css?v=21">
-<link rel="stylesheet" href="/commun/correctifs-v21.css?v=21e">
+<link rel="stylesheet" href="/commun/correctifs-v21.css?v=33">
 <link rel="canonical" href="https://techniccompo.tn/medical/">
 <link rel="alternate" hreflang="fr" href="https://techniccompo.tn/medical/"><link rel="alternate" hreflang="ar" href="https://techniccompo.tn/ar/medical/"><link rel="alternate" hreflang="x-default" href="https://techniccompo.tn/medical/">
 
@@ -210,6 +210,7 @@ html.lock,html.lock body{overflow:hidden}
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/images/icone/favicon-32.png"><link rel="apple-touch-icon" href="/images/icone/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Technic Compo • Commande d'imprimés", "url": "https://techniccompo.tn/medical/", "inLanguage": "fr-TN", "isPartOf": {"@type": "WebSite", "name": "Technic Compo", "url": "https://techniccompo.tn/"}, "publisher": {"@type": "Organization", "name": "Technic Compo SARL", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "telephone": "+21624678721"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://techniccompo.tn/"}, {"@type": "ListItem", "position": 2, "name": "Imprimés médicaux", "item": "https://techniccompo.tn/medical/"}]}, "description": "Commandez vos ordonnances, certificats, en-têtes et cartes de visite depuis votre téléphone : photographiez votre modèle, choisissez la quantité, prix immédiat."}</script>
 <script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@graph": [{"@type": ["LocalBusiness", "Organization"], "@id": "https://techniccompo.tn/#entreprise", "name": "Technic Compo", "alternateName": ["Technic Compo SARL", "تكنيك كومبو", "Imprimerie Technic Compo"], "description": "Imprimerie offset à Bab Jedid, Tunis : cartes de visite, papier à en-tête, imprimés médicaux, carnets autocopiants, flyers et papeterie, à créer en ligne.", "url": "https://techniccompo.tn/", "logo": "https://techniccompo.tn/images/icone/icone-512.png", "image": "https://techniccompo.tn/images/tc-18-og-share.jpg", "telephone": "+216 24 678 721", "email": "hello@techniccompo.tn", "priceRange": "DT", "currenciesAccepted": "TND", "taxID": "1968566V/A/M/000", "address": {"@type": "PostalAddress", "streetAddress": "Coin Sidi Abdeljalil et Bkira, Bab Jedid", "addressLocality": "Tunis", "postalCode": "1008", "addressRegion": "Tunis", "addressCountry": "TN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:30"}], "contactPoint": [{"@type": "ContactPoint", "telephone": "+216 24 678 721", "contactType": "customer service", "availableLanguage": ["fr", "ar"]}, {"@type": "ContactPoint", "telephone": "+216 21 730 367", "contactType": "sales", "availableLanguage": ["fr", "ar"]}], "areaServed": {"@type": "Country", "name": "Tunisie"}, "knowsLanguage": ["fr", "ar"]}, {"@type": "WebSite", "@id": "https://techniccompo.tn/#site", "url": "https://techniccompo.tn/", "name": "Technic Compo", "inLanguage": ["fr-TN", "ar-TN"], "publisher": {"@id": "https://techniccompo.tn/#entreprise"}}]}</script>
+<style>.text-slate-400{color:#5b6b80!important}.text-slate-300{color:#64748b!important}</style>
 </head>
 <body data-section="medical">
 <header class="tete"><div class="page">
@@ -565,10 +566,10 @@ const PRODUCTS = [
   // Prix HORS TAXES (HT) — grille tarifaire officielle. wcm/hcm : format réel pour le calcul de qualité (DPI).
   { pub:['med'], name:"Ordonnances personnalisées", img:"p-carnet-ordonnances", icon:"fa-file-medical",   desc:"Blocs de 100 feuilles, offset",  format:"A5 (14,8 × 21 cm)", wcm:14.8, hcm:21,   glueChoice:true, qtys:[1000,2000,3000], prices:{1000:70,  2000:129, 3000:179}  },
   { pub:['med'], name:"Certificats médicaux", img:"p-certificats-bloc",       icon:"fa-file-signature", desc:"Blocs de 100 feuilles, offset",      format:"A5 (14,8 × 21 cm)", wcm:14.8, hcm:21,   glueChoice:true, qtys:[1000,2000,3000], prices:{1000:70,  2000:129, 3000:179}  },
-  { pub:['med','labo','img'], name:"Carte visite 1 couleur", img:"p-carte-1-couleur",     icon:"fa-id-card",        desc:"Bleu réflexe, noir ou rouge", format:"8,5 × 5,5 cm", wcm:8.5, hcm:5.5, photos:2, colorChoice:true, cardText:true, qtys:[1000,2000,3000], prices:{1000:70,  2000:129, 3000:179} },
+  { pub:['med','labo','img'], name:"Carte visite 1 couleur", img:"p-carte-1-couleur",     icon:"fa-id-card",        desc:"Bleu réflexe, noir ou rouge", format:"8,5 × 5,5 cm", wcm:8.5, hcm:5.5, photos:2, colorChoice:true, cardText:true, qtys:[1000,2000,3000], prices:{1000:70,  2000:85, 3000:99} },
   { pub:['med','labo','img'], name:"Carte visite 4 couleurs", img:"p-cartes-quadri",    icon:"fa-id-card-clip",   desc:"Quadrichromie, couché 350g",  format:"8,5 × 5,5 cm", wcm:8.5, hcm:5.5, photos:2, qtys:[1000,2000,3000], prices:{1000:168, 2000:309, 3000:428}  },
   { pub:['med'], name:"Enveloppes imprimées", img:"p-enveloppes-imprimees",       icon:"fa-envelope",       desc:"Avec votre logo",        format:"11 × 22 cm", wcm:11, hcm:22, qtys:[1000,2000,3000], prices:{1000:200, 2000:368, 3000:510}  },
-  { pub:['med','labo','img'], name:"Enveloppes vierges", img:"p-enveloppes-vierges",         icon:"fa-envelope-open",  desc:"Formats standards",      format:"11 × 22 cm", wcm:11, hcm:22, qtys:[1000,2000,3000], prices:{1000:100, 2000:184, 3000:255}  },
+  { pub:['med','labo','img'], name:"Enveloppes vierges", img:"p-enveloppes-vierges",         icon:"fa-envelope-open",  desc:"Formats standards",      format:"11 × 22 cm", wcm:11, hcm:22, photos:0, qtys:[1000,2000,3000], prices:{1000:100, 2000:184, 3000:255}  },
   { pub:['med','labo','img'], name:"En-têtes de lettre", img:"p-entetes",         icon:"fa-heading",        desc:"Papier à lettre",        format:"A4 (21 × 29,7 cm)", wcm:21, hcm:29.7, qtys:[1000,2000,3000], prices:{1000:210, 2000:378, 3000:546}  },
   { pub:['med'], name:"Pochettes patients", img:"p-pochette-patients",         icon:"fa-folder-open",    desc:"Carton rigide",          format:"A3 (29,7 × 42 cm)", wcm:29.7, hcm:42, qtys:[500,1000,2000],  prices:{500:260, 1000:478, 2000:884} },
   { pub:['med','labo','img'], name:"Fiches patients A5", img:"p-fiches-patients",            icon:"fa-file-lines",     desc:"Fiche de suivi simple",        format:"A5 (14,8 × 21 cm)", wcm:14.8, hcm:21, qtys:[500,1000,2000],  prices:{500:120, 1000:221, 2000:408}  },
@@ -878,7 +879,7 @@ function renderOrders(){
       <div class="mt-3 space-y-2.5">
         ${items.map(it => `
           <div class="flex gap-x-3 items-center">
-            ${it.photo ? `<img src="${it.photo}" class="w-12 h-12 rounded-xl object-cover bg-slate-50 flex-shrink-0" alt="">`
+            ${it.photo ? `<img src="${it.photo || imageArticle(it)}" class="w-12 h-12 rounded-xl object-cover bg-slate-50 flex-shrink-0" alt="">`
                        : `<div class="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-print text-[#003087] text-sm"></i></div>`}
             <div class="flex-1 min-w-0">
               <div class="font-semibold text-[14px] leading-tight">${it.product}</div>
@@ -955,6 +956,7 @@ function openOrder(i){
       ? 'Photographiez un modèle de <b>chaque imprimé</b> du pack'
       : 'Photographiez le <b>recto</b> puis le <b>verso</b> de la carte';
   renderPhotos();
+  { const sansPhoto = currentProduct.photos === 0; ['photo-label','upload-zone'].forEach(id => { document.getElementById(id).style.display = sansPhoto ? 'none' : ''; }); }
   document.getElementById('color-block').classList.toggle('hidden', !currentProduct.colorChoice);
   document.getElementById('cardtext-block').classList.toggle('hidden', !currentProduct.cardText);
   if (currentProduct.colorChoice){ renderColorButtons(); setColor(PRINT_COLORS[0].id); }
@@ -1557,7 +1559,7 @@ function removePhotoAt(idx){
 }
 
 function renderPhotos(){
-  const need = currentProduct.photos || 1;
+  const need = currentProduct.photos ?? 1;
   const has = uploadedPhotos.length;
   const zone = document.getElementById('upload-zone');
   const gallery = document.getElementById('photos-gallery');
@@ -1612,7 +1614,7 @@ let cart = [];
 let checkoutPending = false;
 
 function addToCart(){
-  const need = currentProduct.photos || 1;
+  const need = currentProduct.photos ?? 1;
   if (uploadedPhotos.length < need){
     toast(need >= 2 ? "📷 Ajoutez le recto ET le verso" : "📷 Ajoutez une photo de votre modèle");
     const z = document.getElementById(uploadedPhotos.length ? 'add-photo-btn' : 'upload-zone');
@@ -1642,9 +1644,9 @@ function addToCart(){
     notes: document.getElementById('order-notes').value.trim(),
     photos: photos,
     // compat affichage
-    photo: photos[0].thumb,
-    photoName: photos[0].name,
-    photoMode: photos[0].mode
+    photo: photos[0] ? photos[0].thumb : null,
+    photoName: photos[0] ? photos[0].name : null,
+    photoMode: photos[0] ? photos[0].mode : null
   });
   store.set('technic_cart', cart);
   closeOrder();
@@ -1698,7 +1700,7 @@ function ajouterComplement(cle){
 }
 
 function cartTotal(){ return cart.reduce((s,it) => s + it.total, 0); }
-const DELIVERY_FEE = 20, FRANCO_LIV = 400;   /* 6 déc. 2026 : livraison 20 DT, offerte à partir de 400 DT HT ; pas affichée dans les totaux, mentionnée à la fin */
+const DELIVERY_FEE = 20, FRANCO_LIV = 400;   /* livraison Grand Tunis : 20 DT HT, offerte dès 400 DT HT ; comprise dans les totaux du panier et du mail */
 /* Chaine fiscale tunisienne : FODEC sur le HT, TVA sur HT + FODEC, timbre en fin. */
 const FODEC = 0.01, TVA = 0.19, TIMBRE = 1;
 const dt3 = v => v.toLocaleString('fr-FR',{minimumFractionDigits:3, maximumFractionDigits:3});
@@ -1708,7 +1710,7 @@ function taxes(ht){
 }
 function deliveryFee(s){ return (s == null ? cartTotal() : s) >= FRANCO_LIV ? 0 : DELIVERY_FEE; }
 function texteLivraison(s){ const ar = document.documentElement.lang === 'ar', f = deliveryFee(s);
-  return f ? (ar ? 'التوصيل إلى تونس الكبرى: 20 د.ت دون احتساب الأداءات، ويصبح مجانياً ابتداءً من 400 د.ت.' : 'Livraison Grand Tunis : 20 DT HT en plus. Elle est offerte à partir de 400 DT HT de commande.')
+  return f ? (ar ? 'التوصيل إلى تونس الكبرى: 20 د.ت دون احتساب الأداءات (محسوب في المجموع)، ويصبح مجانياً ابتداءً من 400 د.ت.' : 'Livraison Grand Tunis : 20 DT HT, comptés dans le total. Elle est offerte à partir de 400 DT HT de commande.')
     : (ar ? 'التوصيل إلى تونس الكبرى مجاني لهذه الطلبية (ابتداءً من 400 د.ت).' : 'Livraison Grand Tunis offerte pour cette commande (à partir de 400 DT HT).'); }
 /* Code promo (20 déc. 2026) : remise sur les imprimés HT, avant FODEC/TVA ; livraison non remisée */
 function promoRemise(s){ s = (s == null ? cartTotal() : s); return window.TCPromo ? TCPromo.remise(s) : 0; }
@@ -1740,12 +1742,15 @@ function renderCartBar(){
   document.getElementById('cart-total').innerText = fmtDT(cartNet());
 }
 
+/* Article sans photo du client (enveloppes vierges, complément de pack) : la photo du produit */
+function imageArticle(it){ const P = PRODUCTS.find(x => x.name === it.product); return '/images/' + ((P && P.img) || 'p-entetes') + '.webp'; }
+
 function openCartSheet(){ renderCartSheet(); openSheet('cart'); }
 
 function renderCartSheet(){
   document.getElementById('cart-items').innerHTML = cart.map((it,i) => `
     <div class="flex gap-x-3 items-center bg-slate-50 rounded-2xl p-3 border border-slate-100">
-      <img src="${it.photo}" class="w-12 h-12 rounded-xl object-cover bg-white flex-shrink-0" alt="">
+      <img src="${it.photo || imageArticle(it)}" class="w-12 h-12 rounded-xl object-cover bg-white flex-shrink-0" alt="">
       <div class="flex-1 min-w-0">
         <div class="font-semibold text-sm leading-tight">${it.product}</div>
         <div class="text-[12px] text-slate-500">${qtyText(it)}${itemUnitText(it) ? ' à '+itemUnitText(it) : ''}${it.color ? ' • '+it.color : ''}${it.glue ? ' • '+it.glue : ''} • <b class="text-[#003087]">${it.total} TND HT</b></div>
@@ -1758,13 +1763,15 @@ function renderCartSheet(){
   // Récapitulatif : sous-total, livraison, total
   {
     const brut = cartTotal(), rp = promoRemise(brut), sub = cartNet(), pr = rp ? TCPromo.actif() : null;
-    const t = taxes(sub);
+    const liv = deliveryFee(sub), t = taxesCommande(sub, liv), AR = document.documentElement.lang === 'ar';
     document.getElementById('cart-summary').innerHTML = blocPromoMed() + (pr ? `
       <div class="flex justify-between text-[13px] text-slate-500 pt-2"><span>${document.documentElement.lang==='ar'?'المجموع قبل التخفيض':'Sous-total'}</span><span class="mono">${dt3(brut)}</span></div>
       <div class="flex justify-between text-[13px] text-emerald-700 font-semibold"><span>${document.documentElement.lang==='ar'?'رمز التخفيض':'Code promo'} ${pr.code} (−${pr.pct} %)</span><span class="mono">− ${dt3(rp)}</span></div>` : '') + `
-      <div class="flex justify-between items-center pt-2 border-t border-slate-200">
-        <span class="font-semibold">Total <span class="text-[11px] font-bold text-slate-400">HT</span></span>
-        <span class="font-bold text-[17px]">${fmtDT(sub)} <span class="text-[12px]">TND</span></span>
+      <div class="flex justify-between text-[13px] text-slate-600 pt-2 border-t border-slate-200"><span>${AR ? 'المطبوعات' : 'Imprimés'}</span><span class="mono">${dt3(sub)}</span></div>
+      <div class="flex justify-between text-[13px] text-slate-600"><span>${AR ? 'التوصيل إلى تونس الكبرى' : 'Livraison Grand Tunis'}</span><span class="mono">${liv ? dt3(liv) : (AR ? 'مجاني' : 'offerte')}</span></div>
+      <div class="flex justify-between items-center">
+        <span class="font-semibold">Total <span class="text-[11px] font-bold text-slate-500">HT</span></span>
+        <span class="font-bold text-[17px]">${fmtDT(sub + liv)} <span class="text-[12px]">TND</span></span>
       </div>
       <div class="flex justify-between text-[13px] text-slate-500"><span>FODEC 1 %</span><span class="mono">${dt3(t.fodec)}</span></div>
       <div class="flex justify-between text-[13px] text-slate-500"><span>TVA 19 %</span><span class="mono">${dt3(t.tva)}</span></div>
@@ -1800,11 +1807,14 @@ function editProfileFromCart(){
 }
 
 function removeCartItem(i){
-  const it = cart[i];
+  const it = cart[i]; let repasse = false;
   if (it && it.photos) it.photos.forEach(ph => { if (ph.id) dropPhotoFull(ph.id); });
   cart.splice(i,1);
+  /* Plus de pack au panier : les compléments à prix réduit repassent au prix normal */
+  if (!panierAUnPack()) cart.forEach(x => { const c = x.complement && COMPLEMENTS.find(y => y.cle === x.complement); if (c){ x.total = c.plein; delete x.complement; x.notes = ''; repasse = true; } });
   store.set('technic_cart', cart);
   renderCartBar();
+  if (repasse) toast(document.documentElement.lang === 'ar' ? 'بدون الباقة، تعود المنتجات التكميلية إلى سعرها العادي' : 'Sans le pack, les compléments reviennent au prix normal');
   if (!cart.length) closeSheet('cart'); else renderCartSheet();
 }
 
@@ -2209,11 +2219,15 @@ restorePhotos();   // remet les visuels HD en memoire apres une fermeture d'ongl
 document.getElementById('account-ville').innerHTML =
   '<option value="">Sélectionnez…</option>' + GOUVERNORATS.map(g => `<option>${g}</option>`).join('');
 renderProducts(); refreshProfileChip(); updateBadge(); renderCartBar(); initCropEvents();
+{ const q = new URLSearchParams(location.search), voulu = q.get('produit');
+  const cle = (n) => n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  const i = voulu ? PRODUCTS.findIndex(p => cle(p.name).replace('offre-speciale-','') === voulu) : -1;
+  if (i >= 0){ openOrder(i); const n = Number(q.get('q')); if (PRODUCTS[i].qtys.includes(n)) setQuantity(n); } }
 
 </script>
 <script src="/commun/pictos.js?v=21" defer></script>
 <script src="/commun/metiers.js?v=21" defer></script>
-<script src="/commun/promo.js?v=29"></script>
+<script src="/commun/promo.js?v=33"></script>
 <script src="/commun/site.js?v=21d" defer></script>
 </body>
 </html>

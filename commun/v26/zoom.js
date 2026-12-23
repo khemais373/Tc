@@ -97,7 +97,8 @@ window.TC26Zoom=(()=>{
       const input=document.activeElement;
       if(!input||!studio.contains(input)||!input.matches('input,textarea')||input===muted){remove();return}
       const modal=input.closest('.v24-edit');
-      const key=input.dataset.editField||input.dataset.zoomKey||input.closest('[data-champ]')?.dataset.champ||
+      const multi=input.closest('.tel-multi');
+      const key=input.dataset.editField||input.dataset.zoomKey||multi?.dataset.editField||multi?.dataset.zoomKey||input.closest('[data-champ]')?.dataset.champ||
         (input.id==='ncr-start'?'numero':input.closest('.col-fiche')?'col':'');
       const copy=input.dataset.copy||input.dataset.zoomCopy;
       if(!key&&!copy){remove();return}
@@ -108,7 +109,7 @@ window.TC26Zoom=(()=>{
         if(!host){host=el('div',{class:'tc26-inplace'});modal.querySelector('header').after(host)}
         host.hidden=false;
         const draft={...e,tc26Trial:{},ncrText:{...e.ncrText,[e.doc]:{...e.ncrText?.[e.doc]}}};
-        for(const z of modal.querySelectorAll('input')){
+        for(const z of modal.querySelectorAll('input,.tel-multi')){
           if(z.dataset.zoomKey)draft.tc26Trial[z.dataset.zoomKey]=z.value||z.placeholder;
           if(z.dataset.zoomCopy)draft.ncrText[e.doc][z.dataset.zoomCopy]=z.value;
         }
@@ -120,7 +121,7 @@ window.TC26Zoom=(()=>{
         Object.assign(portal.style,{top:(zone.top-container.top)+'px',left:(zone.left-container.left)+'px',width:zone.width+'px',height:zone.height+'px'});
         portal.hidden=false;
       }
-      const raw=input.value||input.placeholder;
+      const raw=multi?multi.value||multi.placeholder:input.value||input.placeholder;
       const label=copy?input.placeholder:trA(CHAMPS[key]||({numero:L2('Numéro','الرقم'),col:L2('Colonne','عمود'),cert_ar:'الشهادة',cert_fr:'Certificat'})[key]||key);
       const target=find(source,key,raw,copy);
       let spot;

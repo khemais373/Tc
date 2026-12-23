@@ -103,7 +103,10 @@ function replier(liste, preserve) {   // espaces repliés comme le fait le navig
   for (let i = liste.length - 1; i >= 0; i--) { if (/ $/.test(liste[i].s)) { liste[i].s = liste[i].s.replace(/ $/, ''); break; } if (liste[i].s.length) break; }
 }
 
-async function vectoriserTextes(svg, alertes) {
+/* Petits textes gris (moins de 9 pt) : passés en noir pur, une trame fine se lit mal en offset */
+const estGris = (c) => { const v = (String(c).match(/[\d.]+/g) || []).map(Number); return /^rgb/.test(c) && v.length >= 3 && Math.max(v[0], v[1], v[2]) - Math.min(v[0], v[1], v[2]) <= 22 && Math.max(v[0], v[1], v[2]) <= 142; };
+async function vectoriserTextes(svg, alertes, encres) {
+  const racine = svg.getScreenCTM && svg.getScreenCTM(), inv = racine && racine.inverse();
   const textes = [...svg.querySelectorAll('text')];
   for (const t of textes) {
     const cs0 = getComputedStyle(t);
@@ -152,8 +155,9 @@ async function vectoriserTextes(svg, alertes) {
       if (!d) continue;
       const p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d);
       const fill = cs.fill, stroke = cs.stroke;
-      p.setAttribute('fill', fill === 'none' ? 'none' : fill.replace(/"/g, "'"));
-      if (cs.fillOpacity !== '1') p.setAttribute('fill-opacity', cs.fillOpacity);
+      const mt = inv && t.getScreenCTM() ? inv.multiply(t.getScreenCTM()) : null, petit = !encres && mt && taille * Math.hypot(mt.a, mt.b) < 3.2 && estGris(fill);
+      p.setAttribute('fill', fill === 'none' ? 'none' : petit ? '#000000' : fill.replace(/"/g, "'"));
+      if (cs.fillOpacity !== '1' && !(petit && parseFloat(cs.fillOpacity) >= .5)) p.setAttribute('fill-opacity', cs.fillOpacity);
       if (stroke && stroke !== 'none') { p.setAttribute('stroke', stroke.replace(/"/g, "'")); p.setAttribute('stroke-width', parseFloat(cs.strokeWidth) || 0); p.setAttribute('stroke-linejoin', cs.strokeLinejoin); if (cs.strokeOpacity !== '1') p.setAttribute('stroke-opacity', cs.strokeOpacity); if (cs.paintOrder && cs.paintOrder !== 'normal') p.setAttribute('paint-order', cs.paintOrder); }
       else if (synthGras && fill !== 'none') { p.setAttribute('stroke', fill.replace(/"/g, "'")); p.setAttribute('stroke-width', f3(taille * 0.03)); p.setAttribute('stroke-linejoin', 'round'); }
       if (x.el !== t && cs.opacity !== '1') p.setAttribute('opacity', cs.opacity);
@@ -253,6 +257,117 @@ function prolongerAplats(svg, W, H, b) {
     r.setAttribute('x', f3((X0 - m.e) / m.a)); r.setAttribute('y', f3((Y0 - m.f) / m.d)); r.setAttribute('width', f3((X1 - X0) / m.a)); r.setAttribute('height', f3((Y1 - Y0) / m.d));
   }
 }
+/* Photos, formes et découpes qui touchent le bord sans déborder : une copie est posée juste après chaque élément
+   (donc à sa place dans l'empilement), en miroir pour les photos, étirée pour les formes. Avant le 23 déc. 2026 ces bandes
+   étaient posées sous tout le dessin, et le fond blanc prolongé les recouvrait : liseré blanc possible à la coupe. */
+function prolongerBords(svg, W, H, b) {
+  const tol = 0.08, racine = svg.getScreenCTM && svg.getScreenCTM(); if (!racine) return;
+  const inv = racine.inverse(), idDe = (e) => ((e.getAttribute('clip-path') || '').match(/url\(["']?#([^"')]+)/) || [])[1];
+  const boite = (e, m) => { let r; try { r = e.getBBox(); } catch (x) { return null; } if (!(r.width > 0 || r.height > 0)) return null;
+    const st = getComputedStyle(e), sw = st.stroke && st.stroke !== 'none' && e.tagName !== 'image' ? (parseFloat(st.strokeWidth) || 0) / 2 : 0;
+    const P = [[r.x - sw, r.y - sw], [r.x + r.width + sw, r.y - sw], [r.x - sw, r.y + r.height + sw], [r.x + r.width + sw, r.y + r.height + sw]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+    return [Math.min(...P.map(p => p[0])), Math.min(...P.map(p => p[1])), Math.max(...P.map(p => p[0])), Math.max(...P.map(p => p[1]))]; };
+  const mat = (e) => { const c = e.getScreenCTM(); return c && inv.multiply(c); };
+  const inter = (A, B) => [Math.max(A[0], B[0]), Math.max(A[1], B[1]), Math.min(A[2], B[2]), Math.min(A[3], B[3])];
+  /* zone visible d'un élément, et l'ancêtre découpé par autre chose qu'un rectangle simple (à copier en bloc) */
+  const analyser = (e) => { let bb = boite(e, mat(e)), bloc = e; if (!bb) return null;
+    for (let n = e; n && n !== svg; n = n.parentElement) { const id = idDe(n), cp = id && svg.querySelector('#' + CSS.escape(id)); if (!cp) continue;
+      const f = [...cp.children].find(x => x.getBBox); if (!f || (cp.getAttribute('clipPathUnits') || 'userSpaceOnUse') !== 'userSpaceOnUse') continue;
+      const m = mat(n); let mf = m; if (f.transform?.baseVal?.numberOfItems) mf = m.multiply(f.transform.baseVal.consolidate().matrix);
+      const st = f.getAttribute('stroke'); f.setAttribute('stroke', 'none'); const c = boite(f, mf); if (st) f.setAttribute('stroke', st); else f.removeAttribute('stroke');
+      if (!c) continue; bb = inter(bb, c);
+      if (cp.children.length > 1 || f.tagName !== 'rect' || parseFloat(f.getAttribute('rx') || 0) > .2 || Math.abs(mf.b) > 1e-6) bloc = n; }
+    return {bb, bloc}; };
+  const vus = new Map();
+  for (const e of svg.querySelectorAll('image, path, polygon, polyline, circle, ellipse, rect, line, use')) {
+    if (e.closest('defs, clipPath, mask, pattern, symbol, marker, .repere')) continue;
+    const st = getComputedStyle(e); if (st.display === 'none' || (e.tagName !== 'image' && e.tagName !== 'use' && st.fill === 'none' && st.stroke === 'none')) continue;
+    const a = analyser(e); if (!a || a.bb[2] <= a.bb[0] || a.bb[3] <= a.bb[1]) continue;
+    const v = vus.get(a.bloc); if (v) { v.bb = [Math.min(v.bb[0], a.bb[0]), Math.min(v.bb[1], a.bb[1]), Math.max(v.bb[2], a.bb[2]), Math.max(v.bb[3], a.bb[3])]; v.photo ||= e.tagName === 'image'; } else vus.set(a.bloc, {bb:a.bb, photo:e.tagName === 'image'});
+  }
+  let n = 0;
+  for (const [e, {bb, photo}] of vus) {
+    const [x0, y0, x1, y1] = bb; if (x1 < tol || y1 < tol || x0 > W - tol || y0 > H - tol) continue;
+    const eps = 0.25, k = photo ? 1 : b / eps, X = [], Y = [];
+    if (x0 <= tol && x0 > -b + tol) X.push([-b, x0 + b, [-k, x0 * (1 + k)]]); if (x1 >= W - tol && x1 < W + b - tol) X.push([x1, W + b - x1, [-k, x1 * (1 + k)]]);
+    if (y0 <= tol && y0 > -b + tol) Y.push([-b, y0 + b, [-k, y0 * (1 + k)]]); if (y1 >= H - tol && y1 < H + b - tol) Y.push([y1, H + b - y1, [-k, y1 * (1 + k)]]);
+    if (!X.length && !Y.length) continue;
+    const pm = mat(e.parentElement), pi = pm.inverse(), M = (m) => `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f].map(v => +v.toFixed(6)).join(' ')})`;
+    const bandes = [...X.map(([x, w, t]) => [x, -b, w, H + 2 * b, [t[0], 0, 0, 1, t[1], 0]]), ...Y.map(([y, h, t]) => [-b, y, W + 2 * b, h, [1, 0, 0, t[0], 0, t[1]]]),
+      ...X.flatMap(([x, w, t]) => Y.map(([y, h, u]) => [x, y, w, h, [t[0], 0, 0, u[0], t[1], u[1]]]))];
+    let apres = e;
+    for (const [x, y, w, h, S] of bandes) {
+      const id = 'tc-fb' + (n++), cp = document.createElementNS(SVGNS, 'clipPath'); cp.setAttribute('id', id); cp.setAttribute('clipPathUnits', 'userSpaceOnUse');
+      cp.innerHTML = `<rect x="${f3(x - .12)}" y="${f3(y - .12)}" width="${f3(w + .24)}" height="${f3(h + .24)}"/>`;
+      const g = document.createElementNS(SVGNS, 'g'); g.setAttribute('transform', M(pi)); g.setAttribute('class', 'fond-perdu');
+      const g1 = document.createElementNS(SVGNS, 'g'); g1.setAttribute('clip-path', `url(#${id})`); const g2 = document.createElementNS(SVGNS, 'g'); g2.setAttribute('transform', `matrix(${S.map(f3).join(' ')})`);
+      const g3 = document.createElementNS(SVGNS, 'g'); g3.setAttribute('transform', M(pm)); const c = e.cloneNode(true); c.querySelectorAll?.('text').forEach(t => t.remove());
+      g3.append(c); g2.append(g3); g1.append(g2); g.append(cp, g1); apres.after(g); apres = g;
+    }
+  }
+}
+
+/* Dessins colorés par un filtre (motif Zellige, logo en une encre) : svg2pdf ignore les filtres → la couleur est appliquée à l'image */
+async function filtresImages(svg) {
+  for (const e of [...svg.querySelectorAll('[filter]')]) {
+    const id = ((e.getAttribute('filter') || '').match(/url\(["']?#([^"')]+)/) || [])[1], f = id && svg.querySelector('#' + CSS.escape(id));
+    const mx = f?.querySelector('feColorMatrix'), fl = f?.querySelector('feFlood');
+    if (e.tagName === 'image' && (mx || fl)) try {
+      const im = new Image(); im.crossOrigin = 'anonymous'; im.src = e.getAttribute('href') || e.getAttribute('xlink:href'); await im.decode();
+      const w = im.naturalWidth || 1200, h = im.naturalHeight || 1200, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const x = cv.getContext('2d', {willReadFrequently:true}); x.drawImage(im, 0, 0, w, h);
+      const D = x.getImageData(0, 0, w, h), p = D.data;
+      if (mx) { const v = mx.getAttribute('values').trim().split(/[\s,]+/).map(Number);
+        for (let i = 0; i < p.length; i += 4) { const q = [p[i] / 255, p[i+1] / 255, p[i+2] / 255, p[i+3] / 255]; for (let j = 0; j < 4; j++) p[i+j] = 255 * (v[j*5] * q[0] + v[j*5+1] * q[1] + v[j*5+2] * q[2] + v[j*5+3] * q[3] + v[j*5+4]); } }
+      else { const c = getComputedStyle(fl).floodColor.match(/[\d.]+/g).map(Number); for (let i = 0; i < p.length; i += 4) { p[i] = c[0]; p[i+1] = c[1]; p[i+2] = c[2]; } }
+      x.putImageData(D, 0, 0); const u = cv.toDataURL('image/png'); e.setAttribute('href', u); if (e.hasAttribute('xlink:href')) e.setAttribute('xlink:href', u);
+    } catch (err) { console.error(err); }
+    e.removeAttribute('filter');
+  }
+}
+/* Dégradés qui deviennent transparents (voile sombre sur une photo…) : svg2pdf en fait un voile uni, avec une cassure nette.
+   → une fine image du dégradé avec sa transparence, étirée dans la forme. */
+function degradesTransparents(svg) {
+  const defs = svg.querySelector('defs') || svg.insertBefore(document.createElementNS(SVGNS, 'defs'), svg.firstChild), cx = document.createElement('canvas').getContext('2d');
+  const coul = (c) => { cx.fillStyle = '#000'; cx.fillStyle = c || '#000'; const v = cx.fillStyle, m = v.match(/^#(..)(..)(..)$/); if (m) return [1, 2, 3].map(i => parseInt(m[i], 16)).concat(1); return v.match(/[\d.]+/g).map(Number); };
+  const src = (g, f, n = 0) => { if (!g || n > 4) return null; const v = f(g); if (v != null && v !== '' && !(Array.isArray(v) && !v.length)) return v; return src(svg.querySelector((g.getAttribute('href') || g.getAttribute('xlink:href') || '') || 'nul'), f, n + 1); };
+  const val = (v, d) => v == null ? d : /%/.test(v) ? parseFloat(v) / 100 : parseFloat(v);
+  for (const e of [...svg.querySelectorAll('rect, path, circle, ellipse, polygon')]) {
+    if (e.closest('clipPath, mask, pattern, symbol, defs')) continue;
+    const id = ((e.getAttribute('fill') || '').match(/url\(["']?#([^"')]+)/) || [])[1], g = id && svg.querySelector('#' + CSS.escape(id)); if (!g || !/Gradient$/i.test(g.tagName)) continue;
+    const stops = (src(g, x => [...x.querySelectorAll('stop')]) || []).map(x => { const cs = getComputedStyle(x), c = coul(cs.stopColor); return [Math.max(0, Math.min(1, val(x.getAttribute('offset'), 0))), c[0], c[1], c[2], (c[3] ?? 1) * parseFloat(cs.stopOpacity || 1)]; });
+    if (stops.length < 2 || stops.every(x => x[4] > .995)) continue;
+    const at = (n, d) => val(src(g, x => x.getAttribute(n)), d), user = src(g, x => x.getAttribute('gradientUnits')) === 'userSpaceOnUse'; let bb; try { bb = e.getBBox(); } catch (x) { continue; } if (!(bb.width > 0 && bb.height > 0)) continue;
+    let M = new DOMMatrix(user ? [1, 0, 0, 1, 0, 0] : [bb.width, 0, 0, bb.height, bb.x, bb.y]); const gt = src(g, x => x.gradientTransform?.baseVal?.numberOfItems ? x.gradientTransform.baseVal.consolidate().matrix : null); if (gt) M = M.multiply(new DOMMatrix([gt.a, gt.b, gt.c, gt.d, gt.e, gt.f]));
+    const I = M.inverse(), coins = [[bb.x, bb.y], [bb.x + bb.width, bb.y], [bb.x, bb.y + bb.height], [bb.x + bb.width, bb.y + bb.height]].map(([x, y]) => new DOMPoint(x, y).matrixTransform(I));
+    const couleur = (t) => { if (t <= stops[0][0]) return stops[0].slice(1); for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) { const A = stops[i-1], B = stops[i], u = B[0] > A[0] ? (t - A[0]) / (B[0] - A[0]) : 1; return [1, 2, 3, 4].map(k => A[k] + (B[k] - A[k]) * u); } return stops.at(-1).slice(1); };
+    const cv = document.createElement('canvas'); let tr, bx;
+    if (/linear/i.test(g.tagName)) {
+      const x1 = at('x1', 0), y1 = at('y1', 0), x2 = at('x2', user ? bb.width : 1), y2 = at('y2', 0), dx = x2 - x1, dy = y2 - y1, L2 = dx * dx + dy * dy; if (!(L2 > 0)) continue;
+      const T = coins.map(p => ((p.x - x1) * dx + (p.y - y1) * dy) / L2), S = coins.map(p => (-(p.x - x1) * dy + (p.y - y1) * dx) / L2); bx = [Math.min(...T), Math.min(...S), Math.max(...T), Math.max(...S)];
+      cv.width = 512; cv.height = 2; const x = cv.getContext('2d'), D = x.createImageData(512, 2); for (let i = 0; i < 512; i++) { const c = couleur(bx[0] + (bx[2] - bx[0]) * (i + .5) / 512); for (const o of [i * 4, (512 + i) * 4]) { D.data[o] = c[0]; D.data[o+1] = c[1]; D.data[o+2] = c[2]; D.data[o+3] = c[3] * 255; } } x.putImageData(D, 0, 0);
+      tr = M.multiply(new DOMMatrix([dx, dy, -dy, dx, x1, y1]));
+    } else { const r = at('r', user ? bb.width / 2 : .5), X = at('cx', user ? bb.x + bb.width / 2 : .5), Y = at('cy', user ? bb.y + bb.height / 2 : .5); if (!(r > 0)) continue;
+      bx = [Math.min(...coins.map(p => p.x)), Math.min(...coins.map(p => p.y)), Math.max(...coins.map(p => p.x)), Math.max(...coins.map(p => p.y))]; const n = 320; cv.width = cv.height = n; const x = cv.getContext('2d'), D = x.createImageData(n, n);
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const c = couleur(Math.min(1, Math.hypot(bx[0] + (bx[2] - bx[0]) * (i + .5) / n - X, bx[1] + (bx[3] - bx[1]) * (j + .5) / n - Y) / r)), o = (j * n + i) * 4; D.data[o] = c[0]; D.data[o+1] = c[1]; D.data[o+2] = c[2]; D.data[o+3] = c[3] * 255; } x.putImageData(D, 0, 0); tr = M; }
+    const cid = 'tc-dt' + Math.random().toString(36).slice(2, 9), cp = document.createElementNS(SVGNS, 'clipPath'); cp.setAttribute('id', cid); cp.setAttribute('clipPathUnits', 'userSpaceOnUse');
+    const f = e.cloneNode(false); for (const n of ['transform', 'stroke', 'fill', 'clip-path', 'mask', 'filter', 'style', 'opacity', 'fill-opacity', 'id', 'class']) f.removeAttribute(n); cp.append(f); defs.append(cp);
+    const ext = document.createElementNS(SVGNS, 'g'); for (const n of ['transform', 'opacity', 'clip-path', 'class']) if (e.hasAttribute(n)) ext.setAttribute(n, e.getAttribute(n)); const fo = e.getAttribute('fill-opacity');
+    const u = 1000, w = bx[2] - bx[0], h = bx[3] - bx[1];   // image de 1000 × 1000 ramenée à la taille du dégradé (svg2pdf arrondit les très petites valeurs)
+    const P = tr.multiply(new DOMMatrix([w / u, 0, 0, h / u, bx[0], bx[1]]));
+    ext.innerHTML = `<g clip-path="url(#${cid})"${fo ? ` opacity="${fo}"` : ''}><image transform="matrix(${[P.a, P.b, P.c, P.d, P.e, P.f].map(v => +v.toFixed(7)).join(' ')})" x="0" y="0" width="${u}" height="${u}" preserveAspectRatio="none" href="${cv.toDataURL('image/png')}"/></g>`;
+    if (e.getAttribute('stroke') && e.getAttribute('stroke') !== 'none') { const q = e.cloneNode(false); q.removeAttribute('transform'); q.removeAttribute('clip-path'); q.removeAttribute('opacity'); q.setAttribute('fill', 'none'); ext.append(q); }
+    e.replaceWith(ext);
+  }
+}
+/* Photos trop petites pour leur taille d'impression */
+async function definitionPhotos(svg, alertes) {
+  for (const e of svg.querySelectorAll('image')) {
+    if (e.closest('defs, .fond-perdu')) continue; const u = e.getAttribute('href') || e.getAttribute('xlink:href') || ''; if (/svg/.test(u.slice(0, 40)) || /\.svg/.test(u)) continue;
+    try { const im = new Image(); im.src = u; await im.decode(); const m = svg.getScreenCTM().inverse().multiply(e.getScreenCTM()), k = Math.hypot(m.a, m.b), w = k * parseFloat(e.getAttribute('width')), h = k * parseFloat(e.getAttribute('height'));
+      const r = /slice/.test(e.getAttribute('preserveAspectRatio') || '') ? Math.max(w / im.naturalWidth, h / im.naturalHeight) : Math.min(w / im.naturalWidth, h / im.naturalHeight), ppp = Math.round(25.4 / r);
+      if (ppp < 150 && w > 15) alertes.push(`Photo en basse définition : ${ppp} points par pouce à la taille d’impression (200 conseillés)`); } catch (x) {}
+  }
+}
 /* Motifs (pattern) : svg2pdf ne les rend pas tous → on les remplace par les carreaux réels, découpés à la forme */
 function deplierMotifs(svg) {
   const defs = svg.querySelector('defs') || svg.insertBefore(document.createElementNS(SVGNS, 'defs'), svg.firstChild);
@@ -309,56 +424,54 @@ async function monter(markup, W, H) {
 /* Vectorise un dessin {W,H,svg} : renvoie le balisage sans <text> */
 export async function vectoriser(d, alertes = [], fondPerdu = 0) {
   const {boite, svg} = await monter(d.svg, d.W, d.H);
-  try { zoneSecurite(svg, d.W, d.H, 3, alertes); simplifier(svg); if (fondPerdu > 0) prolongerAplats(svg, d.W, d.H, fondPerdu); deplierMotifs(svg); await vectoriserTextes(svg, alertes); return svg.innerHTML; } finally { boite.remove(); }
+  try { zoneSecurite(svg, d.W, d.H, 3, alertes); await definitionPhotos(svg, alertes); await filtresImages(svg); simplifier(svg); if (fondPerdu > 0) { prolongerAplats(svg, d.W, d.H, fondPerdu); prolongerBords(svg, d.W, d.H, fondPerdu); } degradesTransparents(svg); deplierMotifs(svg); await vectoriserTextes(svg, alertes, d.encres); return svg.innerHTML; } finally { boite.remove(); }
 }
 
 /* Page d'impression : dessin + fond perdu (miroir) + traits de coupe + légende */
 export async function pageImpression(d, {fondPerdu = 5, legende = ''} = {}) {
   const alertes = [], W = d.W, H = d.H, b = fondPerdu, T = b > 0 ? b + 8 : 0;
   const dessin = await vectoriser(d, alertes, b);
-  let leg = '';
-  if (legende && T) { const L = {W: W + 2 * T, H: 4, svg: `<text x="${T}" y="3" font-family="Instrument Sans" font-size="2.2" fill="#000">${legende.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`};
-    leg = `<g transform="translate(${-T} ${H + b + 3.2})">${await vectoriser(L, [])}</g>`; }
-  const PW = W + 2 * T, PH = H + 2 * T;
+  /* Légende : coupée en lignes de la largeur du format, la page s'allonge s'il le faut */
+  let leg = '', E = 0;
+  if (legende && T) { const mots = legende.split(' '), max = Math.max(24, Math.floor((W + 2 * b) / 1.16)), lg = ['']; for (const m of mots) { if (lg.at(-1) && (lg.at(-1) + ' ' + m).length > max) lg.push(m); else lg[lg.length - 1] += (lg.at(-1) ? ' ' : '') + m; }
+    E = Math.max(0, lg.length * 2.8 - 5.6);
+    const L = {W: W + 2 * T, H: 4 + lg.length * 2.8, svg: lg.map((t, i) => `<text x="${T - b}" y="${3 + i * 2.8}" font-family="Instrument Sans" font-size="2.1" fill="#000">${t.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`).join('')};
+    leg = `<g transform="translate(${-T} ${H + b + 6.2})">${await vectoriser(L, [])}</g>`; E += 5; }
+  const PW = W + 2 * T, PH = H + 2 * T + E;
   let defs = '', corps = '';
   if (b > 0) {
-    /* Fond perdu : la bande de 0,25 mm au bord du format est étirée vers l'extérieur sur b mm (aplats, bandeaux, photos, dégradés qui touchent le bord).
-       Ce qui ne touche pas le bord (cadre intérieur, textes, logos) n'est pas recopié. */
-    const eps = 0.25, k = b / eps;
-    const bandes = [[-b, 0, b, H, [-k, 0, 0, 1, 0, 0]], [W, 0, b, H, [-k, 0, 0, 1, W * (1 + k), 0]], [0, -b, W, b, [1, 0, 0, -k, 0, 0]], [0, H, W, b, [1, 0, 0, -k, 0, H * (1 + k)]],
-      [-b, -b, b, b, [-k, 0, 0, -k, 0, 0]], [W, -b, b, b, [-k, 0, 0, -k, W * (1 + k), 0]], [-b, H, b, b, [-k, 0, 0, -k, 0, H * (1 + k)]], [W, H, b, b, [-k, 0, 0, -k, W * (1 + k), H * (1 + k)]]];
-    bandes.forEach(([x, y, w, h, m], i) => { defs += `<clipPath id="tc-fp${i}" clipPathUnits="userSpaceOnUse"><rect x="${f3(x - 0.02)}" y="${f3(y - 0.02)}" width="${f3(w + 0.04)}" height="${f3(h + 0.04)}"/></clipPath>`;
-      corps += `<g clip-path="url(#tc-fp${i})"><g transform="matrix(${m.join(' ')})">${dessin}</g></g>`; });
     defs += `<clipPath id="tc-fp" clipPathUnits="userSpaceOnUse"><rect x="${-b}" y="${-b}" width="${W + 2 * b}" height="${H + 2 * b}"/></clipPath>`;
     corps += `<g clip-path="url(#tc-fp)">${dessin}</g>`;
     // traits de coupe : 0,25 pt, noir de repérage, de b+1 mm à b+7 mm du format fini
     const e = 0.0882, a = b + 1, z = b + 7; let tr = '';
     for (const [x, sx] of [[0, -1], [W, 1]]) for (const [y, sy] of [[0, -1], [H, 1]]) {
       tr += `<line x1="${x + sx * a}" y1="${y}" x2="${x + sx * z}" y2="${y}"/><line x1="${x}" y1="${y + sy * a}" x2="${x}" y2="${y + sy * z}"/>`; }
-    corps += `<g fill="none" stroke="#000" stroke-width="${e}">${tr}</g>` + leg;
+    corps += `<g fill="none" stroke="#010203" stroke-width="${e}">${tr}</g>` + leg;
   } else corps = dessin;
   const svg = `<svg xmlns="${SVGNS}" xmlns:xlink="http://www.w3.org/1999/xlink" width="${f3(PW)}mm" height="${f3(PH)}mm" viewBox="${-T} ${-T} ${f3(PW)} ${f3(PH)}"><defs>${defs}</defs><rect x="${-T}" y="${-T}" width="${f3(PW)}" height="${f3(PH)}" fill="#fff"/>${corps}</svg>`;
-  return {svg, W, H, T, b, PW, PH, alertes};
+  return {svg, W, H, T, b, E, PW, PH, alertes, encres: d.encres || null};
 }
 
 /* PDF vectoriel d'une page d'impression */
 export async function pdfImpression(page, titre) {
   await libs();
   const {jsPDF} = window.jspdf, PW = page.PW, PH = page.PH;
-  const doc = new jsPDF({unit: 'mm', format: [PW, PH], orientation: PW > PH ? 'landscape' : 'portrait', compress: true, putOnlyUsedFonts: true});
+  const doc = new jsPDF({unit: 'mm', format: [PW, PH], orientation: PW > PH ? 'landscape' : 'portrait', compress: false, putOnlyUsedFonts: true});
   const boite = document.createElement('div'); boite.style.cssText = 'position:fixed;left:-30000px;top:0';
   boite.innerHTML = page.svg; document.body.append(boite);
   try { await window.svg2pdf.svg2pdf(boite.firstElementChild, doc, {x: 0, y: 0, width: PW, height: PH}); } finally { boite.remove(); }
   const pt = 72 / 25.4, ctx = doc.internal.getCurrentPageInfo().pageContext;
-  const boiteDe = (m) => ({bottomLeftX: f3(m * pt), bottomLeftY: f3(m * pt), topRightX: f3((PW - m) * pt), topRightY: f3((PH - m) * pt)});
+  const boiteDe = (m) => ({bottomLeftX: f3(m * pt), bottomLeftY: f3((m + (page.E || 0)) * pt), topRightX: f3((PW - m) * pt), topRightY: f3((PH - m) * pt)});
   ctx.trimBox = boiteDe(page.T); ctx.bleedBox = boiteDe(page.T - page.b);
   doc.setProperties({title: titre || 'Fichier d’impression', creator: 'Technic Compo — Design studio', subject: `Format fini ${f3(page.W)} × ${f3(page.H)} mm, fond perdu ${page.b} mm`});
-  return doc.output('arraybuffer');
+  const rvb = doc.output('arraybuffer');
+  try { const {versCmjn} = await import(BASE + 'cmjn.mjs?v=33'); const r = await versCmjn(rvb, {encres: page.encres}); page.alertes.push(...r.notes); page.couleurs = r.couleurs; return r.pdf; }
+  catch (err) { console.error(err); page.alertes.push('Conversion CMJN impossible sur l’appareil du client : fichier en RVB, à convertir à l’atelier'); page.couleurs = 'RVB'; return rvb; }
 }
 
 /* Tout en un : renvoie {pdf: File, svg: File, alertes} */
 export async function fichiersImpression(d, {fondPerdu = 5, legende = '', nom = 'impression'} = {}) {
   const page = await pageImpression(d, {fondPerdu, legende});
   const pdf = await pdfImpression(page, legende || nom);
-  return {pdf: new File([pdf], nom + '.pdf', {type: 'application/pdf'}), svg: new File([page.svg], nom + '.svg', {type: 'image/svg+xml'}), alertes: page.alertes, page};
+  return {pdf: new File([pdf], nom + '.pdf', {type: 'application/pdf'}), svg: new File([page.svg], nom + '.svg', {type: 'image/svg+xml'}), alertes: page.alertes, couleurs: page.couleurs, page};
 }

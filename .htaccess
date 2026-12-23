@@ -2,7 +2,7 @@
 #  TECHNIC COMPO — techniccompo.tn
 #  Fichier a deposer a la racine du site sur l'hebergement .tn
 #  (Apache ignore _redirects et _headers, qui servent a Netlify)
-#  Mise a jour : 20 dec. 2026 (V31 : page Societes retiree)
+#  Mise a jour : 23 dec. 2026 (V31 : corrections de l'audit)
 # ============================================================
 
 RewriteEngine On
@@ -25,10 +25,14 @@ RedirectMatch 301 ^/imagerie/?$ /medical/?espace=img
 RedirectMatch 301 ^/ar/laboratoires/?$ /ar/medical/?espace=labo
 RedirectMatch 301 ^/ar/imagerie/?$ /ar/medical/?espace=img
 
+# --- Pas de liste du contenu des dossiers ---
+# (Si l'hebergeur renvoie une erreur 500 apres depot de ce fichier : retirer la ligne « Options -Indexes ».)
+Options -Indexes
+
 # --- Fichiers internes : jamais servis ---
 RedirectMatch 404 ^/(outils|atelier|epreuves-donnees)(/.*)?$
-RedirectMatch 404 \.(md|py|yml|log)$
-RedirectMatch 404 /\.(git|gitignore|user\.ini|tc-compteur-devis-web\.json)
+RedirectMatch 404 \.(md|py|yml|log|orig|bak|sh|sql)$
+RedirectMatch 404 /\.(?!well-known/)
 <IfModule mod_authz_core.c>
   <FilesMatch "^(_headers|_redirects)$">
     Require all denied
@@ -42,10 +46,13 @@ ErrorDocument 404 /404.html
 AddType font/woff2 .woff2
 AddType image/webp .webp
 AddType application/manifest+json .webmanifest
+AddType text/javascript .mjs
+AddType application/wasm .wasm
+AddType font/ttf .ttf
 
 # --- Compression ---
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json application/xml text/xml
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript image/svg+xml application/json application/xml text/xml application/wasm font/ttf
 </IfModule>
 
 # --- Cache ---
@@ -58,6 +65,9 @@ AddType application/manifest+json .webmanifest
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType text/css   "access plus 1 week"
   ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+  ExpiresByType application/wasm "access plus 1 month"
+  ExpiresByType font/ttf "access plus 1 month"
   ExpiresByType text/html  "access plus 0 seconds"
 </IfModule>
 

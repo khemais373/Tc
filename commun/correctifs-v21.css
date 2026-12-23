@@ -148,3 +148,23 @@ dialog.feuille:has(.fe-cherche){height:min(86vh,780px)}
 @media(max-width:700px){dialog.feuille:has(.fe-cherche){height:88vh;height:88dvh}}
 .fe-pied .btn:last-child:not(.btn-ligne){background:var(--ink,#12151A);color:#fff;border-color:var(--ink,#12151A)}
 .extras .extra-btn{background:#fff;border:1px solid var(--line2,#D2CDBF);border-radius:100px;padding:6px 14px;min-height:34px;font-size:12.5px}
+
+/* 23 déc. 2026 : en-tête des petits téléphones (le bouton menu sortait de l'écran, surtout en arabe) */
+@media(max-width:420px){
+  html body .tete .page{padding-inline:12px!important;gap:8px!important}
+  html body .tete .outils{gap:6px!important}
+  html body .tete .outils .langue{min-width:38px!important;padding-inline:8px!important}
+  html body .tete .tc-burger{margin-inline-start:0!important}
+}
+@media(max-width:380px){
+  html body .tete .logo{gap:7px!important;font-size:.92rem!important}
+  html body .tete .logo .badge{width:30px;height:30px}
+}
+@media(max-width:900px){html body .tete{background:#F8F7F2}}
+/* la place de la barre du bas appartient au pied de page : plus de bande claire sous le pied foncé */
+@media(max-width:760px){
+  body.a-barre-mob:has(>footer:not([hidden])),body.a-barre-mob:has(>.pied){padding-bottom:0}
+  body.a-barre-mob>footer,body.a-barre-mob>.pied{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+}
+
+html body[data-barre="accueil"] footer .logo .badge{color:#fff!important}

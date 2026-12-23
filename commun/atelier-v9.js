@@ -8,7 +8,7 @@
     accroches:['Accroche-porte d’hôtel','معلّقة باب الفندق'],affiches:['Affiche A3','ملصق A3'],attestations:['Attestation A4','شهادة A4'],autocollants:['Petit autocollant','ملصق صغير'],
     bandes:['Bande de toilette','شريط المرحاض'],boncadeaux:['Bon cadeau','قسيمة هدية'],calpoche:['Calendrier de poche 2027','رزنامة جيب 2027'],carnets:['Carnet autocopiant','دفتر بنسخ'],
     chevalets:['Chevalet QR code','حامل رمز QR'],colis:['Étiquette colis','ملصق طرد'],depliants:['Dépliant 3 volets','مطوية بثلاث صفحات'],etiqcles:['Étiquette porte-clés','بطاقة مفاتيح'],
-    etiquettes:['Étiquette produit','ملصق منتج'],flyers:['Flyer A5','منشور A5'],garanties:['Certificat de garantie','شهادة ضمان'],portecartes:['Porte-carte clé d’hôtel','حافظة بطاقة الغرفة'],sets:['Set de table','مفرش طاولة'],sousmain:['Sous-main calendrier 2027','مفرش مكتب برزنامة 2027'],tombola:['Carnet de tombola','دفتر يانصيب'],
+    etiquettes:['Étiquette produit','ملصق منتج'],flyers:['Flyer A5','منشور A5'],garanties:['Certificat de garantie','شهادة ضمان'],portecartes:['Porte-cartes clé d’hôtel','حافظة بطاقة الغرفة'],sets:['Set de table','مفرش طاولة'],sousmain:['Sous-main calendrier 2027','مفرش مكتب برزنامة 2027'],tombola:['Carnet de tombola','دفتر يانصيب'],
     /* 13 déc. 2026 : photos produits du lot 10 */
     certificats:['Bloc de certificats médicaux','دفتر شهادات طبية'],ordonnances:['Bloc d’ordonnances','دفتر وصفات طبية'],pochettes:['Pochette d’imagerie','حافظة صور طبية'],fiches:['Fiche patient','بطاقة مريض']
   };

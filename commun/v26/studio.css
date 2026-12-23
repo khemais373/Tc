@@ -9,7 +9,7 @@ html body .tc26-launch:is(:hover,:focus-visible){background:#fff;box-shadow:0 5p
 html body .tc26-launch:after{content:'↗';font-size:18px;line-height:1}
 html[dir=rtl] body .tc26-launch:after{content:'↖'}
 html body .tc26-launch:has(+ .tc-facts){margin:0 0 18px}
-html body .hero-cta:has(+ .tc26-launch){margin-bottom:0}
+html body[data-section] #contenu-principal .hero .hero-cta:has(+ .tc26-launch){margin-bottom:14px!important}
 .tc26-icon{position:relative;display:block;width:17px;height:20px;transform:rotate(9deg);border:1.8px solid;border-radius:3px;background:linear-gradient(currentColor 0 0) 50% 34%/64% 2px no-repeat}
 .tc26-icon:before{content:'';position:absolute;inset:3px 3px -4px -6px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-17deg);border-radius:3px}
 html body .tc26-launch.tc26-in-catalog{margin-block:12px 6px}
