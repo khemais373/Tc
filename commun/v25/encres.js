@@ -59,6 +59,41 @@ window.TC25=(()=>{
     box.append(title,grid,el('p',{class:'ink-hint'},L2('La même encre s’applique aux textes, au logo et aux motifs.','يُطبّق الحبر نفسه على النصوص والشعار والزخارف.')));
     return box
   }
+  /* 23 déc. 2026 — Impression en 2 couleurs : le client choisit la couleur principale (nom, titres)
+     et la deuxième couleur (filets, détails) dans les mêmes 10 encres, avec leur nom.
+     « Assortie » = la couleur principale éclaircie : tout l'imprimé reste dans la même teinte. */
+  const hexOf=v=>String(v||'').trim().toUpperCase();
+  const clair=h=>'#'+rgb(h).map(v=>Math.round(v+(255-v)*.45).toString(16).padStart(2,'0')).join('').toUpperCase();
+  const OR=['#B8955A','Or','ذهبي'],GRIS=['#8A9099','Gris','رمادي'];
+  const proche=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.sqrt(x.reduce((s,v,i)=>s+(v-y[i])**2,0))<70};
+  function grille(titre,rows,actuel,pick,aria){
+    const sel=rows.find(r=>hexOf(r[0])===hexOf(actuel)),box=el('div',{class:'ink-panel ink-duo-part'});
+    box.append(el('div',{class:'ink-title'},el('span',{},titre),el('strong',{'aria-live':'polite'},sel?label(sel):'')));
+    const grid=el('div',{class:'ink-grid',role:'group','aria-label':aria});
+    for(const row of rows){
+      const text=label(row),hex=row[0];
+      grid.append(el('button',{type:'button','data-ink':hex,'aria-pressed':String(row===sel),'aria-label':text,title:text,style:'--ink-color:'+hex,
+        onclick:()=>pick(hex)},el('span',{class:'ink-dot','aria-hidden':'true'}),el('span',{class:'ink-label'},text)))
+    }
+    box.append(grid);return box
+  }
+  // Papeterie où chaque modèle suit les 2 couleurs choisies (vérifié sur tous les modèles le 23 déc. 2026)
+  const duoOk=k=>['entetes','enveloppes','ordonnances','certificats','fiches','blocs'].includes(k);
+  function duo(k,e,choose){
+    const [c0,a0]=String(e.couleur||'').split('|'),c=hexOf(c0),a=hexOf(a0||c0);
+    const assortie=r=>[clair(r),'Assortie','متناسق'];
+    const accents=main=>{const r=[assortie(main),OR,GRIS,...colors.filter(r=>hexOf(r[0])!==hexOf(main))];
+      return /^#[0-9A-F]{6}$/.test(a)&&!r.some(x=>hexOf(x[0])===a)?[[a,'Du modèle','لون النموذج'],...r]:r};
+    const box=el('div',{class:'ink-duo'});
+    box.append(
+      grille(L2('Couleur principale','اللون الرئيسي'),colors,c,hex=>{
+        const garde=/^#[0-9A-F]{6}$/.test(a)&&a!==clair(c)&&!proche(a,hex);
+        choose(hex+'|'+(garde?a:clair(hex)))
+      },L2('Couleur principale : 10 encres','اللون الرئيسي: ١٠ ألوان')),
+      /^#[0-9A-F]{6}$/.test(c)?grille(L2('Deuxième couleur','اللون الثاني'),accents(c),a,hex=>choose(c+'|'+hex),L2('Deuxième couleur','اللون الثاني')):'',
+      el('p',{class:'ink-hint'},L2('La couleur principale colore le nom et les titres ; la deuxième, les filets et les détails.','يلوّن اللون الرئيسي الاسم والعناوين، ويلوّن اللون الثاني الخطوط والتفاصيل.')));
+    return box
+  }
   function detail(k,e){
     if(!single(k,e))return null;
     const chip=pick(k,e);
@@ -132,5 +167,5 @@ window.TC25=(()=>{
     const d=appliquerTypo({...dessinModele(k,design,state,face),encre:hex},state.couleur,eco);
     return {...d,svg:separate(d.svg,hex,eco),encre:hex}
   }
-  return {single,canSwitch,sync,related,setInk,palette,pick,name,detail,prepare,artwork}
+  return {single,canSwitch,sync,related,setInk,palette,duo,duoOk,pick,name,detail,prepare,artwork}
 })();

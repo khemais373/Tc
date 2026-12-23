@@ -43,3 +43,11 @@ html body[data-section] #studio #panneau .choix[data-setting="encre"] small{whit
 html body[data-section] #studio #panneau .v25-actions .v25-go{background:#0d7272!important;border-color:#0d7272!important;color:#fff!important;min-height:46px!important;border-radius:12px!important}
 html body[data-section] #studio #panneau .v25-actions .v25-go:hover{background:#0d6e6e!important}
 html body[data-section] #studio #panneau .v25-actions .v25-edit-qty{background:none!important;box-shadow:none!important;border:none!important;color:#0d6f6f!important}
+
+/* 23 déc. 2026 — 2 couleurs : couleur principale + deuxième couleur */
+.ink-duo{display:grid;gap:14px;width:100%}
+.ink-duo .ink-duo-part+.ink-duo-part{border-top:1px solid #dbf1f1;padding-top:12px}
+.ink-duo .ink-hint{margin-top:0}
+.tc-presets{margin-top:14px;border-top:1px solid #dbf1f1;padding-top:12px}
+.tc-presets>p{font-size:.91rem;font-weight:650;color:#122344;margin:0 0 8px}
+.tc-presets .teintes{display:flex;flex-wrap:wrap;gap:6px}

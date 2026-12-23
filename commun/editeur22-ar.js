@@ -1423,6 +1423,7 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
   const showInks=shared?.q?.get('encre')==='mono'&&TC25.canSwitch(prod)&&!shared.fragment;
   if(showInks){e.encre='mono';e.encreUnie='#1548BD'}
   TC25.sync(prod,e);
+  const couleurModele=e.paletteOrigine||e.couleur;
   if(e.logo&&!estLogoBase(e.logo))TC25.prepare(e.logo).then(()=>{if(studio.classList.contains('ouvert'))window.rerendreStudio?.()});
   let refreshMini=()=>{};
   let face = 'recto', ouvert = 0;
@@ -1528,11 +1529,19 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
       if(TC25.canSwitch(prod))inkInline.append(TC25.palette(prod,e,changeInk));
       return
     }
-    const colors=[...new Set([e.couleur,...TC24.palette(e,P),...(estEco(e)?ECO_COULEURS.map(x=>x+'|'+x):P.duo?DUOS:COULEURS)])];
-    teintes.replaceChildren(...colors.map(v=>{
-      const b=el('button',{type:'button','aria-label':(document.documentElement.lang==='ar'?'لون ':'Couleur ')+v.replace('|',' / '),'aria-pressed':String(e.couleur===v),onclick:()=>{e.couleur=v;e.paletteOrigine=v;rendreTeintes();rendu();rendreAutres();rendreExtras();majEtapes();}});
+    /* 23 déc. 2026 : la liste des palettes part de la couleur du modèle (elle ne se réordonne plus à chaque clic) */
+    const colors=[...new Set([couleurModele,...TC24.palette({...e,couleur:couleurModele},P),...(estEco(e)?ECO_COULEURS.map(x=>x+'|'+x):P.duo?DUOS:COULEURS)])];
+    const choisirTeinte=v=>{e.couleur=v;e.paletteOrigine=v;rendreTeintes();rendu();rendreAutres();rendreExtras();majEtapes();};
+    const pastilles=colors.map(v=>{
+      const b=el('button',{type:'button','aria-label':L2('Couleurs ','الألوان ')+nomsCouleurs(v),'aria-pressed':String(e.couleur===v),onclick:()=>choisirTeinte(v)});
       b.innerHTML=chip(v);b.title=nomsCouleurs(v);return b;
-    }));
+    });
+    if(P.duo&&!estEco(e)&&TC25.duoOk(prod)){
+      teintes.className='v25-colors';
+      teintes.replaceChildren(TC25.duo(prod,e,choisirTeinte),el('div',{class:'tc-presets'},el('p',{},L2('Ou une palette prête','أو ألوان جاهزة')),el('div',{class:'teintes'},...pastilles)));
+      return
+    }
+    teintes.replaceChildren(...pastilles);
   };
   rendreTeintes();
   const champ = (c, attrs={}) => {
