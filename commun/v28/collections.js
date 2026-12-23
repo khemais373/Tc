@@ -529,7 +529,7 @@ function draw(f,c,a,cfg,e,face){
  if(j===4){R(112,0,88,140,hue);im(116,24,80,80,5);brand(10,22,94,dk,5.6);cap(55,61,94,dk);weight(55,99)}
  if(j===5){R(0,0,72,140,c);im(6,31,75,75,6);brand(90,24,101);cap(140,61,99,dk);weight(140,99)}
  if(j===6){frame(5,dk,11);im(12,13,66,66,3);brand(88,24,97,dk,6);T(88,47,f.mention28,5.4,96,dk,500);weight(117,70);C(100,102,f.produit_nom,13.5,170,dk)}
- C(100,126,join(f.activite,f.adresse,f.tel),5.3,169,j===3?fg:dk,500,body);
+ if(j===5)C(138,126,join(f.activite,f.adresse,f.tel),5.3,116,dk,500,body);else C(100,126,join(f.activite,f.adresse,f.tel),5.3,169,j===3?fg:dk,500,body);
  return out(200,140)
  }
  if(k==='boncadeaux'){

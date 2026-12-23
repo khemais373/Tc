@@ -283,7 +283,7 @@ window.TC24=(()=>{
         const preview=make('b','v24-edit-preview',init||z.placeholder);
         preview.style.setProperty('font-family',node.getAttribute('font-family')||'inherit','important');
         z.oninput=()=>{preview.textContent=z.value||(!k?z.placeholder:'')};
-        d.append(make(tel?'div':'label','',name,z),preview);inputs.push({k,z})
+        d.append(make(tel?'div':'label',tel?'v24-tel':'',name,z),preview);inputs.push({k,z})
       }
       function accept(){
         for(const {k,z} of inputs)if(k)set(prod,e,k,z.value);else labelChange(nk,z.value);

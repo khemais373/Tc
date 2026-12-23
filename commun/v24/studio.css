@@ -110,3 +110,7 @@
  html body[data-section="conception"] header.top .wrap .logo>span:not(.badge){display:none}
  html body[data-section="conception"] header.top .wrap .logo>.badge{display:grid}
 }
+
+#studio .v24-tel{margin:17px 20px 7px;font-weight:650}
+#studio .v24-tel .tel-multi{margin-top:7px}
+#studio .v24-tel input{margin:0}
