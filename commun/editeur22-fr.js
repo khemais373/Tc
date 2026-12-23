@@ -711,7 +711,9 @@ function appliquerTypo(d, couleur, eco){
   return {...d, svg: out};
 }
 
-function dessin(prod, design, e, face){ return TC25.artwork(prod, design, e, face); }
+/* Numéros de téléphone à imprimer sur ce produit (texte propre au produit, sinon texte commun) */
+const telDe = (prod, e) => e.tc26Trial?.tel ?? (memo.propres?.[prod]?.masques?.includes('tel') ? '' : memo.propres?.[prod]?.textes?.tel || (e.champs || {}).tel || '');
+function dessin(prod, design, e, face){ return TCTel.dessiner(telDe(prod, e), () => TC25.artwork(prod, design, e, face)); }
 function dessinModele(prod, design, e, face){
   if (!design || design.style !== 'eco' || prod === 'carnets') return dessinBrut(prod, design, e, face);
   const c = String(e.couleur || '').split('|')[0] || ECO_COULEURS[0];
@@ -723,6 +725,7 @@ function dessinBrut(prod, design, e, face){
   ECH_TEXTE = +(memo.taille || 1); ECH_REEL = 1;
   const f = textes(MEDICAL.includes(prod) && e.metier !== 'medical' ? 'medical' : e.metier, e.champs, e.logo); if (e.sansExemples) viderExemples(f, e.champs); appliquerPropres(prod, f);
   if (e.tc26Trial) Object.assign(f,e.tc26Trial);
+  f.tel = TCTel.premier(f.tel);
   if (e.tc26Bundle && PRODUITS[prod].principal === 'nom' && f.nom === f.societe) {
     f.societe = '';
     if (f.nom_ar === f.societe_ar) f.societe_ar = '';
@@ -1257,7 +1260,7 @@ async function apercuJpg(d, nom){
   const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
   return new File([await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.86))], nom, {type:'image/jpeg'});
 }
-const telTunisien = (v) => /^[2-9]\d{7}$/.test(String(v || '').replace(/[\s.\-()\/]/g, '').replace(/^(\+|00)216/, ''));
+const telTunisien = (v) => TCTel.valide(v, (x) => /^[2-9]\d{7}$/.test(x.replace(/[\s.\-()]/g, '').replace(/^(\+|00)216/, '')));
 function commanderPanier(corps, pied, dlg){
   const a = Panier.lire(); if (!a.length) return;
   const T = totalPanier(a), ar = document.documentElement.lang === 'ar';
@@ -1514,7 +1517,10 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
     }));
   };
   rendreTeintes();
-  const champ = (c, attrs={}) => { const long = CHAMPS_LONGS.includes(c), z = el(long ? 'textarea' : 'input',{'data-edit-field':c,value: long ? null : (TC24.get(prod,e,c) ?? ''), rows: long ? (c === 'carte' ? 10 : 5) : null, placeholder: TC28.examples(e.design,e)[c] || textes(e.metier, {}, null)[c] || '', ...attrs, oninput:(ev)=>{ TC24.set(prod,e,c,ev.target.value); rendu(); majEtapes(); }});
+  const champ = (c, attrs={}) => {
+    if (c === 'tel') { const z = TCTel.champ(TC24.get(prod,e,'tel'), (v) => { TC24.set(prod,e,'tel',v); rendu(); majEtapes(); }, {placeholder: TC28.examples(e.design,e).tel || textes(e.metier, {}, null).tel || ''});
+      z.dataset.editField = 'tel'; return el('div',{class:'champ champ-tel'}, el('span',{}, CHAMPS.tel), z); }
+    const long = CHAMPS_LONGS.includes(c), z = el(long ? 'textarea' : 'input',{'data-edit-field':c,value: long ? null : (TC24.get(prod,e,c) ?? ''), rows: long ? (c === 'carte' ? 10 : 5) : null, placeholder: TC28.examples(e.design,e)[c] || textes(e.metier, {}, null)[c] || '', ...attrs, oninput:(ev)=>{ TC24.set(prod,e,c,ev.target.value); rendu(); majEtapes(); }});
     if (long) z.value = TC24.get(prod,e,c) ?? '';
     return el('label',{class:'champ'+(c==='adresse'||c==='adresse_ar'||long?' large':'')}, el('span',{}, CHAMPS[c]), z); };
   const vg = el('div',{class:'vg'}, e.logo ? vignetteLogo(e.logo, e.couleur) : '＋');
@@ -2087,7 +2093,7 @@ function lignesDevis(prod, e){
 async function reserverNumero(cle){
   try { const fd = new FormData(); fd.append('form-name', 'numero');fd.append('cle',cle); fd.append('bot-field', '');
     const r = await fetch('/envoi.php', {method:'POST', body:fd, headers:{Accept:'application/json'}}); const j = await r.json();
-    if (j.ok && /^WEB-\d{4}-[0-9A-F]{16}$/.test(j.numero)) return j.numero; } catch(err) {}
+    if (j.ok && /^WEB-\d{4}-[0-9A-Z]{4,6}$/.test(j.numero)) return j.numero; } catch(err) {}
   return null;
 }
 /* Tous les fichiers de la commande, en restant sous 10 Mo (qualité baissée si besoin) */
@@ -2133,7 +2139,7 @@ async function joindreLogo(fd, e){
 /* Contrôles du formulaire (les mêmes que côté serveur, dans envoi.php) */
 const VALIDE = {
   email:(v) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v.trim()),
-  tel:(v) => /^[2-9]\d{7}$/.test(v.replace(/[\s.\-()\/]/g, '').replace(/^(\+|00)216/, '')),
+  tel:(v) => telTunisien(v),
   mf:(v) => !v.trim() || /^\d{5,8}\s*\/?\s*[A-Z](\s*\/?\s*[A-Z]){0,3}(\s*\/?\s*\d{3})?$/i.test(v.trim()),
 };
 
@@ -2197,7 +2203,7 @@ function formulaireDesigner(prod, e){
       champ('nom','Nom et prénom *',{autocomplete:'name', required:true, maxlength:120}),
       champ('societe','Société ou cabinet',{autocomplete:'organization', maxlength:120}),
       champ('email','E-mail *',{type:'email', autocomplete:'email', inputmode:'email', required:true, maxlength:160}),
-      champ('telephone','Téléphone (facultatif)',{type:'tel', autocomplete:'tel', inputmode:'tel', maxlength:20, placeholder:L2('8 chiffres','8 أرقام')}),
+      champ('telephone','Téléphone (facultatif)',{type:'tel', autocomplete:'tel', inputmode:'tel', maxlength:60, placeholder:L2('8 chiffres','8 أرقام')}),
       champ('remarques','Remarque (facultatif)',{rows:2})),
     el('div',{class:'actions'},el('button',{class:'gros contour',type:'button',onclick:envoyer},L2('Envoyer au designer','أرسل للمصمّم'))),msg);
 

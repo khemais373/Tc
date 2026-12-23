@@ -276,13 +276,14 @@ window.TC24=(()=>{
       const inputs=[];
       for(const k of keys.length?keys:[null]){
         const init=k?get(prod,e,k):(e.ncrText?.[e.doc]?.[nk]||'');
-        const z=el('input',{type:'text',value:init,placeholder:k?use()[k]:node.dataset.orig,dir:'auto',maxlength:k?500:56});
+        const tel=k==='tel';
+        const z=tel?TCTel.champ(init,()=>z.oninput?.(),{placeholder:use().tel}):el('input',{type:'text',value:init,placeholder:k?use()[k]:node.dataset.orig,dir:'auto',maxlength:k?500:56});
         if(k)z.dataset.zoomKey=k;else z.dataset.zoomCopy=nk;
         const name=k?trA(CHAMPS[k]||k):node.dataset.orig;
         const preview=make('b','v24-edit-preview',init||z.placeholder);
         preview.style.setProperty('font-family',node.getAttribute('font-family')||'inherit','important');
         z.oninput=()=>{preview.textContent=z.value||(!k?z.placeholder:'')};
-        d.append(make('label','',name,z),preview);inputs.push({k,z})
+        d.append(make(tel?'div':'label','',name,z),preview);inputs.push({k,z})
       }
       function accept(){
         for(const {k,z} of inputs)if(k)set(prod,e,k,z.value);else labelChange(nk,z.value);

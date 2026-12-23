@@ -16,10 +16,10 @@
    ========================================================================== */
 
 :root{
-  --nuit:#0A0B0D; --carte:#131519; --carte-b:#22262C;
-  --cyan:#22C8F5; --or:#FFD400;
-  --txt:#F4F5F7; --txt-2:#A3AAB5; --txt-3:#6B727D;
-  --vert:#25d366; --vert-d:#1eb457; --ligne:#2F343C;
+  --nuit:#F8F7F2; --carte:#FFFFFF; --carte-b:#D3DBD4;
+  --cyan:#0B6B58; --or:#8A5A00;
+  --txt:#152326; --txt-2:#3C4B4D; --txt-3:#5A696A;
+  --vert:#25d366; --vert-d:#1eb457; --ligne:#BFCBC4;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;
@@ -28,18 +28,19 @@ body{margin:0;font-family:'Instrument Sans',system-ui,sans-serif;
 .wrap{max-width:740px;margin:0 auto;padding:0 16px}
 
 /* ---- En-tête ---- */
-header{background:linear-gradient(160deg,#0A0B0D 0%,#1B1E24 100%);
+header{background:linear-gradient(112deg,#132428,#22483f);
   padding:26px 0 44px;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-2px;height:38px;
   background:var(--nuit);border-radius:100% 100% 0 0/100% 100% 0 0}
-.logo{display:block;width:210px;max-width:62%;height:auto}
-.tagline{margin:24px 0 0;font-size:11px;letter-spacing:.22em;color:var(--cyan);font-weight:700;text-transform:uppercase}
+header img.logo{display:block;width:210px;max-width:62%;height:auto;object-fit:contain;aspect-ratio:auto}
+.tagline{margin:24px 0 0;font-size:11px;letter-spacing:.22em;color:#9BE3CD;font-weight:700;text-transform:uppercase}
 h1{margin:7px 0 10px;font-size:26px;line-height:1.18;font-weight:700}
-h1 .b{color:var(--cyan)}
-.lede{color:var(--txt-2);font-size:14.5px;max-width:540px;margin:0}
+header h1{color:#fff}h1 .b{color:#9BE3CD}
+.lede{color:#D9E8E1;font-size:14.5px;max-width:540px;margin:0}
 
 /* ---- Sections ---- */
-section.blk{padding:26px 0 4px}
+section.blk{padding:22px 18px 18px;margin-top:16px}
+@media(max-width:600px){section.blk{padding:18px 13px 14px}}
 .step{font-size:10.5px;letter-spacing:.19em;color:var(--cyan);font-weight:700;text-transform:uppercase}
 h2{font-size:20px;margin:5px 0 3px;font-weight:700}
 .sub{color:var(--txt-3);font-size:13px;margin:0 0 15px}
@@ -59,8 +60,8 @@ h2{font-size:20px;margin:5px 0 3px;font-weight:700}
 .opt input:checked ~ .tick{border-color:var(--cyan)}
 .opt.gold input:checked ~ .tick{border-color:var(--or)}
 .opt input:checked ~ .tick::after{transform:scale(1)}
-.opt.on{border-color:var(--cyan);background:#1B1E24}
-.opt.gold.on{border-color:var(--or);background:#1B1E24}
+.opt.on{border-color:var(--cyan);background:#EDF6F1}
+.opt.gold.on{border-color:var(--or);background:#EDF6F1}
 .opt .kicker{font-size:10px;letter-spacing:.15em;font-weight:700;color:var(--cyan);text-transform:uppercase}
 .opt.gold .kicker{color:var(--or)}
 .opt .ttl{font-size:18px;font-weight:700;margin:4px 0 2px;padding-right:26px}
@@ -69,7 +70,7 @@ h2{font-size:20px;margin:5px 0 3px;font-weight:700}
 .opt .price small{color:var(--txt-3);font-weight:400;font-size:12px}
 .opt .desc{color:var(--txt-2);font-size:12.5px;margin-top:7px}
 .opt .shot{display:block;width:100%;aspect-ratio:1/.92;object-fit:cover;object-position:center top;border-radius:11px;margin:0 0 11px;border:1px solid var(--carte-b)}
-.opt .tick{background:rgba(9,16,36,.55)}
+.opt .tick{background:#fff}
 .opt ul{margin:10px 0 0;padding:0;list-style:none}
 .opt li{font-size:12.5px;color:var(--txt-2);padding:2.5px 0 2.5px 19px;position:relative}
 .opt li::before{content:"\2713";position:absolute;left:0;color:var(--cyan);font-weight:700}
@@ -77,8 +78,8 @@ h2{font-size:20px;margin:5px 0 3px;font-weight:700}
 
 /* ---- Cartes / champs ---- */
 .card{background:var(--carte);border:1.5px solid var(--carte-b);border-radius:15px;padding:16px}
-.card.cfg{margin-top:12px;border-color:var(--cyan);background:#1B1E24}
-.card.cfg.gold{border-color:var(--or);background:#1B1E24}
+.card.cfg{margin-top:12px;border-color:var(--cyan);background:#EDF6F1}
+.card.cfg.gold{border-color:var(--or);background:#EDF6F1}
 .cfg-ttl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
   color:var(--cyan);margin-bottom:12px}
 .card.cfg.gold .cfg-ttl{color:var(--or)}
@@ -86,12 +87,12 @@ h2{font-size:20px;margin:5px 0 3px;font-weight:700}
 .rowq .lbl{font-size:14px;font-weight:700}
 .rowq .lbl small{display:block;font-weight:400;color:var(--txt-3);font-size:11.5px;margin-top:2px}
 .stepper{display:flex;align-items:center;border:1.5px solid var(--ligne);border-radius:11px;overflow:hidden}
-.stepper button{width:44px;height:44px;border:0;background:#22262C;color:var(--cyan);
+.stepper button{width:44px;height:44px;border:0;background:#EEF3F0;color:var(--cyan);
   font-size:22px;font-weight:700;cursor:pointer;line-height:1;font-family:inherit}
-.stepper button:active{background:#2F343C}
+.stepper button:active{background:#DCE6E0}
 .stepper input{width:58px;height:44px;border:0;background:transparent;color:var(--txt);
   text-align:center;font-size:16px;font-weight:700;font-family:inherit}
-.numfield{width:120px;height:48px;background:#0b1636;border:1.5px solid var(--or);
+.numfield{width:120px;height:48px;background:#fff;border:1.5px solid var(--or);
   border-radius:11px;color:var(--txt);text-align:center;font-size:19px;font-weight:700;
   font-family:inherit;padding:0 8px}
 .numfield:focus{outline:none;border-color:#f3c469;box-shadow:0 0 0 3px rgba(224,169,74,.18)}
@@ -105,22 +106,22 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
 /* ---- Paliers stickers ---- */
 .seg-b input{display:none}
-.seg-b span{display:block;text-align:center;background:#22262C;border:1.5px solid var(--ligne);
+.seg-b span{display:block;text-align:center;background:#EEF3F0;border:1.5px solid var(--ligne);
   border-radius:11px;padding:10px 6px;cursor:pointer;font-size:12.5px;color:var(--txt-2);transition:.15s}
 .seg-b span b{display:block;font-size:16px;color:var(--txt);margin-top:2px}
 .seg-b span i{display:block;font-style:normal;font-size:10.5px;color:var(--txt-3);margin-top:1px}
-.seg-b input:checked + span{border-color:var(--cyan);background:#1b3570}
+.seg-b input:checked + span{border-color:var(--cyan);background:#DDF0E8}
 .seg-b input:checked + span b{color:var(--cyan)}
 .seg-b span em.gift{display:block;font-style:normal;font-size:10px;font-weight:700;
   color:var(--or);margin-top:7px;padding-top:6px;line-height:1.35;
   border-top:1px dashed rgba(224,169,74,.4)}
-.seg-b input:checked + span em.gift{color:#FFE87A}
+.seg-b input:checked + span em.gift{color:#6B4600}
 
 /* ---- Encart cadeau dynamique ---- */
 .offre-box{margin-top:14px;padding:13px 14px;border:1.6px solid var(--or);border-radius:12px;
-  background:linear-gradient(180deg,#2a2010,#1B1E24);display:flex;gap:11px;align-items:flex-start}
+  background:#FFF6E0;display:flex;gap:11px;align-items:flex-start}
 .offre-box .gicon{font-size:24px;line-height:1;flex:0 0 auto}
-.offre-box .gtxt{font-size:13.5px;color:#f4e8cf;line-height:1.45}
+.offre-box .gtxt{font-size:13.5px;color:#4A3500;line-height:1.45}
 .offre-box .gtxt b{display:block;color:var(--or);font-size:10.5px;letter-spacing:.14em;
   text-transform:uppercase;margin-bottom:3px;font-weight:800}
 .cfg-sub{font-size:12px;color:var(--txt-2);margin:-6px 0 12px;line-height:1.45}
@@ -130,12 +131,12 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .field{margin-bottom:13px}
 .field:last-child{margin-bottom:0}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--txt-2)}
-.field input{width:100%;background:#0f1c42;border:1.5px solid var(--ligne);border-radius:11px;
+.field input{width:100%;background:#fff;border:1.5px solid var(--ligne);border-radius:11px;
   color:var(--txt);font-size:15px;font-family:inherit;padding:12px 13px}
 .field input:focus{outline:none;border-color:var(--cyan)}
 .field input::placeholder{color:var(--txt-3)}
 .req{color:var(--or)}
-.err{color:#ff9a9a;font-size:12.5px;margin-top:10px;display:none}
+.err{color:#B3261E;font-size:12.5px;margin-top:10px;display:none}
 
 /* ---- Récap ---- */
 .recap{background:var(--carte);border:1.5px solid var(--carte-b);border-radius:15px;padding:18px 16px}
@@ -143,14 +144,14 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .rline b{color:var(--txt);font-weight:700;white-space:nowrap}
 .rsep{height:1px;background:var(--ligne);margin:10px 0}
 .rgift{margin:9px 0 2px;padding:9px 11px;border:1px solid var(--or);border-radius:9px;
-  background:rgba(224,169,74,.09);color:#FFE87A;font-size:12.5px;font-weight:700;line-height:1.4}
+  background:#FFF6E0;color:#6B4600;font-size:12.5px;font-weight:700;line-height:1.4}
 .rtot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
 .rtot span{font-size:13px;font-weight:700;letter-spacing:.04em}
 .rtot b{font-size:24px;font-weight:700;color:var(--cyan);white-space:nowrap}
 .vide{color:var(--txt-3);font-size:13.5px;text-align:center;padding:6px 0;line-height:1.7}
 
 /* ---- Barre WhatsApp ---- */
-.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(10,18,44,.94);
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);
   backdrop-filter:blur(10px);border-top:1px solid var(--ligne);padding:11px 16px;z-index:50}
 .bar .in{max-width:740px;margin:0 auto;display:flex;align-items:center;gap:10px}
 .bar .tot{flex:0 0 auto}
@@ -164,9 +165,9 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .bar .wa{background:var(--vert);color:#0B2415}
 .bar .wa:active{background:var(--vert-d)}
 .bar .wa svg{fill:#0B2415}
-.bar .mail{background:var(--cyan);color:#0E2430}
+.bar .mail{background:var(--cyan);color:#fff}
 .bar .mail:active{filter:brightness(.92)}
-.bar .mail svg{fill:none;stroke:#0E2430;stroke-width:2}
+.bar .mail svg{fill:none;stroke:#fff;stroke-width:2}
 
 .note{color:var(--txt-3);font-size:12px;margin-top:16px}
 footer{text-align:center;color:var(--txt-3);font-size:12px;padding:26px 0 8px;line-height:1.7}
@@ -263,7 +264,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 <section class="blk">
 <div class="step">المرحلة 1 — التركيز</div>
 <h2>باقة الانطلاق</h2>
-<p class="sub">سعر واحد، كل شيء مشمول. تكون على الخط خلال 48 ساعة. الباقة اختيارية: يمكنك طلب اللغات أو الوسائط فقط.</p>
+<p class="sub">سعر واحد، كل شيء مشمول. تكون على الخط خلال 48 ساعة من استلام وثائقك. الباقة اختيارية: يمكنك طلب اللغات أو الوسائط فقط.</p>
 <div class="grid two">
 <label class="opt" data-group="pack">
 <input data-label="باقة المطعم" data-prix="50" name="pack" type="radio" value="restaurant"/>
@@ -278,7 +279,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 <li>تركيز صفحتك الأولى</li>
 <li>تجربة على 3 هواتف</li>
 <li>تكوين لمدة 30 دقيقة</li>
-<li>كود QR في ملف + حامل A5</li>
+<li>كود QR في ملف + حامل طاولة 7 × 7 سم</li>
 </ul>
 </label>
 <label class="opt gold" data-group="pack">
@@ -294,7 +295,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 <li>تركيز صفحتك الأولى</li>
 <li>تجربة على 3 هواتف</li>
 <li>تكوين لمدة 30 دقيقة</li>
-<li>كود QR في ملف + حامل A5</li>
+<li>كود QR في ملف + حامل طاولة 7 × 7 سم</li>
 </ul>
 </label>
 </div>
@@ -391,16 +392,16 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 </div>
 <div class="card cfg" id="cfgChevalet" style="display:none">
 <div class="cfg-ttl">اختر عدد الحوامل</div>
-<p class="cfg-sub">كل مستوى <span class="or">يهديك اشتراكاً في Scandar</span>: كلما طلبت أكثر، طالت المدة المجانية. الكود يبقى نفسه — لا تعيد الطباعة أبداً.</p>
+<p class="cfg-sub">سعر كل كمية <span class="or">يشمل اشتراكاً في Scandar</span>: كلما طلبت أكثر، طالت المدة. الكود يبقى نفسه — لا تعيد الطباعة أبداً.</p>
 <div class="grid two" style="gap:8px">
-<label class="seg-b"><input data-offre="Offre Restaurant — 6 mois d'abonnement Essentiel offerts" data-prix="350" name="chevaletQ" type="radio" value="100"/><span>100 حامل<b>350 د.ت</b><i>3,500 د.ت / الوحدة</i><em class="gift">🎁 عرض المطاعم · 6 أشهر Essentiel هدية</em></span></label>
-<label class="seg-b"><input data-offre="Offre Restaurant — 1 an d'abonnement Essentiel offert" data-prix="500" name="chevaletQ" type="radio" value="250"/><span>250 حامل<b>500 د.ت</b><i>2,000 د.ت / الوحدة</i><em class="gift">🎁 عرض المطاعم · سنة Essentiel هدية</em></span></label>
-<label class="seg-b"><input checked="" data-offre="Offre Hôtel — 6 mois d'abonnement Premium offerts" data-prix="750" name="chevaletQ" type="radio" value="500"/><span>500 حامل<b>750 د.ت</b><i>1,500 د.ت / الوحدة</i><em class="gift">🎁 عرض النزل · 6 أشهر بريميوم هدية</em></span></label>
-<label class="seg-b"><input data-offre="Offre Hôtel — 1 an d'abonnement Premium offert" data-prix="1200" name="chevaletQ" type="radio" value="1000"/><span>1000 حامل<b>1200 د.ت</b><i>1,200 د.ت / الوحدة · الأكثر فائدة</i><em class="gift">🎁 عرض النزل · سنة بريميوم هدية</em></span></label>
+<label class="seg-b"><input data-offre="Offre Restaurant — 6 mois d'abonnement Essentiel compris" data-offre-ar="عرض المطاعم — 6 أشهر اشتراك Essentiel مشمولة في السعر" data-prix="350" name="chevaletQ" type="radio" value="100"/><span>100 حامل<b>350 د.ت</b><i>3,500 د.ت / الوحدة</i><em class="gift">عرض المطاعم · 6 أشهر Essentiel مشمولة</em></span></label>
+<label class="seg-b"><input data-offre="Offre Restaurant — 1 an d'abonnement Essentiel compris" data-offre-ar="عرض المطاعم — سنة اشتراك Essentiel مشمولة في السعر" data-prix="500" name="chevaletQ" type="radio" value="250"/><span>250 حامل<b>500 د.ت</b><i>2,000 د.ت / الوحدة</i><em class="gift">عرض المطاعم · سنة Essentiel مشمولة</em></span></label>
+<label class="seg-b"><input checked="" data-offre="Offre Hôtel — 6 mois d'abonnement Premium compris" data-offre-ar="عرض النزل — 6 أشهر اشتراك Premium مشمولة في السعر" data-prix="750" name="chevaletQ" type="radio" value="500"/><span>500 حامل<b>750 د.ت</b><i>1,500 د.ت / الوحدة</i><em class="gift">عرض النزل · 6 أشهر Premium مشمولة</em></span></label>
+<label class="seg-b"><input data-offre="Offre Hôtel — 1 an d'abonnement Premium compris" data-offre-ar="عرض النزل — سنة اشتراك Premium مشمولة في السعر" data-prix="1200" name="chevaletQ" type="radio" value="1000"/><span>1000 حامل<b>1200 د.ت</b><i>1,200 د.ت / الوحدة · الأكثر فائدة</i><em class="gift">عرض النزل · سنة Premium مشمولة</em></span></label>
 </div>
-<div class="offre-box"><span class="gicon">🎁</span> <span class="gtxt"><b>هديتك مشمولة</b><span id="chevaletOffre">6 أشهر اشتراك بريميوم هدية</span></span></div>
+<div class="offre-box"><span class="gicon">✓</span> <span class="gtxt"><b>مشمول في هذا السعر</b><span id="chevaletOffre">6 أشهر اشتراك Premium مشمولة في السعر</span></span></div>
 </div>
-<p class="note">التركيب بالسيليكون نهائي: نزع اللوحة قد يتلف تشطيب الوسيط. التجفيف يستغرق 24 ساعة — نركّب في المساء، بعد الخدمة.</p>
+<p class="note">تُلصق الملصقات على سطح نظيف وجاف وأملس. أما الحوامل فتوضع مباشرة على الطاولة.</p>
 </section>
 <!-- 4. COORDONNÉES -->
 <section class="blk">
@@ -424,7 +425,7 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 <h2>عرض السعر</h2>
 <p class="sub">كل الأسعار دون الأداءات. FODEC 1 % · الأداء على القيمة المضافة 19 % · الطابع الجبائي 1 د.ت.</p>
 <div class="recap" id="recap"></div>
-<p class="note">عند الإرسال، يذهب <b>طلب عرض السعر</b> إلى واتساب متاعنا أو بالبريد إلى hello@scandar.tn. لا يُقتطع أي مبلغ: نؤكد لك عرض السعر قبل أي انطلاق.</p>
+<p class="note">عند الإرسال، يذهب <b>طلب عرض السعر</b> إلى رقمنا على واتساب أو بالبريد إلى hello@scandar.tn. لا يُقتطع أي مبلغ: نؤكد لك عرض السعر قبل أي انطلاق.</p>
 </section>
 <footer><b>scandar.tn</b> · كود QR واحد · دون إعادة طباعة<br/> تكنيك كومبو · تونس · 24 678 721</footer>
 </div>
@@ -465,6 +466,9 @@ const $$ = s => document.querySelectorAll(s);
 
 function dt(n){ return n.toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3}) + ' DT'; }
 function dt0(n){ return n.toLocaleString('fr-FR') + ' DT'; }
+/* Affichage en arabe (le mail et le message envoyés à l'atelier restent en français) */
+function dtAr(n){ return n.toLocaleString('fr-FR',{minimumFractionDigits:3,maximumFractionDigits:3}) + ' د.ت'; }
+function dtAr0(n){ return n.toLocaleString('fr-FR') + ' د.ت'; }
 function pl(n,s){ return n + ' ' + s + (n>1?'s':''); }
 
 /* --- Boutons + / − --- */
@@ -518,32 +522,32 @@ function recalc(){
   const langues = Math.max(0, parseInt($('#langues').value) || 0);
   /* 20 déc. 2026 : une page ajoutée se paie même sans langue en plus, une langue seule aussi (5 DT la page ou la langue) */
   const suppTot = (pages > 0 ? pages * Math.max(1, langues) : langues) * PRIX_PAGE_LANGUE;
-  $('#suppCalc').textContent = pl(pages,'page') + ' × ' + pl(langues,'langue') + ' × 5 DT';
-  $('#suppTot').textContent  = dt0(suppTot);
+  $('#suppCalc').textContent = pages + ' صفحة × ' + langues + ' لغة × 5 د.ت';
+  $('#suppTot').textContent  = dtAr0(suppTot);
 
   /* Support QR */
   const sup = document.querySelector('input[name="support"]:checked').value;
-  let supPrix = 0, supLabel = 'À définir plus tard', offre = '', supGamme = '';
+  let supPrix = 0, supLabel = 'À définir plus tard', offre = '', supGamme = '', supAr = 'يُحدّد لاحقاً', offreAr = '';
   if(sup === 'sticker'){
     const s  = document.querySelector('input[name="stickerQ"]:checked');
     supPrix  = parseFloat(s.dataset.prix);
-    supLabel = 'Stickers adhésifs × ' + s.value;
+    supLabel = 'Stickers adhésifs × ' + s.value; supAr = 'ملصقات ورقية محمية × ' + s.value;
     supGamme = 'Gamme 1';
   } else if(sup === 'vinyle'){
     let q = parseInt($('#vinyle').value);
     if(isNaN(q) || q < VINYLE_MIN) q = VINYLE_MIN;
     supPrix  = q * PRIX_VINYLE;
-    supLabel = 'Autocollants vinyle 7 × 7 × ' + q;
+    supLabel = 'Autocollants vinyle 7 × 7 × ' + q; supAr = 'ملصقات فينيل 7 × 7 × ' + q;
     supGamme = 'Gamme 2';
     $('#vinyleCalc').textContent = q + ' ملصقة × 3 د.ت';
     $('#vinyleTot').textContent  = q * PRIX_VINYLE + ' د.ت';
   } else if(sup === 'chevalet'){
     const c  = document.querySelector('input[name="chevaletQ"]:checked');
     supPrix  = parseFloat(c.dataset.prix);
-    supLabel = 'Chevalets de table triangulaires × ' + c.value;
+    supLabel = 'Chevalets de table triangulaires × ' + c.value; supAr = 'حوامل طاولة مثلثة × ' + c.value; offreAr = c.dataset.offreAr || '';
     supGamme = 'Gamme 3';
     offre    = c.dataset.offre || '';
-    $('#chevaletOffre').textContent = offre.split('— ')[1] || offre;
+    $('#chevaletOffre').textContent = (c.dataset.offreAr || offre).split('— ')[1] || offre;
   }
 
   /* Totaux */
@@ -554,23 +558,23 @@ function recalc(){
 
   ETAT = {packLabel, packPrix, pages, langues, suppTot, supLabel, supGamme, supPrix, offre, ht, fodec, tva, ttc};
 
+  const PACK_AR = {restaurant:'باقة المطاعم', hotel:'باقة النزل'};
   let h = '';
-  if(packPrix > 0) h += line(packLabel, dt0(packPrix));
-  if(suppTot > 0) h += line(pl(pages,'page') + ' × ' + pl(langues,'langue'), dt0(suppTot));
-  h += line('Support QR — ' + supLabel, supPrix > 0 ? dt0(supPrix) : '—');
-  if(offre) h += '<div class="rgift">🎁 Cadeau inclus — ' + offre + '</div>';
+  if(packPrix > 0) h += line(PACK_AR[pEl.value] || packLabel, dtAr0(packPrix));
+  if(suppTot > 0) h += line(pages + ' صفحة × ' + langues + ' لغة', dtAr0(suppTot));
+  h += line('وسيط QR — ' + supAr, supPrix > 0 ? dtAr0(supPrix) : '—');
+  if(offre) h += '<div class="rgift">✓ ' + offreAr + '</div>';
   h += '<div class="rsep"></div>';
-  h += line('Sous-total HT', dt(ht));
-  h += line('FODEC 1 %', dt(fodec));
-  h += line('TVA 19 %', dt(tva));
-  h += line('Timbre fiscal', dt(TIMBRE));
-  h += '<div class="rtot"><span>TOTAL TTC</span><b>' + dt(ttc) + '</b></div>';
+  h += line('المجموع دون الأداءات', dtAr(ht));
+  h += line('FODEC 1 %', dtAr(fodec));
+  h += line('الأداء على القيمة المضافة 19 %', dtAr(tva));
+  h += line('الطابع الجبائي', dtAr(TIMBRE));
+  h += '<div class="rtot"><span>المجموع باعتبار الأداءات</span><b>' + dtAr(ttc) + '</b></div>';
   if(ht === 0){
-    h = '<div class="vide">Votre commande est vide pour le moment.<br>'
-      + 'Choisissez un pack, des langues ou un support QR ci-dessus.</div>';
+    h = '<div class="vide">طلبيتك فارغة حالياً.<br>اختر باقة أو لغات أو وسيط QR من الأعلى.</div>';
     $('#barTot').textContent = '—';
   } else {
-    $('#barTot').textContent = dt(ttc);
+    $('#barTot').textContent = dtAr(ttc);
   }
   $('#recap').innerHTML = h;
 }
@@ -584,13 +588,13 @@ function collecte(){
   const nom = $('#fNom').value.trim();
   const tel = $('#fTel').value.trim();
   if(ETAT.ht === 0){
-    $('#errBox').textContent = "Votre demande est vide : choisissez un pack, des langues ou un support QR.";
+    $('#errBox').textContent = "طلبك فارغ: اختر باقة أو لغات أو وسيط QR.";
     $('#errBox').style.display = 'block';
     $('#recap').scrollIntoView({behavior:'smooth', block:'center'});
     return null;
   }
   if(!nom || !tel){
-    $('#errBox').textContent = "Merci d'indiquer le nom de l'établissement et le téléphone.";
+    $('#errBox').textContent = "اكتب اسم المؤسسة ورقم الهاتف من فضلك.";
     $('#errBox').style.display = 'block';
     $('#errBox').scrollIntoView({behavior:'smooth', block:'center'});
     return null;
@@ -618,7 +622,7 @@ function texteDemande(c, bold){
   L.push('- Support QR : ' + (e.supGamme ? e.supGamme + ' — ' : '') + e.supLabel
         + (e.supPrix > 0 ? ' — ' + dt0(e.supPrix) : ' (à définir)'));
   if(e.offre)
-    L.push('- Cadeau inclus : ' + e.offre);
+    L.push('- Abonnement compris : ' + e.offre);
   L.push('');
   L.push('Détail du devis (prix HT) :');
   L.push('- Sous-total HT : ' + dt(e.ht));
@@ -630,6 +634,7 @@ function texteDemande(c, bold){
   L.push('Merci de me confirmer le devis avant tout démarrage.');
   L.push('Cordialement,');
   L.push(c.nom);
+  L.push('(Commande passée sur la version arabe du site)');
   return L.join('\n');
 }
 
@@ -648,7 +653,7 @@ async function envoyerDemande(c){
   fd.append('pack', e.packPrix > 0 ? e.packLabel + ' — ' + dt0(e.packPrix) : 'aucun');
   fd.append('supplements', e.suppTot > 0 ? pl(e.pages,'page') + ' × ' + pl(e.langues,'langue') + ' — ' + dt0(e.suppTot) : '—');
   fd.append('support', (e.supGamme ? e.supGamme + ' — ' : '') + e.supLabel + (e.supPrix > 0 ? ' — ' + dt0(e.supPrix) : ' (à définir)'));
-  fd.append('cadeau', e.offre || '—');
+  fd.append('abonnement_compris', e.offre || '—');
   fd.append('total_ht', dt(e.ht));
   fd.append('total_ttc', dt(e.ttc));
   fd.append('details', texteDemande(c, false));
@@ -659,10 +664,10 @@ async function envoyerDemande(c){
 $('#btnMail').addEventListener('click', async ()=>{
   const c = collecte(); if(!c) return;
   const b = $('#btnMail'), libelle = b.textContent;
-  b.disabled = true; b.textContent = 'Envoi en cours…';
+  b.disabled = true; b.textContent = 'جارٍ الإرسال…';
   try {
     await envoyerDemande(c);
-    window.location.href = '/merci/';
+    window.location.href = '/ar/merci/';
   } catch(err){
     console.error('Envoi impossible :', err);
     b.disabled = false; b.textContent = libelle;

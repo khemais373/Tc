@@ -99,7 +99,7 @@
       el('h2',{id:'tc26-title'},L('Mon identité professionnelle','هويّتي المهنية')),
       btn('×','tc26-exit',()=>dialog.close(),{'aria-label':L('Fermer','إغلاق'),autofocus:true}));
     const selector=(id,fn)=>el('select',{id:'tc26-'+id,onchange:fn});
-    const field=(name,ctrl,cls='')=>make('label','tc26-label '+cls,el('span',{},name),ctrl);
+    const field=(name,ctrl,cls='')=>make(ctrl.classList?.contains('tel-multi')?'div':'label','tc26-label '+cls,el('span',{},name),ctrl);
     const option=(v,t)=>el('option',{value:v},t);
     const family=selector('family',()=>{spec=forFamily(family.value)[0];resetSpec()});
     family.append(...data.familles.map(f=>option(f.cle,f[lang])));
@@ -159,7 +159,7 @@
     },{once:true});
     const inputs={};
     for(const key of ['nom','societe','tel','email','adresse','fonction']){
-      const input=el('input',{type:key==='tel'||key==='email'?key:'text',value:fields[key]||'',dir:'auto',maxlength:100,'data-identity':key,
+      const input=key==='tel'?TCTel.champ(fields.tel||'',v=>{fields.tel=v;queue()},{'data-identity':'tel',onfocus:queue,onblur:()=>{stage.querySelector('.tc26-zoom')?.remove();queue()}}):el('input',{type:key==='email'?key:'text',value:fields[key]||'',dir:'auto',maxlength:100,'data-identity':key,
         oninput:()=>{fields[key]=input.value;queue()},onfocus:queue,onblur:()=>{stage.querySelector('.tc26-zoom')?.remove();queue()}});
       inputs[key]=input;
       identity.append(field(slots[key][+ar],input,key==='adresse'||key==='fonction'?'wide':''));
