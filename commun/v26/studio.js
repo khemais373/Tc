@@ -303,7 +303,7 @@
       const a=selected(),t=totalPanier(a);
       const total=a.length?fiscal(lignesPanier(a,t)).ttc:0;
       receipt.replaceChildren();
-      if(t.pack)receipt.append(div('tc26-saving',L('Remise pack identité','تخفيض الباقة'),el('b',{},'− '+dt(t.remise))));
+      if(t.pack)receipt.append(div('tc26-saving',L('Remise ','تخفيض ')+nomPack(t),el('b',{},'− '+dt(t.remise))));
       if(a.length)receipt.append(div('tc26-line',L('Sélection HT','دون الأداء'),el('b',{},dt(t.total))),
         make('small','',L('TTC avec livraison Grand Tunis et timbre, hors panier existant.','شامل الأداء والتوصيل بتونس الكبرى والطابع، دون محتوى السلة السابق.')));
       count.textContent=L('Ma sélection','اختياراتي')+' · '+a.length+'/'+items.length;

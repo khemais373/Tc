@@ -465,7 +465,7 @@ export async function pdfImpression(page, titre) {
   ctx.trimBox = boiteDe(page.T); ctx.bleedBox = boiteDe(page.T - page.b);
   doc.setProperties({title: titre || 'Fichier d’impression', creator: 'Technic Compo — Design studio', subject: `Format fini ${f3(page.W)} × ${f3(page.H)} mm, fond perdu ${page.b} mm`});
   const rvb = doc.output('arraybuffer');
-  try { const {versCmjn} = await import(BASE + 'cmjn.mjs?v=32'); const r = await versCmjn(rvb, {encres: page.encres}); page.alertes.push(...r.notes); page.couleurs = r.couleurs; return r.pdf; }
+  try { const {versCmjn} = await import(BASE + 'cmjn.mjs?v=33'); const r = await versCmjn(rvb, {encres: page.encres}); page.alertes.push(...r.notes); page.couleurs = r.couleurs; return r.pdf; }
   catch (err) { console.error(err); page.alertes.push('Conversion CMJN impossible sur l’appareil du client : fichier en RVB, à convertir à l’atelier'); page.couleurs = 'RVB'; return rvb; }
 }
 
