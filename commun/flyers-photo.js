@@ -371,7 +371,7 @@ function setTable(f, c, a, cfg, e, face, ff, g){
     + tc(cx, y0 + dl(f, 28) + 6.5, f.activite, 3.4, {fill:mono ? c : lisible(a), anchor:'middle', max:w - 12})
     + paragraphe(cx - w/2 + 8, y0 + dl(f, 28) + 17, w - 16, f.slogan, 4.6, {ff, w:600, fill:c, anchor:'middle', lignes:2}).svg
     + lab(cx, y0 + dl(f, 28) + 32, 'Bon appétit', 'شهية طيبة', 4.2, {w:700, fill:mono ? c : lisible(a), anchor:'middle'})
-    + `<rect x="${Z.W/2 - 70}" y="${Z.H - 15}" width="140" height="9" rx="4.5" fill="#fff" fill-opacity=".9"/>` + tc(Z.W/2, Z.H - 9.2, [f.tel, f.adresse, f.site].filter(Boolean).join('   ·   '), 3, {fill:c, anchor:'middle', max:132})}; }
+    + `<rect x="${Z.W/2 - 70}" y="${Z.H - 16}" width="140" height="11" rx="5.5" fill="#fff"/>` + tc(Z.W/2, Z.H - 9.4, [f.tel, f.adresse, f.site].filter(Boolean).join('   ·   '), 3, {fill:c, anchor:'middle', max:132})}; }
 
 /* ---------- Accroche-portes : illustration du lot 7 en fond ; recto « Ne pas déranger », verso « Chambre à faire » ---------- */
 function accroche(f, c, a, cfg, e, face, ff){

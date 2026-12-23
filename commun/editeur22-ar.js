@@ -349,7 +349,7 @@ const IMPS = {
 const iconeImp = (W, H, coul) => { const k = 30 / Math.max(W, H), w = W*k, h = H*k, x = 22 - w/2, y = 22 - h/2;
   return `<svg viewBox="0 0 44 44"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="${x + w*0.14}" y="${y + h*0.14}" width="${Math.min(w, h)*0.28}" height="${Math.min(w, h)*0.28}" rx="1" fill="${coul}"/><rect x="${x + w*0.14}" y="${y + h*0.62}" width="${w*0.72}" height="1.4" fill="#9AA0A8"/></svg>`; };
 const IMP_PRODUITS = Object.fromEntries(Object.entries(IMPS).map(([k, I]) => { const F = I.format({});
-  return [k, {nom:I.nom, unite:I.unite, parUnite:' / ' + I.unite.replace(/s$/, '').replace(/x$/, ''), designs:IMP_DESIGNS(I.lettre, k), duo:true, styles:STYLES_IMP, principal:I.principal || 'societe', champs:I.champs,
+  return [k, {nom:I.nom, unite:I.unite, parUnite:' / ' + (k === 'portecartes' ? 'porte-cartes' : I.unite.replace(/^sous-mains$/, 'sous-main').replace(/s$/, '').replace(/x$/, '')), designs:IMP_DESIGNS(I.lettre, k), duo:true, styles:STYLES_IMP, principal:I.principal || 'societe', champs:I.champs,
     ar:I.ar, bilingue:I.bilingue, faces:I.faces, legendes:I.legendes, fabrique:I.fabrique, numerote:I.numerote, quantites:I.quantites, prix:I.prix, note:I.note, imp:true,
     quoi:(e) => I.quoi(e) + ` · modèle ${e.design.id.slice(1)} « ${e.design.nom} »`, icone:iconeImp(F.W, F.H, k === 'pochettes' ? '#0B7F71' : '#0BA894')}]; }));
 
@@ -886,7 +886,10 @@ function vignetteLogo(src, teinte){
   const {id, compo, mono} = lireLogoBase(src), [c, a] = f.teinte.split('|'), d = logoBase(id, 'seul', f, c, a || c, mono);
   return d ? noeud(d) : el('span',{}, '✓');
 }
-function teinteDe(design){ if (design.teinte && (design.v28||produit === 'cartes')) return design.teinte; if (design.style === 'eco') return ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; const m = METIERS[metier !== 'tous' ? metier : design.metiers[0]]; return PRODUITS[produit].duo ? m.duo : m.couleur; }
+/* Métier de l'exemple quand le client n'en a pas choisi : une vidange pour un garage, une bande de toilette pour un hôtel… */
+const METIER_NATUREL = {autocollants:'auto', etiqcles:'auto', bandes:'restaurant', portecartes:'restaurant', accroches:'restaurant', colis:'commerce', garanties:'commerce', boncadeaux:'beaute', etiquettes:'commerce', tombola:'commerce', flyers:'commerce', affiches:'commerce', depliants:'commerce'};
+const metierDe = (d) => { if (metier !== 'tous') return metier; const n = METIER_NATUREL[produit]; return n && METIERS[n] && !d.v28 ? n : d.metiers[0]; };
+function teinteDe(design){ if (design.teinte && (design.v28||produit === 'cartes')) return design.teinte; if (design.style === 'eco') return ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; const m = METIERS[metierDe(design)]; return PRODUITS[produit].duo ? m.duo : m.couleur; }
 function chip(v){
  const [a,b=a]=v.split('|');
  return '<svg class="tc-chip" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="'+a+'"/><path d="M4.93 19.07A10 10 0 0 0 19.07 4.93Z" fill="'+b+'"/></svg>';
@@ -984,7 +987,7 @@ function galerie(){
   sceneStyle.hidden = !(exemple && nomsScene[style]);
   if (!sceneStyle.hidden) {
     const apercus = el('div',{class:'atelier-style-art','aria-hidden':'true'});
-    const options = {metier:metier==='tous' ? exemple.metiers[0] : metier, couleur:teinteDe(exemple), verso:'assorti', sens, doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
+    const options = {metier:metierDe(exemple), couleur:teinteDe(exemple), verso:'assorti', sens, doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
     apercus.append(noeud(dessin(produit, exemple, options, 'recto')));
     if (produit==='cartes') apercus.append(noeud(dessin(produit, exemple, options, 'verso')));
     const action = el('button',{type:'button',class:'btn btn-ligne',onclick:()=>ouvrirStudio(exemple, options.couleur, options.metier)}, 'افتح هذا النموذج');
@@ -1003,7 +1006,7 @@ function galerie(){
     const teintes = [base, ...(d.style === 'eco' ? ECO_COULEURS.map(x => x+'|'+x) : P.duo?DUOS:COULEURS).filter(c=>c!==base)].slice(0,4);
     let couleur = d.v28 ? base : d.style === 'eco' ? base : teintes[hashId(d.id) % teintes.length];   // v21 : couleurs variées d'une carte à l'autre
     const ap = el('div',{class:'produit-scene'});
-    const maj = () => { const e = {metier: metier==='tous' ? d.metiers[0] : metier, couleur, verso:'assorti', sens, doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
+    const maj = () => { const e = {metier: metierDe(d), couleur, verso:'assorti', sens, doc, format:'A5', champs:memo.champs, logo:memo.logo, cols:memo.cols};
       Bureaux.preview(ap,produit,d,e); };
     maj();
     const past = el('div',{class:'pastilles'}, teintes.map((c, i) => el('button',{
@@ -1015,7 +1018,7 @@ function galerie(){
       }); maj(); }
     })));
     [...past.children].forEach((b,i)=>{b.innerHTML=chip(teintes[i]);});
-    const ouvrir = () => ouvrirStudio(d, couleur, metier==='tous' ? d.metiers[0] : metier);
+    const ouvrir = () => ouvrirStudio(d, couleur, metierDe(d));
     const action = document.documentElement.lang === 'ar' ? 'خصّص النموذج' : 'Personnaliser le modèle';
     const fam28=TC28.targets[produit],nom28=TC28.title(d,metier,specialite); return el('div',{class:'tuile atelier-model'+(fam28?' tc28-card tc28-'+produit:'')},
       el('button',{type:'button',class:'atelier-model-open','data-modele':d.id,'aria-label':action+' '+nom28,onclick:ouvrir}),
@@ -1087,7 +1090,8 @@ function totalCommande(prod, e){
 /* ============ 6 déc. 2026 — Produits assortis : chaque assorti garde ses propres réglages (x.opts) ============
    Modifier un assorti ne touche ni la commande principale ni les autres assortis. */
 const L2 = (fr, ar) => document.documentElement.lang === 'ar' ? ar : fr;
-const trA = (s) => (document.documentElement.lang === 'ar' && window.TC_AR && window.TC_AR[s]) || s;
+const trA = (s) => { const D = document.documentElement.lang === 'ar' && window.TC_AR; if (!D || !s) return s; if (D[s]) return D[s];
+  const n = String(s).match(/\d+/g), m = n && D[String(s).replace(/\d+/g, '#')]; return m ? m.replace(/#/g, () => n.shift() ?? '') : s; };
 const NOMS_EXTRAS = {cartes:'Cartes de visite assorties', entetes:'En-têtes de lettre assortis', enveloppes:'Enveloppes assorties', chemises:'Chemises à rabat assorties', blocs:'Blocs-notes assortis', ordonnances:'Ordonnances assorties (français + arabe)', certificats:'Certificats médicaux assortis (français + arabe)', fiches:'Fiches patients assorties'};
 function ctxExtra(e, k, x){
   const o = (x && x.opts) || {}, r = {...e, design: assorti(k, e.design) || e.design, verso:'assorti', format:(x && x.format) || 'A4', pellic:(x && x.pellic) || 'mat'};
@@ -1675,8 +1679,16 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
   const msgPanier = el('p',{class:'pa-msg', role:'status'});
   const btnPanier = el('button',{type:'button', class:'btn btn-panier-ajout'});
   const majBtnPanier = () => { btnPanier.textContent = Panier.edition ? L2('Mettre à jour le panier','تحديث السلة') : L2('Ajouter au panier','أضف إلى السلة'); };
+  let averti = '';
   const ajouter = () => {
     if (!e.quantite) { allerPas('Quantité'); msgPanier.textContent = L2('Choisissez d’abord la quantité, juste au-dessus.','اختر الكمية أولاً، في الأعلى.'); return; }
+    /* 23 déc. 2026 : les textes d'exemple ne s'impriment pas — on le dit dès l'ajout au panier, pas seulement à la commande */
+    const vides = champsManquants(prod, memo.champs);
+    if (vides.length && averti !== prod) { averti = prod; allerPas('Quantité');
+      msgPanier.replaceChildren(L2('À remplir : ','يجب ملء: ') + vides.map(k => trA(CHAMPS[k] || k)).join(', ') + L2('. Les textes d’exemple ne sont jamais imprimés. ','. لا نطبع أبداً النصوص النموذجية. '),
+        el('button',{type:'button', class:'lien', onclick:() => { allerPas('Vos textes et logo'); setTimeout(() => panneau.querySelector('[data-edit-field="' + vides[0] + '"]')?.focus(), 350); }}, L2('Remplir mes textes','ملء نصوصي')), ' ',
+        el('button',{type:'button', class:'lien', onclick:ajouter}, L2('Ajouter et remplir plus tard','أضف واملأ لاحقاً')));
+      msgPanier.scrollIntoView?.({block:'center', behavior:'smooth'}); return; }
     const n = Panier.mettre({prod, design:e.design.id, couleur:e.couleur, metier:e.metier, quantite:e.quantite, reglages:Panier.reglagesDe(e)}, Panier.edition);
     Object.entries(e.extras || {}).forEach(([k, x]) => { if (!x.actif) return; const c = ctxExtra(e, k, x); Panier.mettre({prod:k, design:c.design.id, couleur:c.couleur, metier:e.metier, quantite:x.q, reglages:Panier.reglagesDe(c)}); });
     if(!Panier.lire().some(x=>x.id===n.id)){
@@ -2233,7 +2245,7 @@ $('#formDesigner').addEventListener('submit', async (ev) => {
 function vitrine(){
   const v=$('#vitrine'), key=produit, options=PRODUITS[key], d=options.designs.find(x=>x.id.slice(1)==='074')||options.designs[0];
   if(!d)return;
-  Bureaux.single(v,key,d,{metier:metier==='tous'?d.metiers[0]:metier,couleur:teinteDe(d),verso:'assorti',sens,doc,format:'A5',champs:memo.champs,logo:memo.logo});
+  Bureaux.single(v,key,d,{metier:metierDe(d),couleur:teinteDe(d),verso:'assorti',sens,doc,format:'A5',champs:memo.champs,logo:memo.logo});
 }
 (function lienDirect(){
   const q = new URLSearchParams(location.search), pr = q.get('produit'), me = q.get('metier'), st = q.get('style'), mo = (q.get('modele') || '').replace(/\D/g, '');
@@ -2253,7 +2265,7 @@ function vitrine(){
   $('#tc-facts').textContent = L2(modelCount + ' modèles et variantes · ' + productCount + ' produits · Français et arabe', modelCount + ' نموذجاً وتنويعة · ' + productCount + ' منتجاً · العربية والفرنسية');
   galerie(); majRappel(); TC24.resume();
   const d = /^[QP][0-9]{2,3}$/i.test(q.get('modele')||'')?PRODUITS[produit].designs.find(x=>x.id.slice(1)===q.get('modele').toUpperCase()):produit==='carnets' ? PRODUITS.carnets.designs.find(x=>x.id===q.get('modele') || x.id.slice(1)===q.get('modele')) : mo && PRODUITS[produit].designs.find(x => x.id.slice(1) === mo.padStart(3, '0'));
-  if (d) ouvrirStudio(d, teinteDe(d), metier === 'tous' ? d.metiers[0] : metier,{q,fragment:location.hash});
+  if (d) ouvrirStudio(d, teinteDe(d), metierDe(d),{q,fragment:location.hash});
   else if (pr || me || st) requestAnimationFrame(() => $('#catalogue').scrollIntoView());
 })();
 if (memo.logo) TC25.prepare(memo.logo).then(() => { if (studio.classList.contains('ouvert') && window.rerendreStudio) window.rerendreStudio(); else galerie(); });

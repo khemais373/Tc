@@ -3,6 +3,9 @@ window.TC28=(()=>{
 'use strict';
 const ar=document.documentElement.lang==='ar',L=(s,t)=>ar?t:s;
 const P=window.FLYERS_PHOTO, {SPE,de,photo,image,blocs,surFond,fonce,pale}=P.outils;
+/* Accents des noms de modèles tirés des noms de fichiers */
+const ACCENTS={'Beaute':'Beauté','Cafe':'Café','Canape':'Canapé','Degrade':'Dégradé','Demenagement':'Déménagement','Electricien':'Électricien','Materiaux':'Matériaux','Molecules':'Molécules','Patisserie':'Pâtisserie','Pepiniere':'Pépinière','Petales':'Pétales','Pieces':'Pièces','Refrigerateur':'Réfrigérateur','Telephonie':'Téléphonie','Televiseur':'Téléviseur','Hotel':'Hôtel','deco':'déco','decoration':'décoration','dore':'doré','dores':'dorés','ecole':'école','electrique':'électrique','geometrique':'géométrique','guilloche':'guilloché','mecanique':'mécanique','medicale':'médicale','stylisee':'stylisée','ecg':'ECG'};
+const accents=t=>t.replace(/[A-Za-z]+(?![\u00C0-\u024F])/g,(w,p)=>/[\u00C0-\u024F]/.test(t[p-1]||'')?w:ACCENTS[w]||w);
 const names={flyers:'F',affiches:'A',depliants:'V',menus:'M',etiquettes:'E',boncadeaux:'B',attestations:'J',garanties:'G',pochettes:'P'};
 const palettes=['7E1F14 FBD14B','123C35 D79E69','672844 F8BBAD','22292B DC5B31','183683 63DFD6','312948 E6AAFD','193F50 ECAB63','2B3C21 BCD475','641D29 FFC594','02275B EA6644','271B15 C69E65','145852 9EDAD2','372864 F8B763','3B1D3A EF7398','1A2533 C9AD79','183C75 B5CDF5','37473B DCC79B','4B3025 F0B083','4F275C CFB8EF','162D33 F0C04D'].map(x=>'#'+x.replace(' ','|#'));
 const styles=['moderne','prestige','creatif','simple','couleur'],faces=['oswald','dmserif','poppins','lora','montserrat','playfair','josefin','raleway','baskerville','cormorant'];
@@ -171,7 +174,7 @@ function install(){
  }
  const meta=PERTINENCE.specialites[sp];if(!meta||!P.FICHIERS.includes(main))throw Error('V28 '+k+' '+sp+' '+main);
  const style=(k==='flyers'&&i===1&&j===0)?'prestige':styles[(i+2*j)%styles.length];
- const d={id:names[k]+'Q'+seq,nom:heading,photo:true,pp:k,gabarit:n+101,cfg:{ff},style,metiers:[meta.f],specialites:[sp],defaut:main,teinte:palettes[pal],v28:{i,j,n,topic,keys:[heading,words,sp,main,key||'',topic].join(' '),sp,example,trame,variant}};
+ const d={id:names[k]+'Q'+seq,nom:accents(heading),photo:true,pp:k,gabarit:n+101,cfg:{ff},style,metiers:[meta.f],specialites:[sp],defaut:main,teinte:palettes[pal],v28:{i,j,n,topic,keys:[heading,words,sp,main,key||'',topic].join(' '),sp,example,trame,variant}};
  prod.designs.push(d);
  }
  }
