@@ -395,8 +395,9 @@
             action.classList.add('hsn-whatsapp');
           }
         }
-        action.append(icon(b.icon || (choice ? 'reply' : b.type === 'whatsapp' ? 'whatsapp' : 'arrow')),
-          el('span','label',b.libelle));
+        const label = el('span','label',b.libelle);
+        label.dir = 'auto';   // « 2 000 » reste dans le bon sens en arabe
+        action.append(icon(b.icon || (choice ? 'reply' : b.type === 'whatsapp' ? 'whatsapp' : 'arrow')),label);
         grid.append(action);
       }
       return grid;

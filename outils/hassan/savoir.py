@@ -67,11 +67,13 @@ for L in lignes:
 for i, L in enumerate(uni): L['id'] = 'L%d' % (i + 1)
 for i, L in enumerate(carnets): L['id'] = 'C%d' % (i + 1)
 met = {}
+DEVANT = {'hotel': ['portecartes', 'accroches', 'bandes', 'chevalets']}   # à proposer en premier pour ce métier
 for f in sorted(glob.glob(str(R / 'metier/*/index.html'))):
     t = Path(f).read_text('utf8'); k = Path(f).parent.name
     q = [parse_qs(urlparse(x.replace('&amp;', '&')).query) for x in re.findall(r'href="(/conception/\?[^"]*)"', t)]
     m = [x['metier'][0] for x in q if 'metier' in x]; sp = [x['specialite'][0] for x in q if 'specialite' in x]
     p = list(dict.fromkeys(x['produit'][0] for x in q if 'produit' in x))
+    p = DEVANT.get(k, []) + [x for x in p if x not in DEVANT.get(k, [])]
     if m: met[k] = {'m': max(set(m), key=m.count), 's': sp[0] if sp else '', 'p': p}
 gui = sorted(Path(f).parent.name for f in glob.glob(str(R / 'guides/*/index.html')))
 o = {'maj': datetime.date.today().isoformat(), 'lignes': uni, 'carnets': carnets, 'metiers': met, 'guides': gui}

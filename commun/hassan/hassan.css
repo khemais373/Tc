@@ -437,3 +437,12 @@
 /* Site Technic Compo : Hassan passe au-dessus de la barre du bas (900) mais sous la recherche et la visite guidée (2000 et plus).
    Il s'efface quand le menu du téléphone est ouvert. */
 body:has(.tc-mmenu:not([hidden])) .hsn-dock, body:has(.rm-calque:not([hidden])) .hsn-dock { display: none; }
+/* Pages sans barre du bas (tarifs, studio…) : Hassan descend dans le coin. */
+body:not(.a-barre-mob) { --hsn-bar: 0px; }
+/* Page Médical : elle a sa propre barre du bas et ses propres volets (z-index 111). */
+@media (max-width: 899.98px) { body:has(#bottom-nav) { --hsn-bar: 62px; } }
+body:has(#bottom-nav) { --hsn-z: 60; }
+/* Bon de commande Scandar : total fixe en bas, à toutes les tailles. */
+body[data-hassan-bas] { --hsn-bar: 92px; --hsn-z: 60; }
+#hsn-root .hsn-title, #hsn-root .hsn-title * { font-family: inherit !important; letter-spacing: normal !important; }
+#hsn-root .hsn-title { font-family: 'Instrument Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif !important; }
