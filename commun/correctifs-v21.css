@@ -168,3 +168,7 @@ dialog.feuille:has(.fe-cherche){height:min(86vh,780px)}
 }
 
 html body[data-barre="accueil"] footer .logo .badge{color:#fff!important}
+
+/* V33 (27 déc. 2026) : contraste des petits textes gris et du logo en pied de page */
+:root{--ink3:#626770}
+footer .f-haut .logo em{color:#5FD0BF!important}

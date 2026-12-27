@@ -52,6 +52,8 @@
     finish();
   }
   function play(restart){
+    /* V33 : la vidéo attend la fin du chargement de la page (texte et photo d'abord). */
+    if(document.readyState!=='complete'){addEventListener('load',()=>setTimeout(()=>play(restart),300),{once:true});return}
     if(!video.getAttribute('src')){
       const mobile=matchMedia('(max-width: 760px)').matches;
       video.src='/commun/v27/metiers'+(arabic?'-ar':'')+(mobile?'-mobile':'')+'.mp4?v=30';
