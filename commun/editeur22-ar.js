@@ -1,6 +1,6 @@
 const PRODUITS = {
   cartes:  {nom:'Cartes de visite', unite:'cartes', parUnite:' / carte', designs:CARTES, duo:true, styles:STYLES, principal:'nom', champs:['nom','fonction','societe','activite','tel','email','site','adresse'],
-    quantites:() => Object.keys(PRIX_CARTES).map(Number), prix:(e,q) => estEco(e) ? PRIX_ECO.cartes[e.verso === 'blanc' ? 'r' : 'rv'][q] : PRIX_CARTES[q],
+    quantites:() => Object.keys(PRIX_CARTES).map(Number), prix:(e,q) => estEco(e) ? prixCarteEco(e, q) : PRIX_CARTES[q],
     note:() => '350 g, quadri, pelliculage mat ou brillant compris.',
     quoi:(e) => `Cartes de visite ${e.sens === 'v' ? 'verticales 5,5 × 8,5 cm' : '8,5 × 5,5 cm'}, 350 g, quadri, pelliculées · modèle ${e.design.id.slice(1)} « ${e.design.nom} » · verso « ${VERSOS[e.verso].nom} »`,
     icone:'<svg viewBox="0 0 44 44"><rect x="4" y="11" width="36" height="23" rx="2.5" fill="#fff" stroke="#12151A" stroke-width="1.6"/><rect x="8" y="16" width="8" height="8" rx="1.5" fill="#0D6E6E"/><rect x="19" y="17" width="15" height="2.2" rx="1" fill="#12151A"/><rect x="19" y="21.5" width="10" height="1.6" rx=".8" fill="#9AA0A8"/><rect x="8" y="28" width="22" height="1.6" rx=".8" fill="#9AA0A8"/></svg>'},
@@ -315,17 +315,17 @@ const IMPS = {
     format:() => ({W:297, H:420}), ...grille({50:250}),   // 20 déc. 2026 : une seule quantité, 50 à 250 DT HT
     note:() => 'A3 (29,7 × 42 cm), couché mat 170 g, quadri recto. 250 DT HT les 50.', quoi:() => 'Affiches A3, couché mat 170 g, quadri recto'},
   etiquettes:{nom:'Étiquettes produit', unite:'étiquettes', lettre:'E', champs:['produit_nom','contenance','societe','activite','adresse','tel'], principal:'produit_nom',
-    format:() => ({W:100, H:70}), ...grille({500:104, 1000:190.5, 2000:346.5, 5000:780}),
+    format:() => ({W:100, H:70}), ...grille({2000:148, 3000:204, 5000:314, 10000:554}),
     note:() => 'Autocollant 10 × 7 cm, papier adhésif brillant, quadri, coupé à l’unité.', quoi:() => 'Étiquettes autocollantes 10 × 7 cm, adhésif brillant, quadri'},
   autocollants:{nom:'Petits autocollants', unite:'autocollants', lettre:'R', mono:true, champs:['societe','activite','tel'], defauts:{modele:'vidange'},
     format:() => ({W:60, H:40}), options:[{cle:'modele', titre:'Modèle', choix:[['vidange','Rappel de vidange','Pour le pare-brise'],['depannage','Dépannage','Votre numéro sur le tableau électrique ou le chauffe-eau']]}],
-    ...grille({500:36, 1000:66, 2000:120, 5000:270}),
+    ...grille({2000:47.5, 3000:65.5, 5000:101, 10000:177.5}),
     note:() => 'Autocollant 6 × 4 cm, adhésif brillant, 1 couleur.', quoi:(e) => `Autocollants 6 × 4 cm « ${e.modele === 'depannage' ? 'Dépannage' : 'Prochaine vidange'} », adhésif brillant, 1 couleur`},
   etiqcles:{nom:'Étiquettes porte-clés', unite:'étiquettes', lettre:'C', mono:true, numerote:true, champs:['societe','activite'],
     format:() => ({W:50, H:90}), ...grille({500:62, 1000:113.5, 2000:206.5, 5000:465}),
     note:() => 'Étiquette 5 × 9 cm pour les clés des véhicules, bristol 300 g, 1 couleur, numérotée et percée.', quoi:(e) => `Étiquettes porte-clés 5 × 9 cm, bristol 300 g, 1 couleur, numérotées${e.numero ? ' dès n° ' + e.numero : ''}, percées`},
   colis:{nom:'Étiquettes colis', unite:'étiquettes', lettre:'L', mono:true, champs:['societe','activite','adresse','tel'],
-    format:() => ({W:105, H:148}), ...grille({1000:79, 2000:132, 5000:300}),
+    format:() => ({W:105, H:148}), ...grille({2000:135.5, 3000:186.5, 5000:287, 10000:536.5}),
     note:() => 'Étiquette d’expédition A6 (10,5 × 14,8 cm), adhésif brillant, 1 couleur.', quoi:() => 'Étiquettes colis A6, adhésif brillant, 1 couleur'},
   boncadeaux:{nom:'Bons cadeaux', unite:'bons', lettre:'B', numerote:true, faces:['recto','verso'], champs:['societe','activite','valeur','conditions','adresse','tel','site'],
     format:() => ({W:210, H:100}), ...grille({100:185, 250:424, 500:771, 1000:1387.5}),
@@ -358,8 +358,10 @@ Object.assign(PRODUITS, IMP_PRODUITS);
 /* 13 déc. 2026 (soir) — là où il existe des modèles avec photo, on ne garde QUE ceux-là (les anciens modèles sans illustration sont retirés) */
 if (window.FLYERS_PHOTO) for (const [k, L] of Object.entries(window.FLYERS_PHOTO.parProduit)) if (PRODUITS[k] && L.length) PRODUITS[k].designs = [...L]; TC28.install();
 const nomPolice = (k, L) => (L.find(x => x[0] === k) || [k, k])[1];
+const PEL_FR = {mat:'pelliculage mat', brillant:'pelliculage brillant'}, PEL_AR = {mat:'تغليف مطفي', brillant:'تغليف لامع'};
 const NOTE_ECO = {
-  cartes:(e) => 'Pack médical éco : couché 350 g, 1 couleur, sans pelliculage. ' + (e.verso === 'blanc' ? 'Recto seul.' : 'Recto-verso.'),
+  cartes:(e) => L2(`Couché 350 g, ${e.coul2 === 'oui' ? '2 couleurs' : '1 couleur'}, ${PEL_FR[e.pel1] || 'sans pelliculage'}. ${e.verso === 'blanc' ? 'Recto seul.' : 'Recto-verso.'}`,
+    `ورق مطلي 350 غ، ${e.coul2 === 'oui' ? 'لونان' : 'لون واحد'}، ${PEL_AR[e.pel1] || 'دون تغليف'}. ${e.verso === 'blanc' ? 'وجه واحد.' : 'وجه وظهر.'}`),
   entetes:() => 'Pack médical éco : A4, offset 80 g, 1 couleur.',
   enveloppes:() => 'Pack médical éco : 11 × 22 cm blanches, 1 couleur, zone d’adresse laissée libre.',
   blocs:(e) => `Pack médical éco : ${fmtBloc(e)}, offset 80 g, ${REGLES[e.regle] || 'lignes'}, ${e.feuilles || 50} feuilles, 1 couleur, collé en tête avec carton au dos.`,
@@ -369,7 +371,7 @@ const NOTE_ECO = {
 };
 for (const [k, P] of Object.entries(PRODUITS)) { if (!NOTE_ECO[k]) continue; const q0 = P.quoi, n0 = P.note;
   P.note = (e) => estEco(e) ? NOTE_ECO[k](e) : n0(e);
-  P.quoi = (e) => estEco(e) ? q0(e).replace(/quadri, pelliculées|quadri/g, '1 couleur') + ` · pack médical éco, 1 encre ${String(e.couleur||'').split('|')[0]} · police ${nomPolice(ECO.fr, ECO_FR)} / ${nomPolice(ECO.ar, ECO_AR)}` : q0(e); }
+  P.quoi = (e) => estEco(e) ? q0(e).replace(/quadri, pelliculées|quadri/g, k === 'cartes' ? (e.coul2 === 'oui' ? '2 couleurs' : '1 couleur') + ', ' + (PEL_FR[e.pel1] || 'sans pelliculage') : '1 couleur') + ` · pack médical éco, ${k === 'cartes' && e.coul2 === 'oui' ? '2 encres ' + TC25.duoCarte(e).join(' + ') : '1 encre ' + String(e.couleur||'').split('|')[0]} · police ${nomPolice(ECO.fr, ECO_FR)} / ${nomPolice(ECO.ar, ECO_AR)}` : q0(e); }
 /* Textes affichés : ceux du client, sinon l'exemple du métier choisi */
 /* ============ Logothèque : logos de base par métier et par style ============
    Chaque logo = un pictogramme du métier (dessiné sur une grille de 100) + un habillage de style.
@@ -718,7 +720,7 @@ function dessinModele(prod, design, e, face){
   if (!design || design.style !== 'eco' || prod === 'carnets') return dessinBrut(prod, design, e, face);
   const c = String(e.couleur || '').split('|')[0] || ECO_COULEURS[0];
   for (const o of [SPEC_ENTETE.eco[design.nom], design.cfg]) if (o) { o.ff = ECO.fr; o.ffa = ECO.ar; }
-  const d = dessinBrut(prod, design, {...e, couleur: c + '|' + c, encre:'mono'}, face);
+  const d = dessinBrut(prod, design, {...e, couleur: c + '|' + (prod === 'cartes' && e.coul2 === 'oui' ? String(e.couleur).split('|')[1] || c : c), encre:'mono'}, face);
   return d;
 }
 function dessinBrut(prod, design, e, face){
@@ -770,10 +772,10 @@ const FICHES_PRODUIT = {
   depliants:{usage:'Le dépliant qui présente votre activité, vos services ou votre menu à emporter.', l:[['Format','A4 plié en 3 volets (environ 10 × 21 cm fermé)'],['Pages','6 faces imprimées'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Finition','Pliage compris'],['Quantité','À partir de 500']]},
   flyers:{usage:'Le flyer à distribuer ou à laisser sur le comptoir.', l:[['Format','A5 · 14,8 × 21 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto-verso'],['Quantité','À partir de 1 000']]},
   affiches:{usage:'L’affiche pour votre vitrine, une promotion ou un événement.', l:[['Format','A3 · 29,7 × 42 cm'],['Papier','Couché mat 170 g'],['Impression','Quadri recto'],['Prix','250 DT HT les 50 (une seule quantité)']]},
-  etiquettes:{usage:'L’étiquette de vos bouteilles, pots, boîtes ou caisses.', l:[['Format','10 × 7 cm'],['Papier','Papier adhésif brillant'],['Impression','Quadri'],['Finition','Coupées à l’unité'],['Quantité','À partir de 500']]},
-  autocollants:{usage:'Le petit autocollant « prochaine vidange » ou « dépannage » laissé chez le client.', l:[['Format','6 × 4 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 500']]},
+  etiquettes:{usage:'L’étiquette de vos bouteilles, pots, boîtes ou caisses.', l:[['Format','10 × 7 cm'],['Papier','Papier adhésif brillant'],['Impression','Quadri'],['Finition','Coupées à l’unité'],['Quantité','À partir de 2 000']]},
+  autocollants:{usage:'Le petit autocollant « prochaine vidange » ou « dépannage » laissé chez le client.', l:[['Format','6 × 4 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 2 000']]},
   etiqcles:{usage:'L’étiquette accrochée aux clés des véhicules confiés à l’atelier.', l:[['Format','5 × 9 cm, percée'],['Papier','Bristol 300 g'],['Impression','1 couleur'],['Finition','Numérotées et percées'],['Quantité','À partir de 500']]},
-  colis:{usage:'L’étiquette d’expédition : expéditeur, destinataire, n° de suivi.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 1 000']]},
+  colis:{usage:'L’étiquette d’expédition : expéditeur, destinataire, n° de suivi.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Papier adhésif brillant'],['Impression','1 couleur'],['Quantité','À partir de 2 000']]},
   boncadeaux:{usage:'Le bon cadeau à offrir, numéroté pour le suivi.', l:[['Format','21 × 10 cm'],['Papier','Couché mat 350 g'],['Impression','Quadri recto-verso'],['Finition','Numérotés'],['Quantité','À partir de 100']]},
   garanties:{usage:'Le certificat de garantie remis avec le produit vendu.', l:[['Format','A6 · 10,5 × 14,8 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto'],['Finition','Numérotés'],['Quantité','À partir de 250']]},
   attestations:{usage:'Attestations de formation, diplômes, certificats de participation.', l:[['Format','A4 · 21 × 29,7 cm'],['Papier','Bristol 250 g'],['Impression','Quadri recto ; le nom se remplit à la main ou à l’imprimante'],['Prix','150 DT HT les 50 (une seule quantité)']]},
@@ -1093,7 +1095,7 @@ function textesHassan(){
 }
 function reglagesHassan(prod, e){
   if (!CMD_H || CMD_H.produit !== prod) return; const r = CMD_H.reglages || {};
-  const permis = {format:['A4','A5','A6'], plis:['2','3','4'], liasses:['25','50'], encreCarnet:['noir','couleur'], fmtBloc:['A5','A6'], fenetre:['oui'], papier:[170,350], encre:['mono','quadri'], verso:['assorti']};
+  const permis = {format:['A4','A5','A6'], plis:['2','3','4'], liasses:['25','50'], encreCarnet:['noir','couleur'], fmtBloc:['A5','A6'], fenetre:['oui'], papier:[170,350], encre:['mono','quadri'], verso:['assorti'], pel1:['mat','brillant'], coul2:['oui']};
   for (const k in permis) if (permis[k].includes(r[k]) && k in e) e[k] = r[k];
   try { const q = Number(CMD_H.quantite); if (PRODUITS[prod].quantites(e).includes(q)) e.quantite = q; } catch(_) {}
 }
@@ -1135,7 +1137,7 @@ const ENCRE_OPT = ['encre', ['Impression','الطباعة'], [['mono',['1 couleu
 const OPTS_EXTRA = {
   entetes:[ENCRE_OPT],
   enveloppes:[['fenetre',['Fenêtre','النافذة'],[['non',['Sans fenêtre','دون نافذة']],['oui',['À fenêtre','بنافذة']]]],['encre',['Impression','الطباعة'],[['mono',['1 couleur','لون واحد']],['quadri',['2 couleurs','لونان']]]]],
-  cartes:[['sens', ['Sens de la carte','اتجاه البطاقة'], [['h',['Horizontale','أفقية'],'8,5 × 5,5 cm'], ['v',['Verticale','عمودية'],'5,5 × 8,5 cm']]]],
+  cartes:[['coul2',['Impression','الطباعة'],[['non',['1 couleur','لون واحد']],['oui',['2 couleurs','لونان'],L2('+ 10 DT / 1 000','+ 10 د.ت / 1000')]]],['pel1',['Pelliculage','التغليف'],[['non',['Sans','دون تغليف']],['mat',['Mat','مطفي'],L2('+ 20 DT / 1 000','+ 20 د.ت / 1000')],['brillant',['Brillant','لامع'],L2('+ 20 DT / 1 000','+ 20 د.ت / 1000')]]],['sens', ['Sens de la carte','اتجاه البطاقة'], [['h',['Horizontale','أفقية'],'8,5 × 5,5 cm'], ['v',['Verticale','عمودية'],'5,5 × 8,5 cm']]]],
   chemises:[['pellic', ['Pelliculage','التغليف'], [['mat',['Mat','مطفي']], ['brillant',['Brillant','لامع']]]], ['fond', ['Couverture','الغلاف'], [['couleur',['En couleur','ملوّن']], ['blanc',['Fond blanc','خلفية بيضاء']]]]],
   blocs:[['fmtBloc', ['Format','المقاس'], [['A4',['A4','A4'],'21 × 29,7 cm'], ['A5',['A5','A5'],'14,8 × 21 cm'], ['A6',['A6','A6'],'10,5 × 14,8 cm']]], ['feuilles', ['Feuilles par bloc','عدد الأوراق في الكنش'], [[50,['50 feuilles','50 ورقة']], [100,['100 feuilles','100 ورقة']]]], ['regle', ['Pages','الصفحات'], [['lignes',['Lignes','أسطر']], ['pointilles',['Pointillés','نقاط']], ['blanc',['Sans lignes','بدون أسطر']]]], ENCRE_OPT],
   ordonnances:[ENCRE_OPT],
@@ -1143,10 +1145,10 @@ const OPTS_EXTRA = {
   fiches:[['papier', ['Papier','الورق'], [[350,['Couché mat 350 g','ورق مطفي 350 غ'],L2('rainée et pliée','مخطّطة ومطوية')], [170,['Couché mat 170 g','ورق مطفي 170 غ'],L2('pliée','مطوية')]]], ENCRE_OPT],
 };
 const valOpt = (c, cle) => cle === 'cert_langue' ? (c.champs && c.champs.cert_langue === 'ar' ? 'ar' : 'fr') : cle === 'fmtBloc' ? fmtBloc(c) : cle === 'encre' ? (c.encre === 'mono' ? 'mono' : 'quadri')
-  : (c[cle] ?? ({feuilles:50, regle:'lignes', papier:350, sens:'h', pellic:'mat', fond:'couleur', fenetre:'non'})[cle]);
+  : (c[cle] ?? ({feuilles:50, regle:'lignes', papier:350, sens:'h', pellic:'mat', fond:'couleur', fenetre:'non', pel1:'non', coul2:'non'})[cle]);
 const ENCRE_AR = (c) => c.encre === 'mono' ? 'طباعة بلون واحد' : 'طباعة بأربعة ألوان';
 const NOTES_AR = {
-  cartes:() => 'ورق 350 غ، طباعة بأربعة ألوان، التغليف المطفي أو اللامع مشمول.',
+  cartes:(c) => estEco(c) ? PRODUITS.cartes.note(c) : 'ورق 350 غ، طباعة بأربعة ألوان، التغليف المطفي أو اللامع مشمول.',
   entetes:() => 'A4، ورق أوفست 80 غ، نفس السعر بلون واحد أو بأربعة ألوان.',
   enveloppes:(c) => '11 × 22 سم، بيضاء' + (c?.fenetre === 'oui' ? '، بنافذة شفافة (يُؤكَّد موضعها في نسخة الإثبات)' : '') + '. طباعة بلونين على الأكثر (ظروف جاهزة الصنع).',
   chemises:(c) => 'كرتون 300 غ، طباعة بأربعة ألوان، تغليف ' + (c.pellic === 'brillant' ? 'لامع' : 'مطفي') + '، القص والطي واللصق مشمولة.',
@@ -1420,7 +1422,7 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
   if (prod === 'enveloppes') e.fenetre = 'non';
   if (prod === 'chemises') { e.format = 'A4'; e.pellic = 'mat'; e.fond = 'couleur'; }
   if (TC25.canSwitch(prod)) e.encre = 'quadri';
-  if (design.style === 'eco') { e.encre = 'mono'; if (!e.couleur.includes('|') || !ECO_COULEURS.includes(e.couleur.split('|')[0])) e.couleur = ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; if (prod === 'cartes') e.verso = 'blanc'; }
+  if (design.style === 'eco') { e.encre = 'mono'; if (!e.couleur.includes('|') || !ECO_COULEURS.includes(e.couleur.split('|')[0])) e.couleur = ECO_COULEURS[1] + '|' + ECO_COULEURS[1]; if (prod === 'cartes') { e.verso = 'blanc'; e.pel1 = 'non'; e.coul2 = 'non'; } }
   if (prod === 'blocs') { e.fmtBloc = 'A5'; e.regle = 'lignes'; e.feuilles = 50; e.encre = 'quadri'; }
   if (P.imp) Object.assign(e, IMPS[prod].defauts || {});
   if(prod==="pochettes" && Object.hasOwn(FMT_POCHETTE,initialPocketFormat))e.format=initialPocketFormat;
@@ -1543,6 +1545,7 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
         return
       }
       teintes.replaceChildren(TC25.palette(prod,e,changeInk));
+      if(prod==='cartes'&&e.coul2==='oui')teintes.append(TC25.palette2(e,hex=>{e.encre2=hex;rendreTeintes();rendu();rendreAutres();rendreExtras();majEtapes();}));
       if(TC25.canSwitch(prod))inkInline.append(TC25.palette(prod,e,changeInk));
       return
     }
@@ -1631,7 +1634,7 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
       const c = ctxB();
       apercu.replaceChildren(noeud(dessin(k, d0, c, k === 'chemises' ? 'couverture' : 'recto')));
       note.textContent = noteExtra(k, c);
-      reglages.replaceChildren(...OPTS_EXTRA[k].filter(([cle]) => !(cle === 'encre' && estEco(c))).map(([cle, lib, vals]) => el('div',{},
+      reglages.replaceChildren(...OPTS_EXTRA[k].filter(([cle]) => !(cle === 'encre' && estEco(c)) && !(['pel1','coul2'].includes(cle) && !estEco(c))).map(([cle, lib, vals]) => el('div',{},
         el('p',{class:'etiquette'}, L2(...lib)),
         el('div',{class:'choix'}, ...vals.map(([v, l, s]) => el('button',{type:'button', 'aria-pressed':String(valOpt(c, cle) === v), onclick:() => { brouillon.opts[cle] = v; r(); }}, L2(...l), s ? el('small',{}, s) : null))))));
       if(TC25.single(k,c)&&k!=='carnets')reglages.append(TC25.palette(k,c,hex=>{brouillon.opts.encreUnie=hex;r()}));
@@ -1799,14 +1802,18 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
         el('p',{class:'note'}, L2('L’adresse du client se lit à travers la fenêtre transparente. Son emplacement est confirmé sur le BAT.','يُقرأ عنوان الحريف من النافذة الشفافة. يُؤكَّد موضعها في نسخة الإثبات.'))]}] : []),
     ...(['entetes','enveloppes'].includes(prod)&&!estEco(e)?[{t:'Impression',resume:()=>e.encre==='mono'?'1 couleur':prod==='enveloppes'?L2('2 couleurs','لونان'):'Quadri',corps:()=>[
       choix([['quadri',prod==='enveloppes'?L2('2 couleurs','لونان'):'Quadri'],['mono','1 couleur']], 'encre',()=>{rendreQte();rendreExtras()}),inkInline]}]:[]),
-    {t:'Couleur', resume:()=> TC25.single(prod,e)?TC25.name(prod,e):'', pastille:true, corps:()=>[teintes, estEco(e) ? el('p',{class:'note'}, 'Pack médical éco : tout le modèle, logo compris, est imprimé dans cette seule encre, en aplat.') : null]},
+    ...(prod === 'cartes' && estEco(e) ? [{t:L2('Impression et finition','الطباعة والتشطيب'), resume:() => (e.coul2 === 'oui' ? L2('2 couleurs','لونان') : L2('1 couleur','لون واحد')) + ' · ' + L2(PEL_FR[e.pel1] || 'sans pelliculage', PEL_AR[e.pel1] || 'دون تغليف'), corps:()=>[
+      el('p',{class:'etiquette'}, L2('Impression','الطباعة')), choix([['non',L2('1 couleur','لون واحد')],['oui',L2('2 couleurs','لونان'),L2('+ 10 DT / 1 000','+ 10 د.ت / 1000')]], 'coul2', () => { rendreTeintes(); rendreQte(); rendreExtras(); }),
+      el('p',{class:'etiquette'}, L2('Pelliculage','التغليف')), choix([['non',L2('Sans pelliculage','دون تغليف')],['mat',L2('Mat','مطفي'),L2('+ 20 DT / 1 000','+ 20 د.ت / 1000')],['brillant',L2('Brillant','لامع'),L2('+ 20 DT / 1 000','+ 20 د.ت / 1000')]], 'pel1', () => { rendreQte(); rendreExtras(); }),
+      el('p',{class:'note'}, L2('Papier couché 350 g. En 2 couleurs, la deuxième se choisit dans l’étape « Couleur ».','ورق مطلي 350 غ. عند الطباعة بلونين، اختر اللون الثاني في مرحلة « اللون ».'))]}] : []),
+    {t:'Couleur', resume:()=> TC25.single(prod,e)?TC25.name(prod,e):'', pastille:true, corps:()=>[teintes, estEco(e) && !(prod === 'cartes') ? el('p',{class:'note'}, 'Pack médical éco : tout le modèle, logo compris, est imprimé dans cette seule encre, en aplat.') : null]},
     ...(estEco(e) ? [{t:'Police', resume:()=> nomPolice(ECO.fr, ECO_FR) + ' · ' + nomPolice(ECO.ar, ECO_AR), corps:()=>[
       el('p',{class:'etiquette'}, 'Français'), choixPolice(ECO_FR, 'fr'), el('p',{class:'etiquette'}, 'Arabe'), choixPolice(ECO_AR, 'ar'),
       el('p',{class:'note'}, 'La police choisie passe sur tous vos imprimés du pack médical éco : carte, en-tête, enveloppe, ordonnance…')]}] : []),
     {t:'Vos textes et logo', resume:()=> (e.champs[P.principal]||'').trim() || 'Exemple', corps:()=>[ el('p',{class:'partout'}, el('b',{},'Écrit une fois, repris partout.'), ' Vos textes et votre logo passent automatiquement sur la carte, l’en-tête, l’enveloppe et tous les autres imprimés.'), el('div',{class:'champs'}, TC28.fields(P,e.design).map(c => champ(c))), blocPropres(), champsArEnv, ...(e.design.arabe ? [champsAr] : []), modeLogo(), zoneLogo ]},
     {t:'Police et écriture', resume:()=> [TYPO.fr !== 'auto' ? nomPolice(TYPO.fr, TYPO_FR) : '', TYPO.ar !== 'auto' ? nomPolice(TYPO.ar, TYPO_AR) : '', ({1:'', 1.2:'Grande', 1.4:'Très grande'})[memo.taille] || '', TYPO.gras ? 'Gras' : '', TYPO.ital ? 'Italique' : ''].filter(Boolean).join(' · ') || 'Celle du modèle', corps:()=>[ reglagesTypo(),
       el('p',{class:'note'}, 'Vos réglages passent sur tous vos imprimés. Un texte trop long est resserré pour rester dans le cadre.')]},
-    ...(prod === 'cartes' ? [{t:'Verso', resume:()=> VERSOS[e.verso].nom, corps:()=>[ choix(Object.entries(VERSOS).map(([v,x]) => [v, x.nom, v==='blanc'?'−10 DT / 1 000':null]), 'verso', () => { champsAr.hidden = e.verso!=='arabe' && !e.design.arabe; }), e.design.arabe ? null : champsAr ]}] : []),
+    ...(prod === 'cartes' ? [{t:'Verso', resume:()=> VERSOS[e.verso].nom, corps:()=>[ choix(Object.entries(VERSOS).map(([v,x]) => [v, x.nom]), 'verso', () => { champsAr.hidden = e.verso!=='arabe' && !e.design.arabe; }), e.design.arabe ? null : champsAr ]}] : []),
     {t:'Quantité', resume:()=> { const T = totalCommande(prod, e); return e.quantite ? (T.L.length > 1 ? T.L.length+' produits · ' : nb(e.quantite)+' · ')+dt(T.total)+' HT' : ''; }, corps:()=>[ ncrLine, qte, prod==='carnets'?null:el('p',{class:'note v25-qty-note'}, P.note(e)), blocExtras, blocPanier ]},
     {t:'Panier', resume:()=> '', corps:()=>[reviewActions,designer]},
   ];
@@ -2160,6 +2167,7 @@ async function fichiersCommande(prod, e, numero){
 /* Tons directs : travaux à une encre (page.encre) et enveloppes à deux encres. Le noir seul reste du noir de quadri. */
 function encresDe(k, state, page){
   if (page.encre) return /^#0{3,6}$/.test(page.encre) ? null : [{nom:TC25.pick(k,state)[1], hex:page.encre}];
+  if (page.duo) return /<image/.test(page.svg) ? null : page.duo.map(h => ({nom:TC25.pick(k,{couleur:h})[1], hex:h}));
   if (k !== 'enveloppes') return null;
   const vues = new Set(); for (const m of page.svg.matchAll(/\s(?:fill|stroke|stop-color)="(#[0-9a-f]{3,6})"/gi)) { let h = m[1].toUpperCase(); if (h.length === 4) h = '#' + [...h.slice(1)].map(x => x + x).join(''); if (h !== '#FFFFFF') vues.add(h); }
   return vues.size && vues.size <= 2 && !/<image/.test(page.svg) ? [...vues].map(h => ({nom:'Encre ' + h.slice(1), hex:h})) : null;

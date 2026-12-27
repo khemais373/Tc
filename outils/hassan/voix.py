@@ -56,7 +56,7 @@ PHRASES = {
  'i-panier': ("Votre commande vous attend dans le panier. Il ne reste qu'à la valider.", "طلبك في السلة. بقي فقط أن تؤكده."),
  'i-qr': ("Avec un code QR, vos clients voient vos documents sur leur téléphone.", "برمز كيو آر، يرى زبائنك وثائقك على هواتفهم."),
  'i-ou': ("Ou bien :", "أو:"),
- 's-mono': ("en une seule couleur,", "بلون واحد،"), 's-quadri': ("en couleur,", "بالألوان،"),
+ 's-mono': ("en une seule couleur,", "بلون واحد،"), 's-duo': ("en deux couleurs,", "بلونين،"), 's-pel': ("avec pelliculage,", "مع التغليف الشفاف،"), 's-sans': ("sans pelliculage,", "دون تغليف شفاف،"), 's-quadri': ("en couleur,", "بالألوان،"),
 }
 # produit : (français au pluriel, arabe au singulier pour « ألف ... », arabe au pluriel)
 PRODUITS = {

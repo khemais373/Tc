@@ -1,4 +1,4 @@
-# Site Technic Compo — techniccompo.tn (V34, 27 déc. 2026)
+# Site Technic Compo — techniccompo.tn (V35 finale, 27 déc. 2026, avec l’assistant Hassan)
 
 ## Arborescence
 

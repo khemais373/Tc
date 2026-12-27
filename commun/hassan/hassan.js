@@ -43,7 +43,7 @@
   }));
   // Prénoms des voix masculines (Apple, Microsoft, Google) et codes des voix masculines d'Android.
   // Voix enregistrée de Hassan (outils/hassan/voix.py) : chaque code est un petit fichier audio de /commun/hassan/voix/.
-  const cleanVoice = v => Array.isArray(v) ? v.filter(c => typeof c === 'string' && /^[a-z0-9-]{2,40}$/.test(c)).slice(0,9) : [];
+  const cleanVoice = v => Array.isArray(v) ? v.filter(c => typeof c === 'string' && /^[a-z0-9-]{2,40}$/.test(c)).slice(0,12) : [];
   const frames = ['repos','yeux-fermes','parle','salut','reflechit','montre','bravo','desole','bulle'];
   const imagePath = n => new URL('img/hassan-0' + n + '-' + frames[n - 1] + '.webp', folder).href;
   const icons = {
@@ -124,7 +124,7 @@
     if (!c || typeof c !== 'object' || !/^[a-z]{3,20}$/.test(c.produit || '')) return null;
     const champs = {}, reglages = {};
     for (const k of ['nom','fonction','societe','tel','email','adresse']) if (c.champs && limit(c.champs[k])) champs[k] = limit(c.champs[k]).slice(0,80);
-    for (const k of ['format','plis','liasses','encreCarnet','fmtBloc','fenetre','papier','encre','verso']) if (c.reglages && /^(string|number)$/.test(typeof c.reglages[k])) reglages[k] = c.reglages[k];
+    for (const k of ['format','plis','liasses','encreCarnet','fmtBloc','fenetre','papier','encre','verso','pel1','coul2']) if (c.reglages && /^(string|number)$/.test(typeof c.reglages[k])) reglages[k] = c.reglages[k];
     return {produit:c.produit, quantite:Number(c.quantite) || null, champs, reglages};
   }
   function putOrder(c) {

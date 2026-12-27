@@ -326,6 +326,18 @@ html.lock,html.lock body{overflow:hidden}
         <div class="grid grid-cols-3 gap-2" id="color-row"></div>
       </div>
 
+      <!-- Deuxième couleur et pelliculage (cartes 1 couleur, 27 déc. 2026) -->
+      <div id="finition-block" class="hidden">
+        <label class="text-sm font-semibold mb-2 mt-6 block">Nombre de couleurs</label>
+        <div class="grid grid-cols-2 gap-2" id="nbcoul-row"></div>
+        <div id="coul2-zone" class="hidden">
+          <label class="text-sm font-semibold mb-2 mt-4 block">Deuxième couleur</label>
+          <div class="grid grid-cols-3 gap-2" id="color2-row"></div>
+        </div>
+        <label class="text-sm font-semibold mb-2 mt-6 block">Pelliculage</label>
+        <div class="grid grid-cols-3 gap-2" id="pellic-row"></div>
+      </div>
+
       <!-- Texte de la carte (Carte visite 1 couleur) -->
       <div id="cardtext-block" class="hidden">
         <label for="card-text" class="text-sm font-semibold mb-2 mt-6 block">Texte de votre carte</label>
@@ -566,7 +578,7 @@ const PRODUCTS = [
   // Prix HORS TAXES (HT) — grille tarifaire officielle. wcm/hcm : format réel pour le calcul de qualité (DPI).
   { pub:['med'], name:"Ordonnances personnalisées", img:"p-carnet-ordonnances", icon:"fa-file-medical",   desc:"Blocs de 100 feuilles, offset",  format:"A5 (14,8 × 21 cm)", wcm:14.8, hcm:21,   glueChoice:true, qtys:[1000,2000,3000], prices:{1000:70,  2000:129, 3000:179}  },
   { pub:['med'], name:"Certificats médicaux", img:"p-certificats-bloc",       icon:"fa-file-signature", desc:"Blocs de 100 feuilles, offset",      format:"A5 (14,8 × 21 cm)", wcm:14.8, hcm:21,   glueChoice:true, qtys:[1000,2000,3000], prices:{1000:70,  2000:129, 3000:179}  },
-  { pub:['med','labo','img'], name:"Carte visite 1 couleur", img:"p-carte-1-couleur",     icon:"fa-id-card",        desc:"Bleu réflexe, noir ou rouge", format:"8,5 × 5,5 cm", wcm:8.5, hcm:5.5, photos:2, colorChoice:true, cardText:true, qtys:[1000,2000,3000], prices:{1000:70,  2000:85, 3000:99} },
+  { pub:['med','labo','img'], name:"Carte de visite 1 ou 2 couleurs", img:"p-carte-1-couleur",     icon:"fa-id-card",        desc:"350 g, sans pelliculage (mat ou brillant en option)", format:"8,5 × 5,5 cm", wcm:8.5, hcm:5.5, photos:2, colorChoice:true, cardText:true, qtys:[1000,2000,3000], prices:{1000:70,  2000:85, 3000:99} },
   { pub:['med','labo','img'], name:"Carte visite 4 couleurs", img:"p-cartes-quadri",    icon:"fa-id-card-clip",   desc:"Quadrichromie, couché 350g",  format:"8,5 × 5,5 cm", wcm:8.5, hcm:5.5, photos:2, qtys:[1000,2000,3000], prices:{1000:168, 2000:309, 3000:428}  },
   { pub:['med'], name:"Enveloppes imprimées", img:"p-enveloppes-imprimees",       icon:"fa-envelope",       desc:"Avec votre logo",        format:"11 × 22 cm", wcm:11, hcm:22, qtys:[1000,2000,3000], prices:{1000:200, 2000:368, 3000:510}  },
   { pub:['med','labo','img'], name:"Enveloppes vierges", img:"p-enveloppes-vierges",         icon:"fa-envelope-open",  desc:"Formats standards",      format:"11 × 22 cm", wcm:11, hcm:22, photos:0, qtys:[1000,2000,3000], prices:{1000:100, 2000:184, 3000:255}  },
@@ -924,6 +936,27 @@ const PRINT_COLORS = [
 ];
 let currentColor = null;
 
+/* Cartes 1 couleur, 350 g : prix de base sans pelliculage ; + 20 DT / 1 000 avec pelliculage, + 10 DT / 1 000 avec une deuxième couleur */
+const CARTE_PELLIC = 20, CARTE_COULEUR2 = 10;
+const PELLICS = [['', "Sans"], ['mat', "Mat"], ['brillant', "Brillant"]];
+let finition = {pellic:'', coul2:null};
+function boutonChoix(actif, clic, titre, detail){
+  return `<button type="button" aria-pressed="${actif}" onclick="${clic}" class="py-3 rounded-2xl text-center border ${actif ? 'border-[#003087] bg-blue-50 ring-1 ring-[#003087]' : 'border-slate-200 bg-white'}"><div class="text-[12px] font-semibold">${titre}</div>${detail ? `<div class="text-[10px] text-slate-500">${detail}</div>` : ''}</button>`;
+}
+function appliquerFinition(change){
+  Object.assign(finition, change || {});
+  if (finition.coul2 && finition.coul2 === currentColor) finition.coul2 = PRINT_COLORS.find(c => c.id !== currentColor).id;
+  const base = PRODUCTS.find(p => p.name === currentProduct.name).prices, sup = (finition.pellic ? CARTE_PELLIC : 0) + (finition.coul2 ? CARTE_COULEUR2 : 0);
+  currentProduct.prices = Object.fromEntries(Object.entries(base).map(([q, v]) => [q, v + sup * q / 1000]));
+  document.getElementById('nbcoul-row').innerHTML = boutonChoix(!finition.coul2, "appliquerFinition({coul2:null})", "1 couleur") + boutonChoix(!!finition.coul2, "appliquerFinition({coul2:finition.coul2||PRINT_COLORS.find(c=>c.id!==currentColor).id})", "2 couleurs", "+ 10 DT / 1 000");
+  document.getElementById('coul2-zone').classList.toggle('hidden', !finition.coul2);
+  document.getElementById('color2-row').innerHTML = PRINT_COLORS.filter(c => c.id !== currentColor).map(c => boutonChoix(finition.coul2 === c.id, `appliquerFinition({coul2:'${c.id}'})`, `<span style="display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:middle;margin-inline-end:6px;background:${c.swatch}!important"></span>${c.id}`)).join('');
+  document.getElementById('pellic-row').innerHTML = PELLICS.map(([v, l]) => boutonChoix(finition.pellic === v, `appliquerFinition({pellic:'${v}'})`, l, v ? "+ 20 DT / 1 000" : '')).join('');
+  if (change){ const q = currentQty; renderQtyButtons(); setQuantity(q); }
+}
+/* Texte de la couleur et de la finition, pour le panier, le mail et WhatsApp */
+function texteCouleur(){ return (finition.coul2 ? '2 couleurs : ' + currentColor + ' + ' + finition.coul2 : '1 couleur : ' + currentColor) + (finition.pellic ? ', pelliculage ' + finition.pellic : ', sans pelliculage'); }
+
 /* Raccourci vers le Design studio, sur le bon produit */
 function lienStudio(p){
   if(isPack(p) || p.badge==='OFFRE') return null;
@@ -936,7 +969,7 @@ function lienStudio(p){
   return '/conception/?'+q+'#catalogue';
 }
 function openOrder(i){
-  currentProduct = PRODUCTS[i]; uploadedPhotos = [];
+  currentProduct = PRODUCTS[i].colorChoice ? {...PRODUCTS[i]} : PRODUCTS[i]; uploadedPhotos = [];
   { const l = document.getElementById('lien-studio'); if (l) { const url=lienStudio(currentProduct); if(url)l.href=url; l.hidden=!url; l.style.display=url?'':'none'; } }
   document.getElementById('modal-product-name').innerText = currentProduct.name;
   document.getElementById('modal-product-format').innerText = currentProduct.format ? "Format : " + currentProduct.format : "";
@@ -959,7 +992,8 @@ function openOrder(i){
   { const sansPhoto = currentProduct.photos === 0; ['photo-label','upload-zone'].forEach(id => { document.getElementById(id).style.display = sansPhoto ? 'none' : ''; }); }
   document.getElementById('color-block').classList.toggle('hidden', !currentProduct.colorChoice);
   document.getElementById('cardtext-block').classList.toggle('hidden', !currentProduct.cardText);
-  if (currentProduct.colorChoice){ renderColorButtons(); setColor(PRINT_COLORS[0].id); }
+  document.getElementById('finition-block').classList.toggle('hidden', !currentProduct.colorChoice);
+  if (currentProduct.colorChoice){ finition = {pellic:'', coul2:null}; renderColorButtons(); setColor(PRINT_COLORS[0].id); }
   else { currentColor = null; }
   document.getElementById('glue-block').classList.toggle('hidden', !currentProduct.glueChoice);
   if (currentProduct.glueChoice){ setGlue('Avec colle'); } else { currentGlue = null; }
@@ -986,6 +1020,8 @@ function setColor(id){
     const btn = document.getElementById('color-'+c.id.replace(/[^a-z]/gi,''));
     btn.className = 'py-3 rounded-2xl text-center border ' + (c.id===id ? 'border-[#003087] bg-blue-50 ring-1 ring-[#003087]' : 'border-slate-200 bg-white');
   });
+  appliquerFinition();
+  if (currentQty && currentProduct.prices[currentQty] != null && document.getElementById('qty-' + currentQty)) setQuantity(currentQty);
 }
 function closeOrder(){ closeSheet('order'); }
 
@@ -1638,7 +1674,7 @@ function addToCart(){
     format: currentProduct.format || null,
     quantity: currentQty,
     total: currentProduct.prices[currentQty],
-    color: currentProduct.colorChoice ? currentColor : null,
+    color: currentProduct.colorChoice ? texteCouleur() : null,
     glue: currentProduct.glueChoice ? currentGlue : null,
     cardText: currentProduct.cardText ? document.getElementById('card-text').value.trim() : null,
     notes: document.getElementById('order-notes').value.trim(),
@@ -2227,6 +2263,6 @@ renderProducts(); refreshProfileChip(); updateBadge(); renderCartBar(); initCrop
 <script src="/commun/pictos.js?v=21" defer></script>
 <script src="/commun/metiers.js?v=21" defer></script>
 <script src="/commun/promo.js?v=33"></script>
-<script src="/commun/site.js?v=37" defer></script>
+<script src="/commun/site.js?v=41" defer></script>
 </body>
 </html>

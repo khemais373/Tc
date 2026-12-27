@@ -22,7 +22,10 @@ window.TC25=(()=>{
   }
   const pick=(k,e)=>k==='carnets'&&e.encreCarnet==='noir'?colors[0]:match(e.couleur);
   const label=entry=>L2(entry[1],entry[2]);
-  const name=(k,e)=>label(pick(k,e));
+  /* Carte 1 couleur passée en 2 couleurs : encre principale + deuxième encre */
+  const estDuo=(k,e,d=e.design)=>k==='cartes'&&d?.style==='eco'&&e.coul2==='oui';
+  const duoCarte=e=>{const c=match(e.couleur)[0],b=e.encre2&&e.encre2!==c?match(e.encre2)[0]:c;return [c,b!==c?b:c==='#C01D2E'?'#000000':'#C01D2E']};
+  const name=(k,e)=>estDuo(k,e)?duoCarte(e).map(h=>label(match(h))).join(' + '):label(pick(k,e));
   function setInk(e,hex){
     e.encre='mono';e.encreUnie=hex;e.couleur=pair(hex)
   }
@@ -56,7 +59,7 @@ window.TC25=(()=>{
         }},el('span',{class:'ink-dot','aria-hidden':'true'}),el('span',{class:'ink-label'},text));
       grid.append(button)
     }
-    box.append(title,grid,el('p',{class:'ink-hint'},L2('La même encre s’applique aux textes, au logo et aux motifs.','يُطبّق الحبر نفسه على النصوص والشعار والزخارف.')));
+    box.append(title,grid,estDuo(k,e)?'':el('p',{class:'ink-hint'},L2('La même encre s’applique aux textes, au logo et aux motifs.','يُطبّق الحبر نفسه على النصوص والشعار والزخارف.')));
     return box
   }
   /* 23 déc. 2026 — Impression en 2 couleurs : le client choisit la couleur principale (nom, titres)
@@ -94,8 +97,13 @@ window.TC25=(()=>{
       el('p',{class:'ink-hint'},L2('La couleur principale colore le nom et les titres ; la deuxième, les filets et les détails.','يلوّن اللون الرئيسي الاسم والعناوين، ويلوّن اللون الثاني الخطوط والتفاصيل.')));
     return box
   }
+  function palette2(e,choose){
+    const [c,b]=duoCarte(e);
+    return grille(L2('Deuxième couleur','اللون الثاني'),colors.filter(r=>r[0]!==c),b,choose,L2('Deuxième couleur','اللون الثاني'))
+  }
   function detail(k,e){
     if(!single(k,e))return null;
+    if(estDuo(k,e))return el('span',{class:'ink-detail',style:'--ink-color:'+pick(k,e)[0]},L2('2 couleurs · ','لونان · ')+name(k,e));
     const chip=pick(k,e);
     return el('span',{class:'ink-detail',style:'--ink-color:'+chip[0]},L2('1 couleur · ','لون واحد · ')+label(chip))
   }
@@ -163,9 +171,14 @@ window.TC25=(()=>{
     const mono=single(k,e,design);
     if(!mono)return appliquerTypo(dessinModele(k,design,e,face),e.couleur,false);
     const hex=pick(k,e)[0],eco=design?.style==='eco';
+    if(estDuo(k,e,design)){
+      const duo=duoCarte(e),st={...e,couleur:duo.join('|'),encre:'mono',logo:logo(e.logo,duo[0])};
+      const d=appliquerTypo(dessinModele(k,design,st,face),st.couleur,true);
+      return {...d,svg:deuxEncres(d.svg,duo[0],duo[1]),duo}
+    }
     const state={...e,couleur:pair(hex),encre:'mono',logo:logo(e.logo,hex)};
     const d=appliquerTypo({...dessinModele(k,design,state,face),encre:hex},state.couleur,eco);
     return {...d,svg:separate(d.svg,hex,eco),encre:hex}
   }
-  return {single,canSwitch,sync,related,setInk,palette,duo,duoOk,pick,name,detail,prepare,artwork}
+  return {single,canSwitch,sync,related,setInk,palette,palette2,duoCarte,estDuo,duo,duoOk,pick,name,detail,prepare,artwork}
 })();

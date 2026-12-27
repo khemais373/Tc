@@ -172,7 +172,7 @@ function preparer(o, liste, dits, avant, sante, client, lignes) {
   if (champs.nom) champs.nom = champs.nom.replace(/^(?:docteur|dr)\.?\s+/i, 'Dr ');
   const n = l.nom, r = {}, p = produitDe(l);
   if (l.id[0] === 'C') { r.format = /A[456]/.exec(n)[0]; r.plis = /(\d) feuillets/.exec(n)[1]; r.liasses = /(\d+) liasses/.exec(n)[1]; r.encreCarnet = /noir$/.test(n) ? 'noir' : 'couleur'; }
-  if (p === 'cartes' && /1 couleur/.test(n)) r.verso = 'assorti';   // recto-verso, comme le prix annoncé
+  if (p === 'cartes' && /[12] couleurs?/.test(n)) { r.verso = 'assorti'; if (/2 couleurs/.test(n)) r.coul2 = 'oui'; if (/pelliculées/.test(n)) r.pel1 = 'mat'; }   // recto-verso, comme le prix annoncé
   if (p === 'blocs') r.fmtBloc = /A6/.test(n) ? 'A6' : 'A5';
   if (p === 'enveloppes' && /fenêtre/.test(n)) r.fenetre = 'oui';
   if (p === 'fiches') { r.papier = /170/.test(n) ? 170 : 350; r.encre = /1 couleur/.test(n) ? 'mono' : 'quadri'; }
@@ -251,7 +251,7 @@ function parler(rep, lignes, liste, K, ar, met, x) {
     if (k) V.push('k-' + k, 'p-' + cleP(l.prix.prix));
     else {
       const pr = l.id[0] === 'C' ? 'carnets' : produitDe(l);
-      const nom = NOMS[pr] && !/vierge/.test(l.nom) ? 'q-' + pr + '-' + p.q : 'i-prix'; if (!V.includes(nom)) V.push(nom); if (freres && /^(cartes|sets|fiches)$/.test(pr)) V.push(/1 couleur/.test(l.nom) ? 's-mono' : 's-quadri');
+      const nom = NOMS[pr] && !/vierge/.test(l.nom) ? 'q-' + pr + '-' + p.q : 'i-prix'; if (!V.includes(nom)) V.push(nom); if (freres && /^(cartes|sets|fiches|autocollants)$/.test(pr)) { V.push(/1 couleur/.test(l.nom) ? 's-mono' : /2 couleurs/.test(l.nom) ? 's-duo' : 's-quadri'); if (pr === 'cartes' && /[12] couleurs?/.test(l.nom)) V.push(/pelliculées/.test(l.nom) && !/sans pell/.test(l.nom) ? 's-pel' : 's-sans'); }
       V.push('p-' + cleP(l.id[0] === 'C' ? total(l, p.q) : l.prix[p.q]));
     }
   }
@@ -268,7 +268,7 @@ function parler(rep, lignes, liste, K, ar, met, x) {
     if (!V.length && !q && !/^(bonjour|salut|مرحبا|اهلا|عسلامة)/.test(t)) V.push('i-ecran');
     if (q) { const k = QUESTIONS.find(([, re]) => re.test(q)); V.push(k ? k[0] : 'q-ok'); }
   }
-  return V.length ? V.slice(0, 9) : ['i-ecran'];
+  return V.length ? V.slice(0, 12) : ['i-ecran'];
 }
 
 /* En arabe, « 168 DT » et « 3 000 » s'afficheraient à l'envers : on écrit 168 د.ت et 3000. */
