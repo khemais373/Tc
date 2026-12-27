@@ -180,6 +180,7 @@
     hint.hidden = true;
     const hintButton = button('invite',notice);
     hintButton.textContent = notice;
+    hintButton.removeAttribute('aria-label'); hintButton.removeAttribute('title'); // le texte change : c'est lui qui est lu
     const dismiss = button('dismiss',t('Masquer le message','إخفاء الرسالة'),'close');
     const hintAction = button('do','');
     hintAction.hidden = true;
