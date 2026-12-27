@@ -181,7 +181,9 @@
     const hintButton = button('invite',notice);
     hintButton.textContent = notice;
     const dismiss = button('dismiss',t('Masquer le message','إخفاء الرسالة'),'close');
-    hint.append(hintButton,dismiss);
+    const hintAction = button('do','');
+    hintAction.hidden = true;
+    hint.append(hintButton,dismiss,hintAction);
     dock.append(opener,hint);
 
     const panel = el('section','panel');
@@ -557,6 +559,8 @@
         messages:thread.slice(-8).map(({role,texte}) => ({role,texte:limit(texte)}))
       };
       try { const suivi = JSON.parse(read('suivi.' + langue)); if (suivi) payload.suivi = suivi; } catch (_) {}   // commande en cours
+      const items = basket().slice(0,12).map(x => ({produit:String(x.prod).slice(0,20),quantite:Number(x.quantite) || 0}));
+      if (items.length) payload.panier = items;
       const job = {controller:new AbortController(),timer:0};
       pending = job;
       controls();
@@ -729,6 +733,47 @@
       save('invite','1');
       clearTimeout(noticeTimer);
       hint.hidden = true;
+      hintAction.hidden = true;
+      hintButton.textContent = notice;
+    }
+    // Prise de parole demandée par la page (panier, studio) : un texte, un bouton, une action. Voir vente.js.
+    let selling = false, sayTimer = 0;
+    function say(text,label,action) {
+      if (opened || frozen || document.hidden || !hint.hidden) return false;
+      selling = true;
+      checkPage();
+      if (root.hidden) { selling = false; return false; }
+      clearTimeout(noticeTimer);
+      hintButton.textContent = text;
+      hintAction.textContent = label || '';
+      hintAction.setAttribute('aria-label',label || '');
+      hintAction.title = '';
+      hintAction.hidden = !label;
+      hintAction.onclick = () => { quiet(); action(); };
+      hint.hidden = false;
+      clearTimeout(sayTimer);
+      sayTimer = setTimeout(quiet,22000);
+      return true;
+    }
+    function quiet() {
+      clearTimeout(sayTimer);
+      hint.hidden = true;
+      hintAction.hidden = true;
+      hintButton.textContent = notice;
+    }
+    window.HassanDit = say;
+    function basket() {
+      try { const a = JSON.parse(localStorage.getItem('tc-panier-v1')); return Array.isArray(a) ? a.filter(x => x && typeof x.prod === 'string') : []; } catch (_) { return []; }
+    }
+    // Un panier commencé puis oublié : rappelé une seule fois par visite, hors du studio.
+    function remindBasket() {
+      const n = basket().length;
+      if (!n || read('panier') === '1' || /^\/(?:ar\/)?conception(?:\/|$)/.test(location.pathname)) return false;
+      noticeTimer = setTimeout(() => {
+        const text = ar ? 'لديك ' + (n > 1 ? n + ' مطبوعات' : 'مطبوع') + ' في السلة. ننهي الطلب؟' : 'Vous avez ' + (n > 1 ? n + ' imprimés' : 'un imprimé') + ' dans votre panier. On termine la commande ?';
+        if (say(text,t('Voir mon panier','عرض السلة'),() => location.assign((ar ? '/ar' : '') + '/conception/?panier=1'))) { save('panier','1'); noticed = true; save('invite','1'); }
+      },4000);
+      return true;
     }
     function arrival() {
       if (read('arrivee') !== '1' || root.hidden || opened) return false;
@@ -743,7 +788,8 @@
     }
     function scheduleHint() {
       clearTimeout(noticeTimer);
-      if (arrival()) return;
+      if (opened || root.hidden || frozen || document.hidden) return;
+      if (arrival() || remindBasket()) return;
       if (noticed || opened || root.hidden || frozen || document.hidden) return;
       noticeTimer = setTimeout(() => {
         if (opened || root.hidden || frozen || document.hidden) return;
@@ -824,7 +870,7 @@
     }
     opener.addEventListener('click',() => begin());
     hintButton.addEventListener('click',() => begin());
-    dismiss.addEventListener('click',() => { forgetHint(); opener.focus({preventScroll:true}); });
+    dismiss.addEventListener('click',() => { quiet(); forgetHint(); opener.focus({preventScroll:true}); });
     close.addEventListener('click',() => shut());
     window.addEventListener('popstate',() => {
       if (opened && !marked()) shut(false);
@@ -886,7 +932,7 @@
     function inStudio() { return /^\/(?:ar\/)?conception(?:\/|$)/.test(location.pathname) && !!document.querySelector('#studio.ouvert'); }
     function blocked() {
       return document.body.dataset.hassan === 'non' ||
-        (inStudio() && !hasOrder());
+        (inStudio() && !hasOrder() && !selling);
     }
     function checkPage() {
       const hide = blocked();

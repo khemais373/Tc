@@ -1271,6 +1271,7 @@ function ouvrirPanier(){
             el('div',{class:'pa-ligne'}, sel, el('b',{class:'pa-prix'}, p == null ? L2('Sur devis','حسب عرض السعر') : dt(p))),
             el('div',{class:'pa-actions'}, el('button',{type:'button', class:'extra-btn', onclick:() => rouvrirArticle(it)}, L2('Modifier','تعديل')),
               el('button',{type:'button', class:'extra-btn pa-retirer', onclick:() => { Panier.retirer(it.id); r(); }}, L2('Retirer','حذف'))))); }),
+      window.TCVente ? TCVente.bloc(a, T, r) : '',
       el('div',{class:'total pa-total'},
         T.pack ? el('div',{class:'pack'}, el('span',{}, nomPack(T) + L2(' (cartes, en-têtes, enveloppes)',' (بطاقات، رؤوس رسائل، ظروف)')), el('span',{}, '− ' + dt(T.remise))) : null,
         T.remisePromo ? el('div',{class:'pack pa-promo-ligne'}, el('span',{}, L2('Code promo ','رمز التخفيض ') + T.promo.code + ' (−' + T.promo.pct + ' %)'), el('span',{dir:'ltr'}, '− ' + dt(T.remisePromo))) : null,
@@ -1740,6 +1741,7 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
     ouvrirPanier();
   };
   btnPanier.onclick=ajouter;
+  window.TCStudioCourant={prod,e,ajouter,quantite:()=>allerPas('Quantité')};   // pour les relances de Hassan
   const goCart=el('button',{type:'button',class:'v25-go',onclick:ajouter});
   const reviewActions=el('div',{class:'v25-actions'},goCart,
     el('button',{type:'button',class:'v25-edit-qty',onclick:()=>allerPas('Quantité')},L2('Modifier la quantité','تعديل الكمية')));

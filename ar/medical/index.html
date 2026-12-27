@@ -1642,8 +1642,7 @@ function renderSuggestions(){
   if (!panierAUnPack()){ zone.innerHTML=''; return; }
   const libres = COMPLEMENTS.filter(c => !cart.some(it => it.complement === c.cle));
   if (!libres.length){ zone.innerHTML=''; return; }
-  zone.innerHTML = `<div class="text-[11px] mono tracking-wider text-slate-400 uppercase mb-1">
-      Ajoutez à prix réduit</div>` + libres.map(c => `
+  zone.innerHTML = `<div class="flex items-center gap-2 mb-1 font-semibold text-[14px]"><img src="/commun/hassan/img/hassan-09-bulle.webp" alt="" width="40" height="40" class="w-10 h-10 rounded-full flex-none"><span>حسان ينصحك بإضافة، بسعر مخفّض</span></div>` + libres.map(c => `
     <button type="button" onclick="ajouterComplement('${c.cle}')"
       class="w-full flex items-center gap-3 bg-white border border-[#E7E7DE] rounded-2xl p-2.5 text-left">
       <img src="/images/${c.img}.webp" alt="" class="w-11 h-11 rounded-xl object-cover flex-none">
@@ -2198,6 +2197,6 @@ renderProducts(); refreshProfileChip(); updateBadge(); renderCartBar(); initCrop
 <script defer="" src="/commun/pictos.js?v=21"></script>
 <script defer="" src="/commun/metiers.js?v=21"></script>
 <script src="/commun/promo.js?v=33"></script>
-<script defer="" src="/commun/site.js?v=35"></script>
+<script defer="" src="/commun/site.js?v=36"></script>
 </body>
 </html>

@@ -461,3 +461,10 @@ body[data-hassan-bas] { --hsn-bar: 92px; --hsn-z: 60; }
 #hsn-root.hsn-in-studio .hsn-opener, #hsn-root.hsn-in-studio .hsn-opener .hsn-face { width: 52px; height: 52px; min-width: 52px; min-height: 52px; }
 /* Discussion ouverte : toujours au-dessus de l'en-tête du site (pages Médical et bon de commande). */
 #hsn-root:has(.hsn-panel:not([hidden])) { z-index: 950; }
+
+/* Prise de parole avec un bouton (panier, quantité) */
+.hsn-hint { flex-wrap: wrap; }
+.hsn-root .hsn-invite { flex: 1 1 0; min-width: 0; }
+#hsn-root .hsn-do { flex: 1 0 calc(100% - 20px); margin: 0 10px 10px; min-height: 44px; border-radius: 11px; background: #087467; color: #fff; font-size: 14px; font-weight: 700; justify-content: center; text-align: center; }
+#hsn-root .hsn-do:hover { background: #065A50; }
+body:has(#cart-bar:not(.hidden)) { --hsn-bar: 132px !important; }
