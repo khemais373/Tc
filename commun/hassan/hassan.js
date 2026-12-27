@@ -124,7 +124,7 @@
     if (!c || typeof c !== 'object' || !/^[a-z]{3,20}$/.test(c.produit || '')) return null;
     const champs = {}, reglages = {};
     for (const k of ['nom','fonction','societe','tel','email','adresse']) if (c.champs && limit(c.champs[k])) champs[k] = limit(c.champs[k]).slice(0,80);
-    for (const k of ['format','plis','liasses','encreCarnet','fmtBloc','fenetre','papier','encre','verso']) if (c.reglages && /^(string|number)$/.test(typeof c.reglages[k])) reglages[k] = c.reglages[k];
+    for (const k of ['format','plis','liasses','encreCarnet','fmtBloc','fenetre','papier','encre','verso','pel1','coul2']) if (c.reglages && /^(string|number)$/.test(typeof c.reglages[k])) reglages[k] = c.reglages[k];
     return {produit:c.produit, quantite:Number(c.quantite) || null, champs, reglages};
   }
   function putOrder(c) {

@@ -172,7 +172,7 @@ function preparer(o, liste, dits, avant, sante, client, lignes) {
   if (champs.nom) champs.nom = champs.nom.replace(/^(?:docteur|dr)\.?\s+/i, 'Dr ');
   const n = l.nom, r = {}, p = produitDe(l);
   if (l.id[0] === 'C') { r.format = /A[456]/.exec(n)[0]; r.plis = /(\d) feuillets/.exec(n)[1]; r.liasses = /(\d+) liasses/.exec(n)[1]; r.encreCarnet = /noir$/.test(n) ? 'noir' : 'couleur'; }
-  if (p === 'cartes' && /1 couleur/.test(n)) r.verso = 'assorti';   // recto-verso, comme le prix annoncé
+  if (p === 'cartes' && /[12] couleurs?/.test(n)) { r.verso = 'assorti'; if (/2 couleurs/.test(n)) r.coul2 = 'oui'; if (/pelliculées/.test(n)) r.pel1 = 'mat'; }   // recto-verso, comme le prix annoncé
   if (p === 'blocs') r.fmtBloc = /A6/.test(n) ? 'A6' : 'A5';
   if (p === 'enveloppes' && /fenêtre/.test(n)) r.fenetre = 'oui';
   if (p === 'fiches') { r.papier = /170/.test(n) ? 170 : 350; r.encre = /1 couleur/.test(n) ? 'mono' : 'quadri'; }

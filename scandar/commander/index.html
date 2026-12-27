@@ -361,30 +361,17 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
         <span class="tick"></span>
         <img class="shot" src="images/support-sticker.webp" alt="Sticker adhésif QR posé sur une table de restaurant">
         <div class="kicker">Gamme 1</div>
-        <div class="ttl sm">Autocollant papier protégé</div>
-        <div class="desc">7 × 7 cm, coins arrondis, quadrichromie. Un film vinyle transparent
-          déborde de 5 mm et vient sceller sur le support. Durée de vie 2 à 3 ans ·
-          pose autocollante immédiate · minimum 100 pièces.<br>
+        <div class="ttl sm">Autocollant papier</div>
+        <div class="desc">7 × 7 cm, papier adhésif brillant, quadrichromie ·
+          pose autocollante immédiate · minimum 2 000 pièces.<br>
           <b>Idéal pour les surfaces lisses et l'intérieur</b> — réception, vitrine, comptoir.</div>
-      </label>
-
-      <label class="opt gold" data-group="support">
-        <input type="radio" name="support" value="vinyle">
-        <span class="tick"></span>
-        <img class="shot" src="images/support-sticker.webp" alt="Autocollant QR en vinyle">
-        <div class="kicker">Gamme 2</div>
-        <div class="ttl sm">Autocollant vinyle</div>
-        <div class="desc">7 × 7 cm, vinyle adhésif imprimé en quadrichromie. Résiste à l'eau et au soleil ·
-          pose autocollante immédiate · minimum 30 pièces.<br>
-          <b>Idéal pour l'extérieur</b> — terrasse, plage, bord de piscine.
-          <b>3 DT la pièce</b>, quelle que soit la quantité.</div>
       </label>
 
       <label class="opt" data-group="support">
         <input type="radio" name="support" value="chevalet">
         <span class="tick"></span>
         <img class="shot" src="images/support-chevalet.webp" alt="Chevalet de table triangulaire QR sur une table de chevet d'hôtel">
-        <div class="kicker">Gamme 3</div>
+        <div class="kicker">Gamme 2</div>
         <div class="ttl sm">Chevalet de table triangulaire</div>
         <div class="desc">Carton 250 g <b>pelliculé</b>, quadrichromie, QR + logo sur les
           <b>deux faces</b>. La bande se plie en un petit triangle debout qui se pose
@@ -396,30 +383,12 @@ h1,h2,h3,.h2,.hero h1,.logo-n,.tcname,.gate-t,.pn,.ttl,.cfg-ttl,.lbadge,.tclogo,
 
     <!-- Panneau de configuration : HORS des cartes, donc toujours utilisable -->
     <div id="cfgSticker" class="card cfg" style="display:none">
-      <div class="cfg-ttl">Choisissez votre quantité de stickers</div>
+      <div class="cfg-ttl">Choisissez votre quantité d'autocollants</div>
       <div class="grid two" style="gap:8px">
-        <label class="seg-b"><input type="radio" name="stickerQ" value="100" data-prix="300"><span>100 stickers<b>300 DT</b><i>3,000 DT / u</i></span></label>
-        <label class="seg-b"><input type="radio" name="stickerQ" value="200" data-prix="440"><span>200 stickers<b>440 DT</b><i>2,200 DT / u</i></span></label>
-        <label class="seg-b"><input type="radio" name="stickerQ" value="300" data-prix="570"><span>300 stickers<b>570 DT</b><i>1,900 DT / u</i></span></label>
-        <label class="seg-b"><input type="radio" name="stickerQ" value="500" data-prix="840" checked><span>500 stickers<b>840 DT</b><i>1,680 DT / u · le plus avantageux</i></span></label>
-      </div>
-    </div>
-
-    <div id="cfgVinyle" class="card cfg gold" style="display:none">
-      <div class="cfg-ttl">Votre quantité d'autocollants vinyle</div>
-      <div class="rowq">
-        <div class="lbl">Nombre d'autocollants
-          <small>Minimum 30 · saisissez la quantité souhaitée</small></div>
-        <div class="stepper" style="border-color:var(--or)">
-          <button type="button" data-step="vinyle" data-d="-10" aria-label="moins">−</button>
-          <input id="vinyle" type="number" value="30" min="30" step="1" inputmode="numeric"
-                 class="numfield" style="border:0;width:96px;height:44px;font-size:18px">
-          <button type="button" data-step="vinyle" data-d="10" aria-label="plus">+</button>
-        </div>
-      </div>
-      <div class="live">
-        <span id="vinyleCalc">30 autocollants × 3 DT</span>
-        <b id="vinyleTot">90 DT</b>
+        <label class="seg-b"><input type="radio" name="stickerQ" value="2000" data-prix="132" checked><span>2 000 autocollants<b>132 DT</b><i>0,066 DT / u</i></span></label>
+        <label class="seg-b"><input type="radio" name="stickerQ" value="3000" data-prix="182"><span>3 000 autocollants<b>182 DT</b><i>0,061 DT / u</i></span></label>
+        <label class="seg-b"><input type="radio" name="stickerQ" value="5000" data-prix="280"><span>5 000 autocollants<b>280 DT</b><i>0,056 DT / u</i></span></label>
+        <label class="seg-b"><input type="radio" name="stickerQ" value="10000" data-prix="493.5"><span>10 000 autocollants<b>493,5 DT</b><i>0,049 DT / u · le plus avantageux</i></span></label>
       </div>
     </div>
 
@@ -508,8 +477,6 @@ const EMAIL_SCANDAR = "hello@scandar.tn";
 
 /* Tarifs repris de la fiche tarifaire */
 const PRIX_PAGE_LANGUE = 5;   // DT par page et par langue
-const PRIX_VINYLE = 3;        // DT l'autocollant vinyle (20 déc. 2026 : le PVC est retiré)
-const VINYLE_MIN = 30;
 const FODEC = 0.01, TVA = 0.19, TIMBRE = 1;
 
 const $  = s => document.querySelector(s);
@@ -533,7 +500,7 @@ $$('[data-step]').forEach(b=>{
 });
 
 /* --- Saisie clavier libre sur les trois champs --- */
-['pages','langues','vinyle'].forEach(id=>{
+['pages','langues'].forEach(id=>{
   const el = $('#'+id);
   el.addEventListener('input', recalc);
   el.addEventListener('blur', ()=>{
@@ -552,7 +519,6 @@ function refreshCards(){
   });
   const v = document.querySelector('input[name="support"]:checked').value;
   $('#cfgSticker').style.display  = (v === 'sticker')  ? 'block' : 'none';
-  $('#cfgVinyle').style.display   = (v === 'vinyle')   ? 'block' : 'none';
   $('#cfgChevalet').style.display = (v === 'chevalet') ? 'block' : 'none';
 }
 
@@ -579,21 +545,13 @@ function recalc(){
   if(sup === 'sticker'){
     const s  = document.querySelector('input[name="stickerQ"]:checked');
     supPrix  = parseFloat(s.dataset.prix);
-    supLabel = 'Stickers adhésifs × ' + s.value;
+    supLabel = 'Autocollants papier 7 × 7 × ' + s.value;
     supGamme = 'Gamme 1';
-  } else if(sup === 'vinyle'){
-    let q = parseInt($('#vinyle').value);
-    if(isNaN(q) || q < VINYLE_MIN) q = VINYLE_MIN;
-    supPrix  = q * PRIX_VINYLE;
-    supLabel = 'Autocollants vinyle 7 × 7 × ' + q;
-    supGamme = 'Gamme 2';
-    $('#vinyleCalc').textContent = pl(q,'autocollant') + ' × 3 DT';
-    $('#vinyleTot').textContent  = dt0(supPrix);
   } else if(sup === 'chevalet'){
     const c  = document.querySelector('input[name="chevaletQ"]:checked');
     supPrix  = parseFloat(c.dataset.prix);
     supLabel = 'Chevalets de table triangulaires × ' + c.value;
-    supGamme = 'Gamme 3';
+    supGamme = 'Gamme 2';
     offre    = c.dataset.offre || '';
     $('#chevaletOffre').textContent = offre.split('— ')[1] || offre;
   }
@@ -736,6 +694,6 @@ recalc();
 
 <script src="/commun/pictos.js?v=21" defer></script>
 <script src="/commun/metiers.js?v=21" defer></script>
-<script src="/commun/site.js?v=36" defer></script>
+<script src="/commun/site.js?v=40" defer></script>
 </body>
 </html>
