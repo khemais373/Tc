@@ -274,10 +274,23 @@
   }
   function boutonsRecherche() { doc.querySelectorAll('[data-ouvrir-recherche]').forEach(b => b.addEventListener('click', (e) => { e.preventDefault(); ouvrirCalque(); })); }
 
+  /* ---------- 6. Hassan, l'assistant automatique (27 déc. 2026) ----------
+     Pour le retirer partout : mettre HASSAN à ''. Pour une seule page : <body data-hassan="non">. */
+  const HASSAN = 'https://assistant-technic-compo.scandar-test.workers.dev';
+  function inviterHassan() {
+    if (!HASSAN || doc.body.dataset.hassan === 'non' || window.HASSAN_API !== undefined) return;
+    const poser = () => {
+      window.HASSAN_API = HASSAN;
+      const s = doc.createElement('script'); s.src = '/commun/hassan/hassan.js?v=34'; s.async = true; doc.head.append(s);
+    };
+    const attendre = () => ('requestIdleCallback' in window ? requestIdleCallback(poser, { timeout: 2500 }) : setTimeout(poser, 600));
+    if (doc.readyState === 'complete') attendre(); else addEventListener('load', attendre, { once: true });
+  }
+
   function demarrer() {
     doc.body.append(bulle);
     doc.querySelectorAll('[data-recherche-metier]').forEach(h => monterRecherche(h));
-    boutonsLangue(); boutonsRecherche(); barreMobile(); menuMobile();
+    boutonsLangue(); boutonsRecherche(); barreMobile(); menuMobile(); inviterHassan();
     doc.querySelectorAll('[data-lancer-visite]').forEach(b => b.addEventListener('click', () => lancerVisite(doc.body.dataset.visite || location.pathname, true)));
   }
   window.TC = { monterRecherche, chercher, ouvrirRecherche: ouvrirCalque, lancerVisite, normaliser, AR };
