@@ -309,9 +309,8 @@ function modeles(S, M, ar, sv, avant, sien) {
   let P = cites(client); const demande = MODELES.test(t);
   if (!(demande && (CHERCHE.test(t) || t.split(/\s+/).length <= 7 || P.length > 1)) && !(P.length > 1 && VOIR.test(t))) return null;
   if (!P.length) {
-    if (avant && avant.quantite) return null;                             // commande en cours : son modèle s'ouvre déjà rempli
     for (let i = siens.length - 2; i >= 0 && !P.length; i--) P = cites(siens[i]);
-  } else if (P.length === 1 && (/\d{3}/.test(chiffres(client)) || (avant && avant.quantite && produitDe(S.lignes.concat(S.carnets).find((l) => l.id === avant.ligne)) === P[0]))) return null;
+  } else if (P.length === 1 && /\d{3}/.test(chiffres(client))) return null;   // « le modèle pour 2000 ordonnances » : c'est une commande
   const vieux = sv && typeof sv.metier === 'string' && Object.prototype.hasOwnProperty.call(S.metiers, sv.metier) ? sv.metier : '';
   const metier = sien || vieux || (/medecin|docteur|\bdr\b|طبيب|دكتور/.test(plat(siens.join(' '))) ? 'sante' : ''), met = metier && S.metiers[metier];
   const toutes = S.lignes.concat(S.carnets), ligneDe = (p) => toutes.find((l) => /^\/conception\//.test(l.lien || '') && !/[?&]pack=/.test(l.lien) && produitDe(l) === p);
@@ -320,18 +319,14 @@ function modeles(S, M, ar, sv, avant, sien) {
   const suivi = Object.assign({ metier: metier || '' }, avant || {}), pre = ar ? '/ar' : '', nom = (p) => NOMS[p][ar ? 1 : 0];
   if (!P.length) return { voix: ['q-besoin'], pose: 'montre', ouvrir: false, suivi, reponse: ar ? 'كل النماذج في الاستوديو. ماذا تريد أن تطبع؟' : 'Tous nos modèles sont dans le studio. Quel imprimé cherchez-vous ?',
     boutons: [{ type: 'lien', libelle: ar ? 'عرض كل النماذج' : 'Voir tous les modèles', url: pre + '/conception/#catalogue' }].concat(['cartes', 'ordonnances', 'entetes'].map((p) => { const x = ar ? 'نماذج ' + nom(p) : 'Modèles : ' + nom(p); return { type: 'choix', libelle: x, envoi: x }; })) };
-  const champs = {}; if (avant) for (const c of TEXTES) if (avant[c]) champs[c] = avant[c];
   const boutons = P.map((p) => {
-    const u = new URL(ligneDe(p).lien, 'https://x.y'), la = avant && toutes.find((l) => l.id === avant.ligne), eco = p === 'cartes' && /\b(1|une|2|deux) couleurs?\b|لون واحد|لونين/.test(plat(chiffres(siens.join(' ')))), meme = la && produitDe(la) === p && (p !== 'cartes' || /style=eco/.test(la.lien) === eco);
+    const u = new URL(ligneDe(p).lien, 'https://x.y'), eco = p === 'cartes' && /\b(1|une|2|deux) couleurs?\b|لون واحد|لونين/.test(plat(chiffres(siens.join(' '))));
     u.searchParams.delete('style');                                        // tous les modèles, sauf si le client a parlé de 1 ou 2 couleurs
     if (eco) u.searchParams.set('style', 'eco');
     if (met && !u.searchParams.has('specialite')) { u.searchParams.set('metier', met.m); if (met.s) u.searchParams.set('specialite', met.s); for (const k in met.f || {}) u.searchParams.set(k, met.f[k]); }
     if (p === 'carnets') { const d = /livraison/.test(t) ? 'bl' : /commande/.test(t) ? 'bc' : /recu/.test(t) ? 'recu' : /factur|فاتور|فواتير/.test(t) ? 'facture' : ''; if (d) u.searchParams.set('doc', d); }
-    const K = meme && preparer({ commande: { ligne: la.id } }, toutes, '', avant, !!met && met.m === 'medical', '', []);
-    const commande = K ? { produit: p, quantite: K.q ? Number(K.q) : null, champs: K.champs, reglages: K.reglages } : Object.keys(champs).length ? { produit: p, quantite: null, champs, reglages: {} } : null;
-    const b = { type: 'lien', libelle: (ar ? 'نماذج ' : 'Modèles : ') + nom(p), url: pre + u.pathname + u.search + u.hash };
-    if (commande) b.commande = commande;
-    return b;
+    // pas de commande jointe : le studio ouvrirait un seul modèle au lieu de la liste
+    return { type: 'lien', libelle: (ar ? 'نماذج ' : 'Modèles : ') + nom(p), url: pre + u.pathname + u.search + u.hash };
   });
   const N = P.map(nom), liste = N.length > 1 ? N.slice(0, -1).join(ar ? '، ' : ', ') + (ar ? ' و' : ' et ') + N[N.length - 1] : N[0], de = /^[aeiouyéèêh]/i.test(N[0]) ? "d'" : 'de ';
   if (P.length > 1) return { voix: (conseil ? ['i-conseil'] : []).concat(P.map((p) => 'n-' + p), 'q-lequel'), pose: 'montre', ouvrir: false, suivi, boutons,
