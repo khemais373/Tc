@@ -1,4 +1,4 @@
-# Site Technic Compo — techniccompo.tn (V30, 20 déc. 2026)
+# Site Technic Compo — techniccompo.tn (V33, 27 déc. 2026)
 
 ## Arborescence
 
@@ -7,6 +7,7 @@
 /conception/          Design studio (création en ligne, panier, code promo)
 /produits/            pages produits (cartes de visite, en-têtes, ordonnances…)
 /metier/              imprimés par métier (familles et sous-métiers)
+/guides/              guides pratiques (mentions légales, prix, fichiers)
 /medical/             imprimés médicaux (médecins, laboratoires, imagerie)
 /mini-site/           mini-site connecté par QR code
 /tarifs/              liste complète des prix

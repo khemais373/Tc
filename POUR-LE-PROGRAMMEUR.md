@@ -106,7 +106,28 @@ déclarer `https://techniccompo.tn/sitemap.xml` dans Google Search Console.
 
 ---
 
-## 4. Divers
+## 4. Mise à jour V33 (27 déc. 2026) — référencement et vitesse
+
+**Guides.** Nouveau dossier `/guides/` et `/ar/guides/` (10 guides + sommaire, dans les deux langues), reliés
+aux pages produits, métiers, Tarifs et à l'accueil. Les prix cités viennent de `/tarifs/` : si la grille change,
+mettre aussi à jour les guides et `/produits/carnets-autocopiants/`. Les guides juridiques portent une date de
+vérification : les relire quand une loi de finances change.
+
+**Pages métiers.** Bloc « Le conseil de l'imprimeur », différent pour chacun des 83 métiers.
+
+**CSS regroupé.** L'accueil et les pages métiers, produits et guides chargent un seul fichier, `/commun/lots/*.css`.
+Après toute modification d'un CSS de `/commun/`, relancer `python3 outils/regrouper-css.py`, sinon le changement
+ne se voit pas sur ces pages. Le studio, Médical et Tarifs gardent leurs fichiers séparés.
+
+**Polices légères.** `polices.css` utilise les fichiers `*-web.woff2` de `/commun/polices/`. Le studio et ses PDF
+gardent les polices complètes de `/commun/v24/fonts/` : ne pas les supprimer.
+
+**À la mise en ligne.** Déposer tout le contenu, `.htaccess` et `.user.ini` compris, puis déclarer
+`https://techniccompo.tn/sitemap.xml` dans Google Search Console.
+
+---
+
+## 5. Divers
 
 - La page `/tarifs/` est volontairement sans JavaScript : ne pas la convertir.
 - `.htaccess` racine : HTTPS forcé, redirection www, anciennes adresses, fichiers internes bloqués, compression, cache.
