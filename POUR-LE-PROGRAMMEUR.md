@@ -127,7 +127,18 @@ gardent les polices complètes de `/commun/v24/fonts/` : ne pas les supprimer.
 
 ---
 
-## 5. Divers
+## 5. Mise à jour V34 (27 déc. 2026) — Hassan, l'assistant automatique
+
+- **La bulle** : `/commun/hassan/` (`hassan.js`, `hassan.css`, `img/`, `savoir.json`). Elle est chargée par `/commun/site.js` sur toutes les pages, après l'affichage. Rien à installer sur le serveur, ni PHP, ni base de données.
+- **Le cerveau** : un programme Cloudflare Workers, `assistant-technic-compo`, sur le compte Cloudflare de Technic Compo. Copie du code dans `outils/hassan/worker.js` (dossier non servi). Il n'accepte que `https://techniccompo.tn` et `https://www.techniccompo.tn`.
+- **Les prix** : après un changement dans `tarifs/index.html`, relancer `python3 outils/hassan/savoir.py` puis mettre en ligne `commun/hassan/savoir.json`. Le programme relit ce fichier en 10 à 15 minutes. **Ce fichier doit être accessible en ligne**, sinon Hassan ne répond qu'avec ses boutons.
+- **Couper Hassan partout** : mettre `HASSAN` à `''` dans `commun/site.js`. Sur une seule page : `<body data-hassan="non">`.
+- **Limites** : 8 messages par minute et 40 par jour et par visiteur, 250 par jour au total. Au-delà, les boutons et WhatsApp prennent le relais.
+- **Vie privée** : aucune discussion n'est enregistrée par le programme. Le compteur garde une empreinte de l'adresse du visiteur, effacée au premier message du lendemain.
+- **Si une politique de sécurité (CSP) est ajoutée** : autoriser `https://assistant-technic-compo.scandar-test.workers.dev` dans `connect-src`.
+- **Après la mise en ligne** : mettre `APERCU` à `false` dans le programme Cloudflare, pour fermer la page d'essai.
+
+## 6. Divers
 
 - La page `/tarifs/` est volontairement sans JavaScript : ne pas la convertir.
 - `.htaccess` racine : HTTPS forcé, redirection www, anciennes adresses, fichiers internes bloqués, compression, cache.
