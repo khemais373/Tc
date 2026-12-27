@@ -193,7 +193,7 @@ function boutons(o, lignes, S, ar, client, K) {
       if (p === 'pochettes') { const f = /22,9/.test(l.nom) ? '229' : /30 × 40/.test(l.nom) ? '300' : /25 × 35/.test(l.nom) ? '250' : ''; if (f) u.searchParams.set('format', f); }
       if (!pack && K && K.l === l) commande = { produit: p, quantite: K.q ? Number(K.q) : null, champs: K.champs, reglages: K.reglages };
       lib = pack ? (ar ? 'افتح هذه الباقة' : 'Ouvrir ce pack') : (ar ? 'افتح: ' + n[1] : 'Ouvrir : ' + n[0]);
-      if (u.searchParams.get('style') === 'eco') lib += ar ? ' (لون واحد)' : ' (1 couleur)';
+      if (u.searchParams.get('style') === 'eco') lib += ar ? ' (لون أو لونان)' : ' (1 ou 2 couleurs)';
     } else if (u.pathname === '/scandar/') lib = PAGES.scandar[ar ? 2 : 1];
     else { const k = /^(Packs? [^:]+) : ([^—]+)/.exec(l.nom), n = k ? k[1].replace('Packs', 'Pack') + ' ' + k[2].trim() : l.nom.split(/ (?:Fiche|Sans) /)[0]; lib = (ar ? 'افتح: ' : 'Ouvrir : ') + n; }
     const url = P + u.pathname + u.search + u.hash;
@@ -311,7 +311,7 @@ export async function repondre(env, corps, origine) {
   if (souci) {                                           // l'IA s'est trompée deux fois : la grille répond à sa place
     const l = lignes[0];
     o = { sait: !!l, metier: o && o.metier, page: 'tarifs', choix: [], reponse: l
-      ? (ar ? 'هذه أسعارنا دون الأداءات، ' : 'Voici nos prix HT, ') + (l.id[0] === 'C' || !NOMS[produitDe(l)] ? l.nom : NOMS[produitDe(l)][ar ? 1 : 0] + (/1 couleur/.test(l.nom) ? (ar ? ' (لون واحد)' : ' (1 couleur)') : '')) + ' : ' + ecrireLigne(l).split(' : ').pop() + '.'
+      ? (ar ? 'هذه أسعارنا دون الأداءات، ' : 'Voici nos prix HT, ') + (l.id[0] === 'C' || !NOMS[produitDe(l)] ? l.nom : NOMS[produitDe(l)][ar ? 1 : 0] + ((m) => !m ? '' : ar ? ' (' + (m[1] === '1' ? 'لون واحد' : 'لونان') + (m[2] ? '، مع تغليف' : '') + ')' : ' (' + m[0] + ')')(/([12]) couleurs?( pelliculées)?/.exec(l.nom))) + ' : ' + ecrireLigne(l).split(' : ').pop() + '.'
       : (ar ? 'أفضّل ألا أعطيك معلومة خاطئة. الأسعار كاملة في صفحة الأسعار، وفريقنا يجيبك على واتساب.' : "Je préfère ne pas vous donner une information fausse. Tous nos prix sont sur la page Tarifs, et l'équipe vous répond sur WhatsApp.") };
   }
   const vieux = sv && typeof sv.metier === 'string' && Object.prototype.hasOwnProperty.call(S.metiers, sv.metier) ? sv.metier : '';
