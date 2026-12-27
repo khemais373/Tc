@@ -347,7 +347,7 @@
     }
     function sound(lang,code) {
       const key = lang + '/' + code;
-      if (!sounds.has(key)) sounds.set(key,fetch(new URL('voix/' + key + '.mp3',folder).href).then(r => r.ok ? r.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null));
+      if (!sounds.has(key)) sounds.set(key,fetch(new URL('voix/' + key + '.mp3?v=2',folder).href).then(r => r.ok ? r.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null));
       return sounds.get(key);
     }
     function stopVoice() {

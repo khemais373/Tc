@@ -2,7 +2,7 @@
 """Voix de Hassan : enregistre toutes ses phrases en français et en arabe dans /commun/hassan/voix/.
 À relancer après chaque changement de prix (après savoir.py) : seules les phrases nouvelles ou modifiées sont refaites.
 
-  pip install "sherpa-onnx==1.13.8" num2words soundfile numpy   (et ffmpeg)
+  pip install "sherpa-onnx==1.13.8" num2words soundfile numpy librosa   (et ffmpeg)
   modèle : https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2
   python3 outils/hassan/voix.py DOSSIER_DU_MODELE [DOSSIER_WHISPER]  (sherpa-onnx-whisper-turbo)
 
@@ -13,7 +13,8 @@ RACINE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); S
 TIMBRE, PAS, VITESSE = 9, 8, 1.08   # la vitesse baisse un peu à chaque nouvelle prise
 
 PHRASES = {
- 'intro': ("Bonjour, moi c'est Hassan, l'assistant automatique de Technique Compo. Dites-moi votre métier, ou ce que vous voulez imprimer, et je vous guide.", "مرحبا، أنا حسان، المساعد الآلي لتكنيك كومبو. قل لي ما هي مهنتك، أو ماذا تريد أن تطبع، وأنا أرشدك."),
+ # {ar:…} : ce mot est dit avec la prononciation arabe au milieu de la phrase française (vrai H, S appuyé)
+ 'intro': ("Bonjour, moi c'est {ar:حسّان} l'assistant automatique de Technique Compo. Dites-moi votre métier, ou ce que vous voulez imprimer, et je vous guide.", "مرحبا، أنا حسان، المساعد الآلي لتكنيك كومبو. قل لي ما هي مهنتك، أو ماذا تريد أن تطبع، وأنا أرشدك."),
  'erreur': ("Je ne peux pas répondre pour le moment. Écrivez-nous sur WhatsApp.", "لا أستطيع الإجابة الآن. راسلنا على واتساب."),
  'arrive-studio': ("Voilà, c'est ouvert et déjà rempli. Vérifiez les textes, puis ajoutez au panier.", "تفضّل، النموذج مفتوح وجاهز. راجع النصوص، ثم أضفه إلى السلة."),
  'arrive-page': ("Voilà la page. Je reste là si vous avez une question.", "تفضّل، هذه الصفحة. أنا هنا إذا كان لديك سؤال."),
@@ -136,6 +137,18 @@ def main():
     ecoute = {l: so.OfflineRecognizer.from_whisper(encoder=glob.glob(w + '*-encoder.int8.onnx')[0], decoder=glob.glob(w + '*-decoder.int8.onnx')[0], tokens=glob.glob(w + '*-tokens.txt')[0], language=l, num_threads=2) for l in ('fr', 'ar')} if w else {}
     T = toutes(); etat = SORTIE + '/textes.json'; vieux = json.load(open(etat, encoding='utf8')) if os.path.exists(etat) else {}
     def dire(texte, lang, essai=0):
+        P = re.split(r'\{ar:(.+?)\}', texte)
+        if len(P) == 1: return prise(texte, lang, essai)
+        import librosa
+        net = lambda y, sr: y[int(.035 * sr):len(y) - int(.05 * sr)]
+        force = lambda y: float(np.sqrt((y[np.abs(y) > .01] ** 2).mean())); haut = lambda y, sr: float(np.nanmedian(librosa.pyin(y, fmin=55, fmax=300, sr=sr)[0]))
+        avant, sr = prise(P[0].strip(), lang, essai); mot, _ = prise(P[1] + '،', 'ar', essai + 1); apres, _ = prise(P[2].strip(), lang, essai)
+        avant, mot, apres = net(avant, sr), net(mot, sr), net(apres, sr)
+        ecart = 12 * np.log2(haut(avant, sr) / haut(mot, sr)) - 1.2   # le mot est remonté au ton de la phrase
+        mot = librosa.effects.pitch_shift(mot, sr=sr, n_steps=float(np.clip(ecart, -3, 3)), n_fft=4096)
+        r = lambda y: y * np.minimum(1, np.minimum(np.arange(len(y)), np.arange(len(y))[::-1]) / (.008 * sr)); vide = lambda x: np.zeros(int(x * sr), 'f')
+        return np.concatenate([vide(.04), r(avant), vide(.05), r(mot * min(1.6, force(avant) / force(mot))), vide(.13), r(apres * force(avant) / force(apres)), vide(.06)]).astype('f'), sr
+    def prise(texte, lang, essai=0):
         g = so.GenerationConfig(); g.sid = TIMBRE; g.num_steps = PAS; g.speed = VITESSE - 0.03 * essai; g.extra = {'lang': lang}
         r = tts.generate(lire(texte, lang), g); y = np.array(r.samples, dtype=np.float32); sr = r.sample_rate
         fort = np.where(np.convolve(np.abs(y), np.ones(441) / 441, 'same') > 0.006)[0]
@@ -144,7 +157,7 @@ def main():
     def reecouter(y, sr, texte, lang):
         if not w: return 1, ''
         s = ecoute[lang].create_stream(); s.accept_waveform(sr, y); ecoute[lang].decode_stream(s); dit = s.result.text.strip()
-        return difflib.SequenceMatcher(None, simple(texte), simple(en_mots(dit, lang)), autojunk=False).ratio(), dit
+        return difflib.SequenceMatcher(None, simple(texte.replace('{ar:حسّان}', 'Hassan')), simple(en_mots(dit, lang)), autojunk=False).ratio(), dit
     def garder(k, lang, y, sr, note, dit):
         sf.write('/tmp/hsn-voix.wav', y, sr)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', '/tmp/hsn-voix.wav', '-af', 'highpass=f=55,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=24000', '-ac', '1', '-b:a', '48k', '-map_metadata', '-1', f'{SORTIE}/{lang}/{k}.mp3'], check=True)

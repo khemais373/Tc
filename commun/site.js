@@ -281,7 +281,7 @@
     if (!HASSAN || doc.body.dataset.hassan === 'non' || window.HASSAN_API !== undefined) return;
     const poser = () => {
       window.HASSAN_API = HASSAN;
-      const s = doc.createElement('script'); s.src = '/commun/hassan/hassan.js?v=36'; s.async = true; doc.head.append(s);
+      const s = doc.createElement('script'); s.src = '/commun/hassan/hassan.js?v=37'; s.async = true; doc.head.append(s);
     };
     const attendre = () => ('requestIdleCallback' in window ? requestIdleCallback(poser, { timeout: 2500 }) : setTimeout(poser, 600));
     if (doc.readyState === 'complete') attendre(); else addEventListener('load', attendre, { once: true });
