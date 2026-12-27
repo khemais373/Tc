@@ -131,6 +131,8 @@ gardent les polices complètes de `/commun/v24/fonts/` : ne pas les supprimer.
 
 - **La bulle** : `/commun/hassan/` (`hassan.js`, `hassan.css`, `img/`, `savoir.json`). Elle est chargée par `/commun/site.js` sur toutes les pages, après l'affichage. Rien à installer sur le serveur, ni PHP, ni base de données.
 - **Le cerveau** : un programme Cloudflare Workers, `assistant-technic-compo`, sur le compte Cloudflare de Technic Compo. Copie du code dans `outils/hassan/worker.js` (dossier non servi). Il n'accepte que `https://techniccompo.tn` et `https://www.techniccompo.tn`.
+- **La commande préparée** : Hassan ouvre lui-même la page demandée. Pour le studio, il dépose produit, quantité, réglages et textes dans `sessionStorage` (`tc-commande`, 30 minutes, dans l'onglet seulement) ; `editeur22-fr.js` et `editeur22-ar.js` les relisent (fonctions `textesHassan` et `reglagesHassan`). Rien de personnel ne passe dans l'adresse de la page.
+- **La voix** : une voix d'homme de l'appareil si elle existe, sinon la voix disponible, rendue plus grave (`MALE` et `message.pitch` dans `hassan.js`).
 - **Les prix** : après un changement dans `tarifs/index.html`, relancer `python3 outils/hassan/savoir.py` puis mettre en ligne `commun/hassan/savoir.json`. Le programme relit ce fichier en 10 à 15 minutes. **Ce fichier doit être accessible en ligne**, sinon Hassan ne répond qu'avec ses boutons.
 - **Couper Hassan partout** : mettre `HASSAN` à `''` dans `commun/site.js`. Sur une seule page : `<body data-hassan="non">`.
 - **Limites** : 8 messages par minute et 40 par jour et par visiteur, 250 par jour au total. Au-delà, les boutons et WhatsApp prennent le relais.

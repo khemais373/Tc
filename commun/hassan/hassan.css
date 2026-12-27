@@ -446,3 +446,16 @@ body:has(#bottom-nav) { --hsn-z: 60; }
 body[data-hassan-bas] { --hsn-bar: 92px; --hsn-z: 60; }
 #hsn-root .hsn-title, #hsn-root .hsn-title * { font-family: inherit !important; letter-spacing: normal !important; }
 #hsn-root .hsn-title { font-family: 'Instrument Sans', 'IBM Plex Sans Arabic', system-ui, sans-serif !important; }
+
+/* Lien principal : bien visible, avec un remplissage pendant que Hassan ouvre la page. */
+#hsn-root .hsn-answers .hsn-main { position: relative; overflow: hidden; background: #087467; border-color: #087467; color: #fff; font-size: 14.5px; }
+#hsn-root .hsn-answers .hsn-main .hsn-icon { color: #fff; }
+#hsn-root .hsn-answers a.hsn-main:hover { background: #065A50; color: #fff; }
+#hsn-root .hsn-main.hsn-soon::after { content: ""; position: absolute; inset: 0; background: rgb(255 255 255 / 22%); transform-origin: 0 50%; animation: hsn-soon 3.2s linear forwards; }
+#hsn-root[dir=rtl] .hsn-main.hsn-soon::after { transform-origin: 100% 50%; }
+@keyframes hsn-soon { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+#hsn-root .hsn-stay { gap: 7px; justify-content: flex-start; padding: 5px 9px; border: 1px solid var(--hsn-edge); border-radius: 14px; background: #fff; color: var(--hsn-ink); font-size: 13px; font-weight: 600; }
+#hsn-root .hsn-stay .hsn-icon { width: 17px; height: 17px; color: var(--hsn-muted); }
+/* Dans le studio : plus petit, au-dessus de la barre de prix. */
+#hsn-root.hsn-in-studio { --hsn-bar: 92px; }
+#hsn-root.hsn-in-studio .hsn-opener, #hsn-root.hsn-in-studio .hsn-opener .hsn-face { width: 52px; height: 52px; min-width: 52px; min-height: 52px; }

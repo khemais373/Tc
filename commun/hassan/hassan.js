@@ -7,7 +7,7 @@
   const css = document.createElement('link');
   css.id = 'hsn-css';
   css.rel = 'stylesheet';
-  css.href = new URL('hassan.css', folder).href;
+  css.href = new URL('hassan.css' + new URL(script.src).search, folder).href;
   if (script.nonce) css.nonce = script.nonce;
   document.head.append(css);
 
@@ -41,6 +41,8 @@
     type: path === wa ? 'whatsapp' : 'lien', libelle, icon,
     url: path === wa ? wa : (ar ? '/ar' : '') + path
   }));
+  // Prénoms des voix masculines (Apple, Microsoft, Google) et codes des voix masculines d'Android.
+  const MALE = /\b(thomas|paul|henri|claude|guillaume|nicolas|r[ée]my|alain|j[ée]r[ôo]me|maurice|yves|lucien|fabrice|g[ée]rard|antoine|jean|gilles|jacques|male|homme|masculin|maj[e]?d|maged|tari[kq]|hamed|shakir|naayf|h[ée]di|moaz|taim|laith|bassel|fahed|omar|saleh|hamdan|abdullah|rami|jamal)\b|-x-(?:frb|frd|cab|cad|ard|are)\b/i;
   const frames = ['repos','yeux-fermes','parle','salut','reflechit','montre','bravo','desole','bulle'];
   const imagePath = n => new URL('img/hassan-0' + n + '-' + frames[n - 1] + '.webp', folder).href;
   const icons = {
@@ -116,6 +118,18 @@
       return url.pathname + url.search + url.hash;
     } catch (_) { return ''; }
   }
+  /* Commande préparée : elle voyage dans l'onglet (sessionStorage), jamais dans l'adresse de la page. */
+  function cleanOrder(c) {
+    if (!c || typeof c !== 'object' || !/^[a-z]{3,20}$/.test(c.produit || '')) return null;
+    const champs = {}, reglages = {};
+    for (const k of ['nom','fonction','societe','tel','email','adresse']) if (c.champs && limit(c.champs[k])) champs[k] = limit(c.champs[k]).slice(0,80);
+    for (const k of ['format','plis','liasses','encreCarnet','fmtBloc','fenetre','papier','encre','verso']) if (c.reglages && /^(string|number)$/.test(typeof c.reglages[k])) reglages[k] = c.reglages[k];
+    return {produit:c.produit, quantite:Number(c.quantite) || null, champs, reglages};
+  }
+  function putOrder(c) {
+    if (c) try { sessionStorage.setItem('tc-commande',JSON.stringify(Object.assign({t:Date.now(),neuf:true},c))); } catch (_) {}
+  }
+  function hasOrder() { try { const c = JSON.parse(sessionStorage.getItem('tc-commande')); return !!c && Date.now() - c.t < 1800000; } catch (_) { return false; } }
   function cleanButtons(items) {
     const out = [];
     if (!Array.isArray(items)) return out;
@@ -126,7 +140,7 @@
         out.push({type,libelle,envoi:limit(b.envoi)});
       } else if (type === 'lien' || type === 'whatsapp') {
         const url = safeURL(b.url,type);
-        if (url) out.push({type,libelle,url});
+        if (url) { const commande = type === 'lien' ? cleanOrder(b.commande) : null; out.push(commande ? {type,libelle,url,commande} : {type,libelle,url}); }
       }
     }
     return out;
@@ -316,6 +330,7 @@
     }
 
     // Le texte et la voix partagent le mouvement de bouche.
+    if (speech && typeof speech.getVoices === 'function') { speech.getVoices(); if (speech.addEventListener) speech.addEventListener('voiceschanged',() => speech.getVoices()); }
     let reading = null, voice = false, typing = null, resting = 'repos';
     function settle() {
       if (active() && !pending && !typing && !reading && !previewing) animate(resting);
@@ -337,12 +352,18 @@
       if (!voice || !active() || audioButton.hidden || !text) return;
       stopVoice();
       try {
-        const message = new SpeechSynthesisUtterance(text);
+        const message = new SpeechSynthesisUtterance(text.replace(/\bDT\b(?: ?HT\b)?/g,'dinars').replace(/د\.ت/g,'دينار').replace(/\bHT\b/g,'hors taxes'));
         reading = message;
         message.lang = locale;
-        const voices = typeof speech.getVoices === 'function' ? speech.getVoices() : [];
-        const preferred = voices.find(v => v.lang === locale) || voices.find(v => v.lang.split('-')[0] === langue);
+        // Hassan parle avec une voix d'homme : celle de l'appareil si elle existe, sinon la voix disponible, plus grave.
+        const same = (typeof speech.getVoices === 'function' ? speech.getVoices() : []).filter(v => v.lang.replace('_','-').split('-')[0].toLowerCase() === langue);
+        const near = list => list.find(v => v.lang.replace('_','-') === locale) || list.find(v => v.localService) || list[0];
+        const man = near(same.filter(v => MALE.test(v.name + ' ' + v.voiceURI) && !/female|femme/i.test(v.name)));
+        const preferred = man || near(same);
         if (preferred) message.voice = preferred;
+        message.pitch = man ? 0.95 : 0.6;
+        message.rate = man ? 1 : 1.03;
+        root.dataset.voix = man ? 'homme' : 'grave';
         message.onend = () => { if (reading === message) { reading = null; settle(); } };
         message.onerror = () => {
           if (reading !== message) return;
@@ -378,6 +399,9 @@
           action.setAttribute('href',url);
           // Sur téléphone, la discussion se range quand le client part vers la page conseillée.
           if (b.type === 'lien') action.addEventListener('click',event => {
+            stopOpening();
+            save('ouvert','0');
+            if (b.commande) { putOrder(b.commande); save('arrivee','1'); }
             if (event.ctrlKey || event.metaKey || event.shiftKey || !mobile.matches) return;
             const target = new URL(url,location.href);
             if (target.pathname === location.pathname && target.search === location.search) {
@@ -398,6 +422,7 @@
         const label = el('span','label',b.libelle);
         label.dir = 'auto';   // « 2 000 » reste dans le bon sens en arabe
         action.append(icon(b.icon || (choice ? 'reply' : b.type === 'whatsapp' ? 'whatsapp' : 'arrow')),label);
+        if (!initial && b.type === 'lien' && !grid.querySelector('.hsn-main')) action.classList.add('hsn-main');
         grid.append(action);
       }
       return grid;
@@ -466,6 +491,34 @@
       }
       readAloud(m.texte);
     }
+    // Hassan ouvre lui-même la page demandée, après un court délai que le client peut arrêter.
+    let opening = null;
+    function stopOpening() {
+      if (!opening) return;
+      clearTimeout(opening.timer);
+      opening.stay.remove();
+      opening.link.classList.remove('hsn-soon');
+      opening = null;
+    }
+    function openSoon(box) {
+      const link = box.querySelector('a.hsn-main');
+      if (!link) return;
+      stopOpening();
+      const stay = button('stay',t('Rester ici','البقاء هنا'),'close');
+      stay.append(el('span','label',t('Rester ici','البقاء هنا')));
+      stay.addEventListener('click',() => { stopOpening(); input.focus({preventScroll:true}); });
+      link.after(stay);
+      link.classList.add('hsn-soon');
+      const job = opening = {link,stay,timer:0}, since = Date.now();
+      const go = () => {
+        if (opening !== job || !active()) return;
+        if ((typing || reading) && Date.now() - since < 20000) { job.timer = setTimeout(go,250); return; }
+        save('arrivee','1');
+        link.click();
+      };
+      job.timer = setTimeout(go,3200);
+      bottomScroll();
+    }
     function unavailable() {
       deliver({role:'hassan', texte:fallback, pose:'desole', boutons:[], secours:true});
     }
@@ -489,6 +542,7 @@
       const value = limit(raw);
       if (!active() || !api || !value || pending || recording) return;
       leavePreview();
+      stopOpening();
       stopVoice();
       finishText();
       input.value = '';
@@ -502,6 +556,7 @@
         langue, page:location.pathname, visite,
         messages:thread.slice(-8).map(({role,texte}) => ({role,texte:limit(texte)}))
       };
+      try { const suivi = JSON.parse(read('suivi.' + langue)); if (suivi) payload.suivi = suivi; } catch (_) {}   // commande en cours
       const job = {controller:new AbortController(),timer:0};
       pending = job;
       controls();
@@ -527,13 +582,15 @@
         pending = null;
         controls();
         deliver({role:'hassan',texte:limit(data.reponse),pose:data.pose,boutons:cleanButtons(data.boutons)});
+        if (data.suivi && typeof data.suivi === 'object') save('suivi.' + langue,JSON.stringify(data.suivi).slice(0,900));
+        if (data.ouvrir === true) openSoon(waiting.previousElementSibling);
       } catch (_) {
         if (pending !== job) return;
         endRequest();
         if (active()) unavailable();
       }
     }
-    input.addEventListener('input',controls);
+    input.addEventListener('input',() => { stopOpening(); controls(); });
     form.addEventListener('submit',event => {
       event.preventDefault();
       if (!send.disabled) sendText(input.value);
@@ -574,6 +631,7 @@
       inform(t('Dictée annulée.','تم إلغاء الإملاء.'));
     });
     mic.addEventListener('click',() => {
+      stopOpening();
       if (!active() || !Recognition || recording || pending || mic.hidden) return;
       leavePreview();
       stopVoice();
@@ -672,8 +730,20 @@
       clearTimeout(noticeTimer);
       hint.hidden = true;
     }
+    function arrival() {
+      if (read('arrivee') !== '1' || root.hidden || opened) return false;
+      save('arrivee','');
+      const inStudio = root.classList.contains('hsn-in-studio');
+      hintButton.textContent = inStudio ? t("Voilà, c'est ouvert et déjà rempli. Vérifiez les textes, puis ajoutez au panier. Je reste là si besoin.",'تفضّل، النموذج مفتوح وجاهز. راجع النصوص ثم أضفه إلى السلة. أنا هنا إذا احتجتني.')
+        : t('Voilà la page. Je reste là si vous avez une question.','تفضّل، هذه الصفحة. أنا هنا إذا كان لديك سؤال.');
+      hint.hidden = false;
+      noticed = true; save('invite','1');
+      setTimeout(() => { hint.hidden = true; hintButton.textContent = notice; },11000);
+      return true;
+    }
     function scheduleHint() {
       clearTimeout(noticeTimer);
+      if (arrival()) return;
       if (noticed || opened || root.hidden || frozen || document.hidden) return;
       noticeTimer = setTimeout(() => {
         if (opened || root.hidden || frozen || document.hidden) return;
@@ -714,6 +784,7 @@
     function suspend() {
       clearTimeout(noticeTimer);
       clearTimeout(frameTimer);
+      stopOpening();
       leavePreview();
       stopMic(true);
       stopVoice();
@@ -763,6 +834,7 @@
       if (!opened || event.isComposing || event.defaultPrevented) return;
       if (event.key === 'Escape') {
         event.preventDefault();
+        event.stopImmediatePropagation();   // ne ferme pas aussi le studio
         shut();
       } else if (event.key === 'Tab' && panel.classList.contains('hsn-wide')) {
         const list = Array.from(panel.querySelectorAll('button:not(:disabled),a[href],input,[tabindex="0"]'))
@@ -774,7 +846,7 @@
           (event.shiftKey ? last : first).focus();
         }
       }
-    });
+    },true);
     document.addEventListener('visibilitychange',() => {
       if (document.hidden) suspend();
       else resume();
@@ -810,12 +882,15 @@
     if (motion.addEventListener) motion.addEventListener('change',motionChanged);
     else motion.addListener(motionChanged);
 
+    // Dans le studio, Hassan se cache, sauf s'il vient d'y amener le client : il reste alors disponible, en petit.
+    function inStudio() { return /^\/(?:ar\/)?conception(?:\/|$)/.test(location.pathname) && !!document.querySelector('#studio.ouvert'); }
     function blocked() {
       return document.body.dataset.hassan === 'non' ||
-        (/^\/(?:ar\/)?conception(?:\/|$)/.test(location.pathname) && !!document.querySelector('#studio.ouvert'));
+        (inStudio() && !hasOrder());
     }
     function checkPage() {
       const hide = blocked();
+      root.classList.toggle('hsn-in-studio',inStudio());
       if (root.hidden === hide) return;
       root.hidden = hide;
       if (hide) {
@@ -833,7 +908,7 @@
     window.addEventListener('popstate',checkPage);
     controls();
     checkPage();
-    if (!root.hidden && (marked() || read('ouvert') === '1')) begin(false);
+    if (!root.hidden && read('arrivee') !== '1' && (marked() || read('ouvert') === '1')) begin(false);
 
     // Pont local réservé aux deux pages d'essai. Aucun serveur de démonstration.
     if (demo) document.addEventListener('hsn-demo',event => {

@@ -996,7 +996,7 @@ function galerie(){
   const compact = window.matchMedia("(max-width:650px)").matches;
   const perPage = compact ? 12 : 24;
   const limit = (query ? perPage : compact ? 4 : 6) + (Math.ceil(affiches / 24) - 1) * perPage;
-  const visibles = designs.slice(0, Math.max(1, limit));
+  const visibles = designs.slice(0, Math.max(1, limit)); galerie.premier = visibles[0];
   const coeurTuile = (d) => { const on = estFavori(produit, d); const b = el('button',{type:'button', class:'coeur'+(on?' on':''), 'aria-pressed':String(on), 'aria-label': on ? 'Retirer des favoris' : 'Ajouter aux favoris', title: on ? 'Retirer des favoris' : 'Ajouter aux favoris',
     onclick:(ev)=>{ ev.stopPropagation(); const now = basculerFavori(produit, d); favoritesComparison(produit,P.designs); if (style === 'favoris' && !now) { galerie(); return; } b.classList.toggle('on', now); b.setAttribute('aria-pressed', String(now)); b.setAttribute('aria-label', now ? 'Retirer des favoris' : 'Ajouter aux favoris'); b.title = b.getAttribute('aria-label');
       const f = $('#favBtn span'); if (f) f.textContent = 'Favoris · ' + PRODUITS[produit].designs.filter(x => estFavori(produit, x)).length; }}); b.innerHTML = COEUR; return b; };
@@ -1082,6 +1082,21 @@ const PACKS = [
   {cle:'societe', nom:'Pack Société', nomAr:'باقة الشركة', prix:905, q:{cartes:2000, entetes:2000, enveloppes:2000}, fenetre:true},
   {cle:'complet', nom:'Pack Complet', nomAr:'الباقة الكاملة', prix:1195, q:{cartes:2000, entetes:3000, enveloppes:3000}, fenetre:true},
 ];
+/* 27 déc. 2026 — commande préparée avec Hassan (assistant) : produit, quantité, réglages et textes, gardés dans l'onglet seulement */
+const CMD_H = (() => { try { const c = JSON.parse(sessionStorage.getItem('tc-commande') || 'null'); return c && PRODUITS[c.produit] && Date.now() - c.t < 1800000 ? c : null; } catch(_) { return null; } })();
+function textesHassan(){
+  if (!CMD_H || !CMD_H.champs) return false; let fait = false;
+  for (const k of ['nom','fonction','societe','tel','email','adresse']) { const v = String(CMD_H.champs[k] || '').trim().slice(0, 80); if (!v) continue;
+    const cle = /[\u0600-\u06ff]/.test(v) && ['nom','fonction','societe','adresse'].includes(k) ? k + '_ar' : k; memo.champs[cle] = v; if (cle !== k && k === 'nom' && !(memo.champs.nom || '').trim()) memo.champs.nom = v; fait = true; }
+  const c = CMD_H.champs; if (c.tel && !memo.contact.telephone) memo.contact.telephone = String(c.tel).slice(0, 30); if (c.email && !memo.contact.email) memo.contact.email = String(c.email).slice(0, 80); if ((c.nom || c.societe) && !memo.contact.nom) memo.contact.nom = String(c.nom || c.societe).slice(0, 80);
+  return fait;
+}
+function reglagesHassan(prod, e){
+  if (!CMD_H || CMD_H.produit !== prod) return; const r = CMD_H.reglages || {};
+  const permis = {format:['A4','A5','A6'], plis:['2','3','4'], liasses:['25','50'], encreCarnet:['noir','couleur'], fmtBloc:['A5','A6'], fenetre:['oui'], papier:[170,350], encre:['mono','quadri'], verso:['assorti']};
+  for (const k in permis) if (permis[k].includes(r[k]) && k in e) e[k] = r[k];
+  try { const q = Number(CMD_H.quantite); if (PRODUITS[prod].quantites(e).includes(q)) e.quantite = q; } catch(_) {}
+}
 const packVoulu = PACKS.find(p => p.cle === new URLSearchParams(location.search).get('pack')) || null;
 /* L = [[produit, quantité, prix]…] → le pack complet et sa remise, ou rien */
 function trouverPack(L){
@@ -1413,6 +1428,7 @@ function ouvrirStudio(design, couleur, met, shared, reprise){
   if (packVoulu && packVoulu.q[prod] && !Panier.restaurer && !reprise) { e.quantite = packVoulu.q[prod];
     for (const [k, q] of Object.entries(packVoulu.q)) if (e.extras[k]) e.extras[k] = {...e.extras[k], actif:true, q, opts:{...(e.extras[k].opts || {}), ...(k === 'enveloppes' && packVoulu.fenetre ? {fenetre:'oui'} : {})}};
     if (prod === 'enveloppes' && packVoulu.fenetre) e.fenetre = 'oui'; }
+  if (!Panier.restaurer && !reprise) reglagesHassan(prod, e);
   if(shared)readDesignLink(e,shared.q,shared.fragment);
   /* 12 déc. 2026 — article du panier rouvert avec « Modifier » : on remet ses réglages et sa quantité */
   { const rest = Panier.restaurer; Panier.restaurer = null;
@@ -2285,6 +2301,7 @@ function vitrine(){
   let rempli = false;
   for (const k of ['activite', 'fonction', 'activite_ar', 'fonction_ar']) { const v = (q.get(k) || '').trim().slice(0, 80); if (v && !(memo.champs[k] || '').trim()) { memo.champs[k] = v; rempli = true; } }
   if(pr && PRODUITS[pr] && !(metier !== 'tous' ? produitsUtiles(metier) : POPULAIRES).includes(pr))tousProduits=true;
+  if (CMD_H && CMD_H.produit === produit && CMD_H.neuf && textesHassan()) rempli = true;
   if (rempli) sauverMemo();
   const modelCount = Object.values(PRODUITS).reduce((n,p) => n+p.designs.length,0).toLocaleString('fr-FR');
   const productCount = Object.keys(PRODUITS).length;
@@ -2292,6 +2309,10 @@ function vitrine(){
   galerie(); majRappel(); TC24.resume();
   const d = /^[QP][0-9]{2,3}$/i.test(q.get('modele')||'')?PRODUITS[produit].designs.find(x=>x.id.slice(1)===q.get('modele').toUpperCase()):produit==='carnets' ? PRODUITS.carnets.designs.find(x=>x.id===q.get('modele') || x.id.slice(1)===q.get('modele')) : mo && PRODUITS[produit].designs.find(x => x.id.slice(1) === mo.padStart(3, '0'));
   if (d) ouvrirStudio(d, teinteDe(d), metierDe(d),{q,fragment:location.hash});
+  else if (CMD_H && CMD_H.neuf && CMD_H.produit === produit && galerie.premier) {   // Hassan ouvre directement le premier modèle conseillé, déjà rempli
+    CMD_H.neuf = false; try { sessionStorage.setItem('tc-commande', JSON.stringify(CMD_H)); } catch(_) {}
+    ouvrirStudio(galerie.premier, teinteDe(galerie.premier), metierDe(galerie.premier));
+  }
   else if (pr || me || st) requestAnimationFrame(() => $('#catalogue').scrollIntoView());
 })();
 if (memo.logo) TC25.prepare(memo.logo).then(() => { if (studio.classList.contains('ouvert') && window.rerendreStudio) window.rerendreStudio(); else galerie(); });

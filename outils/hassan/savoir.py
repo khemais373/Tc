@@ -74,7 +74,8 @@ for f in sorted(glob.glob(str(R / 'metier/*/index.html'))):
     m = [x['metier'][0] for x in q if 'metier' in x]; sp = [x['specialite'][0] for x in q if 'specialite' in x]
     p = list(dict.fromkeys(x['produit'][0] for x in q if 'produit' in x))
     p = DEVANT.get(k, []) + [x for x in p if x not in DEVANT.get(k, [])]
-    if m: met[k] = {'m': max(set(m), key=m.count), 's': sp[0] if sp else '', 'p': p}
+    f = {c: next((x[c][0] for x in q if c in x), '') for c in ('activite', 'fonction', 'activite_ar', 'fonction_ar')}
+    if m: met[k] = {'f': {a: b for a, b in f.items() if b}, 'm': max(set(m), key=m.count), 's': sp[0] if sp else '', 'p': p}
 gui = sorted(Path(f).parent.name for f in glob.glob(str(R / 'guides/*/index.html')))
 o = {'maj': datetime.date.today().isoformat(), 'lignes': uni, 'carnets': carnets, 'metiers': met, 'guides': gui}
 (R / 'commun/hassan/savoir.json').write_text(json.dumps(o, ensure_ascii=False, separators=(',', ':')), 'utf8')
