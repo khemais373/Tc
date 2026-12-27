@@ -281,6 +281,64 @@ async function demander(env, messages) {
   const r = await env.AI.run(MODELE, { messages, max_tokens: 600, temperature: 0.2, chat_template_kwargs: { enable_thinking: false } });
   return String((r.choices && r.choices[0] && r.choices[0].message && r.choices[0].message.content) || r.response || '');
 }
+/* ---------- « trouve-moi les modèles de… » : réponse directe, sans l'IA ---------- */
+/* Les imprimés cités dans une phrase, dans l'ordre. Les noms les plus précis passent d'abord : « porte-cartes » n'est pas « cartes ».
+   La dictée du téléphone écrit souvent « cas de visite » : « visite » suffit. */
+const CITES = [
+  ['portecartes', /porte.?cartes?|حافظات? البطاقات/], ['etiqcles', /(etiquettes? )?porte.?cles?|بطاقات المفاتيح/], ['colis', /(etiquettes? (de |pour )?(les )?)?colis|لاصقات الطرود/], ['garanties', /(certificats? de )?garanties?|شهادات? الضمان/],
+  ['tombola', /(carnets? de )?tombola|طمبول[اة]/], ['calpoche', /calendriers? de poche|روزنامات? الجيب/], ['sousmain', /sous.?mains?|calendriers?|روزنام[ةه]/], ['certificats', /certificats?( medica\w+)?|شهاد(ة|ات) طبية|سرتيفيكا/],
+  ['ordonnances', /ordonnances?|ordonances?|وصف(ة|ات)|اردونونس|اوردونانس/], ['fiches', /fiches?( patients?)?|ملفات المرضى/], ['pochettes', /pochettes?|جيوب/], ['bandes', /bandes? de toilette|اشرطة المرحاض/], ['accroches', /accroches?.?portes?/],
+  ['chevalets', /chevalets?/], ['sets', /sets? de table|مفارش/], ['menus', /menus?|منيو|قوائم الطعام/], ['depliants', /depliants?|brochures?|مطويات?/], ['flyers', /flyers?|tracts?|prospectus|فلاير|مناشير|منشورات/], ['affiches', /affiches?|posters?/],
+  ['autocollants', /autocollants?|stickers?|ستيكر/], ['etiquettes', /etiquettes?|لاصقات|ايتيكات/], ['boncadeaux', /(bons?|cheques?) cadeaux?|قسائم الهدايا/], ['attestations', /attestations?|diplomes?|ديبلوم/], ['chemises', /chemises?|شميز/],
+  ['entetes', /en.?tetes?|papiers? a lettres?|اوراق الرسائل|ترويس/], ['enveloppes', /envelopp?es?|اظرف|ظروف|ظرف/], ['blocs', /blocs?.?(notes?)?|بلوك/],
+  ['carnets', /carnets?( de (bons?|factures?|recus?))?|factur(e|es|ier|iers)\b|bons? de (livraison|commande|reception)|recus?\b|دفاتر|دفتر|كرني|كارني|فاتور[ةه]|فواتير/], ['cartes', /cartes?|visites?|business cards?|كارت|بطاق/]
+];
+function cites(texte) {
+  let t = plat(texte); const L = [];
+  for (const [p, re] of CITES) { const i = t.search(re); if (i < 0) continue; L.push({ p, i }); t = t.replace(new RegExp(re.source, 'g'), (x) => '·'.repeat(x.length)); }
+  return L.sort((a, b) => a.i - b.i).map((x) => x.p);
+}
+const PRIX = /\bprix\b|combien|\bcout|tarif|\bdevis\b|\bdt\b|dinars?|remise|\bpacks?\b|سعر|اسعار|سوم|قداش|بقداش|بكم|دينار|باقة/;
+const MODELES = /\bmodel(e|es|s)?\b|exemples?|templates?|maquettes?|\bdesigns?\b(?! studio)|نموذج|نماذج|موديل|تصاميم/;
+const CHERCHE = /cherch|trouv|montr|\bvoi[rs]|affich|propos|avez|aurai|veux|voudr|aimerai|besoin|ouvr|donn|envoi|quels?\b|y a|\bnhe?b|warri|نحب|وريني|اريد|ابحث|نلوج|عندكم|اعطيني|هات|افتح|نشوف|ارني/;
+const PAS_LA = /designer|\bmon modele|notre modele|plai[ts]? pas|n.aime pas|deja (un|mon|le) (modele|fichier)|مصمم|ما عجبنيش/;
+const VOIR = /\b(montr|affich|ouvr|trouv|cherch|je veux voir|voir (la|les|le|des)|envoie.{0,12}lien)|وريني|افتح|نشوف|ارني|نلوج/;
+function modeles(S, M, ar, sv, avant, sien) {
+  const client = M[M.length - 1].texte, t = plat(client), siens = M.filter((m) => m.role === 'user').map((m) => m.texte);
+  if (PRIX.test(t) || PAS_LA.test(t)) return null;
+  let P = cites(client); const demande = MODELES.test(t);
+  if (!(demande && (CHERCHE.test(t) || t.split(/\s+/).length <= 7 || P.length > 1)) && !(P.length > 1 && VOIR.test(t))) return null;
+  if (!P.length) {
+    if (avant && avant.quantite) return null;                             // commande en cours : son modèle s'ouvre déjà rempli
+    for (let i = siens.length - 2; i >= 0 && !P.length; i--) P = cites(siens[i]);
+  } else if (P.length === 1 && (/\d{3}/.test(chiffres(client)) || (avant && avant.quantite && produitDe(S.lignes.concat(S.carnets).find((l) => l.id === avant.ligne)) === P[0]))) return null;
+  const vieux = sv && typeof sv.metier === 'string' && Object.prototype.hasOwnProperty.call(S.metiers, sv.metier) ? sv.metier : '';
+  const metier = sien || vieux || (/medecin|docteur|\bdr\b|طبيب|دكتور/.test(plat(siens.join(' '))) ? 'sante' : ''), met = metier && S.metiers[metier];
+  const toutes = S.lignes.concat(S.carnets), ligneDe = (p) => toutes.find((l) => /^\/conception\//.test(l.lien || '') && !/[?&]pack=/.test(l.lien) && produitDe(l) === p);
+  const conseil = !P.length && !!met; if (conseil) P = met.p;
+  P = P.filter(ligneDe).slice(0, 3);
+  const suivi = Object.assign({ metier: metier || '' }, avant || {}), pre = ar ? '/ar' : '', nom = (p) => NOMS[p][ar ? 1 : 0];
+  if (!P.length) return { voix: ['q-besoin'], pose: 'montre', ouvrir: false, suivi, reponse: ar ? 'كل النماذج في الاستوديو. ماذا تريد أن تطبع؟' : 'Tous nos modèles sont dans le studio. Quel imprimé cherchez-vous ?',
+    boutons: [{ type: 'lien', libelle: ar ? 'عرض كل النماذج' : 'Voir tous les modèles', url: pre + '/conception/#catalogue' }].concat(['cartes', 'ordonnances', 'entetes'].map((p) => { const x = ar ? 'نماذج ' + nom(p) : 'Modèles : ' + nom(p); return { type: 'choix', libelle: x, envoi: x }; })) };
+  const champs = {}; if (avant) for (const c of TEXTES) if (avant[c]) champs[c] = avant[c];
+  const boutons = P.map((p) => {
+    const u = new URL(ligneDe(p).lien, 'https://x.y'), la = avant && toutes.find((l) => l.id === avant.ligne), eco = p === 'cartes' && /\b(1|une|2|deux) couleurs?\b|لون واحد|لونين/.test(plat(chiffres(siens.join(' ')))), meme = la && produitDe(la) === p && (p !== 'cartes' || /style=eco/.test(la.lien) === eco);
+    u.searchParams.delete('style');                                        // tous les modèles, sauf si le client a parlé de 1 ou 2 couleurs
+    if (eco) u.searchParams.set('style', 'eco');
+    if (met && !u.searchParams.has('specialite')) { u.searchParams.set('metier', met.m); if (met.s) u.searchParams.set('specialite', met.s); for (const k in met.f || {}) u.searchParams.set(k, met.f[k]); }
+    if (p === 'carnets') { const d = /livraison/.test(t) ? 'bl' : /commande/.test(t) ? 'bc' : /recu/.test(t) ? 'recu' : /factur|فاتور|فواتير/.test(t) ? 'facture' : ''; if (d) u.searchParams.set('doc', d); }
+    const K = meme && preparer({ commande: { ligne: la.id } }, toutes, '', avant, !!met && met.m === 'medical', '', []);
+    const commande = K ? { produit: p, quantite: K.q ? Number(K.q) : null, champs: K.champs, reglages: K.reglages } : Object.keys(champs).length ? { produit: p, quantite: null, champs, reglages: {} } : null;
+    const b = { type: 'lien', libelle: (ar ? 'نماذج ' : 'Modèles : ') + nom(p), url: pre + u.pathname + u.search + u.hash };
+    if (commande) b.commande = commande;
+    return b;
+  });
+  const N = P.map(nom), liste = N.length > 1 ? N.slice(0, -1).join(ar ? '، ' : ', ') + (ar ? ' و' : ' et ') + N[N.length - 1] : N[0], de = /^[aeiouyéèêh]/i.test(N[0]) ? "d'" : 'de ';
+  if (P.length > 1) return { voix: (conseil ? ['i-conseil'] : []).concat(P.map((p) => 'n-' + p), 'q-lequel'), pose: 'montre', ouvrir: false, suivi, boutons,
+    reponse: ar ? 'وجدت لك النماذج: ' + liste + '. اضغط على ما تريد أن تراه أولاً.' : (conseil ? 'Pour votre métier, voici les modèles utiles : ' : 'Voici les modèles : ') + liste + '. Touchez ceux que vous voulez voir en premier.' };
+  return { voix: ['o-page'], pose: 'montre', ouvrir: true, suivi, boutons, reponse: ar ? 'هذه كل نماذج ' + liste + '. أفتح لك الصفحة.' : 'Voici tous nos modèles ' + de + liste + '. Je vous ouvre la page.' };
+}
+
 export async function repondre(env, corps, origine) {
   const ar = corps.langue === 'ar', M = corps.messages.map((m) => ({ role: m.role === 'client' ? 'user' : 'assistant', texte: net(m.texte, 500) })).filter((m) => m.texte).slice(-8);
   while (M.length && M[0].role !== 'user') M.shift();
@@ -295,6 +353,8 @@ export async function repondre(env, corps, origine) {
   if (deja.size) for (let i = liste.length - 1; i >= 0; i--) if (double(liste[i])) liste.splice(i, 1);
   if (avant && !liste.includes(ligneAvant)) liste.push(ligneAvant);
   const dit = plat(M.filter((m) => m.role === 'user').map((m) => m.texte).join(' ')), sien = Object.keys(S.metiers).find((k) => new RegExp('(^|[^a-z])' + k.replace(/-/g, '[ -]') + 's?([^a-z]|$)').test(dit));
+  const direct = modeles(S, M, ar, sv, avant, sien);
+  if (direct) return direct;
   const nomme = Object.keys(MOTS).some((k) => k !== 'pack' && MOTS[k].test(dit)) || /carnet|factur|\bbons?\b|كرني|فاتور|دفتر|دفاتر/.test(dit);
   if (nomme && !avant) notes.push("le client a déjà nommé son produit : ne propose pas d'autre imprimé, donne les prix de ce produit et demande la quantité");
   if (sien && !nomme) notes.push('imprimés utiles pour ' + sien + ' : ' + S.metiers[sien].p.map((p) => (NOMS[p] || [p])[0]).join(', '));
