@@ -72,6 +72,8 @@ const MOTS = {
   pack: /pack|باقة|باك|ouvr|demarr|lance|nouveau cabinet|medecin|docteur|dentiste|cabinet|طبيب|عيادة/, enveloppesv: /vierge/
 };
 const produitDe = (l) => { const p = (/produit=([a-z0-9-]+)/.exec(l.lien || '') || [])[1] || ''; return /pack/.test(l.lien || '') ? 'pack' : p.startsWith('fiches') ? 'fiches' : p.startsWith('enveloppes') ? 'enveloppes' : p; };
+// les autocollants sans modèle dans le studio passent par une demande, mais ce sont bien des autocollants
+const famille = (l) => produitDe(l) || (/^(petits )?autocollants/i.test(l.nom) ? 'autocollants' : '');
 function choisirLignes(S, texte, client) {
   const t = plat(texte), G = [], notes = [];
   const groupe = (nom, re) => { if (re.test(t)) return true; notes.push(nom); return false; };
@@ -86,7 +88,7 @@ function choisirLignes(S, texte, client) {
   const cite = new Set(Object.keys(MOTS).filter((k) => MOTS[k].test(t))), carnet = /carnet|factur|\bbons?\b|liasse|autocop|كرني|كارني|فاتور|دفتر|دفاتر/.test(t);
   if (cite.size || carnet) {
     const reste = new Set();
-    for (let i = G.length - 1; i >= 0; i--) { const p = produitDe(G[i]); if (/^Scandar|^Packs (lab|ima)/.test(G[i].nom) || cite.has(p) || (/^Packs m/.test(G[i].nom) && (cite.has('ordonnances') || cite.has('certificats') || cite.has('fiches'))) || (/^Packs i/.test(G[i].nom) && ['cartes', 'entetes', 'enveloppes'].filter((x) => cite.has(x)).length > 1)) continue; reste.add(p === 'pack' ? 'packs médecins et packs identité' : (NOMS[p] || [p])[0]); G.splice(i, 1); }
+    for (let i = G.length - 1; i >= 0; i--) { const p = famille(G[i]); if (/^Scandar|^Packs (lab|ima)/.test(G[i].nom) || cite.has(p) || (/^Packs m/.test(G[i].nom) && (cite.has('ordonnances') || cite.has('certificats') || cite.has('fiches'))) || (/^Packs i/.test(G[i].nom) && ['cartes', 'entetes', 'enveloppes'].filter((x) => cite.has(x)).length > 1)) continue; reste.add(p === 'pack' ? 'packs médecins et packs identité' : (NOMS[p] || [p])[0]); G.splice(i, 1); }
     if (reste.size) notes.push(Array.from(reste).join(', '));
   }
   let C = [];
@@ -194,7 +196,8 @@ function boutons(o, lignes, S, ar, client, K) {
       if (!pack && K && K.l === l) commande = { produit: p, quantite: K.q ? Number(K.q) : null, champs: K.champs, reglages: K.reglages };
       lib = pack ? (ar ? 'افتح هذه الباقة' : 'Ouvrir ce pack') : (ar ? 'افتح: ' + n[1] : 'Ouvrir : ' + n[0]);
       if (u.searchParams.get('style') === 'eco') lib += ar ? ' (لون أو لونان)' : ' (1 ou 2 couleurs)';
-    } else if (u.pathname === '/scandar/') lib = PAGES.scandar[ar ? 2 : 1];
+    } else if (u.hash === '#envoyer-demande') lib = (ar ? 'اطلب: ' + (NOMS[famille(l)] || ['', 'هذا المطبوع'])[1] : 'Demander : ' + l.nom);
+    else if (u.pathname === '/scandar/') lib = PAGES.scandar[ar ? 2 : 1];
     else { const k = /^(Packs? [^:]+) : ([^—]+)/.exec(l.nom), n = k ? k[1].replace('Packs', 'Pack') + ' ' + k[2].trim() : l.nom.split(/ (?:Fiche|Sans) /)[0]; lib = (ar ? 'افتح: ' : 'Ouvrir : ') + n; }
     const url = P + u.pathname + u.search + u.hash;
     if (!vus.has(url) && B.length < 2) { vus.add(url); B.push(commande ? { type: 'lien', libelle: lib, url, commande } : { type: 'lien', libelle: lib, url }); }
@@ -245,12 +248,12 @@ function parler(rep, lignes, liste, K, ar, met, x) {
     if (!ok || vus.has(ok.l.id + ok.q)) continue;
     vus.add(ok.l.id + ok.q); P.push({ i: m.index, l: ok.l, q: ok.q });
   }
-  const freres = P.some((a) => P.some((b) => b.l !== a.l && produitDe(b.l) === produitDe(a.l)));
+  const freres = P.some((a) => P.some((b) => b.l !== a.l && famille(b.l) === famille(a.l)));
   for (const p of (P.length > 3 ? P.slice(0, 2) : P)) {
     const l = p.l, k = PACK(l);
     if (k) V.push('k-' + k, 'p-' + cleP(l.prix.prix));
     else {
-      const pr = l.id[0] === 'C' ? 'carnets' : produitDe(l);
+      const pr = l.id[0] === 'C' ? 'carnets' : famille(l);
       const nom = NOMS[pr] && !/vierge/.test(l.nom) ? 'q-' + pr + '-' + p.q : 'i-prix'; if (!V.includes(nom)) V.push(nom); if (freres && /^(cartes|sets|fiches|autocollants)$/.test(pr)) { V.push(/1 couleur/.test(l.nom) ? 's-mono' : /2 couleurs/.test(l.nom) ? 's-duo' : 's-quadri'); if (pr === 'cartes' && /[12] couleurs?/.test(l.nom)) V.push(/pelliculées/.test(l.nom) && !/sans pell/.test(l.nom) ? 's-pel' : 's-sans'); }
       V.push('p-' + cleP(l.id[0] === 'C' ? total(l, p.q) : l.prix[p.q]));
     }
@@ -261,7 +264,7 @@ function parler(rep, lignes, liste, K, ar, met, x) {
   if (!P.length && !x.ouvrir && N.length > 1) V.push(...(met ? ['i-conseil'] : []), ...N.slice(0, 3).map((n) => 'n-' + n.k));
   const S = SUJETS.map(([k, re]) => ({ k, i: t.search(re) })).filter((s) => s.i >= 0).sort((a, b) => a.i - b.i).map((s) => s.k), a = (k) => S.includes(k);
   let T = S.filter((k) => !(k === 'i-equipe' && (a('i-absent') || a('i-robot') || a('i-designer'))) && !(k === 'i-panier' && a('i-bat')) && !(k === 'i-studio' && a('i-logo')) && !(k === 'i-qr' && P.length) && !(k === 'i-adresse' && a('i-hors-sujet')));
-  if (x.ouvrir) V.push(K && produitDe(K.l) === 'pack' ? 'o-pack' : K && K.q && !P.length ? 'o-studio' : 'o-page');
+  if (x.ouvrir) V.push(K && produitDe(K.l) === 'pack' ? 'o-pack' : K && K.q && !P.length && !/#envoyer/.test(K.l.lien || '') ? 'o-studio' : 'o-page');
   else {
     V.push(...T.slice(0, P.length ? 1 : 2));
     const q = /[?؟]\s*$/.test(rep) ? t.slice(0, -1).split(/[.!?؟]\s/).pop() : '';
@@ -334,14 +337,14 @@ export async function repondre(env, corps, origine) {
   const plusTard = /plus tard|pas maintenant|apres|sans mes infos|من بعد|بعدين|مش توا|لاحقا/.test(plat(client));
   if (!souci && !o.ouvrir && K && K.q && ((complet(a1) && nouveau) || (plusTard && avant))) {
     o.ouvrir = true; o.choix = [];
-    o.reponse = (o.reponse.replace(/[^.!؟?]*[?؟]\s*$/, '').trim() + (ar ? ' سأفتح لك النموذج الآن، ومعلوماتك مكتوبة فيه.' : " J'ouvre votre modèle, déjà rempli.")).trim();
+    o.reponse = (o.reponse.replace(/[^.!؟?]*[?؟]\s*$/, '').trim() + (/#envoyer/.test((K && K.l.lien) || '') ? (ar ? ' سأفتح لك استمارة الطلب. ويمكنك أيضاً إرسال كل شيء على واتساب.' : " J'ouvre le formulaire de demande. Vous pouvez aussi tout envoyer sur WhatsApp.") : ar ? ' سأفتح لك النموذج الآن، ومعلوماتك مكتوبة فيه.' : " J'ouvre votre modèle, déjà rempli.")).trim();
   }
   if (o.ouvrir && !demande && /[?؟]\s*$/.test(o.reponse)) {          // il pose encore une question : on attend la réponse, sauf pour un pack déjà accepté
     if (K && produitDe(K.l) === 'pack') { o.reponse = o.reponse.replace(/[^.!؟?]*[?؟]\s*$/, '').trim(); o.reponse = (o.reponse + (ar ? ' سأفتح لك صفحة الباقة الآن.' : " J'ouvre la page du pack.")).trim(); }
     else o.ouvrir = false;
   }
   if (o.ouvrir && !K && !lignes.length) {                              // « le lien des flyers » : on retrouve le produit dans ses mots
-    const d = plat(client), cle = Object.keys(MOTS).find((x) => MOTS[x].test(d) && S.lignes.some((l) => produitDe(l) === x));
+    const d = plat(client), cle = Object.keys(MOTS).find((x) => MOTS[x].test(d) && S.lignes.some((l) => famille(l) === x));
     if (cle) lignes = [S.lignes.find((l) => produitDe(l) === cle)]; else if (/carnet|factur|كرني|فاتور|دفتر/.test(d)) o.page = 'carnets';
   }
   if (finir) {
