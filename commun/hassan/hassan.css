@@ -459,3 +459,5 @@ body[data-hassan-bas] { --hsn-bar: 92px; --hsn-z: 60; }
 /* Dans le studio : plus petit, au-dessus de la barre de prix. */
 #hsn-root.hsn-in-studio { --hsn-bar: 92px; }
 #hsn-root.hsn-in-studio .hsn-opener, #hsn-root.hsn-in-studio .hsn-opener .hsn-face { width: 52px; height: 52px; min-width: 52px; min-height: 52px; }
+/* Discussion ouverte : toujours au-dessus de l'en-tête du site (pages Médical et bon de commande). */
+#hsn-root:has(.hsn-panel:not([hidden])) { z-index: 950; }
