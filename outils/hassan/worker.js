@@ -137,9 +137,23 @@ function lireJSON(s) {
 /* ---------- boutons : toujours construits ici, jamais par l'IA ---------- */
 /* Commande préparée : chaque information est revérifiée dans les mots du client, rien n'est inventé. */
 const DOCS = ['facture', 'bl', 'bc', 'devis', 'recu', 'mission', 'reparation', 'intervention', 'salle', 'reservation'];
+/* Lecture directe des mots du client, sans l'IA : produit déjà cité, quantité, nom, société, téléphone. */
+function lireClient(k, client, lignes, avant, liste) {
+  const brut = chiffres(client), l0 = liste.find((x) => x.id === k.ligne) || (lignes.length === 1 && lignes[0]) || (avant && liste.find((x) => x.id === avant.ligne));
+  if (!l0) return;
+  if (!k.ligne) k.ligne = l0.id;
+  if (!k.quantite) { const q = (brut.match(/(?<!\d)\d+(?!\d)/g) || []).find((x) => l0.prix[x] !== undefined); if (q) k.quantite = q; }
+  if (!k.tel) { const m = /(?:\+?216[ .-]?)?([2-9]\d(?:[ .-]?\d){6})(?!\d)/.exec(client.replace(/[٠-٩]/g, (x) => String(x.charCodeAt(0) - 0x660))); if (m) k.tel = m[1].trim(); }
+  if (!k.nom && !k.societe) {
+    const m = /((?:\bdr\b\.?|docteur|ma[iî]tre|\bmme\b|soci[ée]t[ée]|\bst[ée]\b|cabinet|centre|clinique|pharmacie|laboratoire|garage|الدكتورة?|الأستاذة?|شركة|عيادة|مخبر|صيدلية)\s+[^,.;:،\d\n]{3,50})/i.exec(client);
+    if (m) { const v = m[1].replace(/\s+(?:t[ée]l[ée]?phone|t[ée]l|num[ée]ro|et|avec|هاتف|رقم|و)\b.*$/i, '').trim(); if (/^(dr|docteur|ma|mme|الدكتور|الأستاذ)/i.test(v)) k.nom = v; else if (!/^(cabinet|centre|clinique|pharmacie|laboratoire|garage)\s+(d|m[ée]dical|de|et)\b/i.test(v)) k.societe = v; }
+  }
+}
 const TEXTES = ['nom', 'fonction', 'societe', 'tel', 'email', 'adresse'];
-function preparer(o, liste, dits, avant, sante) {
+function preparer(o, liste, dits, avant, sante, client, lignes) {
   const k = Object.assign({}, o.commande && typeof o.commande === 'object' ? o.commande : {});
+  if (!liste.some((x) => x.id === k.ligne)) k.ligne = '';
+  lireClient(k, client, lignes, avant, liste);
   if (!liste.some((x) => x.id === k.ligne) && avant) { k.ligne = avant.ligne; if (!k.quantite) k.quantite = avant.quantite; if (!k.doc) k.doc = avant.doc; }
   else if (avant && avant.ligne === k.ligne && !k.quantite) k.quantite = avant.quantite;
   const l = liste.find((x) => x.id === k.ligne); if (!l) return null;
@@ -153,6 +167,7 @@ function preparer(o, liste, dits, avant, sante) {
   }
   if (champs.nom && champs.societe && plat(champs.societe).includes(plat(champs.nom))) delete champs.societe;
   if (sante && champs.nom && /^[a-z]/i.test(champs.nom) && !/^(dr|docteur|pr|professeur)\b/i.test(champs.nom) && /\b(dr|docteur)\b/i.test(dits)) champs.nom = 'Dr ' + champs.nom;
+  if (champs.nom) champs.nom = champs.nom.replace(/^(?:docteur|dr)\.?\s+/i, 'Dr ');
   const n = l.nom, r = {}, p = produitDe(l);
   if (l.id[0] === 'C') { r.format = /A[456]/.exec(n)[0]; r.plis = /(\d) feuillets/.exec(n)[1]; r.liasses = /(\d+) liasses/.exec(n)[1]; r.encreCarnet = /noir$/.test(n) ? 'noir' : 'couleur'; }
   if (p === 'cartes' && /1 couleur/.test(n)) r.verso = 'assorti';   // recto-verso, comme le prix annoncé
@@ -238,10 +253,18 @@ export async function repondre(env, corps, origine) {
   }
   const vieux = sv && typeof sv.metier === 'string' && Object.prototype.hasOwnProperty.call(S.metiers, sv.metier) ? sv.metier : '';
   if (vieux && !(sien && sien !== vieux && plat(client).includes(sien.split('-')[0]))) o.metier = vieux;   // le métier donné au début reste le bon
-  const dits = M.filter((m) => m.role === 'user').map((m) => m.texte).join(' \n '), met = o.metier && Object.prototype.hasOwnProperty.call(S.metiers, o.metier) ? S.metiers[o.metier] : null, K = preparer(o, liste, dits, avant, met && met.m === 'medical');
+  const dits = M.filter((m) => m.role === 'user').map((m) => m.texte).join(' \n '), met = o.metier && Object.prototype.hasOwnProperty.call(S.metiers, o.metier) ? S.metiers[o.metier] : null, K = preparer(o, liste, dits, avant, met && met.m === 'medical', client, lignes);
   // « montre-moi », « ouvre », « donne-moi le lien » : la page s'ouvre même si l'IA a oublié de le demander
   const demande = /\b(ouvr|montre|affiche|envoie.{0,12}lien|le lien|un lien|je veux voir|voir (la|les|le|mon|mes))/.test(plat(client)) || /(افتح|حل لي|وريني|ورّيني|الرابط|اللينك|نحب نشوف|أرني)/.test(client);
   o.ouvrir = !souci && (o.ouvrir === true || demande || /\bj.ouvre|je vous ouvre|نفتحل|سأفتح|نحللك|نحلك/.test(plat(o.reponse).replace(/’/g, "'")));
+  // tout est là (produit, quantité, nom, téléphone), ou le client donnera ses informations plus tard : la page s'ouvre
+  const complet = (x) => !!(x && x.quantite && (x.nom || x.societe) && x.tel), a1 = K && K.q ? Object.assign({ quantite: K.q }, K.champs) : null;
+  const nouveau = !complet(avant) || avant.ligne !== (K && K.l.id) || String(avant.quantite) !== String(K && K.q);
+  const plusTard = /plus tard|pas maintenant|apres|sans mes infos|من بعد|بعدين|مش توا|لاحقا/.test(plat(client));
+  if (!souci && !o.ouvrir && K && K.q && ((complet(a1) && nouveau) || (plusTard && avant))) {
+    o.ouvrir = true; o.choix = [];
+    o.reponse = (o.reponse.replace(/[^.!؟?]*[?؟]\s*$/, '').trim() + (ar ? ' سأفتح لك النموذج الآن، ومعلوماتك مكتوبة فيه.' : " J'ouvre votre modèle, déjà rempli.")).trim();
+  }
   if (o.ouvrir && !demande && /[?؟]\s*$/.test(o.reponse)) {          // il pose encore une question : on attend la réponse, sauf pour un pack déjà accepté
     if (K && produitDe(K.l) === 'pack') { o.reponse = o.reponse.replace(/[^.!؟?]*[?؟]\s*$/, '').trim(); o.reponse = (o.reponse + (ar ? ' سأفتح لك صفحة الباقة الآن.' : " J'ouvre la page du pack.")).trim(); }
     else o.ouvrir = false;
