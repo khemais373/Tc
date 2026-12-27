@@ -5,6 +5,7 @@ import { DurableObject } from 'cloudflare:workers';
 
 const MODELE = '@cf/google/gemma-4-26b-a4b-it';
 const SITES = ['https://techniccompo.tn', 'https://www.techniccompo.tn'];
+const ESSAIS = ['https://technic-compo.netlify.app']; // sites d'essai autorisés à parler à Hassan, tant que APERCU est vrai
 const ESSAI = 'https://raw.githubusercontent.com/khemais373/Tc/v34-hassan';
 const APERCU = true;
 const MAX_JOUR = 250, MAX_VISITEUR = 40, MAX_MINUTE = 8;
@@ -397,7 +398,7 @@ async function apercu(url) {
 const monde = {
   async fetch(req, env) {
     const url = new URL(req.url), o = req.headers.get('origin') || '';
-    const permis = SITES.includes(o) || (APERCU && o === url.origin);
+    const permis = SITES.includes(o) || (APERCU && (o === url.origin || ESSAIS.includes(o)));
     const cors = permis ? { 'access-control-allow-origin': o, 'vary': 'origin', 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type', 'access-control-max-age': '86400' } : {};
     if (url.pathname === '/chat') {
       if (req.method === 'OPTIONS') return new Response(null, { status: permis ? 204 : 403, headers: cors });
