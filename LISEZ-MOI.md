@@ -36,7 +36,8 @@ Les codes sont dans `/commun/promo.js` sous forme d'empreintes seulement ;
 
 ## Mise en ligne
 
-1. Déposer tout le contenu de ce dépôt à la racine du site.
+0. Garder une copie du site actuel.
+1. Déposer tout le contenu de ce dossier à la racine du site, avec les fichiers cachés `.htaccess` et `.user.ini` (limites d'envoi des PDF).
 2. Supprimer sur le serveur `/partenaires/`, `/ar/partenaires/`, `/societes/`, `/ar/societes/` et `/commun/prix-partenaires.php`.
 3. Vérifier que PHP peut écrire le dossier des épreuves (`../tc-epreuves/` ou `epreuves-donnees/`).
 4. Envoyer chaque formulaire une fois pour tester (penser aux indésirables).
