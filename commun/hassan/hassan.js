@@ -42,7 +42,8 @@
     url: path === wa ? wa : (ar ? '/ar' : '') + path
   }));
   // Prénoms des voix masculines (Apple, Microsoft, Google) et codes des voix masculines d'Android.
-  const MALE = /\b(thomas|paul|henri|claude|guillaume|nicolas|r[ée]my|alain|j[ée]r[ôo]me|maurice|yves|lucien|fabrice|g[ée]rard|antoine|jean|gilles|jacques|male|homme|masculin|maj[e]?d|maged|tari[kq]|hamed|shakir|naayf|h[ée]di|moaz|taim|laith|bassel|fahed|omar|saleh|hamdan|abdullah|rami|jamal)\b|-x-(?:frb|frd|cab|cad|ard|are)\b/i;
+  // Voix enregistrée de Hassan (outils/hassan/voix.py) : chaque code est un petit fichier audio de /commun/hassan/voix/.
+  const cleanVoice = v => Array.isArray(v) ? v.filter(c => typeof c === 'string' && /^[a-z0-9-]{2,40}$/.test(c)).slice(0,9) : [];
   const frames = ['repos','yeux-fermes','parle','salut','reflechit','montre','bravo','desole','bulle'];
   const imagePath = n => new URL('img/hassan-0' + n + '-' + frames[n - 1] + '.webp', folder).href;
   const icons = {
@@ -155,7 +156,7 @@
       if (!Array.isArray(data)) return [];
       return data.filter(m => m && (m.role === 'client' || m.role === 'hassan') && limit(m.texte))
         .map(m => ({ role:m.role, texte:limit(m.texte), boutons:cleanButtons(m.boutons),
-          pose:validPose(m.pose) ? m.pose : 'repos', secours:m.secours === true }));
+          pose:validPose(m.pose) ? m.pose : 'repos', secours:m.secours === true, voix:cleanVoice(m.voix) }));
     } catch (_) { return []; }
   }
 
@@ -245,10 +246,9 @@
 
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const mobile = matchMedia('(max-width: 899.98px)');
-    const speech = window.speechSynthesis;
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     mic.hidden = !Recognition;
-    audioButton.hidden = !speech || !window.SpeechSynthesisUtterance;
+    audioButton.hidden = !window.Audio || !window.URL || !URL.createObjectURL;
     const thread = loadThread();
     let opened = false, frozen = false, pending = null, previewing = false;
     let focusBefore = null, noticeTimer, noticed = !!read('invite');
@@ -333,16 +333,27 @@
     }
 
     // Le texte et la voix partagent le mouvement de bouche.
-    if (speech && typeof speech.getVoices === 'function') { speech.getVoices(); if (speech.addEventListener) speech.addEventListener('voiceschanged',() => speech.getVoices()); }
     let reading = null, voice = false, typing = null, resting = 'repos';
     function settle() {
       if (active() && !pending && !typing && !reading && !previewing) animate(resting);
     }
+    const player = window.Audio ? new Audio() : null, sounds = new Map();
+    // iPhone et Android n'autorisent le son qu'après un appui : on réveille le lecteur pendant l'appui.
+    let awake = Promise.resolve();
+    function wakePlayer() {
+      if (!player || player.dataset.pret) return;
+      player.src = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+      const p = player.play(); if (p) awake = Promise.race([p.then(() => { player.dataset.pret = '1'; },() => {}),new Promise(r => setTimeout(r,400))]);
+    }
+    function sound(lang,code) {
+      const key = lang + '/' + code;
+      if (!sounds.has(key)) sounds.set(key,fetch(new URL('voix/' + key + '.mp3',folder).href).then(r => r.ok ? r.blob() : null).then(b => b && URL.createObjectURL(b)).catch(() => null));
+      return sounds.get(key);
+    }
     function stopVoice() {
       if (!reading) return;
-      reading.onend = reading.onerror = null;
       reading = null;
-      try { speech.cancel(); } catch (_) {}
+      if (player) { player.onended = player.onerror = null; player.pause(); }
     }
     function voiceMode(on) {
       voice = on;
@@ -351,40 +362,35 @@
       audioButton.title = on ? t('Couper la voix','إيقاف الصوت') : sayLabel;
       if (!on) { stopVoice(); settle(); }
     }
-    function readAloud(text) {
-      if (!voice || !active() || audioButton.hidden || !text) return;
+    function readAloud(m,closed) {
+      if (!player || !m || (!closed && (!voice || !active()))) return;
       stopVoice();
-      try {
-        const message = new SpeechSynthesisUtterance(text.replace(/\bDT\b(?: ?HT\b)?/g,'dinars').replace(/د\.ت/g,'دينار').replace(/\bHT\b/g,'hors taxes'));
-        reading = message;
-        message.lang = locale;
-        // Hassan parle avec une voix d'homme : celle de l'appareil si elle existe, sinon la voix disponible, plus grave.
-        const same = (typeof speech.getVoices === 'function' ? speech.getVoices() : []).filter(v => v.lang.replace('_','-').split('-')[0].toLowerCase() === langue);
-        const near = list => list.find(v => v.lang.replace('_','-') === locale) || list.find(v => v.localService) || list[0];
-        const man = near(same.filter(v => MALE.test(v.name + ' ' + v.voiceURI) && !/female|femme/i.test(v.name)));
-        const preferred = man || near(same);
-        if (preferred) message.voice = preferred;
-        message.pitch = man ? 0.95 : 0.6;
-        message.rate = man ? 1 : 1.03;
-        root.dataset.voix = man ? 'homme' : 'grave';
-        message.onend = () => { if (reading === message) { reading = null; settle(); } };
-        message.onerror = () => {
-          if (reading !== message) return;
-          reading = null;
-          voiceMode(false);
-          inform(t('Lecture vocale indisponible.','القراءة الصوتية غير متوفرة.'));
-        };
+      const lang = /[\u0600-\u06ff]/.test(m.texte || '') ? 'ar' : 'fr', codes = cleanVoice(m.voix);
+      const run = reading = {}, list = (codes.length ? codes : [m.secours ? 'erreur' : 'i-ecran']).map(c => sound(lang,c));
+      const end = () => { if (reading === run) { reading = null; settle(); } };
+      const next = async i => {
+        if (reading !== run) return;
+        if (i >= list.length) { end(); return; }
+        const url = await list[i];
+        await awake;
+        if (reading !== run) return;
+        if (!url) { next(i + 1); return; }
+        player.onended = player.onerror = () => next(i + 1);
+        player.src = url;
         animate('parle');
-        speech.speak(message);
-      } catch (_) { reading = null; voiceMode(false); }
+        try { await player.play(); } catch (_) { end(); }
+      };
+      next(0);
     }
     audioButton.addEventListener('click', () => {
       if (recording) stopMic(true);
+      wakePlayer();
       voiceMode(!voice);
+      save('son',voice ? '1' : '0');
       if (voice && !pending) {
         leavePreview();
         const last = thread.slice().reverse().find(m => m.role === 'hassan');
-        readAloud(last ? last.texte : intro);
+        readAloud(last || {texte:intro,voix:['intro']});
       }
     });
 
@@ -492,7 +498,7 @@
         }
         reveal();
       }
-      readAloud(m.texte);
+      readAloud(m);
     }
     // Hassan ouvre lui-même la page demandée, après un court délai que le client peut arrêter.
     let opening = null;
@@ -586,7 +592,7 @@
         clearTimeout(job.timer);
         pending = null;
         controls();
-        deliver({role:'hassan',texte:limit(data.reponse),pose:data.pose,boutons:cleanButtons(data.boutons)});
+        deliver({role:'hassan',texte:limit(data.reponse),pose:data.pose,boutons:cleanButtons(data.boutons),voix:cleanVoice(data.voix)});
         if (data.suivi && typeof data.suivi === 'object') save('suivi.' + langue,JSON.stringify(data.suivi).slice(0,900));
         if (data.ouvrir === true) openSoon(waiting.previousElementSibling);
       } catch (_) {
@@ -638,6 +644,8 @@
     mic.addEventListener('click',() => {
       stopOpening();
       if (!active() || !Recognition || recording || pending || mic.hidden) return;
+      wakePlayer();
+      if (!voice && read('son') !== '0') voiceMode(true);   // qui parle à Hassan l'entend répondre
       leavePreview();
       stopVoice();
       finishText();
@@ -784,6 +792,7 @@
         : t('Voilà la page. Je reste là si vous avez une question.','تفضّل، هذه الصفحة. أنا هنا إذا كان لديك سؤال.');
       hint.hidden = false;
       noticed = true; save('invite','1');
+      if (read('son') === '1') readAloud({texte:hintButton.textContent,voix:[inStudio ? 'arrive-studio' : 'arrive-page']},true);   // si le client écoutait déjà Hassan
       setTimeout(() => { hint.hidden = true; hintButton.textContent = notice; },11000);
       return true;
     }
@@ -811,6 +820,7 @@
       panel.hidden = false;
       opener.setAttribute('aria-expanded','true');
       controls();
+      if (!voice && read('son') === '1') { wakePlayer(); voiceMode(true); }   // le client avait mis la voix : elle reste d'une page à l'autre
       layout();
       if (focus) close.focus({preventScroll:true});
       if (thread.length) {

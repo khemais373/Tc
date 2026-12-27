@@ -214,6 +214,63 @@ function boutons(o, lignes, S, ar, client, K) {
   return B;
 }
 
+/* ---------- voix : la réponse écrite devient une suite de phrases déjà enregistrées (outils/hassan/voix.py) ---------- */
+const SUJETS = [
+  ['i-robot', /programme automatique|assistant automatique|برنامج (آلي|الي)|مساعد (آلي|الي)/], ['i-hors-sujet', /aide que|uniquement pour|seulement (pour|sur)|فقط في|المطبوعات فقط/],
+  ['i-absent', /pas propose|ne proposons pas|pas disponible|غير متوفر|لا نقدم|ما نعملوش|موش متوفر/], ['i-livraison', /livraison|livre|توصيل/], ['i-bat', /bon a tirer|epreuve|sans votre accord|نسخة اثبات|نموذج للمراجعة|موافقتك/],
+  ['i-designer', /designer|مصمم/], ['i-logo', /\blogo\b|شعار|لوغو/], ['i-adresse', /bab jedid|باب جديد/], ['i-qr', /scandar|code qr|\bqr\b/], ['i-pack', /pack.*(moins cher|economi|avantage)|(moins cher|economi|avantage).*pack|الباقة.*(ارخص|اقل)/],
+  ['i-moins-cher', /(l.unite|unitaire).*(baisse|moins|au lieu)|سعر الوحدة/], ['i-panier', /panier|السلة/], ['i-studio', /design studio|dans le studio|en ligne vous.meme|الاستوديو|ستوديو/], ['i-equipe', /whatsapp|equipe|واتساب|الفريق|فريقنا/]
+];
+const QUESTIONS = [
+  ['q-nom', /\bnom\b|telephone|coordonnees|denomination|numero|اسم|هاتف|الرقم|رقمك/], ['q-feuillets', /feuillet|exemplaires? par|نسخ|ورقات/], ['q-quantite', /quantite|combien|كمية|كم |قداش|عدد/], ['q-format', /format|taille|مقاس|حجم/],
+  ['q-couleur', /couleur|quadri|لون|الوان/], ['q-autre', /autre chose|besoin d.autre|شيء اخر|شي اخر|حاجة اخرى/], ['q-ajouter', /ajout|aussi|egalement|اضاف|اضيف|نزيد|ايضا/], ['q-metier', /votre metier|activite|مهنت|خدمتك/], ['q-lequel', /lequel|laquelle|lesquels|parmi|quel (produit|imprime|modele)|اي (واحد|وحدة|منتج|مطبوع)|انهي|اما/], ['q-besoin', /imprimer|aider|besoin|تطبع|نعاونك|مساعد|تحتاج/]
+];
+const PACK = (l) => /^Packs m/.test(l.nom) ? (/Essentiel/.test(l.nom) ? 'essentiel' : /Cabinet/.test(l.nom) ? 'cabinet' : 'medcomplet') : /^Packs lab/.test(l.nom) ? 'labo' : /^Packs ima/.test(l.nom) ? 'imagerie' : /^Packs i/.test(l.nom) ? (/marrage/.test(l.nom) ? 'demarrage' : /Soci/.test(l.nom) ? 'societe' : 'complet') : /^Scandar/.test(l.nom) ? 'scandar' : '';
+const cleP = (v) => String(Math.round(v * 1000) / 1000).replace('.', '-');
+function parler(rep, lignes, liste, K, ar, met, x) {
+  if (x.finir) return ['o-panier'];
+  if (x.vide) return ['i-panier-vide'];
+  const t = plat(chiffres(rep)).replace(/’/g, "'"), P = [], V = [], mots = t.match(/\d+/g) || [], vus = new Set(), parmi = (K ? [K.l] : []).concat(lignes);
+  if (x.ouvrir) ; else if (/^(c'est note|c'est bien note|تم|سجل|مسجل|باهي)/.test(t)) V.push('i-note'); else if (/^(tres bien, pas|pas de (souci|probleme)|je comprends|لا مشكل|لا باس)/.test(t)) V.push('i-refus'); else if (x.merci) V.push('i-merci');
+  // les prix, dans l'ordre où ils sont écrits
+  for (const m of t.matchAll(/(\d+(?:[.,]\d+)?) ?(?:dt\b|dinars?|د\.? ?ت|دينار)/g)) {
+    const v = valeurs(m[1])[0], avantLui = t.slice(0, m.index), pres = t.slice(Math.max(0, m.index - 40), m.index + 40);
+    if ((v === 20 || v === 400) && /livr|توصيل/.test(pres)) continue;
+    let ok = null;
+    for (const l of parmi.concat(liste)) {
+      if (l.prix.prix !== undefined) { if (l.prix.prix === v) { ok = { l }; break; } continue; }
+      const Q = Object.keys(l.prix).filter((q) => mots.includes(q) && (Math.abs(l.prix[q] - v) < 0.0006 || (l.id[0] === 'C' && Math.abs(total(l, q) - v) < 0.011)));
+      if (Q.length) { Q.sort((a, b) => avantLui.lastIndexOf(b) - avantLui.lastIndexOf(a)); ok = { l, q: Q[0] }; break; }
+    }
+    if (!ok || vus.has(ok.l.id + ok.q)) continue;
+    vus.add(ok.l.id + ok.q); P.push({ i: m.index, l: ok.l, q: ok.q });
+  }
+  const freres = P.some((a) => P.some((b) => b.l !== a.l && produitDe(b.l) === produitDe(a.l)));
+  for (const p of (P.length > 3 ? P.slice(0, 2) : P)) {
+    const l = p.l, k = PACK(l);
+    if (k) V.push('k-' + k, 'p-' + cleP(l.prix.prix));
+    else {
+      const pr = l.id[0] === 'C' ? 'carnets' : produitDe(l);
+      const nom = NOMS[pr] && !/vierge/.test(l.nom) ? 'q-' + pr + '-' + p.q : 'i-prix'; if (!V.includes(nom)) V.push(nom); if (freres && /^(cartes|sets|fiches)$/.test(pr)) V.push(/1 couleur/.test(l.nom) ? 's-mono' : 's-quadri');
+      V.push('p-' + cleP(l.id[0] === 'C' ? total(l, p.q) : l.prix[p.q]));
+    }
+  }
+  if (P.length > 3) V.push('i-prix-ecran');
+  // les imprimés conseillés, sans prix
+  const N = Object.keys(NOMS).map((k) => ({ k, i: t.indexOf(plat(NOMS[k][/[\u0600-\u06ff]/.test(rep) ? 1 : 0])) })).filter((n) => n.i >= 0).filter((n, _, L) => !L.some((o) => o !== n && Math.abs(o.i - n.i) < 2 && plat(NOMS[o.k].join()).length > plat(NOMS[n.k].join()).length)).sort((a, b) => a.i - b.i);
+  if (!P.length && !x.ouvrir && N.length > 1) V.push(...(met ? ['i-conseil'] : []), ...N.slice(0, 3).map((n) => 'n-' + n.k));
+  const S = SUJETS.map(([k, re]) => ({ k, i: t.search(re) })).filter((s) => s.i >= 0).sort((a, b) => a.i - b.i).map((s) => s.k), a = (k) => S.includes(k);
+  let T = S.filter((k) => !(k === 'i-equipe' && (a('i-absent') || a('i-robot') || a('i-designer'))) && !(k === 'i-panier' && a('i-bat')) && !(k === 'i-studio' && a('i-logo')) && !(k === 'i-qr' && P.length) && !(k === 'i-adresse' && a('i-hors-sujet')));
+  if (x.ouvrir) V.push(K && produitDe(K.l) === 'pack' ? 'o-pack' : K && K.q && !P.length ? 'o-studio' : 'o-page');
+  else {
+    V.push(...T.slice(0, P.length ? 1 : 2));
+    const q = /[?؟]\s*$/.test(rep) ? t.slice(0, -1).split(/[.!?؟]\s/).pop() : '';
+    if (!V.length && !q && !/^(bonjour|salut|مرحبا|اهلا|عسلامة)/.test(t)) V.push('i-ecran');
+    if (q) { const k = QUESTIONS.find(([, re]) => re.test(q)); V.push(k ? k[0] : 'q-ok'); }
+  }
+  return V.length ? V.slice(0, 9) : ['i-ecran'];
+}
+
 /* En arabe, « 168 DT » et « 3 000 » s'afficheraient à l'envers : on écrit 168 د.ت et 3000. */
 const lisible = (x) => /[\u0600-\u06ff]/.test(x) ? chiffres(x).replace(/\b(?:DT|TND)\b(?: ?HT\b)?/g, 'د.ت') : x;
 async function demander(env, messages) {
@@ -291,8 +348,10 @@ export async function repondre(env, corps, origine) {
     o.ouvrir = true; o.page = 'panier'; o.choix = []; lignes = [];
     o.reponse = ar ? 'ممتاز، أفتح لك السلة لإتمام الطلب. تصلك نسخة إثبات أولاً، ولا نطبع شيئاً دون موافقتك.' : "Parfait, j'ouvre votre panier pour terminer la commande. Vous recevez d'abord un bon à tirer : rien n'est imprimé sans votre accord.";
   }
+  const vide = !souci && !panier.length && !finir && /panier|السلة/.test(plat(client)) && !o.ouvrir && !lignes.length;
   const B = finir ? [{ type: 'lien', libelle: PAGES.panier[ar ? 2 : 1], url: (ar ? '/ar' : '') + PAGES.panier[0] }] : boutons(o, lignes, S, ar, client, K);
-  return { reponse: net(lisible(o.reponse.replace(/\*+/g, '')), 500), pose: o.sait === false && !lignes.length && !/[?؟]\s*$/.test(o.reponse) ? 'desole' : (/merci|شكرا|يعطيك|parfait/i.test(client) ? 'bravo' : B.some((b) => b.type === 'lien') ? 'montre' : 'repos'), boutons: B, ouvrir: !!(o.ouvrir && B[0] && B[0].type === 'lien'), suivi: Object.assign({ metier: met ? o.metier : '' }, K ? Object.assign({ ligne: K.l.id, quantite: K.q, doc: K.doc }, K.champs) : {}) };
+  const voix = parler(o.reponse, lignes, liste, K, ar, met, { finir, vide: vide && /^(Votre panier est encore vide|سلتك فارغة)/.test(o.reponse), merci: /merci|شكرا|يعطيك/i.test(client), ouvrir: !!(o.ouvrir && B[0] && B[0].type === 'lien') });
+  return { voix, reponse: net(lisible(o.reponse.replace(/\*+/g, '')), 500), pose: o.sait === false && !lignes.length && !/[?؟]\s*$/.test(o.reponse) ? 'desole' : (/merci|شكرا|يعطيك|parfait/i.test(client) ? 'bravo' : B.some((b) => b.type === 'lien') ? 'montre' : 'repos'), boutons: B, ouvrir: !!(o.ouvrir && B[0] && B[0].type === 'lien'), suivi: Object.assign({ metier: met ? o.metier : '' }, K ? Object.assign({ ligne: K.l.id, quantite: K.q, doc: K.doc }, K.champs) : {}) };
 }
 
 /* ---------- compteur : adresses brouillées avec une clé qui change chaque jour ---------- */
@@ -321,7 +380,7 @@ export class Compteur extends DurableObject {
 }
 
 /* ---------- aperçu de la version d'essai ---------- */
-const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', ico: 'image/x-icon', woff2: 'font/woff2', mp4: 'video/mp4', pdf: 'application/pdf', webmanifest: 'application/manifest+json', txt: 'text/plain; charset=utf-8', xml: 'application/xml', wasm: 'application/wasm' };
+const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', json: 'application/json; charset=utf-8', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', ico: 'image/x-icon', woff2: 'font/woff2', mp4: 'video/mp4', pdf: 'application/pdf', webmanifest: 'application/manifest+json', txt: 'text/plain; charset=utf-8', mp3: 'audio/mpeg', xml: 'application/xml', wasm: 'application/wasm' };
 async function apercu(url) {
   let p = url.pathname;
   if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n');

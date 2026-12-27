@@ -37,7 +37,7 @@ Les codes sont dans `/commun/promo.js` sous forme d'empreintes seulement ;
 ## Mise en ligne
 
 1. Déposer tout le contenu de ce dépôt à la racine du site.
-2. Supprimer sur le serveur `/partenaires/`, `/ar/partenaires/` et `/commun/prix-partenaires.php`.
+2. Supprimer sur le serveur `/partenaires/`, `/ar/partenaires/`, `/societes/`, `/ar/societes/` et `/commun/prix-partenaires.php`.
 3. Vérifier que PHP peut écrire le dossier des épreuves (`../tc-epreuves/` ou `epreuves-donnees/`).
 4. Envoyer chaque formulaire une fois pour tester (penser aux indésirables).
 5. Déclarer `https://techniccompo.tn/sitemap.xml` dans Google Search Console.
